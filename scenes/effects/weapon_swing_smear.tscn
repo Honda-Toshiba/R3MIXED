@@ -1,0 +1,17 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/effects/weapon_swing_smear.gd" id="1_smear"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_smear"]
+transparency = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+cull_mode = 2
+depth_draw_mode = 2
+disable_fog = true
+
+[node name="WeaponSwingSmear" type="MeshInstance3D"]
+layers = 2
+cast_shadow = 0
+material_override = SubResource("StandardMaterial3D_smear")
+script = ExtResource("1_smear")

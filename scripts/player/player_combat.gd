@@ -1,6 +1,7 @@
 extends Node
 
 const BLOOD_SPLATTER := preload("res://scenes/effects/blood_splatter.tscn")
+const WeaponSwingSmear = preload("res://scripts/effects/weapon_swing_smear.gd")
 
 @export var player: Player
 @export var hitbox: Area3D
@@ -8,6 +9,7 @@ const BLOOD_SPLATTER := preload("res://scenes/effects/blood_splatter.tscn")
 @export var enemy_card: EnemyCard
 @onready var enemy_card_timer: Timer = $enemy_card_timer
 @export var anim_tree: AnimationTree
+@export var weapon_smear: WeaponSwingSmear
 @onready var anim_state: AnimationNodeStateMachinePlayback = anim_tree.get("parameters/playback")
 var can_attack: bool = true
 
@@ -66,6 +68,19 @@ func _spawn_blood_splatter(enemy: Enemy) -> void:
 
 func allow_attack() -> void:
 	can_attack = true
+
+func start_weapon_smear() -> void:
+	if player.get_current_weapon() != null and is_instance_valid(weapon_smear):
+		weapon_smear.start_swing()
+
+func stop_weapon_smear() -> void:
+	if is_instance_valid(weapon_smear):
+		weapon_smear.stop_swing()
+
+func _process(_delta: float) -> void:
+	# Also stop emission if an attack animation is interrupted.
+	if anim_state.get_current_node() not in [&"anim_player_arms_attack_1", &"anim_player_arms_attack_2"]:
+		stop_weapon_smear()
 
 # HUD Elements
 

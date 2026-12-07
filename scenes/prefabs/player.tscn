@@ -12,6 +12,7 @@
 [ext_resource type="Texture2D" uid="uid://bgcgwmj03rq25" path="res://assets/textures/ui/tex_ui_hud_health_bg.png" id="7_r053x"]
 [ext_resource type="Texture2D" uid="uid://c2y45fjy7g4mq" path="res://assets/textures/ui/tex_ui_hud_health_fg.png" id="9_50rl7"]
 [ext_resource type="Texture2D" uid="uid://b8254jvtewgba" path="res://assets/models/player/model_player_arms_0.png" id="12_lagtt"]
+[ext_resource type="PackedScene" path="res://scenes/effects/weapon_swing_smear.tscn" id="14_smear"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_scvwv"]
 height = 2.0612183
@@ -1412,9 +1413,15 @@ tracks/98/path = NodePath("../../../../../../../player_manager/player_combat")
 tracks/98/interp = 1
 tracks/98/loop_wrap = true
 tracks/98/keys = {
-"times": PackedFloat32Array(0.33333334),
-"transitions": PackedFloat32Array(1),
+"times": PackedFloat32Array(0.08, 0.18, 0.33333334),
+"transitions": PackedFloat32Array(1, 1, 1),
 "values": [{
+"args": [],
+"method": &"start_weapon_smear"
+}, {
+"args": [],
+"method": &"stop_weapon_smear"
+}, {
 "args": [],
 "method": &"allow_attack"
 }]
@@ -2115,9 +2122,15 @@ tracks/98/path = NodePath("../../../../../../../player_manager/player_combat")
 tracks/98/interp = 1
 tracks/98/loop_wrap = true
 tracks/98/keys = {
-"times": PackedFloat32Array(0.7),
-"transitions": PackedFloat32Array(1),
+"times": PackedFloat32Array(0.13, 0.28, 0.7),
+"transitions": PackedFloat32Array(1, 1, 1),
 "values": [{
+"args": [],
+"method": &"start_weapon_smear"
+}, {
+"args": [],
+"method": &"stop_weapon_smear"
+}, {
 "args": [],
 "method": &"allow_attack"
 }]
@@ -2874,13 +2887,14 @@ player_movement = NodePath("..")
 script = ExtResource("4_6o77n")
 max_capacity = 3
 
-[node name="player_combat" type="Node" parent="player_manager" unique_id=1878228851 node_paths=PackedStringArray("player", "hitbox", "camera", "enemy_card", "anim_tree")]
+[node name="player_combat" type="Node" parent="player_manager" unique_id=1878228851 node_paths=PackedStringArray("player", "hitbox", "camera", "enemy_card", "anim_tree", "weapon_smear")]
 script = ExtResource("4_6v0jn")
 player = NodePath("..")
 hitbox = NodePath("../../Head/PlayerCamera/player_weapon_htibox")
 camera = NodePath("../../Head/PlayerCamera")
 enemy_card = NodePath("../../Head/PlayerCamera/HUDCanvas/ui_hud_enemy_card")
 anim_tree = NodePath("../../Head/PlayerCamera/WeaponCanvas/SubViewportContainer/SubViewport/WeaponCamera/player_arms/animtree_player_arms")
+weapon_smear = NodePath("../../Head/PlayerCamera/WeaponCanvas/SubViewportContainer/SubViewport/WeaponCamera/WeaponSwingSmear")
 
 [node name="enemy_card_timer" type="Timer" parent="player_manager/player_combat" unique_id=1524392955]
 wait_time = 0.5
@@ -3009,6 +3023,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9825059, -0.16068721)
 cull_mask = 2
 script = ExtResource("6_6o77n")
 player_camera = NodePath("../../../..")
+
+[node name="WeaponSwingSmear" parent="Head/PlayerCamera/WeaponCanvas/SubViewportContainer/SubViewport/WeaponCamera" node_paths=PackedStringArray("weapon_mount") instance=ExtResource("14_smear")]
+weapon_mount = NodePath("../player_arms/Sketchfab_Scene/Sketchfab_model/MyRiggedArms2_fbx/RootNode/Basiccharacter/Object_4/Skeleton3D/BoneAttachment3D/player_weapon")
 
 [node name="player_arms" parent="Head/PlayerCamera/WeaponCanvas/SubViewportContainer/SubViewport/WeaponCamera" unique_id=1438451104 instance=ExtResource("2_oqq3r")]
 transform = Transform3D(-0.19110891, 0, 0.058969356, 0, 0.2, 0, -0.058969356, 0, -0.19110891, -0.023586065, -0.24313772, 0.06292164)
