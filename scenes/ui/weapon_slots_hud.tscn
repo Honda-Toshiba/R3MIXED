@@ -1,0 +1,35 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/weapon_slots_hud.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://scenes/ui/weapon_slot.tscn" id="2_slot"]
+
+[node name="WeaponSlotsHUD" type="Control"]
+layout_mode = 3
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -262.0
+offset_right = 300.0
+offset_bottom = 262.0
+pivot_offset = Vector2(0, 262)
+mouse_filter = 2
+script = ExtResource("1_script")
+
+[node name="Slot1" parent="." instance=ExtResource("2_slot")]
+
+[node name="Slot2" parent="." instance=ExtResource("2_slot")]
+offset_left = -120.0
+offset_top = 180.0
+offset_right = 180.0
+offset_bottom = 344.0
+slot_index = 1
+
+[node name="Slot3" parent="." instance=ExtResource("2_slot")]
+offset_left = -120.0
+offset_top = 360.0
+offset_right = 180.0
+offset_bottom = 524.0
+slot_index = 2
+
+[node name="IdleTimer" type="Timer" parent="."]
+wait_time = 1.5
+one_shot = true

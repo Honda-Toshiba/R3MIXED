@@ -2,6 +2,7 @@ class_name Player
 extends Node3D
 
 signal health_changed(current_health: int, maximum_health: int)
+signal slot_changed(slot: int)
 
 @export var max_health: int:
 	set(value):
@@ -30,8 +31,7 @@ func pickup_weapon(w: Weapon, model: Node3D) -> void:
 	if inventory.weapons[current_slot] != null:
 		drop_weapon(current_slot)
 	
-	inventory.weapons[current_slot] = w
-	inventory.models[w.id] = model
+	inventory.set_weapon(current_slot, w, model)
 	switch_slot(current_slot)
 	
 func drop_weapon(slot: int) -> void:
@@ -51,6 +51,8 @@ func drop_weapon(slot: int) -> void:
 	
 	# Clear inventory slot
 	inventory.remove_weapon(inventory.weapons[slot])
+	if slot == current_slot:
+		switch_slot(current_slot)
 	
 func switch_slot(slot: int) -> void:
 	current_slot = slot
@@ -59,10 +61,12 @@ func switch_slot(slot: int) -> void:
 		player_weapon.remove_child(child)
 	
 	if inventory.weapons[current_slot] == null:
+		slot_changed.emit(current_slot)
 		return
 	
 	player_weapon.add_child(inventory.models[inventory.weapons[current_slot].id])
 	head_ability = inventory.models[get_current_weapon().id].get_node_or_null("head") as PartAbility
+	slot_changed.emit(current_slot)
 
 func get_current_weapon() -> Weapon:
 	return inventory.weapons[current_slot]

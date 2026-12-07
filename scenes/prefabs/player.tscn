@@ -17,6 +17,7 @@
 [ext_resource type="PackedScene" path="res://scenes/effects/weapon_swing_smear.tscn" id="14_smear"]
 [ext_resource type="Script" uid="uid://dygek4ygbkyv" path="res://scripts/player/player_camera_shake.gd" id="15_shake"]
 [ext_resource type="Script" path="res://scripts/ui/player_health_hud.gd" id="16_health"]
+[ext_resource type="PackedScene" path="res://scenes/ui/weapon_slots_hud.tscn" id="17_slots"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_scvwv"]
 height = 2.0612183
@@ -2937,6 +2938,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.008514404, 0.083496094, -1.
 shape = SubResource("BoxShape3D_1jdho")
 
 [node name="HUDCanvas" type="CanvasLayer" parent="Head/PlayerCamera" unique_id=822434012]
+
+[node name="WeaponSlotsHUD" parent="Head/PlayerCamera/HUDCanvas" node_paths=PackedStringArray("player") instance=ExtResource("17_slots")]
+player = NodePath("../../../../player_manager")
 
 [node name="CenterContainer" type="CenterContainer" parent="Head/PlayerCamera/HUDCanvas" unique_id=1207169525]
 anchors_preset = 15
