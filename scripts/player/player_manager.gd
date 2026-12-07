@@ -8,6 +8,10 @@ var health: int
 var current_slot: int = 0
 @export var player_weapon: Node3D
 @export var player_camera: Camera3D
+@export var player_movement: PlayerMovement
+
+var head_ability: PartAbility
+var tail_ability: PartAbility
 
 func _ready() -> void:
 	health = max_health
@@ -41,6 +45,7 @@ func drop_weapon(slot: int) -> void:
 	
 func switch_slot(slot: int) -> void:
 	current_slot = slot
+	head_ability = null
 	for child in player_weapon.get_children():
 		player_weapon.remove_child(child)
 	
@@ -48,6 +53,7 @@ func switch_slot(slot: int) -> void:
 		return
 	
 	player_weapon.add_child(inventory.models[inventory.weapons[current_slot].id])
+	head_ability = inventory.models[get_current_weapon().id].get_node_or_null("head") as PartAbility
 
 func get_current_weapon() -> Weapon:
 	return inventory.weapons[current_slot]
@@ -61,6 +67,11 @@ func _unhandled_input(event: InputEvent) -> void:
 			var slot = action.trim_prefix("slot_").to_int()
 			switch_slot(slot)
 
+	# Activate abilities once per input event.
+	if event.is_action_pressed("ability_head") and is_instance_valid(head_ability):
+		if not head_ability.initialized:
+			head_ability.initialize(player_movement)
+		head_ability.activate()
 
 # Helpers
 
