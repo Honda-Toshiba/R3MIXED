@@ -5847,4 +5847,5 @@ libraries/ = SubResource("AnimationLibrary_vqp5y")
 
 [node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=2024223687]
 path_desired_distance = 0.5
+path_height_offset = 0.5
 avoidance_enabled = true
