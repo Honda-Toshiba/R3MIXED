@@ -13,6 +13,7 @@
 [ext_resource type="Texture2D" uid="uid://c2y45fjy7g4mq" path="res://assets/textures/ui/tex_ui_hud_health_fg.png" id="9_50rl7"]
 [ext_resource type="Texture2D" uid="uid://b8254jvtewgba" path="res://assets/models/player/model_player_arms_0.png" id="12_lagtt"]
 [ext_resource type="PackedScene" path="res://scenes/effects/weapon_swing_smear.tscn" id="14_smear"]
+[ext_resource type="Script" path="res://scripts/player/player_camera_shake.gd" id="15_shake"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_scvwv"]
 height = 2.0612183
@@ -2918,6 +2919,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9825059, -0.21638691)
 [node name="PlayerCamera" type="Camera3D" parent="Head" unique_id=376009827]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.055699706)
 cull_mask = 1048573
+script = ExtResource("15_shake")
+
+[node name="SwingCamera" type="Camera3D" parent="Head/PlayerCamera"]
+current = true
+cull_mask = 1048573
 
 [node name="player_weapon_htibox" type="Area3D" parent="Head/PlayerCamera" unique_id=423375301]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.4213128)
@@ -3022,7 +3028,7 @@ render_target_update_mode = 4
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9825059, -0.16068721)
 cull_mask = 2
 script = ExtResource("6_6o77n")
-player_camera = NodePath("../../../..")
+player_camera = NodePath("../../../../SwingCamera")
 
 [node name="WeaponSwingSmear" parent="Head/PlayerCamera/WeaponCanvas/SubViewportContainer/SubViewport/WeaponCamera" node_paths=PackedStringArray("weapon_mount") instance=ExtResource("14_smear")]
 weapon_mount = NodePath("../player_arms/Sketchfab_Scene/Sketchfab_model/MyRiggedArms2_fbx/RootNode/Basiccharacter/Object_4/Skeleton3D/BoneAttachment3D/player_weapon")

@@ -2,6 +2,7 @@ extends Node
 
 const BLOOD_SPLATTER := preload("res://scenes/effects/blood_splatter.tscn")
 const WeaponSwingSmear = preload("res://scripts/effects/weapon_swing_smear.gd")
+const CameraShake = preload("res://scripts/player/player_camera_shake.gd")
 
 @export var player: Player
 @export var hitbox: Area3D
@@ -12,6 +13,7 @@ const WeaponSwingSmear = preload("res://scripts/effects/weapon_swing_smear.gd")
 @export var weapon_smear: WeaponSwingSmear
 @onready var anim_state: AnimationNodeStateMachinePlayback = anim_tree.get("parameters/playback")
 var can_attack: bool = true
+var _was_attacking: bool = false
 
 func _ready() -> void:
 	enemy_card_timer.timeout.connect(_on_timer_timeout)
@@ -19,9 +21,11 @@ func _ready() -> void:
 
 # Main combat functionality
 
-func attack() -> void:
+func attack(swing_direction: float = 1.0) -> void:
 	if player.get_current_weapon() == null:
 		return
+	if camera is CameraShake:
+		camera.shake_attack(swing_direction)
 	var damaged_enemies: Array[Enemy] = []
 
 	for body in hitbox.get_overlapping_bodies():
@@ -79,8 +83,12 @@ func stop_weapon_smear() -> void:
 
 func _process(_delta: float) -> void:
 	# Also stop emission if an attack animation is interrupted.
-	if anim_state.get_current_node() not in [&"anim_player_arms_attack_1", &"anim_player_arms_attack_2"]:
+	var attacking := anim_state.get_current_node() in [&"anim_player_arms_attack_1", &"anim_player_arms_attack_2"]
+	if not attacking:
 		stop_weapon_smear()
+		if _was_attacking and camera is CameraShake:
+			camera.stop_attack_motion()
+	_was_attacking = attacking
 
 # HUD Elements
 
@@ -133,9 +141,10 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("attack"):
 		if not can_attack:
 			return
-		if anim_state.get_current_node() == &"anim_player_arms_attack_1":
+		var second_swing := anim_state.get_current_node() == &"anim_player_arms_attack_1"
+		if second_swing:
 			anim_state.travel(&"anim_player_arms_attack_2")
 		else:
 			anim_state.travel(&"anim_player_arms_attack_1")
 		can_attack = false
-		attack()
+		attack(-1.0 if second_swing else 1.0)
