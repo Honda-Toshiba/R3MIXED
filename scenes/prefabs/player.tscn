@@ -9,11 +9,14 @@
 [ext_resource type="Script" uid="uid://xq0a6ghc0tq" path="res://scripts/player/player_combat.gd" id="4_6v0jn"]
 [ext_resource type="Script" uid="uid://bgyvsxsudatgu" path="res://scripts/player/player_weapon_camera.gd" id="6_6o77n"]
 [ext_resource type="Script" uid="uid://f5e6bn4651xa" path="res://scripts/ui/enemy_card.gd" id="7_50rl7"]
-[ext_resource type="Texture2D" uid="uid://bgcgwmj03rq25" path="res://assets/textures/ui/tex_ui_hud_health_bg.png" id="7_r053x"]
-[ext_resource type="Texture2D" uid="uid://c2y45fjy7g4mq" path="res://assets/textures/ui/tex_ui_hud_health_fg.png" id="9_50rl7"]
+[ext_resource type="Texture2D" uid="uid://bn3ex6ecvjgd3" path="res://assets/textures/ui/tex_ui_hud_health_bg.png" id="7_r053x"]
+[ext_resource type="Texture2D" uid="uid://c6k4pai84nv78" path="res://assets/textures/ui/tex_ui_hud_health_fg.png" id="9_50rl7"]
+[ext_resource type="Texture2D" uid="uid://bgcgwmj03rq25" path="res://assets/textures/ui/tex_ui_hud_enemy_health_bg.png" id="10_xtlg4"]
 [ext_resource type="Texture2D" uid="uid://b8254jvtewgba" path="res://assets/models/player/model_player_arms_0.png" id="12_lagtt"]
+[ext_resource type="Texture2D" uid="uid://c2y45fjy7g4mq" path="res://assets/textures/ui/tex_ui_hud_enemy_health_fg.png" id="12_va4sl"]
 [ext_resource type="PackedScene" path="res://scenes/effects/weapon_swing_smear.tscn" id="14_smear"]
-[ext_resource type="Script" path="res://scripts/player/player_camera_shake.gd" id="15_shake"]
+[ext_resource type="Script" uid="uid://dygek4ygbkyv" path="res://scripts/player/player_camera_shake.gd" id="15_shake"]
+[ext_resource type="Script" path="res://scripts/ui/player_health_hud.gd" id="16_health"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_scvwv"]
 height = 2.0612183
@@ -22,7 +25,7 @@ height = 2.0612183
 height = 2.5
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_1jdho"]
-size = Vector3(1.8513794, 0.59277344, 0.3918457)
+size = Vector3(1.8513794, 0.59277344, 0.7574463)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_oqq3r"]
 albedo_color = Color(0.7527797, 1.9754877, 0, 1)
@@ -2921,16 +2924,16 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.055699706)
 cull_mask = 1048573
 script = ExtResource("15_shake")
 
-[node name="SwingCamera" type="Camera3D" parent="Head/PlayerCamera"]
-current = true
+[node name="SwingCamera" type="Camera3D" parent="Head/PlayerCamera" unique_id=2124961863]
 cull_mask = 1048573
+current = true
 
 [node name="player_weapon_htibox" type="Area3D" parent="Head/PlayerCamera" unique_id=423375301]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.4213128)
 collision_mask = 16
 
 [node name="player_weapon_hitbox_collider" type="CollisionShape3D" parent="Head/PlayerCamera/player_weapon_htibox" unique_id=307237638]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.008514404, 0.083496094, -1.0844007)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.008514404, 0.083496094, -1.267201)
 shape = SubResource("BoxShape3D_1jdho")
 
 [node name="HUDCanvas" type="CanvasLayer" parent="Head/PlayerCamera" unique_id=822434012]
@@ -2948,6 +2951,53 @@ layout_mode = 2
 offset_transform_enabled = true
 offset_transform_scale = Vector2(0.03, 0.03)
 texture = ExtResource("2_n0leu")
+
+[node name="ui_hud_health" type="Control" parent="Head/PlayerCamera/HUDCanvas" unique_id=388517908 node_paths=PackedStringArray("player")]
+layout_mode = 3
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -1080.0
+offset_right = 1920.0
+grow_vertical = 0
+mouse_filter = 2
+script = ExtResource("16_health")
+player = NodePath("../../../../player_manager")
+
+[node name="ui_hud_health_bg" type="TextureRect" parent="Head/PlayerCamera/HUDCanvas/ui_hud_health" unique_id=1446268201]
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+mouse_filter = 2
+texture = ExtResource("7_r053x")
+
+[node name="ui_hud_health_fg" type="TextureProgressBar" parent="Head/PlayerCamera/HUDCanvas/ui_hud_health" unique_id=41782898]
+layout_mode = 0
+offset_left = 104.105
+offset_top = 944.55
+offset_right = 435.105
+offset_bottom = 1017.55
+mouse_filter = 2
+value = 100.0
+fill_mode = 0
+texture_progress = ExtResource("9_50rl7")
+
+[node name="ui_hud_health_num" type="RichTextLabel" parent="Head/PlayerCamera/HUDCanvas/ui_hud_health" unique_id=500513408]
+custom_minimum_size = Vector2(160, 160)
+clip_contents = false
+layout_mode = 0
+offset_left = 127.45
+offset_top = 912.605
+offset_right = 287.45
+offset_bottom = 1072.6064
+mouse_filter = 2
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_outline_size = 3
+theme_override_constants/shadow_offset_x = -4
+theme_override_constants/shadow_offset_y = 3
+bbcode_enabled = true
+text = "[font=res://assets/fonts/font_denk_one.ttf][font_size=50][left]260"
+scroll_active = false
 
 [node name="ui_hud_enemy_card" type="Control" parent="Head/PlayerCamera/HUDCanvas" unique_id=207280943 node_paths=PackedStringArray("enemy_name", "enemy_health")]
 modulate = Color(1, 1, 1, 0)
@@ -2991,7 +3041,7 @@ offset_bottom = 1080.0
 offset_transform_enabled = true
 offset_transform_position = Vector2(0, -154)
 offset_transform_scale = Vector2(0.1, 0.07)
-texture = ExtResource("7_r053x")
+texture = ExtResource("10_xtlg4")
 
 [node name="ui_hud_enemy_card_fg" type="TextureProgressBar" parent="Head/PlayerCamera/HUDCanvas/ui_hud_enemy_card/ui_hud_enemy_card_bg" unique_id=955485002]
 layout_mode = 1
@@ -3005,7 +3055,7 @@ grow_vertical = 2
 offset_transform_enabled = true
 offset_transform_position = Vector2(214, 497)
 value = 50.0
-texture_progress = ExtResource("9_50rl7")
+texture_progress = ExtResource("12_va4sl")
 
 [node name="WeaponCanvas" type="CanvasLayer" parent="Head/PlayerCamera" unique_id=873843609]
 
@@ -3030,7 +3080,7 @@ cull_mask = 2
 script = ExtResource("6_6o77n")
 player_camera = NodePath("../../../../SwingCamera")
 
-[node name="WeaponSwingSmear" parent="Head/PlayerCamera/WeaponCanvas/SubViewportContainer/SubViewport/WeaponCamera" node_paths=PackedStringArray("weapon_mount") instance=ExtResource("14_smear")]
+[node name="WeaponSwingSmear" parent="Head/PlayerCamera/WeaponCanvas/SubViewportContainer/SubViewport/WeaponCamera" unique_id=876445341 node_paths=PackedStringArray("weapon_mount") instance=ExtResource("14_smear")]
 weapon_mount = NodePath("../player_arms/Sketchfab_Scene/Sketchfab_model/MyRiggedArms2_fbx/RootNode/Basiccharacter/Object_4/Skeleton3D/BoneAttachment3D/player_weapon")
 
 [node name="player_arms" parent="Head/PlayerCamera/WeaponCanvas/SubViewportContainer/SubViewport/WeaponCamera" unique_id=1438451104 instance=ExtResource("2_oqq3r")]

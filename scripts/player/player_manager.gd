@@ -1,8 +1,17 @@
 class_name Player
 extends Node3D
 
-@export var max_health: int
-var health: int
+signal health_changed(current_health: int, maximum_health: int)
+
+@export var max_health: int:
+	set(value):
+		max_health = maxi(value, 0)
+		health = clampi(health, 0, max_health)
+
+var health: int:
+	set(value):
+		health = clampi(value, 0, max_health)
+		health_changed.emit(health, max_health)
 
 @export var inventory: PlayerInventory
 var current_slot: int = 0
