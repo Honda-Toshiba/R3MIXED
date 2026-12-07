@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://cxkrwj3hl0wt0"]
 
 [ext_resource type="PackedScene" uid="uid://2dk3s0b3doup" path="res://assets/models/parts/heads/model_head_eye/model_head_eye.fbx" id="1_ahol3"]
+[ext_resource type="Texture2D" uid="uid://vxrsuvmmb5lp" path="res://assets/textures/ui/abilities/tex_ui_hud_abl_adrenaline.png" id="2_8oj60"]
 [ext_resource type="Script" uid="uid://ds4jqvipipu4r" path="res://scripts/weapons/part_abilities/abl_adrenaline.gd" id="2_aj6x6"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_t4i1k"]
@@ -8,8 +9,8 @@ size = Vector3(0.34763336, 0.4694519, 0.48876953)
 
 [node name="head" type="Node3D" unique_id=1386308882]
 script = ExtResource("2_aj6x6")
-duration = 3.0
 ability_name = "Adrenaline"
+ability_icon = ExtResource("2_8oj60")
 cooldown = 10.0
 
 [node name="link_head" type="Marker3D" parent="." unique_id=1999763956]

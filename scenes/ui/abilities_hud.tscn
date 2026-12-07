@@ -1,0 +1,91 @@
+[gd_scene format=3 uid="uid://bdcvv7hkqvf4g"]
+
+[ext_resource type="Script" uid="uid://dvn3t2iibv7kq" path="res://scripts/ui/abilities_hud.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://rqidlchcimji" path="res://assets/textures/ui/tex_ui_hud_abilities_bg.png" id="2_background"]
+[ext_resource type="Shader" uid="uid://cqwbtwrrua3s7" path="res://assets/shaders/ui/ability_icon.gdshader" id="3_icon_shader"]
+[ext_resource type="Texture2D" uid="uid://dosy7mlabvcus" path="res://assets/textures/ui/tex_ui_hud_abilities_keys.png" id="4_tkkoi"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_background"]
+atlas = ExtResource("2_background")
+region = Rect2(804, 950, 309, 83)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_head"]
+resource_local_to_scene = true
+shader = ExtResource("3_icon_shader")
+shader_parameter/cooldown_progress = 1.0
+shader_parameter/ready_glow = 1.0
+shader_parameter/dark_brightness = 0.23
+shader_parameter/fill_top = 0.0
+shader_parameter/fill_bottom = 1.0
+shader_parameter/source_region = Vector4(0, 0, 1, 1)
+shader_parameter/icon_region = Vector4(0, 0, 1, 1)
+shader_parameter/icon_pixel_size = Vector2(0.007407407, 0.012048193)
+shader_parameter/glow_color = Color(0.72, 1, 0.58, 1)
+shader_parameter/glow_strength = 0.85
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_tail"]
+resource_local_to_scene = true
+shader = ExtResource("3_icon_shader")
+shader_parameter/cooldown_progress = 1.0
+shader_parameter/ready_glow = 1.0
+shader_parameter/dark_brightness = 0.23
+shader_parameter/fill_top = 0.0
+shader_parameter/fill_bottom = 1.0
+shader_parameter/source_region = Vector4(0, 0, 1, 1)
+shader_parameter/icon_region = Vector4(0, 0, 1, 1)
+shader_parameter/icon_pixel_size = Vector2(0.007407407, 0.012048193)
+shader_parameter/glow_color = Color(0.72, 1, 0.58, 1)
+shader_parameter/glow_strength = 0.85
+
+[node name="AbilitiesHUD" type="Control" unique_id=2082667035]
+layout_mode = 3
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -154.5
+offset_top = -130.0
+offset_right = 154.5
+offset_bottom = -47.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+script = ExtResource("1_script")
+
+[node name="Background" type="TextureRect" parent="." unique_id=1711954748]
+layout_mode = 0
+offset_right = 309.0
+offset_bottom = 83.0
+mouse_filter = 2
+texture = SubResource("AtlasTexture_background")
+expand_mode = 1
+
+[node name="HeadAbilityIcon" type="TextureRect" parent="." unique_id=117413324]
+visible = false
+material = SubResource("ShaderMaterial_head")
+layout_mode = 0
+offset_right = 135.0
+offset_bottom = 83.0
+mouse_filter = 2
+expand_mode = 1
+
+[node name="TailAbilityIcon" type="TextureRect" parent="." unique_id=968556263]
+visible = false
+material = SubResource("ShaderMaterial_tail")
+layout_mode = 0
+offset_left = 174.0
+offset_right = 309.0
+offset_bottom = 83.0
+mouse_filter = 2
+expand_mode = 1
+
+[node name="Keys" type="TextureRect" parent="." unique_id=1417831495]
+layout_mode = 0
+offset_left = -806.0
+offset_top = -950.0
+offset_right = 1114.0
+offset_bottom = 130.0
+mouse_filter = 2
+texture = ExtResource("4_tkkoi")
+expand_mode = 1

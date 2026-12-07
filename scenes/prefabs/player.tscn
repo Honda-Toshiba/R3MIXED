@@ -16,8 +16,9 @@
 [ext_resource type="Texture2D" uid="uid://c2y45fjy7g4mq" path="res://assets/textures/ui/tex_ui_hud_enemy_health_fg.png" id="12_va4sl"]
 [ext_resource type="PackedScene" path="res://scenes/effects/weapon_swing_smear.tscn" id="14_smear"]
 [ext_resource type="Script" uid="uid://dygek4ygbkyv" path="res://scripts/player/player_camera_shake.gd" id="15_shake"]
-[ext_resource type="Script" path="res://scripts/ui/player_health_hud.gd" id="16_health"]
+[ext_resource type="Script" uid="uid://bcgebex4nhdqf" path="res://scripts/ui/player_health_hud.gd" id="16_health"]
 [ext_resource type="PackedScene" path="res://scenes/ui/weapon_slots_hud.tscn" id="17_slots"]
+[ext_resource type="PackedScene" uid="uid://bdcvv7hkqvf4g" path="res://scenes/ui/abilities_hud.tscn" id="18_abilities"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_scvwv"]
 height = 2.0612183
@@ -2938,8 +2939,14 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.008514404, 0.083496094, -1.
 shape = SubResource("BoxShape3D_1jdho")
 
 [node name="HUDCanvas" type="CanvasLayer" parent="Head/PlayerCamera" unique_id=822434012]
+layer = 2
 
-[node name="WeaponSlotsHUD" parent="Head/PlayerCamera/HUDCanvas" node_paths=PackedStringArray("player") instance=ExtResource("17_slots")]
+[node name="AbilitiesHUD" parent="Head/PlayerCamera/HUDCanvas" unique_id=177877095 node_paths=PackedStringArray("player") instance=ExtResource("18_abilities")]
+player = NodePath("../../../../player_manager")
+
+[node name="WeaponSlotsHUD" parent="Head/PlayerCamera/HUDCanvas" unique_id=1375089848 node_paths=PackedStringArray("player") instance=ExtResource("17_slots")]
+anchors_preset = 4
+grow_vertical = 2
 player = NodePath("../../../../player_manager")
 
 [node name="CenterContainer" type="CenterContainer" parent="Head/PlayerCamera/HUDCanvas" unique_id=1207169525]
@@ -2983,7 +2990,6 @@ offset_right = 435.105
 offset_bottom = 1017.55
 mouse_filter = 2
 value = 100.0
-fill_mode = 0
 texture_progress = ExtResource("9_50rl7")
 
 [node name="ui_hud_health_num" type="RichTextLabel" parent="Head/PlayerCamera/HUDCanvas/ui_hud_health" unique_id=500513408]
@@ -3155,7 +3161,7 @@ layers = 2
 material_override = SubResource("StandardMaterial3D_oqq3r")
 
 [node name="BoneAttachment3D" type="BoneAttachment3D" parent="Head/PlayerCamera/WeaponCanvas/SubViewportContainer/SubViewport/WeaponCamera/player_arms/Sketchfab_Scene/Sketchfab_model/MyRiggedArms2_fbx/RootNode/Basiccharacter/Object_4/Skeleton3D" index="1" unique_id=1186206340]
-transform = Transform3D(-0.7186186, 0.68855625, 0.09734017, -0.09492464, -0.23579475, 0.9671559, 0.68889403, 0.68577737, 0.23480794, -1.8178884, -4.7067947, 12.387096)
+transform = Transform3D(-0.6523099, 0.70474017, 0.27898133, 0.09049883, -0.2930225, 0.951813, 0.7525293, 0.64612556, 0.12736347, -1.9779665, -4.724089, 12.370594)
 bone_name = "hand_r_022"
 bone_idx = 28
 

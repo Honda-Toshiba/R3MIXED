@@ -57,6 +57,7 @@ func drop_weapon(slot: int) -> void:
 func switch_slot(slot: int) -> void:
 	current_slot = slot
 	head_ability = null
+	tail_ability = null
 	for child in player_weapon.get_children():
 		player_weapon.remove_child(child)
 	
@@ -64,8 +65,13 @@ func switch_slot(slot: int) -> void:
 		slot_changed.emit(current_slot)
 		return
 	
-	player_weapon.add_child(inventory.models[inventory.weapons[current_slot].id])
-	head_ability = inventory.models[get_current_weapon().id].get_node_or_null("head") as PartAbility
+	var viewmodel: Node3D = inventory.models[get_current_weapon().id]
+	player_weapon.add_child(viewmodel)
+	# Weapon.build_viewmodel adds the head first and the tail second.
+	if viewmodel.get_child_count() > 0:
+		head_ability = viewmodel.get_child(0) as PartAbility
+	if viewmodel.get_child_count() > 1:
+		tail_ability = viewmodel.get_child(1) as PartAbility
 	slot_changed.emit(current_slot)
 
 func get_current_weapon() -> Weapon:
