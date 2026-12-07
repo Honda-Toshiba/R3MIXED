@@ -1,5 +1,7 @@
 extends Node
 
+const BLOOD_SPLATTER := preload("res://scenes/effects/blood_splatter.tscn")
+
 @export var player: Player
 @export var hitbox: Area3D
 @export var camera: Camera3D
@@ -33,8 +35,35 @@ func attack() -> void:
 		damage_enemy(enemy, player.get_current_weapon().damage)
 
 func damage_enemy(enemy: Enemy, value: int) -> void:
+	if enemy.health <= 0 or enemy.is_queued_for_deletion():
+		return
+	if value > 0:
+		_spawn_blood_splatter(enemy)
 	enemy.take_damage(value)
-	
+
+func _spawn_blood_splatter(enemy: Enemy) -> void:
+	var hit_position := enemy.global_position
+	var collider := enemy.get_node_or_null("CollisionShape3D") as CollisionShape3D
+	if collider != null:
+		hit_position = collider.global_position
+
+	# Spray through the enemy, away from the player, with a small upward kick.
+	var away_direction := hit_position - camera.global_position
+	away_direction.y = 0.0
+	if away_direction.is_zero_approx():
+		away_direction = -camera.global_basis.z
+		away_direction.y = 0.0
+	if away_direction.is_zero_approx():
+		away_direction = Vector3.FORWARD
+	away_direction = away_direction.normalized()
+
+	var blood := BLOOD_SPLATTER.instantiate() as CPUParticles3D
+	# Keep the burst alive if this hit kills or moves the enemy.
+	get_tree().current_scene.add_child(blood)
+	blood.global_transform = Transform3D(Basis.IDENTITY, hit_position + away_direction * 0.2)
+	blood.direction = (away_direction + Vector3.UP * 0.22).normalized()
+	blood.restart()
+
 func allow_attack() -> void:
 	can_attack = true
 
