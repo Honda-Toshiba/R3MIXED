@@ -7,6 +7,9 @@ var health: int
 func _ready() -> void:
 	health = data.max_health
 
+func find_target() -> CharacterBody3D:
+	return get_tree().get_first_node_in_group("player") as CharacterBody3D
+
 # Health and Death
 
 func take_damage(value: int) -> void:

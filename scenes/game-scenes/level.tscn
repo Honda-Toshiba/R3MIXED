@@ -13,6 +13,7 @@
 [ext_resource type="PackedScene" uid="uid://bgyxiqrjdb4g6" path="res://assets/models/enemies/walking_enemy/walking_enemy.tscn" id="12_41yru"]
 [ext_resource type="PackedScene" uid="uid://ch2225dahj7bg" path="res://assets/models/enemies/shooting_enemy/shooting_enemy.tscn" id="13_pehjt"]
 [ext_resource type="Script" uid="uid://lr6or6v8fdep" path="res://scripts/environment/ledge_link_generator.gd" id="16_drops"]
+[ext_resource type="Script" uid="uid://hhd6nd7ujm00" path="res://scripts/environment/enemy_jump_link.gd" id="17_jump_link"]
 
 [sub_resource type="ProceduralSkyMaterial" id="LevelSkyMaterial"]
 
@@ -874,6 +875,7 @@ navigation_layers = 2
 start_position = Vector3(-18.35, 8.5, -5.2)
 end_position = Vector3(-18.35, 1.5, -0.7)
 travel_cost = 0.55
+script = ExtResource("17_jump_link")
 metadata/generated_drop = true
 
 [node name="Drop2" type="NavigationLink3D" parent="LedgeDrops" unique_id=951575505 groups=["ledge_drop"]]
@@ -882,6 +884,7 @@ navigation_layers = 2
 start_position = Vector3(-15.37, 8.5, -5.2)
 end_position = Vector3(-15.37, 1.5, -0.7)
 travel_cost = 0.55
+script = ExtResource("17_jump_link")
 metadata/generated_drop = true
 
 [node name="Drop3" type="NavigationLink3D" parent="LedgeDrops" unique_id=205954718 groups=["ledge_drop"]]
@@ -890,6 +893,7 @@ navigation_layers = 2
 start_position = Vector3(-12.39, 8.5, -5.2)
 end_position = Vector3(-12.39, 1.5, -0.7)
 travel_cost = 0.55
+script = ExtResource("17_jump_link")
 metadata/generated_drop = true
 
 [node name="Drop4" type="NavigationLink3D" parent="LedgeDrops" unique_id=1563784382 groups=["ledge_drop"]]
@@ -898,6 +902,7 @@ navigation_layers = 2
 start_position = Vector3(-9.41, 8.5, -5.2)
 end_position = Vector3(-9.41, 1.5, -0.7)
 travel_cost = 0.55
+script = ExtResource("17_jump_link")
 metadata/generated_drop = true
 
 [node name="Drop5" type="NavigationLink3D" parent="LedgeDrops" unique_id=1685064705 groups=["ledge_drop"]]
@@ -906,6 +911,7 @@ navigation_layers = 2
 start_position = Vector3(-6.43, 8.5, -5.2)
 end_position = Vector3(-6.43, 1.5, -0.7)
 travel_cost = 0.55
+script = ExtResource("17_jump_link")
 metadata/generated_drop = true
 
 [node name="Drop6" type="NavigationLink3D" parent="LedgeDrops" unique_id=832158719 groups=["ledge_drop"]]
@@ -914,6 +920,7 @@ navigation_layers = 2
 start_position = Vector3(-3.450001, 8.5, -5.2)
 end_position = Vector3(-3.450001, 1.5, -0.7)
 travel_cost = 0.55
+script = ExtResource("17_jump_link")
 metadata/generated_drop = true
 
 [node name="Drop7" type="NavigationLink3D" parent="LedgeDrops" unique_id=631981507 groups=["ledge_drop"]]
@@ -922,6 +929,7 @@ navigation_layers = 2
 start_position = Vector3(-0.469999, 8.5, -5.2)
 end_position = Vector3(-0.469999, 1.5, -0.7)
 travel_cost = 0.55
+script = ExtResource("17_jump_link")
 metadata/generated_drop = true
 
 [node name="Drop8" type="NavigationLink3D" parent="LedgeDrops" unique_id=974469487 groups=["ledge_drop"]]
@@ -930,6 +938,7 @@ navigation_layers = 2
 start_position = Vector3(2.51, 8.5, -5.2)
 end_position = Vector3(2.51, 1.5, -0.7)
 travel_cost = 0.55
+script = ExtResource("17_jump_link")
 metadata/generated_drop = true
 
 [node name="Drop9" type="NavigationLink3D" parent="LedgeDrops" unique_id=1849935822 groups=["ledge_drop"]]
@@ -938,6 +947,7 @@ navigation_layers = 2
 start_position = Vector3(-13.45, 25, -9.3125)
 end_position = Vector3(-6.45, 8.5, -9.3125)
 travel_cost = 0.55
+script = ExtResource("17_jump_link")
 metadata/generated_drop = true
 
 [node name="Drop10" type="NavigationLink3D" parent="LedgeDrops" unique_id=50562091 groups=["ledge_drop"]]
@@ -946,6 +956,7 @@ navigation_layers = 2
 start_position = Vector3(-13.45, 25, -6.4375)
 end_position = Vector3(-6.45, 8.5, -6.4375)
 travel_cost = 0.55
+script = ExtResource("17_jump_link")
 metadata/generated_drop = true
 
 [node name="Drop11" type="NavigationLink3D" parent="LedgeDrops" unique_id=1802393821 groups=["ledge_drop"]]
@@ -954,6 +965,7 @@ navigation_layers = 2
 start_position = Vector3(-17.5, 25, -5.45)
 end_position = Vector3(-17.5, 1.5, 2.55)
 travel_cost = 0.55
+script = ExtResource("17_jump_link")
 metadata/generated_drop = true
 
 [node name="Drop12" type="NavigationLink3D" parent="LedgeDrops" unique_id=873810857 groups=["ledge_drop"]]
@@ -962,6 +974,7 @@ navigation_layers = 2
 start_position = Vector3(-14.5, 25, -5.45)
 end_position = Vector3(-14.5, 1.5, 2.55)
 travel_cost = 0.55
+script = ExtResource("17_jump_link")
 metadata/generated_drop = true
 
 [node name="Drop13" type="NavigationLink3D" parent="LedgeDrops" unique_id=228207909 groups=["ledge_drop"]]
@@ -969,6 +982,7 @@ bidirectional = false
 navigation_layers = 2
 start_position = Vector3(-34.55555, 1.5, 2.55)
 end_position = Vector3(-34.55555, 0.5, 5.55)
+script = ExtResource("17_jump_link")
 metadata/generated_drop = true
 
 [node name="Drop14" type="NavigationLink3D" parent="LedgeDrops" unique_id=920981067 groups=["ledge_drop"]]
@@ -976,6 +990,7 @@ bidirectional = false
 navigation_layers = 2
 start_position = Vector3(-32.33333, 1.5, 2.55)
 end_position = Vector3(-32.33333, 0.5, 5.55)
+script = ExtResource("17_jump_link")
 metadata/generated_drop = true
 
 [node name="Drop15" type="NavigationLink3D" parent="LedgeDrops" unique_id=749143857 groups=["ledge_drop"]]
@@ -983,6 +998,7 @@ bidirectional = false
 navigation_layers = 2
 start_position = Vector3(-30.11111, 1.5, 2.55)
 end_position = Vector3(-30.11111, 0.5, 5.55)
+script = ExtResource("17_jump_link")
 metadata/generated_drop = true
 
 [node name="Drop16" type="NavigationLink3D" parent="LedgeDrops" unique_id=135251821 groups=["ledge_drop"]]
@@ -990,6 +1006,7 @@ bidirectional = false
 navigation_layers = 2
 start_position = Vector3(-23.375, 1.5, 2.55)
 end_position = Vector3(-23.375, 0.5, 5.55)
+script = ExtResource("17_jump_link")
 metadata/generated_drop = true
 
 [node name="Drop17" type="NavigationLink3D" parent="LedgeDrops" unique_id=1865729301 groups=["ledge_drop"]]
@@ -997,6 +1014,7 @@ bidirectional = false
 navigation_layers = 2
 start_position = Vector3(-20.625, 1.5, 2.55)
 end_position = Vector3(-20.625, 0.5, 5.55)
+script = ExtResource("17_jump_link")
 metadata/generated_drop = true
 
 [node name="Drop18" type="NavigationLink3D" parent="LedgeDrops" unique_id=990989336 groups=["ledge_drop"]]
@@ -1004,6 +1022,7 @@ bidirectional = false
 navigation_layers = 2
 start_position = Vector3(-9.5, 1.5, 2.55)
 end_position = Vector3(-9.5, 0.5, 6.55)
+script = ExtResource("17_jump_link")
 metadata/generated_drop = true
 
 [node name="Drop19" type="NavigationLink3D" parent="LedgeDrops" unique_id=989166411 groups=["ledge_drop"]]
@@ -1011,6 +1030,7 @@ bidirectional = false
 navigation_layers = 2
 start_position = Vector3(-18.5, 1.5, 2.55)
 end_position = Vector3(-18.5, 0.5, 6.55)
+script = ExtResource("17_jump_link")
 metadata/generated_drop = true
 
 [node name="Drop20" type="NavigationLink3D" parent="LedgeDrops" unique_id=830376009 groups=["ledge_drop"]]
@@ -1018,6 +1038,7 @@ bidirectional = false
 navigation_layers = 2
 start_position = Vector3(-7.28125, 1.5, 2.55)
 end_position = Vector3(-7.28125, 0.5, 5.55)
+script = ExtResource("17_jump_link")
 metadata/generated_drop = true
 
 [node name="Drop21" type="NavigationLink3D" parent="LedgeDrops" unique_id=2060951936 groups=["ledge_drop"]]
@@ -1025,6 +1046,7 @@ bidirectional = false
 navigation_layers = 2
 start_position = Vector3(-4.34375, 1.5, 2.55)
 end_position = Vector3(-4.34375, 0.5, 5.55)
+script = ExtResource("17_jump_link")
 metadata/generated_drop = true
 
 [node name="Drop22" type="NavigationLink3D" parent="LedgeDrops" unique_id=1127016092 groups=["ledge_drop"]]
@@ -1032,6 +1054,7 @@ bidirectional = false
 navigation_layers = 2
 start_position = Vector3(-1.40625, 1.5, 2.55)
 end_position = Vector3(-1.40625, 0.5, 5.55)
+script = ExtResource("17_jump_link")
 metadata/generated_drop = true
 
 [node name="Drop23" type="NavigationLink3D" parent="LedgeDrops" unique_id=442857797 groups=["ledge_drop"]]
@@ -1039,6 +1062,7 @@ bidirectional = false
 navigation_layers = 2
 start_position = Vector3(1.53125, 1.5, 2.55)
 end_position = Vector3(1.53125, 0.5, 5.55)
+script = ExtResource("17_jump_link")
 metadata/generated_drop = true
 
 [node name="Drop24" type="NavigationLink3D" parent="LedgeDrops" unique_id=1273821935 groups=["ledge_drop"]]
@@ -1047,6 +1071,7 @@ navigation_layers = 2
 start_position = Vector3(5.45, 8.5, -0.5875)
 end_position = Vector3(0.45, 1.5, -0.5875)
 travel_cost = 0.55
+script = ExtResource("17_jump_link")
 metadata/generated_drop = true
 
 [node name="Drop25" type="NavigationLink3D" parent="LedgeDrops" unique_id=810636788 groups=["ledge_drop"]]
@@ -1055,6 +1080,7 @@ navigation_layers = 2
 start_position = Vector3(5.45, 8.5, 2.2375)
 end_position = Vector3(0.45, 1.5, 2.2375)
 travel_cost = 0.55
+script = ExtResource("17_jump_link")
 metadata/generated_drop = true
 
 [node name="Drop26" type="NavigationLink3D" parent="LedgeDrops" unique_id=1510639169 groups=["ledge_drop"]]
@@ -1063,6 +1089,7 @@ navigation_layers = 2
 start_position = Vector3(5.45, 8.5, 7.8875)
 end_position = Vector3(-0.05, 0.5, 7.8875)
 travel_cost = 0.55
+script = ExtResource("17_jump_link")
 metadata/generated_drop = true
 
 [node name="Drop27" type="NavigationLink3D" parent="LedgeDrops" unique_id=2104818244 groups=["ledge_drop"]]
@@ -1071,6 +1098,7 @@ navigation_layers = 2
 start_position = Vector3(5.45, 8.5, 10.7125)
 end_position = Vector3(-0.05, 0.5, 10.7125)
 travel_cost = 0.55
+script = ExtResource("17_jump_link")
 metadata/generated_drop = true
 
 [node name="Drop28" type="NavigationLink3D" parent="LedgeDrops" unique_id=792701503 groups=["ledge_drop"]]
@@ -1079,6 +1107,7 @@ navigation_layers = 2
 start_position = Vector3(5.45, 8.5, 13.5375)
 end_position = Vector3(-0.05, 0.5, 13.5375)
 travel_cost = 0.55
+script = ExtResource("17_jump_link")
 metadata/generated_drop = true
 
 [node name="Drop29" type="NavigationLink3D" parent="LedgeDrops" unique_id=533130728 groups=["ledge_drop"]]
@@ -1087,6 +1116,7 @@ navigation_layers = 2
 start_position = Vector3(5.45, 8.5, 16.3625)
 end_position = Vector3(-0.05, 0.5, 16.3625)
 travel_cost = 0.55
+script = ExtResource("17_jump_link")
 metadata/generated_drop = true
 
 [node name="Drop30" type="NavigationLink3D" parent="LedgeDrops" unique_id=1692526182 groups=["ledge_drop"]]
@@ -1095,6 +1125,7 @@ navigation_layers = 2
 start_position = Vector3(5.45, 8.5, 22.0125)
 end_position = Vector3(0.45, 1.5, 22.0125)
 travel_cost = 0.55
+script = ExtResource("17_jump_link")
 metadata/generated_drop = true
 
 [node name="Drop31" type="NavigationLink3D" parent="LedgeDrops" unique_id=586534707 groups=["ledge_drop"]]
@@ -1103,6 +1134,7 @@ navigation_layers = 2
 start_position = Vector3(5.45, 8.5, 24.8375)
 end_position = Vector3(0.45, 1.5, 24.8375)
 travel_cost = 0.55
+script = ExtResource("17_jump_link")
 metadata/generated_drop = true
 
 [node name="Drop32" type="NavigationLink3D" parent="LedgeDrops" unique_id=1107960178 groups=["ledge_drop"]]
@@ -1111,6 +1143,7 @@ navigation_layers = 2
 start_position = Vector3(-49.3125, 22, 2.45)
 end_position = Vector3(-49.3125, 0.5, -5.05)
 travel_cost = 0.55
+script = ExtResource("17_jump_link")
 metadata/generated_drop = true
 
 [node name="Drop33" type="NavigationLink3D" parent="LedgeDrops" unique_id=1612050244 groups=["ledge_drop"]]
@@ -1119,6 +1152,7 @@ navigation_layers = 2
 start_position = Vector3(-46.4375, 22, 2.45)
 end_position = Vector3(-46.4375, 0.5, -5.05)
 travel_cost = 0.55
+script = ExtResource("17_jump_link")
 metadata/generated_drop = true
 
 [node name="Drop34" type="NavigationLink3D" parent="LedgeDrops" unique_id=1619973464 groups=["ledge_drop"]]
@@ -1127,6 +1161,7 @@ navigation_layers = 2
 start_position = Vector3(-45.45, 22, 6.5)
 end_position = Vector3(-37.95, 0.5, 6.5)
 travel_cost = 0.55
+script = ExtResource("17_jump_link")
 metadata/generated_drop = true
 
 [node name="Drop35" type="NavigationLink3D" parent="LedgeDrops" unique_id=1204828793 groups=["ledge_drop"]]
@@ -1135,6 +1170,7 @@ navigation_layers = 2
 start_position = Vector3(-49.3125, 22, 7.55)
 end_position = Vector3(-49.3125, 0.5, 15.05)
 travel_cost = 0.55
+script = ExtResource("17_jump_link")
 metadata/generated_drop = true
 
 [node name="Drop36" type="NavigationLink3D" parent="LedgeDrops" unique_id=1013181059 groups=["ledge_drop"]]
@@ -1143,6 +1179,7 @@ navigation_layers = 2
 start_position = Vector3(-46.4375, 22, 7.55)
 end_position = Vector3(-46.4375, 0.5, 15.05)
 travel_cost = 0.55
+script = ExtResource("17_jump_link")
 metadata/generated_drop = true
 
 [node name="Drop37" type="NavigationLink3D" parent="LedgeDrops" unique_id=1542211545 groups=["ledge_drop"]]
@@ -1151,6 +1188,7 @@ navigation_layers = 2
 start_position = Vector3(5.45, 24.5, 7.71875)
 end_position = Vector3(-2.55, 0.5, 7.71875)
 travel_cost = 0.55
+script = ExtResource("17_jump_link")
 metadata/generated_drop = true
 
 [node name="Drop38" type="NavigationLink3D" parent="LedgeDrops" unique_id=1032504007 groups=["ledge_drop"]]
@@ -1159,6 +1197,7 @@ navigation_layers = 2
 start_position = Vector3(5.45, 24.5, 10.65625)
 end_position = Vector3(-2.55, 0.5, 10.65625)
 travel_cost = 0.55
+script = ExtResource("17_jump_link")
 metadata/generated_drop = true
 
 [node name="Drop39" type="NavigationLink3D" parent="LedgeDrops" unique_id=1305001538 groups=["ledge_drop"]]
@@ -1167,6 +1206,7 @@ navigation_layers = 2
 start_position = Vector3(5.45, 24.5, 13.59375)
 end_position = Vector3(-2.55, 0.5, 13.59375)
 travel_cost = 0.55
+script = ExtResource("17_jump_link")
 metadata/generated_drop = true
 
 [node name="Drop40" type="NavigationLink3D" parent="LedgeDrops" unique_id=1912289194 groups=["ledge_drop"]]
@@ -1175,6 +1215,7 @@ navigation_layers = 2
 start_position = Vector3(5.45, 24.5, 16.53125)
 end_position = Vector3(-2.55, 0.5, 16.53125)
 travel_cost = 0.55
+script = ExtResource("17_jump_link")
 metadata/generated_drop = true
 
 [node name="Drop41" type="NavigationLink3D" parent="LedgeDrops" unique_id=1280908997 groups=["ledge_drop"]]
@@ -1182,6 +1223,7 @@ bidirectional = false
 navigation_layers = 2
 start_position = Vector3(-9.25, 1.5, 21.45)
 end_position = Vector3(-9.25, 0.5, 18.45)
+script = ExtResource("17_jump_link")
 metadata/generated_drop = true
 
 [node name="Drop42" type="NavigationLink3D" parent="LedgeDrops" unique_id=843447971 groups=["ledge_drop"]]
@@ -1189,6 +1231,7 @@ bidirectional = false
 navigation_layers = 2
 start_position = Vector3(-18.75, 1.5, 21.45)
 end_position = Vector3(-18.75, 0.5, 18.45)
+script = ExtResource("17_jump_link")
 metadata/generated_drop = true
 
 [node name="Drop43" type="NavigationLink3D" parent="LedgeDrops" unique_id=1600680443 groups=["ledge_drop"]]
@@ -1196,6 +1239,7 @@ bidirectional = false
 navigation_layers = 2
 start_position = Vector3(-34.55555, 1.5, 21.45)
 end_position = Vector3(-34.55555, 0.5, 18.45)
+script = ExtResource("17_jump_link")
 metadata/generated_drop = true
 
 [node name="Drop44" type="NavigationLink3D" parent="LedgeDrops" unique_id=650662749 groups=["ledge_drop"]]
@@ -1203,6 +1247,7 @@ bidirectional = false
 navigation_layers = 2
 start_position = Vector3(-32.33333, 1.5, 21.45)
 end_position = Vector3(-32.33333, 0.5, 18.45)
+script = ExtResource("17_jump_link")
 metadata/generated_drop = true
 
 [node name="Drop45" type="NavigationLink3D" parent="LedgeDrops" unique_id=1869333108 groups=["ledge_drop"]]
@@ -1210,6 +1255,7 @@ bidirectional = false
 navigation_layers = 2
 start_position = Vector3(-30.11111, 1.5, 21.45)
 end_position = Vector3(-30.11111, 0.5, 18.45)
+script = ExtResource("17_jump_link")
 metadata/generated_drop = true
 
 [node name="Drop46" type="NavigationLink3D" parent="LedgeDrops" unique_id=310522468 groups=["ledge_drop"]]
@@ -1217,6 +1263,7 @@ bidirectional = false
 navigation_layers = 2
 start_position = Vector3(-23.5, 1.5, 21.45)
 end_position = Vector3(-23.5, 0.5, 18.45)
+script = ExtResource("17_jump_link")
 metadata/generated_drop = true
 
 [node name="Drop47" type="NavigationLink3D" parent="LedgeDrops" unique_id=1204183253 groups=["ledge_drop"]]
@@ -1224,6 +1271,7 @@ bidirectional = false
 navigation_layers = 2
 start_position = Vector3(-21, 1.5, 21.45)
 end_position = Vector3(-21, 0.5, 18.45)
+script = ExtResource("17_jump_link")
 metadata/generated_drop = true
 
 [node name="Drop48" type="NavigationLink3D" parent="LedgeDrops" unique_id=775713455 groups=["ledge_drop"]]
@@ -1231,6 +1279,7 @@ bidirectional = false
 navigation_layers = 2
 start_position = Vector3(-6.84375, 1.5, 21.45)
 end_position = Vector3(-6.84375, 0.5, 18.45)
+script = ExtResource("17_jump_link")
 metadata/generated_drop = true
 
 [node name="Drop49" type="NavigationLink3D" parent="LedgeDrops" unique_id=1305838864 groups=["ledge_drop"]]
@@ -1238,6 +1287,7 @@ bidirectional = false
 navigation_layers = 2
 start_position = Vector3(-4.03125, 1.5, 21.45)
 end_position = Vector3(-4.03125, 0.5, 18.45)
+script = ExtResource("17_jump_link")
 metadata/generated_drop = true
 
 [node name="Drop50" type="NavigationLink3D" parent="LedgeDrops" unique_id=1210551378 groups=["ledge_drop"]]
@@ -1245,6 +1295,7 @@ bidirectional = false
 navigation_layers = 2
 start_position = Vector3(-1.21875, 1.5, 21.45)
 end_position = Vector3(-1.21875, 0.5, 18.45)
+script = ExtResource("17_jump_link")
 metadata/generated_drop = true
 
 [node name="Drop51" type="NavigationLink3D" parent="LedgeDrops" unique_id=536245452 groups=["ledge_drop"]]
@@ -1252,6 +1303,7 @@ bidirectional = false
 navigation_layers = 2
 start_position = Vector3(1.59375, 1.5, 21.45)
 end_position = Vector3(1.59375, 0.5, 18.45)
+script = ExtResource("17_jump_link")
 metadata/generated_drop = true
 
 [node name="Drop52" type="NavigationLink3D" parent="LedgeDrops" unique_id=783761517 groups=["ledge_drop"]]
@@ -1260,6 +1312,7 @@ navigation_layers = 2
 start_position = Vector3(-18.35, 8.5, 29.45)
 end_position = Vector3(-18.35, 1.5, 24.45)
 travel_cost = 0.55
+script = ExtResource("17_jump_link")
 metadata/generated_drop = true
 
 [node name="Drop53" type="NavigationLink3D" parent="LedgeDrops" unique_id=1503654271 groups=["ledge_drop"]]
@@ -1268,6 +1321,7 @@ navigation_layers = 2
 start_position = Vector3(-15.37, 8.5, 29.45)
 end_position = Vector3(-15.37, 1.5, 24.45)
 travel_cost = 0.55
+script = ExtResource("17_jump_link")
 metadata/generated_drop = true
 
 [node name="Drop54" type="NavigationLink3D" parent="LedgeDrops" unique_id=1495854579 groups=["ledge_drop"]]
@@ -1276,6 +1330,7 @@ navigation_layers = 2
 start_position = Vector3(-12.39, 8.5, 29.45)
 end_position = Vector3(-12.39, 1.5, 24.45)
 travel_cost = 0.55
+script = ExtResource("17_jump_link")
 metadata/generated_drop = true
 
 [node name="Drop55" type="NavigationLink3D" parent="LedgeDrops" unique_id=113441039 groups=["ledge_drop"]]
@@ -1284,6 +1339,7 @@ navigation_layers = 2
 start_position = Vector3(-9.41, 8.5, 29.45)
 end_position = Vector3(-9.41, 1.5, 24.45)
 travel_cost = 0.55
+script = ExtResource("17_jump_link")
 metadata/generated_drop = true
 
 [node name="Drop56" type="NavigationLink3D" parent="LedgeDrops" unique_id=1558212623 groups=["ledge_drop"]]
@@ -1292,6 +1348,7 @@ navigation_layers = 2
 start_position = Vector3(-6.43, 8.5, 29.45)
 end_position = Vector3(-6.43, 1.5, 24.45)
 travel_cost = 0.55
+script = ExtResource("17_jump_link")
 metadata/generated_drop = true
 
 [node name="Drop57" type="NavigationLink3D" parent="LedgeDrops" unique_id=1812769071 groups=["ledge_drop"]]
@@ -1300,6 +1357,7 @@ navigation_layers = 2
 start_position = Vector3(-3.450001, 8.5, 29.45)
 end_position = Vector3(-3.450001, 1.5, 24.45)
 travel_cost = 0.55
+script = ExtResource("17_jump_link")
 metadata/generated_drop = true
 
 [node name="Drop58" type="NavigationLink3D" parent="LedgeDrops" unique_id=129771568 groups=["ledge_drop"]]
@@ -1308,6 +1366,7 @@ navigation_layers = 2
 start_position = Vector3(-0.469999, 8.5, 29.45)
 end_position = Vector3(-0.469999, 1.5, 24.45)
 travel_cost = 0.55
+script = ExtResource("17_jump_link")
 metadata/generated_drop = true
 
 [node name="Drop59" type="NavigationLink3D" parent="LedgeDrops" unique_id=1419769087 groups=["ledge_drop"]]
@@ -1316,6 +1375,7 @@ navigation_layers = 2
 start_position = Vector3(2.51, 8.5, 29.45)
 end_position = Vector3(2.51, 1.5, 24.45)
 travel_cost = 0.55
+script = ExtResource("17_jump_link")
 metadata/generated_drop = true
 
 [node name="Drop60" type="NavigationLink3D" parent="LedgeDrops" unique_id=661303712 groups=["ledge_drop"]]
@@ -1324,6 +1384,7 @@ navigation_layers = 2
 start_position = Vector3(-41.5, 23, 29.45)
 end_position = Vector3(-41.5, 0.5, 21.45)
 travel_cost = 0.55
+script = ExtResource("17_jump_link")
 metadata/generated_drop = true
 
 [node name="Drop61" type="NavigationLink3D" parent="LedgeDrops" unique_id=765690389 groups=["ledge_drop"]]
@@ -1332,6 +1393,7 @@ navigation_layers = 2
 start_position = Vector3(-38.5, 23, 29.45)
 end_position = Vector3(-38.5, 0.5, 19.45)
 travel_cost = 0.55
+script = ExtResource("17_jump_link")
 metadata/generated_drop = true
 
 [node name="Drop62" type="NavigationLink3D" parent="LedgeDrops" unique_id=2109271316 groups=["ledge_drop"]]
@@ -1340,6 +1402,7 @@ navigation_layers = 2
 start_position = Vector3(-42.55, 23, 30.5)
 end_position = Vector3(-50.55, 0.5, 30.5)
 travel_cost = 0.55
+script = ExtResource("17_jump_link")
 metadata/generated_drop = true
 
 [node name="Drop63" type="NavigationLink3D" parent="LedgeDrops" unique_id=112249808 groups=["ledge_drop"]]
@@ -1348,6 +1411,7 @@ navigation_layers = 2
 start_position = Vector3(-42.55, 23, 33.5)
 end_position = Vector3(-50.55, 0.5, 33.5)
 travel_cost = 0.55
+script = ExtResource("17_jump_link")
 metadata/generated_drop = true
 
 [node name="Player" parent="." unique_id=1686109621 instance=ExtResource("5_ak4a4")]

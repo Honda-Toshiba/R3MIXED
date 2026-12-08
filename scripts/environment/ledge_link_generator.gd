@@ -1,6 +1,7 @@
 @tool
 extends Node3D
 
+const JumpLink = preload("res://scripts/environment/enemy_jump_link.gd")
 const GROUND := 1
 const JUMP_LAYER := 2
 const UP := Vector3.UP
@@ -89,7 +90,7 @@ func regenerate() -> void:
 					break
 			if duplicate:
 				continue
-			var link := NavigationLink3D.new()
+			var link := JumpLink.new()
 			link.name = "Drop%d" % (links.size() + 1)
 			link.start_position = to_local(start)
 			link.end_position = to_local(end)
