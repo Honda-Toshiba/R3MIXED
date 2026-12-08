@@ -1,89 +1,433 @@
 class_name WalkingEnemy
 extends Enemy
 
-@export var walk_speed: float = 3.0
-@export var stop_distance: float = 1.8
-@export var repath_distance: float = 0.5
+const Approach = preload("res://scripts/enemy/walker_approach.gd")
+const MovementData = preload("res://scripts/enemy/walking_enemy_data.gd")
+const AVOIDANCE_CLEARANCE: float = 0.05
+const JumpLink = preload("res://scripts/environment/enemy_jump_link.gd")
+const CLAIM_DISTANCE := 4.0
+const WAIT_INTERVAL := 0.15
+const WAIT_LIMIT := 2.5
+const QUEUE_LIMIT := 12.0
+const ROUTE_COMMITMENT := 4.0
 
-const WALK_ANIMATION: StringName = &"CharacterArmature|Walk"
-const IDLE_ANIMATION: StringName = &"CharacterArmature|Idle"
+enum MovementState { CHASING, APPROACHING_JUMP, WAITING_TO_JUMP, JUMPING }
 
-@onready var nav_agent: NavigationAgent3D = $NavigationAgent3D
-@onready var animator: AnimationPlayer = $"Root Scene/AnimationPlayer"
+@onready var nav_agent: Approach = $NavigationAgent3D
+@onready var body_shape: CollisionShape3D = $CollisionShape3D
+@onready var animation_tree = $"Root Scene/AnimationTree"
 
+var movement_data: MovementData
 var player_body: CharacterBody3D
+var awaiting_avoidance := false
+var drop_target := Vector3.INF
+var state := MovementState.CHASING
+var pending_drop: JumpLink
+var drop_goal := Vector3.INF
+var diverted := false
+var floor_repath_left := 0.0
+var queue_left := 0.0
+var waiting_for_route := false
+var approach_left := 0.0
+var retry_left := 0.0
 
 
 func _ready() -> void:
+	if animation_tree == null:
+		push_error("WalkingEnemy: AnimationTree not found!")
+		set_physics_process(false)
+		return
+
+	movement_data = data as MovementData
+	if movement_data == null:
+		push_error("%s requires WalkingEnemyData." % name)
+		set_physics_process(false)
+		return
+
 	super._ready()
-
-	player_body = get_tree().get_first_node_in_group("player") as CharacterBody3D
-
+	player_body = find_target()
 	if player_body == null:
-		push_error("WalkingEnemy: Player not found!")
+		push_error("%s could not find a player." % name)
 		set_physics_process(false)
 		return
 
-	if animator == null:
-		push_error("WalkingEnemy: AnimationPlayer not found!")
-		set_physics_process(false)
-		return
+	var capsule := body_shape.shape as CapsuleShape3D
+	if capsule:
+		var shape_scale := body_shape.global_basis.get_scale().abs()
+		var offset := body_shape.global_position - global_position
+		# Avoidance uses the body origin, so its radius must cover the offset capsule.
+		var scaled_radius := capsule.radius * maxf(shape_scale.x, shape_scale.z)
+		var horizontal_offset := Vector2(offset.x, offset.z).length()
+		nav_agent.radius = scaled_radius + horizontal_offset + AVOIDANCE_CLEARANCE
+		nav_agent.height = capsule.height * shape_scale.y
+	nav_agent.max_speed = get_movement_speed()
+	nav_agent.avoidance_priority = 0.5
+	nav_agent.velocity_computed.connect(_on_velocity_computed)
+	nav_agent.link_reached.connect(_on_link_reached)
+	nav_agent.set_navigation_layer_value(2, can_jump())
 
 	set_physics_process(false)
 	await get_tree().physics_frame
 
-	nav_agent.target_position = player_body.global_position
+	if has_target():
+		nav_agent.target_position = get_target_position()
 	set_physics_process(true)
 
 
 func _physics_process(delta: float) -> void:
-	var to_player: Vector3 = player_body.global_position - global_position
-	to_player.y = 0.0
+	if state == MovementState.JUMPING:
+		move_drop(delta)
+		return
+	if not has_target():
+		nav_agent.release_position()
+		clear_drop()
+		player_body = find_target()
+		if not has_target():
+			awaiting_avoidance = false
+			nav_agent.velocity = Vector3.ZERO
+			return
+		nav_agent.set_navigation_layer_value(2, can_jump())
+		nav_agent.target_position = get_target_position()
 
-	if to_player.length() <= stop_distance:
-		stop_walking()
+	floor_repath_left = maxf(0.0, floor_repath_left - delta)
+	if state == MovementState.CHASING and retry_left > 0.0:
+		retry_left = maxf(0.0, retry_left - delta)
+		if retry_left == 0.0:
+			waiting_for_route = false
+			nav_agent.set_navigation_layer_value(2, can_jump())
+			nav_agent.target_position = get_target_position()
+
+	var map := nav_agent.get_navigation_map()
+	var map_ready := map.is_valid() and NavigationServer3D.map_get_iteration_id(map) > 0
+	if map_ready and state == MovementState.CHASING and retry_left == 0.0 and is_on_floor():
+		nav_agent.update_position(player_body, get_target_position(), movement_data.stop_distance, delta)
 	else:
-		chase_player()
+		nav_agent.release_position()
+	var desired_velocity := Vector3.ZERO
+	if map_ready and should_move():
+		if state == MovementState.CHASING:
+			if not waiting_for_route:
+				desired_velocity = get_chase_velocity()
+		else:
+			desired_velocity = approach_drop(delta)
+	elif state != MovementState.CHASING:
+		cancel_drop()
+	if state == MovementState.JUMPING:
+		move_drop(delta)
+		return
+	if not desired_velocity.is_zero_approx():
+		face_body(desired_velocity)
 
 	if not is_on_floor():
 		velocity += get_gravity() * delta
 	else:
 		velocity.y = 0.0
 
+	awaiting_avoidance = map_ready and nav_agent.avoidance_enabled
+	if awaiting_avoidance:
+		nav_agent.velocity = desired_velocity
+	else:
+		apply_movement(desired_velocity)
+
+
+func get_target_position() -> Vector3:
+	return player_body.global_position
+
+
+func get_movement_speed() -> float:
+	return movement_data.walk_speed
+
+
+func should_move() -> bool:
+	var in_range := in_stopping_range(get_target_position() - global_position)
+	if nav_agent.destination.is_finite():
+		return not nav_agent.arrived(in_range)
+	return not in_range
+
+
+func can_jump() -> bool:
+	return true
+
+
+func in_stopping_range(to_player: Vector3) -> bool:
+	return Vector2(to_player.x, to_player.z).length() <= movement_data.stop_distance and to_player.y >= -0.1
+
+
+func has_target() -> bool:
+	return is_instance_valid(player_body) and player_body.is_inside_tree() and not player_body.is_queued_for_deletion()
+
+
+func _exit_tree() -> void:
+	if is_instance_valid(nav_agent):
+		nav_agent.release_position()
+	if is_instance_valid(pending_drop):
+		pending_drop.release(self)
+
+
+func clear_drop(landed := false) -> void:
+	if is_instance_valid(pending_drop):
+		pending_drop.release(self, nav_agent.radius if landed else 0.0)
+	pending_drop = null
+	drop_target = Vector3.INF
+	drop_goal = Vector3.INF
+	approach_left = 0.0
+	queue_left = 0.0
+	waiting_for_route = false
+	retry_left = 0.0
+	diverted = false
+	state = MovementState.CHASING
+
+
+func cancel_drop(fallback := false) -> void:
+	clear_drop()
+	if not has_target():
+		return
+	if fallback:
+		var goal := get_target_position()
+		var path := NavigationServer3D.map_get_path(nav_agent.get_navigation_map(), global_position, goal, true, 1)
+		var reachable := not path.is_empty() and path[-1].distance_to(goal) < 1.5
+		waiting_for_route = not reachable
+		retry_left = ROUTE_COMMITMENT if reachable else 1.0
+	nav_agent.set_navigation_layer_value(2, can_jump() and not fallback)
+	nav_agent.target_position = get_target_position()
+
+
+func _on_link_reached(details: Dictionary) -> void:
+	begin_drop(details.get("owner") as JumpLink)
+
+
+func begin_drop(link: JumpLink) -> void:
+	if state != MovementState.CHASING or retry_left > 0.0 or not can_jump():
+		return
+	if (not is_instance_valid(link) or not link.is_inside_tree() or link.is_queued_for_deletion()
+			or not link.enabled or not link.get_navigation_layer_value(2) or not link.is_in_group("ledge_drop")):
+		return
+	nav_agent.release_position()
+	pending_drop = link
+	drop_goal = get_target_position()
+	approach_left = WAIT_LIMIT
+	queue_left = QUEUE_LIMIT
+	claim_drop()
+
+
+func claim_drop() -> void:
+	if not pending_drop.try_reserve(self, nav_agent.radius):
+		var other := pending_drop.alternative(self, nav_agent.radius)
+		if not other or not other.try_reserve(self, nav_agent.radius):
+			state = MovementState.WAITING_TO_JUMP
+			retry_left = WAIT_INTERVAL
+			return
+		pending_drop = other
+		diverted = true
+		nav_agent.target_position = other.get_global_start_position()
+	var distance := (pending_drop.get_global_start_position() - global_position).slide(Vector3.UP).length()
+	approach_left = WAIT_LIMIT + distance / maxf(get_movement_speed(), 0.1)
+	state = MovementState.APPROACHING_JUMP
+
+
+func give_room(entry: Vector3, exit: Vector3, delta: float) -> Vector3:
+	var offset := (global_position - entry).slide(Vector3.UP)
+	var clearance := nav_agent.radius + maxf(pending_drop.reserved_radius, nav_agent.radius) + 0.25
+	var gap := clearance - offset.length()
+	if gap <= 0.01:
+		return Vector3.ZERO
+	var inland := (entry - exit).slide(Vector3.UP).normalized()
+	var away := offset + inland * maxf(0.0, -offset.dot(inland))
+	if away.is_zero_approx():
+		away = inland
+	return away.normalized() * minf(gap / delta, get_movement_speed())
+
+
+func still_on_route(goal: Vector3) -> bool:
+	var query := NavigationPathQueryParameters3D.new()
+	query.map = nav_agent.get_navigation_map()
+	query.navigation_layers = nav_agent.navigation_layers
+	query.start_position = global_position
+	query.target_position = goal
+	var result := NavigationPathQueryResult3D.new()
+	NavigationServer3D.query_path(query, result)
+	for id in result.path_owner_ids:
+		if is_instance_id_valid(id):
+			var link := instance_from_id(id) as JumpLink
+			if link:
+				return pending_drop.same_crossing(link)
+	return false
+
+
+func approach_drop(delta: float) -> Vector3:
+	if (not can_jump() or not is_instance_valid(pending_drop)
+			or not pending_drop.is_inside_tree() or pending_drop.is_queued_for_deletion()
+			or not pending_drop.enabled or not pending_drop.get_navigation_layer_value(2)):
+		cancel_drop()
+		return Vector3.ZERO
+
+	var entry := pending_drop.get_global_start_position()
+	var exit := pending_drop.get_global_end_position()
+	var goal := get_target_position()
+	var moved := goal.distance_to(drop_goal)
+	if moved > movement_data.repath_distance and (goal.y >= entry.y or moved > 2.0):
+		if not still_on_route(goal):
+			cancel_drop()
+			return Vector3.ZERO
+		drop_goal = goal
+		if not diverted:
+			nav_agent.target_position = goal
+	var queued := state == MovementState.WAITING_TO_JUMP and pending_drop.reserved_by != self
+	if queued and is_instance_valid(pending_drop.reserved_by):
+		queue_left -= delta
+		approach_left = WAIT_LIMIT
+	else:
+		approach_left -= delta
+	if approach_left <= 0.0 or (queued and queue_left <= 0.0):
+		cancel_drop(true)
+		return Vector3.ZERO
+
+	if state == MovementState.WAITING_TO_JUMP:
+		retry_left = maxf(0.0, retry_left - delta)
+		if queued:
+			if retry_left == 0.0:
+				claim_drop()
+			if state == MovementState.WAITING_TO_JUMP:
+				return give_room(entry, exit, delta)
+			return Vector3.ZERO
+		if retry_left > 0.0:
+			return Vector3.ZERO
+		state = MovementState.APPROACHING_JUMP
+	if pending_drop.reserved_by != self:
+		cancel_drop()
+		return Vector3.ZERO
+
+	var direction := (entry - global_position).slide(Vector3.UP)
+	if direction.length() > 0.005:
+		if diverted and direction.length() <= nav_agent.target_desired_distance + 0.25:
+			diverted = false
+			nav_agent.target_position = goal
+		var next_point := nav_agent.get_next_path_position()
+		if diverted and not nav_agent.is_navigation_finished():
+			direction = (next_point - global_position).slide(Vector3.UP)
+		return (direction / delta).limit_length(get_movement_speed())
+
+	var generator := pending_drop.get_parent()
+	if not generator.has_method("launch_velocity") or not generator.has_method("ground_at"):
+		cancel_drop(true)
+		return Vector3.ZERO
+	var start: Vector3 = generator.ground_at(global_position, 0.2)
+	var end: Vector3 = generator.ground_at(exit, 1.0)
+	if (not is_on_floor() or not start.is_finite() or not end.is_finite()
+			or absf((entry.y - start.y) - (exit.y - end.y)) >= 0.1):
+		cancel_drop(true)
+		return Vector3.ZERO
+
+	var launch: Vector3 = generator.launch_velocity(body_shape, start, end, -get_gravity().y, delta, true)
+	if not launch.is_finite():
+		var static_launch: Vector3 = generator.launch_velocity(body_shape, start, end, -get_gravity().y, delta)
+		if static_launch.is_finite():
+			state = MovementState.WAITING_TO_JUMP
+			retry_left = WAIT_INTERVAL
+		else:
+			cancel_drop(true)
+		return Vector3.ZERO
+
+	velocity = launch
+	drop_target = end
+	state = MovementState.JUMPING
+	approach_left = 0.0
+	face_body(launch.slide(Vector3.UP))
+	return Vector3.ZERO
+
+
+func move_drop(delta: float) -> void:
+	awaiting_avoidance = false
+	velocity += get_gravity() * delta
 	move_and_slide()
+	update_motion(true, delta)
+	if is_on_floor():
+		clear_drop(true)
+		if has_target():
+			nav_agent.target_position = get_target_position()
 
 
-func chase_player() -> void:
-	if nav_agent.target_position.distance_to(player_body.global_position) > repath_distance:
-		nav_agent.target_position = player_body.global_position
+func get_chase_velocity() -> Vector3:
+	if nav_agent.destination.is_finite():
+		return nav_agent.approach_velocity(get_movement_speed(), get_physics_process_delta_time())
+	if nav_agent.target_position.distance_to(get_target_position()) > movement_data.repath_distance:
+		nav_agent.target_position = get_target_position()
 
 	if nav_agent.is_navigation_finished():
-		stop_walking()
-		return
+		return Vector3.ZERO
 
 	var next_point: Vector3 = nav_agent.get_next_path_position()
+	if state != MovementState.CHASING:
+		return Vector3.ZERO
+	if can_jump() and retry_left == 0.0 and global_position.distance_to(next_point) <= CLAIM_DISTANCE:
+		var ids := nav_agent.get_current_navigation_result().path_owner_ids
+		var index := nav_agent.get_current_navigation_path_index()
+		if index < ids.size() and is_instance_id_valid(ids[index]):
+			begin_drop(instance_from_id(ids[index]) as JumpLink)
+			if state != MovementState.CHASING:
+				return Vector3.ZERO
 	var direction: Vector3 = next_point - global_position
 	direction.y = 0.0
 
 	if direction.length() < 0.05:
-		stop_walking()
+		return Vector3.ZERO
+
+	return direction.normalized() * get_movement_speed()
+
+
+func _on_velocity_computed(safe_velocity: Vector3) -> void:
+	if not awaiting_avoidance or not is_physics_processing() or not has_target():
 		return
 
-	direction = direction.normalized()
-
-	velocity.x = direction.x * walk_speed
-	velocity.z = direction.z * walk_speed
-
-	look_at(global_position + direction, Vector3.UP)
-	play_animation(WALK_ANIMATION)
-
-
-func stop_walking() -> void:
-	velocity.x = 0.0
-	velocity.z = 0.0
-	play_animation(IDLE_ANIMATION)
+	awaiting_avoidance = false
+	var to_player := get_target_position() - global_position
+	if in_stopping_range(to_player):
+		to_player.y = 0.0
+		# Make room for nearby walkers without letting them push us into the player.
+		var inward := to_player.normalized()
+		safe_velocity -= inward * maxf(safe_velocity.dot(inward), 0.0)
+	apply_movement(safe_velocity)
 
 
-func play_animation(animation_name: StringName) -> void:
-	if animator.current_animation != animation_name or not animator.is_playing():
-		animator.play(animation_name)
+# Avoidance can steer outside the path corridor before link_reached fires.
+func has_floor_ahead(motion: Vector3) -> bool:
+	var ahead := body_shape.global_position + motion + motion.normalized() * 0.45
+	ahead.y = global_position.y
+	var ray := PhysicsRayQueryParameters3D.create(ahead + Vector3.UP * 0.5, ahead - Vector3.UP * 0.85, 1)
+	var hit := get_world_3d().direct_space_state.intersect_ray(ray)
+	return not hit.is_empty() and hit.normal.y >= cos(floor_max_angle)
+
+
+func apply_movement(horizontal_velocity: Vector3) -> void:
+	if is_on_floor() and not horizontal_velocity.is_zero_approx():
+		if not has_floor_ahead(horizontal_velocity * get_physics_process_delta_time()):
+			var x := Vector3(horizontal_velocity.x, 0, 0)
+			var z := Vector3(0, 0, horizontal_velocity.z)
+			if x.length() > 0.05 and has_floor_ahead(x * get_physics_process_delta_time()):
+				horizontal_velocity = x
+			elif z.length() > 0.05 and has_floor_ahead(z * get_physics_process_delta_time()):
+				horizontal_velocity = z
+			else:
+				horizontal_velocity = Vector3.ZERO
+			if state == MovementState.CHASING and floor_repath_left == 0.0:
+				floor_repath_left = 0.25
+				nav_agent.target_position = get_target_position()
+	velocity.x = horizontal_velocity.x
+	velocity.z = horizontal_velocity.z
+	move_and_slide()
+	update_motion(false, get_physics_process_delta_time())
+
+
+func face_body(direction: Vector3) -> void:
+	if direction.is_zero_approx():
+		return
+	look_at(global_position + direction.normalized(), Vector3.UP)
+	animation_tree.preserve_facing()
+
+
+func update_motion(airborne: bool, delta: float) -> void:
+	if airborne:
+		animation_tree.update_motion(get_real_velocity(), true, delta)
+	else:
+		var offset := get_target_position() - global_position if has_target() else Vector3.ZERO
+		animation_tree.update_motion(get_real_velocity(), false, delta, offset)
