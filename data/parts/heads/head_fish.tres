@@ -2,6 +2,17 @@
 
 [ext_resource type="PackedScene" uid="uid://c17y35apkrwg4" path="res://assets/models/parts/heads/model_head_fish/model_head_fish.tscn" id="1_7pgit"]
 [ext_resource type="Script" uid="uid://by0ccj0yidt22" path="res://scripts/weapons/part.gd" id="2_oj55b"]
+[ext_resource type="Script" uid="uid://bpw4v73o1e27d" path="res://scripts/weapons/part_stat_bonus.gd" id="3_passive"]
+
+[sub_resource type="Resource" id="PartStatBonus_crit_damage"]
+script = ExtResource("3_passive")
+stat = 1
+bonus_percent = 100.0
+
+[sub_resource type="Resource" id="PartStatBonus_crit_chance"]
+script = ExtResource("3_passive")
+stat = 0
+bonus_percent = 50.0
 
 [resource]
 script = ExtResource("2_oj55b")
@@ -9,7 +20,7 @@ id = &"head_fish"
 name = "Mr. Fush's"
 rarity = 3
 model = ExtResource("1_7pgit")
-damage = 50
-info_buffs = Array[String](["+50% Critical Hit Chance", "+50% Critical Hit Damage"])
-info_debuffs = Array[String](["-30% Normal Hit Damage"])
+damage = 15
+passives = Array[ExtResource("3_passive")]([SubResource("PartStatBonus_crit_damage"), SubResource("PartStatBonus_crit_chance")])
+info_buffs = Array[String](["+100% Critical Hit Damage", "+50% Critical Hit Chance"])
 metadata/_custom_type_script = "uid://by0ccj0yidt22"

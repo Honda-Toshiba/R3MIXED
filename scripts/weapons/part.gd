@@ -6,8 +6,11 @@ extends Resource
 @export var rarity: int
 @export var model: PackedScene
 
-# All the following stats represent ideal values, to be multiplied by quality
+# Base damage at perfect part quality.
 @export var damage: int
+
+# Fixed passive bonuses, shared by all instances of this part.
+@export var passives: Array[PartStatBonus] = []
 
 # Info
 @export var info_buffs: Array[String]

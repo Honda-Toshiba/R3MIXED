@@ -39,7 +39,16 @@ func roll_crit() -> bool:
 func get_crit_chance() -> float:
 	if not _guaranteed_crit_sources.is_empty():
 		return 100.0
-	return clampf(crit_chance * maxf(crit_chance_multiplier, 0.0), 0.0, 100.0)
+	var passive_multiplier := _get_weapon_passive_multiplier(PartStatBonus.Stat.CRIT_CHANCE)
+	return clampf(crit_chance * maxf(crit_chance_multiplier, 0.0) * passive_multiplier, 0.0, 100.0)
+
+func get_crit_damage_multiplier() -> float:
+	var passive_multiplier := _get_weapon_passive_multiplier(PartStatBonus.Stat.CRIT_DAMAGE)
+	return BASE_CRIT_DAMAGE_MULTIPLIER * maxf(crit_damage_multiplier, 0.0) * passive_multiplier
+
+func _get_weapon_passive_multiplier(stat: PartStatBonus.Stat) -> float:
+	var weapon := get_current_weapon()
+	return weapon.get_passive_multiplier(stat) if weapon != null else 1.0
 
 func add_guaranteed_crit_source(ability: PartAbility) -> void:
 	if ability not in _guaranteed_crit_sources:
@@ -97,6 +106,8 @@ func switch_slot(slot: int) -> void:
 	slot_changed.emit(current_slot)
 
 func get_current_weapon() -> Weapon:
+	if inventory == null or current_slot < 0 or current_slot >= inventory.weapons.size():
+		return null
 	return inventory.weapons[current_slot]
 
 

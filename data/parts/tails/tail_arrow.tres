@@ -2,6 +2,12 @@
 
 [ext_resource type="Script" uid="uid://by0ccj0yidt22" path="res://scripts/weapons/part.gd" id="1_fyf05"]
 [ext_resource type="PackedScene" uid="uid://gkvhgncnm82" path="res://assets/models/parts/tails/model_tail_arrow/model_tail_arrow.tscn" id="1_pi10x"]
+[ext_resource type="Script" uid="uid://bpw4v73o1e27d" path="res://scripts/weapons/part_stat_bonus.gd" id="3_passive"]
+
+[sub_resource type="Resource" id="PartStatBonus_crit_chance"]
+script = ExtResource("3_passive")
+stat = 0
+bonus_percent = 100.0
 
 [resource]
 script = ExtResource("1_fyf05")
@@ -9,6 +15,7 @@ id = &"tail_arrow"
 name = "Clickbait"
 rarity = 3
 model = ExtResource("1_pi10x")
-damage = 10
-info_buffs = Array[String](["+50% Critical Hit Chance"])
+damage = 5
+passives = Array[ExtResource("3_passive")]([SubResource("PartStatBonus_crit_chance")])
+info_buffs = Array[String](["+100% Critical Hit Chance"])
 metadata/_custom_type_script = "uid://by0ccj0yidt22"

@@ -48,7 +48,7 @@ func damage_enemy(enemy: Enemy, value: int) -> void:
 	var critical := value > 0 and player.roll_crit()
 	var damage := value
 	if critical:
-		damage = roundi(value * Player.BASE_CRIT_DAMAGE_MULTIPLIER * maxf(player.crit_damage_multiplier, 0.0))
+		damage = roundi(value * player.get_crit_damage_multiplier())
 	if damage > 0:
 		_spawn_blood_splatter(enemy)
 		damage_dealt.emit(damage, critical)
