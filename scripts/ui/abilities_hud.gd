@@ -76,5 +76,6 @@ func _update_icon_state(icon: TextureRect, ability: PartAbility) -> void:
 	if icon.texture == null:
 		return
 	var icon_material := icon.material as ShaderMaterial
-	icon_material.set_shader_parameter("cooldown_progress", ability.get_cooldown_progress())
+	var fill := ability.get_duration_progress() if ability.is_active else ability.get_cooldown_progress()
+	icon_material.set_shader_parameter("cooldown_progress", fill)
 	icon_material.set_shader_parameter("ready_glow", 1.0 if ability.can_activate else 0.0)
