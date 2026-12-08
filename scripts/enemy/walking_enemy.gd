@@ -5,18 +5,14 @@ extends Enemy
 @export var stop_distance: float = 1.8
 @export var repath_distance: float = 0.5
 
-const WALK_ANIMATION: StringName = &"CharacterArmature|Walk"
-const IDLE_ANIMATION: StringName = &"CharacterArmature|Idle"
-const DROP_ANIMATION: StringName = &"CharacterArmature|Jump_Idle"
 const AVOIDANCE_CLEARANCE: float = 0.05
 
 @onready var nav_agent: NavigationAgent3D = $NavigationAgent3D
-@onready var animator: AnimationPlayer = $"Root Scene/AnimationPlayer"
+@onready var animation_tree = $"Root Scene/AnimationTree"
 @onready var body_shape: CollisionShape3D = $CollisionShape3D
 
 var player_body: CharacterBody3D
 var awaiting_avoidance := false
-var wants_to_walk := false
 var drop_target := Vector3.INF
 var pending_drop: NavigationLink3D
 var approach_left := 0.0
@@ -33,8 +29,8 @@ func _ready() -> void:
 		set_physics_process(false)
 		return
 
-	if animator == null:
-		push_error("WalkingEnemy: AnimationPlayer not found!")
+	if animation_tree == null:
+		push_error("WalkingEnemy: AnimationTree not found!")
 		set_physics_process(false)
 		return
 
@@ -84,9 +80,8 @@ func _physics_process(delta: float) -> void:
 	if drop_target.is_finite():
 		move_drop(delta)
 		return
-	wants_to_walk = not desired_velocity.is_zero_approx()
-	if wants_to_walk:
-		look_at(global_position + desired_velocity, Vector3.UP)
+	if not desired_velocity.is_zero_approx():
+		face_body(desired_velocity)
 
 	if not is_on_floor():
 		velocity += get_gravity() * delta
@@ -143,7 +138,7 @@ func approach_drop(delta: float) -> Vector3:
 			drop_target = end
 			pending_drop = null
 			approach_left = 0.0
-			look_at(global_position + launch.slide(Vector3.UP), Vector3.UP)
+			face_body(launch.slide(Vector3.UP))
 			return Vector3.ZERO
 	cancel_drop()
 	return Vector3.ZERO
@@ -152,8 +147,8 @@ func approach_drop(delta: float) -> Vector3:
 func move_drop(delta: float) -> void:
 	awaiting_avoidance = false
 	velocity += get_gravity() * delta
-	play_animation(DROP_ANIMATION)
 	move_and_slide()
+	animation_tree.update_motion(get_real_velocity(), true, delta)
 	if is_on_floor():
 		drop_target = Vector3.INF
 		nav_agent.target_position = player_body.global_position
@@ -218,14 +213,11 @@ func apply_movement(horizontal_velocity: Vector3) -> void:
 	velocity.x = horizontal_velocity.x
 	velocity.z = horizontal_velocity.z
 	move_and_slide()
-
-	var movement := get_real_velocity()
-	if wants_to_walk and Vector2(movement.x, movement.z).length() > 0.05:
-		play_animation(WALK_ANIMATION)
-	else:
-		play_animation(IDLE_ANIMATION)
+	animation_tree.update_motion(
+		get_real_velocity(), false, get_physics_process_delta_time(), player_body.global_position - global_position
+	)
 
 
-func play_animation(animation_name: StringName) -> void:
-	if animator.current_animation != animation_name or not animator.is_playing():
-		animator.play(animation_name)
+func face_body(direction: Vector3) -> void:
+	look_at(global_position + direction, Vector3.UP)
+	animation_tree.preserve_facing()

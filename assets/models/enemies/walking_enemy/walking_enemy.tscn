@@ -1,6 +1,7 @@
 [gd_scene format=4 uid="uid://bgyxiqrjdb4g6"]
 
 [ext_resource type="Script" uid="uid://cknl1q7l5ov18" path="res://scripts/enemy/walking_enemy.gd" id="1_3n6nx"]
+[ext_resource type="Script" path="res://scripts/enemy/walking_enemy_animation.gd" id="4_visual"]
 [ext_resource type="Texture2D" uid="uid://h270uc6lunsa" path="res://assets/models/enemies/walking_enemy/walking-enemy_Zombie_Atlas.png" id="1_5e1jp"]
 [ext_resource type="Resource" uid="uid://prsy24t4t3nl" path="res://data/enemies/enemy_walking.tres" id="2_8r028"]
 
@@ -934,6 +935,7 @@ tracks/49/keys = PackedFloat32Array(0, 1, 0.47716096, -0.40830725, 0.4339529, 0.
 [sub_resource type="Animation" id="Animation_yseh3"]
 resource_name = "CharacterArmature|Idle"
 length = 1.6666666
+loop_mode = 1
 tracks/0/type = "position_3d"
 tracks/0/imported = true
 tracks/0/enabled = true
@@ -1642,6 +1644,7 @@ tracks/49/keys = PackedFloat32Array(0, 1, 0.47716096, -0.40830725, 0.4339529, 0.
 [sub_resource type="Animation" id="Animation_cpixe"]
 resource_name = "CharacterArmature|Jump_Idle"
 length = 0.5
+loop_mode = 1
 tracks/0/type = "position_3d"
 tracks/0/imported = true
 tracks/0/enabled = true
@@ -4119,6 +4122,7 @@ tracks/49/keys = PackedFloat32Array(0, 1, 0.47716096, -0.40830725, 0.4339529, 0.
 [sub_resource type="Animation" id="Animation_ulo0k"]
 resource_name = "CharacterArmature|Walk"
 length = 1.3333334
+loop_mode = 1
 tracks/0/type = "position_3d"
 tracks/0/imported = true
 tracks/0/enabled = true
@@ -5196,6 +5200,47 @@ _data = {
 &"CharacterArmature|Yes": SubResource("Animation_86j5c")
 }
 
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_Idle"]
+animation = &"CharacterArmature|Idle"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_Walk"]
+animation = &"CharacterArmature|Walk"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_Jump"]
+animation = &"CharacterArmature|Jump_Idle"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_StartIdle"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_IdleWalk"]
+xfade_time = 0.2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_IdleJump"]
+xfade_time = 0.08
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_WalkIdle"]
+xfade_time = 0.2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_WalkJump"]
+xfade_time = 0.08
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_JumpIdle"]
+xfade_time = 0.12
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_JumpWalk"]
+xfade_time = 0.12
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_motion"]
+states/Start/position = Vector2(90, 110)
+states/End/position = Vector2(790, 110)
+states/Idle/node = SubResource("AnimationNodeAnimation_Idle")
+states/Idle/position = Vector2(300, 110)
+states/Walk/node = SubResource("AnimationNodeAnimation_Walk")
+states/Walk/position = Vector2(590, 110)
+states/Jump/node = SubResource("AnimationNodeAnimation_Jump")
+states/Jump/position = Vector2(445, 300)
+transitions = ["Start", "Idle", SubResource("AnimationNodeStateMachineTransition_StartIdle"), "Idle", "Walk", SubResource("AnimationNodeStateMachineTransition_IdleWalk"), "Idle", "Jump", SubResource("AnimationNodeStateMachineTransition_IdleJump"), "Walk", "Idle", SubResource("AnimationNodeStateMachineTransition_WalkIdle"), "Walk", "Jump", SubResource("AnimationNodeStateMachineTransition_WalkJump"), "Jump", "Idle", SubResource("AnimationNodeStateMachineTransition_JumpIdle"), "Jump", "Walk", SubResource("AnimationNodeStateMachineTransition_JumpWalk")]
+
 [node name="Walking Enemy" type="CharacterBody3D" unique_id=678413787]
 transform = Transform3D(1.6776676, 0, -2.9333273e-07, 0, 1.6776676, 0, 2.9333273e-07, 0, 1.6776676, 0, 0, 0)
 collision_layer = 48
@@ -5844,6 +5889,13 @@ shape = SubResource("CapsuleShape3D_umf1h")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Root Scene" unique_id=42640290]
 libraries/ = SubResource("AnimationLibrary_vqp5y")
+
+[node name="AnimationTree" type="AnimationTree" parent="Root Scene"]
+root_node = NodePath("..")
+tree_root = SubResource("AnimationNodeStateMachine_motion")
+anim_player = NodePath("../AnimationPlayer")
+active = true
+script = ExtResource("4_visual")
 
 [node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=2024223687]
 path_desired_distance = 0.5
