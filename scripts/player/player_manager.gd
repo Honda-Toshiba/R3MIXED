@@ -99,7 +99,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	# Activate abilities once per input event.
 	if event.is_action_pressed("ability_head") and is_instance_valid(head_ability):
 		if not head_ability.initialized:
-			head_ability.initialize(player_movement)
+			head_ability.initialize(player_movement, self)
 		head_ability.activate()
 
 # Helpers

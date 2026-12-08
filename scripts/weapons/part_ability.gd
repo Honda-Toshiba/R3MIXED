@@ -13,14 +13,16 @@ var is_active: bool = false
 @export var cooldown: float
 
 var player_movement: PlayerMovement
+var player: Player
 var _timer_tree: SceneTree
 var _duration_timer: SceneTreeTimer
 var _active_duration: float = 0.0
 var _cooldown_timer: SceneTreeTimer
 var _cooldown_duration: float = 0.0
 
-func initialize(movement: PlayerMovement) -> void:
+func initialize(movement: PlayerMovement, manager: Player = null) -> void:
 	player_movement = movement
+	player = manager
 	initialized = true
 
 func start_activation() -> void:
