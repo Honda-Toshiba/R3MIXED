@@ -5207,11 +5207,6 @@ data = ExtResource("2_8r028")
 transform = Transform3D(1, 0, 9.947598e-14, 0, 1, 0, -9.947598e-14, 0, 1, 0.004931521, 0.7499108, 0.19172378)
 shape = SubResource("CapsuleShape3D_dujup")
 
-[node name="WalkerCast" type="ShapeCast3D" parent="CollisionShape3D" unique_id=1545079593]
-enabled = false
-margin = 0.08
-collision_mask = 32
-
 [node name="Root Scene" type="Node3D" parent="." unique_id=1840065520]
 
 [node name="RootNode" type="Node3D" parent="Root Scene" unique_id=339673768]
