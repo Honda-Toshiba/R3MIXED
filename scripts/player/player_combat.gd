@@ -1,5 +1,7 @@
 extends Node
 
+signal damage_dealt(amount: int)
+
 const BLOOD_SPLATTER := preload("res://scenes/effects/blood_splatter.tscn")
 const WeaponSwingSmear = preload("res://scripts/effects/weapon_swing_smear.gd")
 const CameraShake = preload("res://scripts/player/player_camera_shake.gd")
@@ -45,6 +47,7 @@ func damage_enemy(enemy: Enemy, value: int) -> void:
 		return
 	if value > 0:
 		_spawn_blood_splatter(enemy)
+		damage_dealt.emit(value)
 	enemy.take_damage(value)
 
 func _spawn_blood_splatter(enemy: Enemy) -> void:
