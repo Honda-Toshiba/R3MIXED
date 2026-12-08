@@ -1,6 +1,6 @@
 extends Node
 
-signal damage_dealt(amount: int)
+signal damage_dealt(amount: int, critical: bool)
 
 const BLOOD_SPLATTER := preload("res://scenes/effects/blood_splatter.tscn")
 const WeaponSwingSmear = preload("res://scripts/effects/weapon_swing_smear.gd")
@@ -45,10 +45,14 @@ func attack(swing_direction: float = 1.0) -> void:
 func damage_enemy(enemy: Enemy, value: int) -> void:
 	if enemy.health <= 0 or enemy.is_queued_for_deletion():
 		return
-	if value > 0:
+	var critical := value > 0 and player.roll_crit()
+	var damage := value
+	if critical:
+		damage = roundi(value * Player.BASE_CRIT_DAMAGE_MULTIPLIER * maxf(player.crit_damage_multiplier, 0.0))
+	if damage > 0:
 		_spawn_blood_splatter(enemy)
-		damage_dealt.emit(value)
-	enemy.take_damage(value)
+		damage_dealt.emit(damage, critical)
+	enemy.take_damage(damage)
 
 func _spawn_blood_splatter(enemy: Enemy) -> void:
 	var hit_position := enemy.global_position

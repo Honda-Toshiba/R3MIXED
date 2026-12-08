@@ -1,6 +1,8 @@
 class_name Player
 extends Node3D
 
+const BASE_CRIT_DAMAGE_MULTIPLIER: float = 3.0
+
 signal health_changed(current_health: int, maximum_health: int)
 signal slot_changed(slot: int)
 
@@ -14,6 +16,10 @@ var health: int:
 		health = clampi(value, 0, max_health)
 		health_changed.emit(health, max_health)
 
+@export_range(0.0, 100.0, 0.1, "suffix:%") var crit_chance: float = 2.5
+@export_range(0.0, 10.0, 0.05, "or_greater") var crit_chance_multiplier: float = 1.0
+@export_range(0.0, 10.0, 0.05, "or_greater") var crit_damage_multiplier: float = 1.0
+
 @export var inventory: PlayerInventory
 var current_slot: int = 0
 @export var player_weapon: Node3D
@@ -25,6 +31,10 @@ var tail_ability: PartAbility
 
 func _ready() -> void:
 	health = max_health
+
+func roll_crit() -> bool:
+	var chance := clampf(crit_chance * maxf(crit_chance_multiplier, 0.0) / 100.0, 0.0, 1.0)
+	return randf() < chance
 
 # Weapons and Inventory
 func pickup_weapon(w: Weapon, model: Node3D) -> void:

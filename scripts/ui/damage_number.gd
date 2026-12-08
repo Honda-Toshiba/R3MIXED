@@ -1,5 +1,7 @@
 extends Label
 
+const CRIT_COLOR := Color(1.0, 0.12, 0.10, 1.0)
+
 @export_range(0.1, 2.0) var lifetime: float = 0.9
 @export var gravity: float = 780.0
 @export_range(0.01, 0.2) var pop_duration: float = 0.08
@@ -10,11 +12,17 @@ var _origin: Vector2
 var _velocity: Vector2
 var _elapsed: float = 0.0
 
+@onready var _normal_color := get_theme_color("font_color")
+
 func _ready() -> void:
 	set_process(false)
 
-func launch(amount: int, screen_center: Vector2) -> void:
-	text = str(amount)
+func launch(amount: int, screen_center: Vector2, critical: bool = false) -> void:
+	launch_text(str(amount), screen_center, critical)
+
+func launch_text(message: String, screen_center: Vector2, critical: bool = false) -> void:
+	text = message
+	add_theme_color_override("font_color", CRIT_COLOR if critical else _normal_color)
 	reset_size()
 	pivot_offset = size * 0.5
 	scale = Vector2.ONE * 0.65
