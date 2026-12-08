@@ -11,6 +11,8 @@ size = Vector3(0.34763336, 0.4694519, 0.48876953)
 script = ExtResource("2_aj6x6")
 ability_name = "Adrenaline"
 ability_icon = ExtResource("2_8oj60")
+ability_description = "Gain a speed boost for 3 seconds.
+10-second cooldown."
 cooldown = 10.0
 
 [node name="link_head" type="Marker3D" parent="." unique_id=1999763956]

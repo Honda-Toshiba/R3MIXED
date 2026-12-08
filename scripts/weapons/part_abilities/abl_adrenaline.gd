@@ -6,6 +6,7 @@ var _boost_active: bool = false
 
 func _init() -> void:
 	ability_name = "Adrenaline"
+	ability_description = "Double movement speed for 3 seconds.\n10-second cooldown."
 	ability_icon = preload("res://assets/textures/ui/abilities/tex_ui_hud_abl_adrenaline.png")
 	duration = 3.0
 	cooldown = 10.0

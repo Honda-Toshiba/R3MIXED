@@ -6,6 +6,7 @@ var _boost_active: bool = false
 
 func _init() -> void:
 	ability_name = "Predator"
+	ability_description = "Double critical damage for 5 seconds.\n10-second cooldown."
 	ability_icon = preload("res://assets/textures/ui/abilities/tex_ui_hud_abl_predator.png")
 	duration = 5.0
 	cooldown = 10.0

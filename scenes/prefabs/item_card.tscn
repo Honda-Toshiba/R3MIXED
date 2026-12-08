@@ -5,11 +5,12 @@
 [ext_resource type="Texture2D" uid="uid://b6m5btylpianv" path="res://assets/textures/ui/tex_ui_item_card_fg.png" id="3_hhgn6"]
 [ext_resource type="Texture2D" uid="uid://cbyidyhs33wdq" path="res://assets/textures/ui/tex_ui_item_card_head.png" id="4_45y83"]
 [ext_resource type="Texture2D" uid="uid://cxhpedteukdfi" path="res://assets/textures/ui/tex_ui_item_card_tail.png" id="5_r4ogb"]
+[ext_resource type="FontFile" uid="uid://b6n8p7wwcodwo" path="res://assets/fonts/font_cute.ttf" id="6_ability_font"]
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_kkvai"]
 viewport_path = NodePath("SubViewport")
 
-[node name="item_card" type="Sprite3D" unique_id=1497692532 node_paths=PackedStringArray("background", "head_icon", "tail_icon", "weapon_name", "stats_head", "stats_tail", "base_damage")]
+[node name="item_card" type="Sprite3D" unique_id=1497692532 node_paths=PackedStringArray("card_viewport", "background", "foreground", "head_icon", "tail_icon", "weapon_name", "stats_head", "stats_tail", "base_damage", "head_ability_icon", "tail_ability_icon", "head_ability_name", "tail_ability_name", "head_ability_description", "tail_ability_description")]
 transform = Transform3D(0.07, 0, 0, 0, 0.07, 0, 0, 0, 0.07, 0, 0, 0)
 modulate = Color(0.99215686, 1, 1, 1)
 billboard = 1
@@ -17,29 +18,41 @@ no_depth_test = true
 render_priority = 1
 texture = SubResource("ViewportTexture_kkvai")
 script = ExtResource("1_yg7uv")
+card_viewport = NodePath("SubViewport")
 background = NodePath("SubViewport/background")
+foreground = NodePath("SubViewport/foreground")
 head_icon = NodePath("SubViewport/icon_head")
 tail_icon = NodePath("SubViewport/icon_tail")
 weapon_name = NodePath("SubViewport/name")
 stats_head = NodePath("SubViewport/stats_head")
 stats_tail = NodePath("SubViewport/stats_tail")
 base_damage = NodePath("SubViewport/damage")
+head_ability_icon = NodePath("SubViewport/HeadAbilityIcon")
+tail_ability_icon = NodePath("SubViewport/TailAbilityIcon")
+head_ability_name = NodePath("SubViewport/HeadAbilityName")
+tail_ability_name = NodePath("SubViewport/TailAbilityName")
+head_ability_description = NodePath("SubViewport/HeadAbilityDescription")
+tail_ability_description = NodePath("SubViewport/TailAbilityDescription")
 
 [node name="SubViewport" type="SubViewport" parent="." unique_id=190379413]
 transparent_bg = true
 size = Vector2i(2783, 1167)
 
-[node name="background" type="TextureRect" parent="SubViewport" unique_id=26159602]
-offset_right = 40.0
-offset_bottom = 40.0
-offset_transform_enabled = true
+[node name="background" type="NinePatchRect" parent="SubViewport" unique_id=26159602]
+offset_right = 2786.0
+offset_bottom = 1167.0
+mouse_filter = 2
 texture = ExtResource("2_yg7uv")
+patch_margin_top = 548
+patch_margin_bottom = 618
 
-[node name="foreground" type="TextureRect" parent="SubViewport" unique_id=1531081749]
-offset_right = 40.0
-offset_bottom = 40.0
-offset_transform_enabled = true
+[node name="foreground" type="NinePatchRect" parent="SubViewport" unique_id=1531081749]
+offset_right = 2783.0
+offset_bottom = 1167.0
+mouse_filter = 2
 texture = ExtResource("3_hhgn6")
+patch_margin_top = 545
+patch_margin_bottom = 621
 
 [node name="icon_head" type="TextureRect" parent="SubViewport" unique_id=627428432]
 offset_right = 40.0
@@ -56,14 +69,10 @@ texture = ExtResource("5_r4ogb")
 
 [node name="name" type="RichTextLabel" parent="SubViewport" unique_id=1384497889]
 clip_contents = false
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-size_flags_vertical = 4
-offset_transform_enabled = true
-offset_transform_position = Vector2(0, 78)
+offset_left = 541.5
+offset_top = 78.0
+offset_right = 2241.5
+offset_bottom = 229.0
 focus_mode = 0
 mouse_filter = 2
 theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
@@ -73,18 +82,15 @@ theme_override_constants/shadow_offset_y = 1
 bbcode_enabled = true
 text = "[font=res://assets/fonts/font_cute.ttf][font_size=150]Full Attention Torch"
 scroll_active = false
+autowrap_mode = 3
 horizontal_alignment = 1
 
 [node name="stats_head" type="RichTextLabel" parent="SubViewport" unique_id=1053605862]
 clip_contents = false
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-size_flags_vertical = 4
-offset_transform_enabled = true
-offset_transform_position = Vector2(-450, 300)
+offset_left = 466.5
+offset_top = 293.0
+offset_right = 1316.5
+offset_bottom = 566.0
 focus_mode = 0
 mouse_filter = 2
 theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
@@ -95,17 +101,14 @@ bbcode_enabled = true
 text = "[center][font=res://assets/fonts/font_cute.ttf][font_size=90][color=#3aff26]+20% Critical Hit Damage[/color]
 [color=#ff5252]-30% Critical Hit Chance[/color]"
 scroll_active = false
+autowrap_mode = 3
 
 [node name="stats_tail" type="RichTextLabel" parent="SubViewport" unique_id=358592428]
 clip_contents = false
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-size_flags_vertical = 4
-offset_transform_enabled = true
-offset_transform_position = Vector2(450, 300)
+offset_left = 1466.5
+offset_top = 293.0
+offset_right = 2316.5
+offset_bottom = 566.0
 focus_mode = 0
 mouse_filter = 2
 theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
@@ -116,6 +119,93 @@ bbcode_enabled = true
 text = "[center][font=res://assets/fonts/font_cute.ttf][font_size=90][color=#3aff26]+20% Critical Hit Damage[/color]
 [color=#ff5252]-30% Critical Hit Chance[/color]"
 scroll_active = false
+autowrap_mode = 3
+
+[node name="HeadAbilityIcon" type="TextureRect" parent="SubViewport"]
+visible = false
+offset_left = 711.5
+offset_top = 626.0
+offset_right = 1071.5
+offset_bottom = 794.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TailAbilityIcon" type="TextureRect" parent="SubViewport"]
+visible = false
+offset_left = 1711.5
+offset_top = 626.0
+offset_right = 2071.5
+offset_bottom = 794.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="HeadAbilityName" type="RichTextLabel" parent="SubViewport"]
+visible = false
+offset_left = 466.5
+offset_top = 818.0
+offset_right = 1316.5
+offset_bottom = 915.0
+mouse_filter = 2
+theme_override_colors/default_color = Color(1, 0.85, 0.15, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_fonts/normal_font = ExtResource("6_ability_font")
+theme_override_font_sizes/normal_font_size = 96
+scroll_active = false
+autowrap_mode = 3
+horizontal_alignment = 1
+
+[node name="TailAbilityName" type="RichTextLabel" parent="SubViewport"]
+visible = false
+offset_left = 1466.5
+offset_top = 818.0
+offset_right = 2316.5
+offset_bottom = 915.0
+mouse_filter = 2
+theme_override_colors/default_color = Color(1, 0.85, 0.15, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_fonts/normal_font = ExtResource("6_ability_font")
+theme_override_font_sizes/normal_font_size = 96
+scroll_active = false
+autowrap_mode = 3
+horizontal_alignment = 1
+
+[node name="HeadAbilityDescription" type="RichTextLabel" parent="SubViewport"]
+visible = false
+offset_left = 466.5
+offset_top = 939.0
+offset_right = 1316.5
+offset_bottom = 1279.0
+mouse_filter = 2
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_fonts/normal_font = ExtResource("6_ability_font")
+theme_override_font_sizes/normal_font_size = 84
+scroll_active = false
+autowrap_mode = 3
+horizontal_alignment = 1
+
+[node name="TailAbilityDescription" type="RichTextLabel" parent="SubViewport"]
+visible = false
+offset_left = 1466.5
+offset_top = 939.0
+offset_right = 2316.5
+offset_bottom = 1279.0
+mouse_filter = 2
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_fonts/normal_font = ExtResource("6_ability_font")
+theme_override_font_sizes/normal_font_size = 84
+scroll_active = false
+autowrap_mode = 3
+horizontal_alignment = 1
 
 [node name="damage" type="RichTextLabel" parent="SubViewport" unique_id=1753274019]
 clip_contents = false

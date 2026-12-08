@@ -5,6 +5,7 @@ var _crit_triggered: bool = false
 
 func _init() -> void:
 	ability_name = "Rambling Addiction"
+	ability_description = "For 10 seconds, landing a crit guarantees crits until the ability ends.\n20-second cooldown."
 	ability_icon = preload("res://assets/textures/ui/abilities/tex_ui_hud_abl_rambling_addiction.png")
 	duration = 10.0
 	cooldown = 20.0

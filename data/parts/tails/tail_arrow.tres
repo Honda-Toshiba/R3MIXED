@@ -6,7 +6,6 @@
 
 [sub_resource type="Resource" id="PartStatBonus_crit_chance"]
 script = ExtResource("3_passive")
-stat = 0
 bonus_percent = 100.0
 
 [resource]

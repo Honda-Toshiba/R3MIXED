@@ -9,6 +9,7 @@ var is_active: bool = false
 
 @export var ability_name: String
 @export var ability_icon: Texture2D
+@export_multiline var ability_description: String = ""
 @export var duration: float = 0.0
 @export var cooldown: float
 
