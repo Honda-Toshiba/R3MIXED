@@ -6,7 +6,7 @@ var name: String = ""
 var head: WeaponPart
 var tail: WeaponPart
 
-var head_quality: float # 0.7 to 1.0, scales the head's base damage
+var head_quality: float # 0.7 to 1.0, scales the head's base damage and passive bonuses
 var tail_quality: float
 
 # Stats affected by part quality
@@ -148,12 +148,10 @@ static func attach_drop_beam(w:Weapon, root: RigidBody3D, link: Node3D) -> Rigid
 
 func get_passive_multiplier(stat: PartStatBonus.Stat) -> float:
 	var bonus_percent := 0.0
-	for part: WeaponPart in [head, tail]:
-		if part == null:
-			continue
-		for passive in part.passives:
-			if passive != null and passive.stat == stat:
-				bonus_percent += passive.bonus_percent
+	if head != null:
+		bonus_percent += head.get_passive_bonus(stat, head_quality)
+	if tail != null:
+		bonus_percent += tail.get_passive_bonus(stat, tail_quality)
 	return maxf(1.0 + bonus_percent / 100.0, 0.0)
 
 func get_color() -> Color:

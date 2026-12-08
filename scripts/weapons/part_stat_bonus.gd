@@ -7,5 +7,18 @@ enum Stat {
 }
 
 @export var stat: Stat = Stat.CRIT_CHANCE
-# Percent increases from equipped parts add together before ability multipliers.
+# Perfect-quality bonuses scale with each part's quality, then add before ability multipliers.
 @export_range(-100.0, 1000.0, 0.1, "or_greater", "suffix:%") var bonus_percent: float = 0.0
+
+func get_scaled_bonus(quality: float = 1.0) -> float:
+	return bonus_percent * quality
+
+func get_description(quality: float = 1.0) -> String:
+	var label := ""
+	match stat:
+		Stat.CRIT_CHANCE:
+			label = "Critical Hit Chance"
+		Stat.CRIT_DAMAGE:
+			label = "Critical Hit Damage"
+	var value := floori(get_scaled_bonus(quality))
+	return "%s%d%% %s" % ["+" if value >= 0 else "", value, label]

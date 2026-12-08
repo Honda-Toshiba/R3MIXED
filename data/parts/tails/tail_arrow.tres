@@ -17,5 +17,4 @@ rarity = 3
 model = ExtResource("1_pi10x")
 damage = 5
 passives = Array[ExtResource("3_passive")]([SubResource("PartStatBonus_crit_chance")])
-info_buffs = Array[String](["+100% Critical Hit Chance"])
 metadata/_custom_type_script = "uid://by0ccj0yidt22"
