@@ -1,12 +1,16 @@
 [gd_scene format=3 uid="uid://gkvhgncnm82"]
 
 [ext_resource type="PackedScene" uid="uid://tp4gwjeiayeq" path="res://assets/models/parts/tails/model_tail_arrow/model_tail_arrow.glb" id="1_4411j"]
+[ext_resource type="Texture2D" uid="uid://bn0vif1kmopvh" path="res://assets/textures/ui/abilities/tex_ui_hud_abl_rambling_addiction.png" id="2_c0ou2"]
 [ext_resource type="Material" uid="uid://o0ngwaqdu7ju" path="res://assets/materials/mat_tail_arrow.tres" id="2_q2i87"]
+[ext_resource type="Script" uid="uid://b4el41vo78ne7" path="res://scripts/weapons/part_abilities/abl_rambling_addiction.gd" id="3_ability"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_dsodg"]
 size = Vector3(0.072265625, 0.6333008, 0.3122425)
 
 [node name="ModelTailTorch" type="Node3D" unique_id=54589515]
+script = ExtResource("3_ability")
+ability_icon = ExtResource("2_c0ou2")
 
 [node name="link_tail" type="Marker3D" parent="." unique_id=166265757]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.41099858, 0)

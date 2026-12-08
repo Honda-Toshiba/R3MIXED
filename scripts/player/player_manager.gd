@@ -28,13 +28,25 @@ var current_slot: int = 0
 
 var head_ability: PartAbility
 var tail_ability: PartAbility
+var _guaranteed_crit_sources: Array[PartAbility] = []
 
 func _ready() -> void:
 	health = max_health
 
 func roll_crit() -> bool:
-	var chance := clampf(crit_chance * maxf(crit_chance_multiplier, 0.0) / 100.0, 0.0, 1.0)
-	return randf() < chance
+	return randf() < get_crit_chance() / 100.0
+
+func get_crit_chance() -> float:
+	if not _guaranteed_crit_sources.is_empty():
+		return 100.0
+	return clampf(crit_chance * maxf(crit_chance_multiplier, 0.0), 0.0, 100.0)
+
+func add_guaranteed_crit_source(ability: PartAbility) -> void:
+	if ability not in _guaranteed_crit_sources:
+		_guaranteed_crit_sources.append(ability)
+
+func remove_guaranteed_crit_source(ability: PartAbility) -> void:
+	_guaranteed_crit_sources.erase(ability)
 
 # Weapons and Inventory
 func pickup_weapon(w: Weapon, model: Node3D) -> void:
@@ -101,6 +113,10 @@ func _unhandled_input(event: InputEvent) -> void:
 		if not head_ability.initialized:
 			head_ability.initialize(player_movement, self)
 		head_ability.activate()
+	if event.is_action_pressed("ability_tail") and is_instance_valid(tail_ability):
+		if not tail_ability.initialized:
+			tail_ability.initialize(player_movement, self)
+		tail_ability.activate()
 
 # Helpers
 
