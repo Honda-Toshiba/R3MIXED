@@ -73,7 +73,7 @@ func cancel(next: StringName = &"Idle") -> void:
 
 
 # True while this walker should plant its feet for melee.
-func update_attack(delta: float, grounded: bool) -> bool:
+func update_attack(delta: float, grounded: bool, allow_new_swing := true) -> bool:
 	cooldown = maxf(0.0, cooldown - delta)
 	var body := walker.player_body
 	var stats := walker.movement_data
@@ -100,6 +100,8 @@ func update_attack(delta: float, grounded: bool) -> bool:
 		if anim.state == &"Punch":
 			return true
 
+	if not allow_new_swing:
+		return false
 	if anim.state not in [&"Idle", &"Walk", &"CombatReady"]:
 		return false
 	var player := body.get_node_or_null("player_manager") as Player

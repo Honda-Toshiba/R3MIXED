@@ -105,8 +105,12 @@ func update_position(target: CharacterBody3D, goal: Vector3, stop: float, delta:
 	var previous := destination - center if destination.is_finite() else Vector3.ZERO
 	center = floor_hit.position + Vector3.UP * path_height_offset
 	var peers: Array[WalkerApproach] = []
-	for node in get_tree().get_nodes_in_group(GROUP):
-		var other := node as WalkerApproach
+	var actor := walker as WalkingEnemy
+	var squad = actor.encounter.membership.get(actor)
+	if not squad:
+		return
+	for member in squad.members:
+		var other := member.get_node_or_null("NavigationAgent3D") as WalkerApproach
 		if not other or other == self or other.focus != target or other.get_navigation_map() != get_navigation_map():
 			continue
 		if not other.walker.is_physics_processing() or not other.walker.can_process() or other.walker.is_queued_for_deletion():

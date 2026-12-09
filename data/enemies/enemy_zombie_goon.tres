@@ -17,5 +17,6 @@ head_pool = Array[ExtResource("1_t6ip2")]([ExtResource("2_pfv4b"), ExtResource("
 tail_pool = Array[ExtResource("1_t6ip2")]([ExtResource("6_cxy47"), ExtResource("7_mfalh")])
 odds_head = Array[int]([70, 0, 25, 5, 0])
 odds_tail = Array[int]([0, 80, 20, 0, 0])
+preferred_group_size = 4
 ragdoll_strength = 5.0
 metadata/_custom_type_script = "uid://bdxgatvfvjhge"

@@ -1,5 +1,6 @@
 [gd_scene format=4 uid="uid://bgyxiqrjdb4g6"]
 
+[ext_resource type="PackedScene" path="res://scenes/prefabs/enemy_detection.tscn" id="detection"]
 [ext_resource type="Script" uid="uid://cknl1q7l5ov18" path="res://scripts/enemy/walking_enemy.gd" id="1_3n6nx"]
 [ext_resource type="Script" uid="uid://8yd3ov2ioyw1" path="res://scripts/enemy/walker_approach.gd" id="5_approach"]
 [ext_resource type="Script" uid="uid://cfh1q4cvr6thf" path="res://scripts/enemy/walker_melee.gd" id="6_melee"]
@@ -33,3 +34,5 @@ collision_mask = 3
 [node name="RagdollStep" parent="." instance=ExtResource("7_step")]
 position = Vector3(0.005, 0.14, 0.192)
 scale = Vector3(0.8, 0.8, 0.8)
+
+[node name="DetectionArea" parent="." instance=ExtResource("detection")]

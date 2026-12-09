@@ -71,6 +71,7 @@ func damage_enemy(enemy: Enemy, value: int) -> void:
 	if critical:
 		damage = roundi(value * player.get_crit_damage_multiplier())
 	if damage > 0:
+		enemy.alert_to_player(player.get_parent() as CharacterBody3D)
 		_spawn_blood_splatter(enemy)
 		damage_dealt.emit(damage, critical)
 	enemy.take_damage(damage)

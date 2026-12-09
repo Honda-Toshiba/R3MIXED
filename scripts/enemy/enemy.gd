@@ -18,8 +18,76 @@ var swing_cooldown: SceneTreeTimer
 var health: int
 var is_dead := false
 
+const Coordinator = preload("res://scripts/enemy/enemy_group_coordinator.gd")
+enum Role { DORMANT, SUPPORT, ATTACK }
+
+var encounter: Coordinator
+var encounter_role := Role.DORMANT
+var support_goal := Vector3.INF
+@onready var detector: Area3D = $DetectionArea
+
+
 func _ready() -> void:
 	health = data.max_health
+	var sphere: SphereShape3D = detector.get_node("CollisionShape3D").shape
+	detector.set_disable_scale(true)
+	sphere.radius = data.detection_range
+	detector.body_entered.connect(_on_detection)
+	# A level owns its coordinator, including when a level is instanced in a test.
+	var level: Node = self
+	while level.get_parent() and not level.get_parent() is Viewport:
+		level = level.get_parent()
+	if level == self:
+		level = get_viewport()
+	encounter = level.get_meta(&"enemy_group_coordinator", null) if level.has_meta(&"enemy_group_coordinator") else null
+	if not encounter:
+		encounter = Coordinator.new()
+		encounter.name = "EnemyGroupCoordinator"
+		level.set_meta(&"enemy_group_coordinator", encounter)
+		level.add_child.call_deferred(encounter)
+	encounter.register(self)
+	# Overlap signals arrive on physics sync. Seed an already-inside spawn once.
+	var initial_player := find_target()
+	if initial_player and global_position.distance_squared_to(initial_player.global_position) <= data.detection_range ** 2:
+		alert_to_player(initial_player)
+	tree_exiting.connect(_leave_encounter)
+
+
+func _on_detection(body: Node3D) -> void:
+	if body is CharacterBody3D and body.is_in_group("player"):
+		alert_to_player(body)
+
+
+func alert_to_player(body: CharacterBody3D) -> void:
+	if is_instance_valid(encounter) and not is_dead:
+		encounter.detect(self, body)
+
+
+func set_encounter_role(role: Role, _player: CharacterBody3D) -> void:
+	encounter_role = role
+	support_goal = Vector3.INF
+	detector.set_deferred("monitoring", role == Role.DORMANT)
+
+
+func set_support_goal(goal: Vector3) -> void:
+	support_goal = goal
+
+
+func can_engage() -> bool:
+	return false
+
+
+func encounter_navigation_layers() -> int:
+	return 1
+
+
+func encounter_spacing() -> float:
+	return 1.5
+
+
+func _leave_encounter() -> void:
+	if is_instance_valid(encounter):
+		encounter.remove(self)
 
 func find_target() -> CharacterBody3D:
 	return get_tree().get_first_node_in_group("player") as CharacterBody3D
@@ -37,6 +105,8 @@ func die() -> void:
 	if is_dead:
 		return
 	is_dead = true
+	_leave_encounter()
+	detector.set_deferred("monitoring", false)
 	health = 0
 	stop_living_behavior()
 	drop_weapon()
