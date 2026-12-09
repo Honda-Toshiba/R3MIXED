@@ -16,6 +16,10 @@ var health: int:
 		health = clampi(value, 0, max_health)
 		health_changed.emit(health, max_health)
 
+@export_range(0.1, 2.0, 0.05, "or_greater", "suffix:s") var melee_spacing := 0.5
+var _melee_start_left := 0.0
+var _melee_hit_left := 0.0
+
 @export_range(0.0, 100.0, 0.1, "suffix:%") var crit_chance: float = 2.5
 @export_range(0.0, 10.0, 0.05, "or_greater") var crit_chance_multiplier: float = 1.0
 @export_range(0.0, 10.0, 0.05, "or_greater") var crit_damage_multiplier: float = 1.0
@@ -32,6 +36,22 @@ var _guaranteed_crit_sources: Array[PartAbility] = []
 
 func _ready() -> void:
 	health = max_health
+
+func _physics_process(delta: float) -> void:
+	_melee_start_left = maxf(0.0, _melee_start_left - delta)
+	_melee_hit_left = maxf(0.0, _melee_hit_left - delta)
+
+func try_begin_melee() -> bool:
+	if health <= 0 or not is_zero_approx(_melee_start_left):
+		return false
+	_melee_start_left = melee_spacing
+	return true
+
+func take_melee_damage(amount: int) -> void:
+	if amount <= 0 or health <= 0 or not is_zero_approx(_melee_hit_left):
+		return
+	_melee_hit_left = melee_spacing
+	health -= amount
 
 func roll_crit() -> bool:
 	return randf() < get_crit_chance() / 100.0

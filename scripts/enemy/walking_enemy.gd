@@ -4,6 +4,7 @@ extends Enemy
 const Approach = preload("res://scripts/enemy/walker_approach.gd")
 const MovementData = preload("res://scripts/enemy/walking_enemy_data.gd")
 const AVOIDANCE_CLEARANCE: float = 0.05
+const LedgeGenerator = preload("res://scripts/environment/ledge_link_generator.gd")
 const JumpLink = preload("res://scripts/environment/enemy_jump_link.gd")
 const CLAIM_DISTANCE := 4.0
 const WAIT_INTERVAL := 0.15
@@ -15,7 +16,8 @@ enum MovementState { CHASING, APPROACHING_JUMP, WAITING_TO_JUMP, JUMPING }
 
 @onready var nav_agent: Approach = $NavigationAgent3D
 @onready var body_shape: CollisionShape3D = $CollisionShape3D
-@onready var animation_tree = $"Root Scene/AnimationTree"
+@onready var animation_tree = get_node_or_null("Root Scene/AnimationTree")
+@onready var melee = $"Root Scene/MeleeReach"
 
 var movement_data: MovementData
 var player_body: CharacterBody3D
@@ -33,8 +35,7 @@ var retry_left := 0.0
 
 
 func _ready() -> void:
-	if animation_tree == null:
-		push_error("WalkingEnemy: AnimationTree not found!")
+	if animation_tree == null or body_shape.shape == null or melee.shape == null:
 		set_physics_process(false)
 		return
 
@@ -79,6 +80,7 @@ func _physics_process(delta: float) -> void:
 		move_drop(delta)
 		return
 	if not has_target():
+		melee.cancel()
 		nav_agent.release_position()
 		clear_drop()
 		player_body = find_target()
@@ -103,8 +105,11 @@ func _physics_process(delta: float) -> void:
 		nav_agent.update_position(player_body, get_target_position(), movement_data.stop_distance, delta)
 	else:
 		nav_agent.release_position()
+	var moving := map_ready and should_move()
+	var grounded := map_ready and state == MovementState.CHASING and is_on_floor() and not waiting_for_route
+	var attacking: bool = melee.update_attack(delta, grounded, not moving)
 	var desired_velocity := Vector3.ZERO
-	if map_ready and should_move():
+	if moving and not attacking:
 		if state == MovementState.CHASING:
 			if not waiting_for_route:
 				desired_velocity = get_chase_velocity()
@@ -116,7 +121,11 @@ func _physics_process(delta: float) -> void:
 		move_drop(delta)
 		return
 	if not desired_velocity.is_zero_approx():
-		face_body(desired_velocity)
+		if (state == MovementState.APPROACHING_JUMP and is_instance_valid(pending_drop)
+				and (pending_drop.get_global_start_position() - global_position).slide(Vector3.UP).length() < nav_agent.radius):
+			face_body((pending_drop.get_global_end_position() - global_position).slide(Vector3.UP))
+		else:
+			face_body(desired_velocity)
 
 	if not is_on_floor():
 		velocity += get_gravity() * delta
@@ -202,6 +211,7 @@ func begin_drop(link: JumpLink) -> void:
 	if (not is_instance_valid(link) or not link.is_inside_tree() or link.is_queued_for_deletion()
 			or not link.enabled or not link.get_navigation_layer_value(2) or not link.is_in_group("ledge_drop")):
 		return
+	melee.cancel()
 	nav_agent.release_position()
 	pending_drop = link
 	drop_goal = get_target_position()
@@ -298,7 +308,7 @@ func approach_drop(delta: float) -> Vector3:
 		return Vector3.ZERO
 
 	var direction := (entry - global_position).slide(Vector3.UP)
-	if direction.length() > 0.005:
+	if direction.length() > LedgeGenerator.TAKEOFF_TOLERANCE:
 		if diverted and direction.length() <= nav_agent.target_desired_distance + 0.25:
 			diverted = false
 			nav_agent.target_position = goal
@@ -308,14 +318,21 @@ func approach_drop(delta: float) -> Vector3:
 		return (direction / delta).limit_length(get_movement_speed())
 
 	var generator := pending_drop.get_parent()
-	if not generator.has_method("launch_velocity") or not generator.has_method("ground_at"):
+	if not generator.has_method("launch_velocity") or not generator.has_method("floor_for_nav_point"):
 		cancel_drop(true)
 		return Vector3.ZERO
-	var start: Vector3 = generator.ground_at(global_position, 0.2)
-	var end: Vector3 = generator.ground_at(exit, 1.0)
-	if (not is_on_floor() or not start.is_finite() or not end.is_finite()
-			or absf((entry.y - start.y) - (exit.y - end.y)) >= 0.1):
+	var entry_floor: Vector3 = generator.floor_for_nav_point(entry)
+	var start: Vector3 = generator.floor_for_nav_point(Vector3(global_position.x, entry.y, global_position.z))
+	var end: Vector3 = generator.floor_for_nav_point(exit)
+	if (not start.is_finite() or not entry_floor.is_finite() or not end.is_finite()
+			or absf(start.y - entry_floor.y) > generator.FLOOR_TOLERANCE):
 		cancel_drop(true)
+		return Vector3.ZERO
+	var facing := (end - start).slide(Vector3.UP).normalized()
+	if -global_basis.z.normalized().dot(facing) < 0.99999:
+		face_body(facing)
+		return Vector3.ZERO
+	if not is_on_floor():
 		return Vector3.ZERO
 
 	var launch: Vector3 = generator.launch_velocity(body_shape, start, end, -get_gravity().y, delta, true)

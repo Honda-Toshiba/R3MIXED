@@ -38,6 +38,8 @@ func preserve_facing() -> void:
 
 
 func update_motion(movement: Vector3, jumping: bool, delta: float, to_player := Vector3.ZERO) -> void:
+	if state == &"Punch" and not jumping:
+		return
 	var speed := Vector2(movement.x, movement.z).length()
 	var distance := Vector2(to_player.x, to_player.z).length()
 	# Keep the arms facing the player when avoidance makes the walker sidestep.
