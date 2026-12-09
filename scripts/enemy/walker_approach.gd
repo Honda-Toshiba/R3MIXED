@@ -3,6 +3,8 @@ extends NavigationAgent3D
 
 const GROUP := &"walker_approaches"
 const GROUND := 1
+const WALKER_BODY := 1 << 5
+const PEER_CLEARANCE := 0.04
 const INSET := 0.09
 const ARRIVAL := 0.12
 
@@ -21,13 +23,43 @@ var axis := Vector3.ZERO
 var outer := false
 var turn := 0.0
 var refresh_left := 0.0
+var holding_melee := false
+var left_melee_spot := false
+var moving_priority := 0.5
+var hold_created_slot := false
 
 
 func _ready() -> void:
 	add_to_group(GROUP)
 
 
+func set_melee_hold(active: bool) -> void:
+	if active == holding_melee:
+		return
+	holding_melee = active
+	left_melee_spot = not active
+	if active:
+		outer = false
+		moving_priority = avoidance_priority
+		avoidance_priority = 1.0
+		hold_created_slot = not destination.is_finite()
+		if focus and center.is_finite():
+			destination = Vector3(walker.global_position.x, center.y, walker.global_position.z)
+			waypoint = destination
+			if axis.is_zero_approx():
+				axis = flat(destination - center).normalized()
+	else:
+		avoidance_priority = moving_priority
+		if hold_created_slot:
+			destination = Vector3.INF
+			waypoint = Vector3.INF
+			turn = 0.0
+		refresh_left = 0.0
+
+
 func release_position() -> void:
+	set_melee_hold(false)
+	left_melee_spot = false
 	focus = null
 	destination = Vector3.INF
 	center = Vector3.INF
@@ -44,6 +76,12 @@ func flat(offset: Vector3) -> Vector3:
 
 func update_position(target: CharacterBody3D, goal: Vector3, stop: float, delta: float) -> void:
 	var origin := walker.global_position
+	if holding_melee and (not focus or focus == target):
+		if not destination.is_finite():
+			return
+		if approach_distance > 0.0 and stop > INSET + radius and flat(origin - destination).length() <= ARRIVAL:
+			return
+		release_position()
 	if (approach_distance <= 0.0 or stop <= INSET + radius
 			or flat(origin - goal).length() > approach_distance
 			or absf(origin.y - goal.y) > 2.0):
@@ -83,8 +121,16 @@ func update_position(target: CharacterBody3D, goal: Vector3, stop: float, delta:
 		if axis.is_zero_approx():
 			axis = Vector3.RIGHT
 
-	var chosen := choose_position(stop - INSET, previous, peers)
+	var chosen := choose_position(stop - INSET, previous, peers, true)
+	var had_inner := destination.is_finite() and not outer
 	outer = not chosen.is_finite()
+	if outer and had_inner and flat(origin - center).length() <= stop + radius:
+		var here := Vector3(origin.x, center.y, origin.z)
+		if clear_of_reservations(here, peers) and usable(here) and can_plant_here():
+			destination = here
+			waypoint = here
+			turn = 0.0
+			return
 	if outer:
 		chosen = choose_position(stop + 2.0 * radius + 0.25, previous, peers)
 	if not chosen.is_finite():
@@ -98,10 +144,23 @@ func update_position(target: CharacterBody3D, goal: Vector3, stop: float, delta:
 	waypoint = approach_point(stop)
 
 
-func choose_position(distance: float, previous: Vector3, peers: Array[WalkerApproach]) -> Vector3:
+func choose_position(distance: float, previous: Vector3, peers: Array[WalkerApproach], inner := false) -> Vector3:
 	if distance + ARRIVAL > approach_distance:
 		return Vector3.INF
+	if inner and left_melee_spot:
+		var from_center := flat(walker.global_position - center)
+		var nearby := center + from_center.normalized() * distance
+		if (not from_center.is_zero_approx() and absf(from_center.length() - distance) <= radius
+				and clear_of_reservations(nearby, peers) and usable(nearby)):
+			return nearby
 	var count := clampi(floori(PI / asin(clampf((radius + 0.02) / distance, 0.001, 1.0))), 1, 16)
+	# A planted goon can stand between the usual ring positions. Look for an
+	# open angle there while keeping the same clearance between reservations.
+	if inner:
+		for peer in peers:
+			if peer.holding_melee:
+				count *= 4
+				break
 	var best := Vector3.INF
 	var best_cost := INF
 	for i in count:
@@ -112,18 +171,40 @@ func choose_position(distance: float, previous: Vector3, peers: Array[WalkerAppr
 			cost = -1.0
 		if cost >= best_cost:
 			continue
-		var free := true
-		for peer in peers:
-			if not peer.destination.is_finite():
-				continue
-			var occupied := peer.destination - peer.center
-			if flat(offset - occupied).length() < radius + peer.radius + 0.04:
-				free = false
-				break
-		if free and usable(point):
+		if clear_of_reservations(point, peers) and usable(point):
 			best = point
 			best_cost = cost
 	return best
+
+
+func clear_of_reservations(point: Vector3, peers: Array[WalkerApproach]) -> bool:
+	for peer in peers:
+		var peer_center: Vector3
+		var peer_radius := peer.radius
+		if peer.holding_melee:
+			peer_center = peer.walker.global_position
+			var capsule := peer.collider.shape as CapsuleShape3D
+			if capsule and not peer.collider.disabled:
+				peer_center = peer.collider.global_position
+				var scale3 := peer.collider.global_basis.get_scale().abs()
+				peer_radius = capsule.radius * maxf(scale3.x, scale3.z)
+		elif peer.destination.is_finite():
+			peer_center = center + (peer.destination - peer.center)
+		else:
+			continue
+		if flat(point - peer_center).length() < radius + peer_radius + PEER_CLEARANCE:
+			return false
+	return true
+
+
+func can_plant_here() -> bool:
+	var check := PhysicsShapeQueryParameters3D.new()
+	check.shape = collider.shape
+	check.transform = collider.global_transform
+	check.collision_mask = WALKER_BODY
+	check.exclude = [walker.get_rid()]
+	check.margin = PEER_CLEARANCE
+	return walker.get_world_3d().direct_space_state.intersect_shape(check, 1).is_empty()
 
 
 func usable(point: Vector3) -> bool:

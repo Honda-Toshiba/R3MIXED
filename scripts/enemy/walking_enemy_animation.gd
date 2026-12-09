@@ -15,6 +15,8 @@ extends AnimationTree
 @onready var body: CharacterBody3D = model.get_parent()
 @onready var playback: AnimationNodeStateMachinePlayback = get("parameters/playback")
 
+@onready var ready_pose: StringName = &"CombatReady" if tree_root.has_node(&"CombatReady") else &"Idle"
+
 var state: StringName = &"Idle"
 var idle_time := 0.0
 var facing_player := false
@@ -37,7 +39,7 @@ func preserve_facing() -> void:
 	model.rotation.y = yaw - body.global_rotation.y
 
 
-func update_motion(movement: Vector3, jumping: bool, delta: float, to_player := Vector3.ZERO) -> void:
+func update_motion(movement: Vector3, jumping: bool, delta: float, to_player := Vector3.ZERO, holding := false) -> void:
 	if state == &"Punch" and not jumping:
 		return
 	var speed := Vector2(movement.x, movement.z).length()
@@ -53,6 +55,9 @@ func update_motion(movement: Vector3, jumping: bool, delta: float, to_player := 
 	if jumping:
 		idle_time = 0.0
 		change_state(&"Jump")
+	elif holding or (state == &"CombatReady" and facing_player and speed < walk_start):
+		idle_time = 0.0
+		change_state(ready_pose)
 	elif speed > 0.0 and speed >= walk_start:
 		idle_time = 0.0
 		change_state(&"Walk")
@@ -71,3 +76,5 @@ func change_state(next: StringName) -> void:
 	if state != next:
 		state = next
 		playback.travel(next)
+		if next == &"CombatReady" and playback.get_current_node() != next and playback.get_fading_from_node() != &"":
+			playback.next()

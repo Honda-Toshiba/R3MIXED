@@ -17,7 +17,8 @@ func available_for(body: CharacterBody3D, radius: float) -> bool:
 		if (reserved_by.is_inside_tree() and not reserved_by.is_queued_for_deletion()
 				and reserved_by.is_physics_processing() and reserved_by.can_process()):
 			return false
-	if is_instance_valid(landed_body) and landed_body != body and landed_body.is_inside_tree():
+	if (is_instance_valid(landed_body) and landed_body != body and landed_body.is_inside_tree()
+			and not (landed_body is Enemy and landed_body.is_dead)):
 		var offset := landed_body.global_position - get_global_end_position()
 		if absf(offset.y) < 2.0 and offset.slide(Vector3.UP).length() < radius + landed_radius:
 			return false

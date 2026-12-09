@@ -118,6 +118,7 @@ ability_tail={
 3d_physics/layer_4="Interactable"
 3d_physics/layer_5="Enemy"
 3d_physics/layer_6="WalkerBody"
+3d_physics/layer_7="Ragdoll"
 
 [rendering]
 

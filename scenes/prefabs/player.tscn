@@ -21,6 +21,8 @@
 [ext_resource type="PackedScene" uid="uid://bdcvv7hkqvf4g" path="res://scenes/ui/abilities_hud.tscn" id="18_abilities"]
 [ext_resource type="PackedScene" path="res://scenes/ui/damage_numbers_hud.tscn" id="19_damage_numbers"]
 
+[ext_resource type="PackedScene" path="res://scenes/prefabs/ragdoll_step.tscn" id="20_step"]
+
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_scvwv"]
 height = 2.0612183
 
@@ -2895,10 +2897,11 @@ player_movement = NodePath("..")
 script = ExtResource("4_6o77n")
 max_capacity = 3
 
-[node name="player_combat" type="Node" parent="player_manager" unique_id=1878228851 node_paths=PackedStringArray("player", "hitbox", "camera", "enemy_card", "anim_tree", "weapon_smear")]
+[node name="player_combat" type="Node" parent="player_manager" unique_id=1878228851 node_paths=PackedStringArray("player", "hitbox", "strike_shape", "camera", "enemy_card", "anim_tree", "weapon_smear")]
 script = ExtResource("4_6v0jn")
 player = NodePath("..")
 hitbox = NodePath("../../Head/PlayerCamera/player_weapon_htibox")
+strike_shape = NodePath("../../Head/PlayerCamera/player_weapon_htibox/player_weapon_hitbox_collider")
 camera = NodePath("../../Head/PlayerCamera")
 enemy_card = NodePath("../../Head/PlayerCamera/HUDCanvas/ui_hud_enemy_card")
 anim_tree = NodePath("../../Head/PlayerCamera/WeaponCanvas/SubViewportContainer/SubViewport/WeaponCamera/player_arms/animtree_player_arms")
@@ -2917,6 +2920,9 @@ camera = NodePath("../../Head/PlayerCamera")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
 shape = SubResource("CapsuleShape3D_scvwv")
 
+[node name="RagdollStep" parent="." instance=ExtResource("20_step")]
+position = Vector3(0, -0.57, 0)
+
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1471940271]
 mesh = SubResource("CapsuleMesh_jppf3")
 
@@ -2934,7 +2940,7 @@ current = true
 
 [node name="player_weapon_htibox" type="Area3D" parent="Head/PlayerCamera" unique_id=423375301]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.4213128)
-collision_mask = 16
+collision_mask = 80
 
 [node name="player_weapon_hitbox_collider" type="CollisionShape3D" parent="Head/PlayerCamera/player_weapon_htibox" unique_id=307237638]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.008514404, 0.083496094, -1.267201)
