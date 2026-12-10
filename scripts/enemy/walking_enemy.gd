@@ -6,6 +6,7 @@ const MovementData = preload("res://scripts/enemy/walking_enemy_data.gd")
 const AVOIDANCE_CLEARANCE: float = 0.05
 const LedgeGenerator = preload("res://scripts/environment/ledge_link_generator.gd")
 const JumpLink = preload("res://scripts/environment/enemy_jump_link.gd")
+const MIN_TARGET_HEIGHT := -0.1
 const CLAIM_DISTANCE := 4.0
 const WAIT_INTERVAL := 0.15
 const WAIT_LIMIT := 2.5
@@ -19,6 +20,7 @@ enum MovementState { CHASING, APPROACHING_JUMP, WAITING_TO_JUMP, JUMPING }
 @onready var animation_tree = get_node_or_null("Root Scene/AnimationTree")
 @onready var melee = $"Root Scene/MeleeReach"
 
+var avoidance_configured := true
 var movement_data: MovementData
 var player_body: CharacterBody3D
 var awaiting_avoidance := false
@@ -46,12 +48,6 @@ func _ready() -> void:
 		return
 
 	super._ready()
-	player_body = find_target()
-	if player_body == null:
-		push_error("%s could not find a player." % name)
-		set_physics_process(false)
-		return
-
 	var capsule := body_shape.shape as CapsuleShape3D
 	if capsule:
 		var shape_scale := body_shape.global_basis.get_scale().abs()
@@ -67,10 +63,50 @@ func _ready() -> void:
 	nav_agent.link_reached.connect(_on_link_reached)
 	nav_agent.set_navigation_layer_value(2, can_jump())
 
+	avoidance_configured = nav_agent.avoidance_enabled
 	set_physics_process(false)
 	await get_tree().physics_frame
+	if not is_inside_tree() or is_dead:
+		return
+	nav_agent.avoidance_enabled = avoidance_configured and encounter_role != Role.DORMANT
+	set_physics_process(true)
 
-	if has_target():
+
+func can_engage() -> bool:
+	return true
+
+
+func encounter_navigation_layers() -> int:
+	return 3 if can_jump() else 1
+
+
+func encounter_spacing() -> float:
+	return nav_agent.radius * 2.0 + 0.15
+
+
+func set_support_goal(goal: Vector3) -> void:
+	if support_goal.is_finite() and support_goal.distance_squared_to(goal) < 0.04:
+		return
+	super.set_support_goal(goal)
+	if state == MovementState.CHASING:
+		nav_agent.target_position = goal
+	nav_agent.avoidance_enabled = avoidance_configured
+	set_physics_process(true)
+
+
+func set_encounter_role(role: Role, target: CharacterBody3D) -> void:
+	if encounter_role == role and player_body == target:
+		return
+	super.set_encounter_role(role, target)
+	player_body = target
+	awaiting_avoidance = false
+	if state != MovementState.JUMPING:
+		clear_drop()
+	if animation_tree.state != &"Punch":
+		nav_agent.release_position()
+	nav_agent.avoidance_enabled = avoidance_configured and role != Role.DORMANT
+	nav_agent.set_navigation_layer_value(2, can_jump())
+	if role == Role.ATTACK and state != MovementState.JUMPING:
 		nav_agent.target_position = get_target_position()
 	set_physics_process(true)
 
@@ -79,17 +115,16 @@ func _physics_process(delta: float) -> void:
 	if state == MovementState.JUMPING:
 		move_drop(delta)
 		return
-	if not has_target():
-		melee.cancel()
-		nav_agent.release_position()
-		clear_drop()
-		player_body = find_target()
-		if not has_target():
-			awaiting_avoidance = false
-			nav_agent.velocity = Vector3.ZERO
-			return
-		nav_agent.set_navigation_layer_value(2, can_jump())
-		nav_agent.target_position = get_target_position()
+	if not has_target() or encounter_role == Role.DORMANT:
+		if animation_tree.state == &"Punch":
+			melee.cancel()
+		velocity.x = 0.0
+		velocity.z = 0.0
+		velocity += get_gravity() * delta
+		move_and_slide()
+		if is_on_floor():
+			set_physics_process(false)
+		return
 
 	floor_repath_left = maxf(0.0, floor_repath_left - delta)
 	if state == MovementState.CHASING and retry_left > 0.0:
@@ -101,15 +136,21 @@ func _physics_process(delta: float) -> void:
 
 	var map := nav_agent.get_navigation_map()
 	var map_ready := map.is_valid() and NavigationServer3D.map_get_iteration_id(map) > 0
-	if map_ready and state == MovementState.CHASING and retry_left == 0.0 and is_on_floor():
+	if encounter_role == Role.ATTACK and map_ready and state == MovementState.CHASING and retry_left == 0.0 and is_on_floor():
 		nav_agent.update_position(player_body, get_target_position(), movement_data.stop_distance, delta)
-	else:
+	elif animation_tree.state != &"Punch":
 		nav_agent.release_position()
-	var moving := map_ready and should_move()
 	var grounded := map_ready and state == MovementState.CHASING and is_on_floor() and not waiting_for_route
-	var attacking: bool = melee.update_attack(delta, grounded, not moving)
+	nav_agent.set_melee_hold(melee.update_attack(delta, grounded, encounter_role == Role.ATTACK))
+	if encounter_role == Role.SUPPORT and grounded and at_support_goal() and animation_tree.state != &"Punch":
+		awaiting_avoidance = false
+		nav_agent.avoidance_enabled = false
+		apply_movement(Vector3.ZERO)
+		if animation_tree.state != &"Walk":
+			set_physics_process(false)
+		return
 	var desired_velocity := Vector3.ZERO
-	if moving and not attacking:
+	if map_ready and should_move():
 		if state == MovementState.CHASING:
 			if not waiting_for_route:
 				desired_velocity = get_chase_velocity()
@@ -140,6 +181,8 @@ func _physics_process(delta: float) -> void:
 
 
 func get_target_position() -> Vector3:
+	if encounter_role == Role.SUPPORT:
+		return support_goal if support_goal.is_finite() else global_position
 	return player_body.global_position
 
 
@@ -148,10 +191,19 @@ func get_movement_speed() -> float:
 
 
 func should_move() -> bool:
+	if nav_agent.holding_melee:
+		return false
+	if encounter_role == Role.SUPPORT:
+		return support_goal.is_finite() and not at_support_goal()
 	var in_range := in_stopping_range(get_target_position() - global_position)
 	if nav_agent.destination.is_finite():
 		return not nav_agent.arrived(in_range)
 	return not in_range
+
+
+func at_support_goal() -> bool:
+	var offset := get_target_position() - global_position
+	return absf(offset.y) < 1.3 and offset.slide(Vector3.UP).length() <= nav_agent.target_desired_distance + 0.05
 
 
 func can_jump() -> bool:
@@ -159,11 +211,26 @@ func can_jump() -> bool:
 
 
 func in_stopping_range(to_player: Vector3) -> bool:
-	return Vector2(to_player.x, to_player.z).length() <= movement_data.stop_distance and to_player.y >= -0.1
+	return Vector2(to_player.x, to_player.z).length() <= movement_data.stop_distance and to_player.y >= MIN_TARGET_HEIGHT
 
 
 func has_target() -> bool:
 	return is_instance_valid(player_body) and player_body.is_inside_tree() and not player_body.is_queued_for_deletion()
+
+
+func stop_living_behavior() -> void:
+	super.stop_living_behavior()
+	$RagdollStep.queue_free()
+	awaiting_avoidance = false
+	nav_agent.avoidance_enabled = false
+	nav_agent.release_position()
+	nav_agent.remove_from_group(Approach.GROUP)
+	clear_drop()
+	body_shape.set_deferred("disabled", true)
+	if animation_tree:
+		animation_tree.active = false
+		animation_tree.set_process(false)
+		melee.cancel()
 
 
 func _exit_tree() -> void:
@@ -206,7 +273,7 @@ func _on_link_reached(details: Dictionary) -> void:
 
 
 func begin_drop(link: JumpLink) -> void:
-	if state != MovementState.CHASING or retry_left > 0.0 or not can_jump():
+	if is_dead or state != MovementState.CHASING or retry_left > 0.0 or not can_jump():
 		return
 	if (not is_instance_valid(link) or not link.is_inside_tree() or link.is_queued_for_deletion()
 			or not link.enabled or not link.get_navigation_layer_value(2) or not link.is_in_group("ledge_drop")):
@@ -397,8 +464,11 @@ func _on_velocity_computed(safe_velocity: Vector3) -> void:
 		return
 
 	awaiting_avoidance = false
+	if nav_agent.holding_melee or (encounter_role == Role.SUPPORT and at_support_goal()):
+		apply_movement(Vector3.ZERO)
+		return
 	var to_player := get_target_position() - global_position
-	if in_stopping_range(to_player):
+	if encounter_role == Role.ATTACK and in_stopping_range(to_player):
 		to_player.y = 0.0
 		# Make room for nearby walkers without letting them push us into the player.
 		var inward := to_player.normalized()
@@ -446,5 +516,5 @@ func update_motion(airborne: bool, delta: float) -> void:
 	if airborne:
 		animation_tree.update_motion(get_real_velocity(), true, delta)
 	else:
-		var offset := get_target_position() - global_position if has_target() else Vector3.ZERO
-		animation_tree.update_motion(get_real_velocity(), false, delta, offset)
+		var offset := player_body.global_position - global_position if has_target() else Vector3.ZERO
+		animation_tree.update_motion(get_real_velocity(), false, delta, offset, nav_agent.holding_melee)

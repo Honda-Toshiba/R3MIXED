@@ -9,6 +9,7 @@ const CameraShake = preload("res://scripts/player/player_camera_shake.gd")
 
 @export var player: Player
 @export var hitbox: Area3D
+@export var strike_shape: CollisionShape3D
 @export var camera: Camera3D
 @export var enemy_card: EnemyCard
 @onready var enemy_card_timer: Timer = $enemy_card_timer
@@ -35,14 +36,34 @@ func attack(swing_direction: float = 1.0) -> void:
 	for body in hitbox.get_overlapping_bodies():
 		var enemy := find_enemy(body)
 
-		if enemy == null:
-			continue
-
-		if enemy in damaged_enemies:
+		if enemy == null or enemy.is_dead or enemy in damaged_enemies:
 			continue
 
 		damaged_enemies.append(enemy)
 		damage_enemy(enemy, player.get_current_weapon().damage)
+
+	if not strike_shape or strike_shape.disabled or not strike_shape.shape:
+		return
+	var query := PhysicsShapeQueryParameters3D.new()
+	query.shape = strike_shape.shape
+	query.transform = strike_shape.global_transform
+	query.collision_mask = Enemy.RAGDOLL_LAYER
+	var origin := camera.global_position
+	var forward := (-camera.global_basis.z).slide(Vector3.UP)
+	var across := camera.global_basis.x.slide(Vector3.UP) * signf(swing_direction)
+	var direction := forward + across * 0.65 + Vector3.UP * 0.12
+
+	# Resolve the strike's captured pose even when the player aims and clicks in one tick.
+	await get_tree().physics_frame
+	var corpses: Dictionary[Enemy, PhysicalBone3D] = {}
+	var space := camera.get_world_3d().direct_space_state
+	for hit in space.intersect_shape(query, 128):
+		var bone := hit.collider as PhysicalBone3D
+		var corpse := find_enemy(bone)
+		if corpse and corpse not in damaged_enemies:
+			corpse.collect_ragdoll_contact(corpses, bone, origin)
+	for corpse in corpses:
+		corpse.react_to_swing(corpses[corpse], direction)
 
 func damage_enemy(enemy: Enemy, value: int) -> void:
 	if enemy.health <= 0 or enemy.is_queued_for_deletion():
@@ -52,6 +73,7 @@ func damage_enemy(enemy: Enemy, value: int) -> void:
 	if critical:
 		damage = roundi(value * player.get_crit_damage_multiplier())
 	if damage > 0:
+		enemy.alert_to_player(player.get_parent() as CharacterBody3D)
 		_spawn_blood_splatter(enemy)
 		damage_dealt.emit(damage, critical)
 	enemy.take_damage(damage)
@@ -117,13 +139,7 @@ func _physics_process(_delta: float) -> void:
 
 # Return the enemy node the player is looking at
 func find_enemy(node: Node) -> Enemy:
-	while node != null:
-		if node is Enemy:
-			return node as Enemy
-
-		node = node.get_parent()
-
-	return null
+	return Enemy.from_collider(node)
 
 
 const ray_length: float = 40.0

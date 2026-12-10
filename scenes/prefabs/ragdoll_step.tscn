@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://c4nbjcckfwuem"]
+
+[ext_resource type="Script" path="res://scripts/enemy/ragdoll_step.gd" id="1_step"]
+
+[sub_resource type="CylinderShape3D" id="Cylinder_foot"]
+radius = 0.43
+height = 0.5
+
+[node name="RagdollStep" type="Area3D"]
+collision_layer = 0
+collision_mask = 64
+monitorable = false
+script = ExtResource("1_step")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("Cylinder_foot")
