@@ -3,7 +3,7 @@
 # instead of the dialogue box.
 
 ~ start
-if QuestState.zala_met
+if QuestManager.has_flag("zala_met")
 	=> second_talk
 ZalaNPC: GRR I'M SO ANGRY!!!
 Protagonist: Why is that?
@@ -13,18 +13,18 @@ ZalaNPC: ...NEVERMIND. THERE'S ALSO SOME WEIRD MECHANICAL NOISES THAT KEEP COMIN
 ZalaNPC: HEY IF YOU COULD GO IN THAT MANHOLE AT THE END OF THE ROAD TO GET RID OF THOSE ANNOYING ZOMBIES. I'D BE REAL GRATEFUL.
 Protagonist: Ok man, sure I'll look into it. Also, you don't have to keep shouting...
 ZalaNPC: BE CAREFUL OF THAT NOISE THOUGH, SOMETHING ABOUT IT FEELS FISHY!
-set QuestState.zala_met = true
+do QuestManager.set_flag("zala_met")
 => quest_prompt
 
 ~ second_talk
 ZalaNPC: HAVE YOU GONE INTO THE SEWERS YET?
-if QuestState.sewer_quest_accepted
+if QuestManager.is_accepted("flush_em_out")
 	=> END
 => quest_prompt
 
 ~ quest_prompt
 Get rid of the zombies in the sewers. Accept this quest?
 - Yes
-	do QuestState.accept_sewer_quest()
+	do QuestManager.accept("flush_em_out")
 - No
 => END

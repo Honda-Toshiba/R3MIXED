@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="QuestData" format=3 uid="uid://ltjn8l4u0043"]
+
+[ext_resource type="Script" uid="uid://b7r7dnbtv16c6" path="res://scripts/quests/quest_data.gd" id="1_data"]
+[ext_resource type="Script" uid="uid://bxvjtdbc645y0" path="res://scripts/quests/quest_objective.gd" id="2_objective"]
+
+[sub_resource type="Resource" id="Objective_reach_manhole"]
+script = ExtResource("2_objective")
+id = &"reach_manhole"
+text = "Go to the manhole at the end of the road"
+event = &"entered:sewers"
+
+[sub_resource type="Resource" id="Objective_kill_zombies"]
+script = ExtResource("2_objective")
+id = &"kill_zombies"
+text = "Get rid of the zombies in the sewers"
+count = 10
+event = &"killed:enemytype_zombie_goon"
+stage = 1
+
+[sub_resource type="Resource" id="Objective_find_noise"]
+script = ExtResource("2_objective")
+id = &"find_noise"
+text = "Find the source of the mechanical noise"
+event = &"found:sewer_noise"
+stage = 1
+
+[resource]
+script = ExtResource("1_data")
+id = &"flush_em_out"
+title = "Flush 'Em Out"
+giver = "ZalaNPC"
+difficulty = 0
+description = "Zala is furious. Zombies have been flooding the sewers for weeks, and he can't even use the bathroom in peace. Weird mechanical noises keep coming out of the manhole at the end of the road, too.
+
+Go down there and get rid of the zombies. Be careful of that noise, though. Something about it feels fishy."
+objectives = Array[ExtResource("2_objective")]([SubResource("Objective_reach_manhole"), SubResource("Objective_kill_zombies"), SubResource("Objective_find_noise")])
+level_scene = "res://scenes/game-scenes/sewers.tscn"

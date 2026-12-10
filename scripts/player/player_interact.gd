@@ -1,10 +1,13 @@
 class_name PlayerInteract
 extends Node
-## Lets the player talk to NPCs: aim at one within reach and press "interact".
-## While aiming, the crosshair turns into a ring with a spinning key hint under
-## it. While talking, movement and mouse look are locked, the HUD and weapon
-## view are hidden, and the view eases toward the NPC's face, like the speaker
-## cameras in Ebebebebe 3.
+## Lets the player talk to NPCs and use other interactables (like quest start
+## points): aim at one within reach and press "interact". Anything with an
+## interact(interactor) method that returns a UI node works; an optional
+## can_interact() can switch it off. While aiming, the crosshair turns into a
+## ring with a spinning key hint under it. While the returned UI is open,
+## movement and mouse look are locked and the HUD and weapon view are hidden;
+## for NPCs the view also eases toward their face (get_look_point()), like the
+## speaker cameras in Ebebebebe 3.
 
 signal dialogue_started(npc: Node)
 signal dialogue_finished(npc: Node)
@@ -63,6 +66,9 @@ func _find_npc() -> Node:
 	var query := PhysicsRayQueryParameters3D.create(from, to, ray_mask, [movement.get_rid()])
 	var hit := camera.get_world_3d().direct_space_state.intersect_ray(query)
 	if hit.is_empty() or not hit.collider.has_method(&"interact"):
+		return null
+	# Things like quest start points are only usable some of the time.
+	if hit.collider.has_method(&"can_interact") and not hit.collider.can_interact():
 		return null
 	return hit.collider
 

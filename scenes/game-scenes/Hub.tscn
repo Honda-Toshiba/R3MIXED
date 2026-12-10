@@ -91,21 +91,22 @@
 [ext_resource type="Script" uid="uid://cyh03n2d6qnao" path="res://addons/poibuilder/core/pb_face.gd" id="92_r1k02"]
 [ext_resource type="Script" uid="uid://deqpqkjdgd8dn" path="res://addons/poibuilder/core/pb_mesh_data.gd" id="93_s6bs5"]
 [ext_resource type="Script" uid="uid://cir4ttcnmqwsy" path="res://addons/poibuilder/core/pb_shared_vertex.gd" id="94_t7pje"]
+[ext_resource type="PackedScene" path="res://scenes/interactables/manhole_quest_start.tscn" id="96_r1k02"]
 [ext_resource type="Texture2D" uid="uid://b5kxr7751jtd1" path="res://addons/poibuilder/materials/textures/grass_tuft.png" id="96_s6bs5"]
-[ext_resource type="Material" uid="uid://bk8m68ollkl2e" path="res://assets/materials/layer1_1/lake_bed.tres" id="lake_bed_mat"]
+[ext_resource type="Material" uid="uid://bjbg6qxx677bu" path="res://assets/materials/layer1_1/lake_bed.tres" id="lake_bed_mat"]
 [ext_resource type="ArrayMesh" uid="uid://b7tjpxktfla2o" path="res://assets/models/layer1_1/meshes/lake_bed.obj" id="lake_bed_mesh"]
-[ext_resource type="Material" uid="uid://bmgrdafc5eogo" path="res://assets/water/cool_water/EA_Water_Tropical.tres" id="lake_water_mat"]
+[ext_resource type="Material" uid="uid://csmbpq2vi5xf1" path="res://assets/water/cool_water/EA_Water_Tropical.tres" id="lake_water_mat"]
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_1"]
 panorama = ExtResource("1_texture2d")
 energy_multiplier = 1.5
 
-[sub_resource type="Sky" id="Sky_2"]
+[sub_resource type="Sky" id="Sky_qn36o"]
 sky_material = SubResource("PanoramaSkyMaterial_1")
 
 [sub_resource type="Environment" id="Environment_3"]
 background_mode = 2
-sky = SubResource("Sky_2")
+sky = SubResource("Sky_qn36o")
 ambient_light_source = 2
 ambient_light_color = Color(0.48, 0.54, 0.62, 1)
 ambient_light_sky_contribution = 0.0
@@ -822,7 +823,7 @@ shading_mode = 0
 albedo_texture = ExtResource("90_nek0b")
 billboard_mode = 2
 
-[sub_resource type="ArrayMesh" id="ArrayMesh_qn36o"]
+[sub_resource type="ArrayMesh" id="ArrayMesh_s6bs5"]
 _surfaces = [{
 "aabb": AABB(-0.675, 0, 0, 1.35, 1.35, 1e-05),
 "attribute_data": PackedByteArray("AAAAAAAAgD8AAAAAAAAAAAAAgD8AAAAAAACAPwAAgD8="),
@@ -887,7 +888,7 @@ shading_mode = 0
 albedo_texture = ExtResource("96_s6bs5")
 billboard_mode = 2
 
-[sub_resource type="ArrayMesh" id="ArrayMesh_r1k02"]
+[sub_resource type="ArrayMesh" id="ArrayMesh_t7pje"]
 _surfaces = [{
 "aabb": AABB(-0.675, 0, 0, 1.35, 1.35, 1e-05),
 "attribute_data": PackedByteArray("AAAAAAAAgD8AAAAAAAAAAAAAgD8AAAAAAACAPwAAgD8="),
@@ -6720,11 +6721,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.309, -0.06, 54.077)
 [node name="Billboard_Sprite" type="MeshInstance3D" parent="." unique_id=591310703]
 transform = Transform3D(0.45325828, 0, 0.89137924, 0, 1, 0, -0.89137924, 0, 0.45325828, -206.04509, 0, -38.11117)
 cast_shadow = 2
-mesh = SubResource("ArrayMesh_qn36o")
+mesh = SubResource("ArrayMesh_s6bs5")
 script = ExtResource("91_qn36o")
 pb_mesh_data = SubResource("Resource_vil2r")
 collider_type = 0
-metadata/_pb_pick_mesh_id = -9223283871561206890
+metadata/_pb_pick_mesh_id = -9223330525911871483
 metadata/_pb_pick_tmesh = Object(TriangleMesh,"script":null)
 
 metadata/_pb_pick_tris = 2
@@ -6733,12 +6734,17 @@ metadata/sprite_texture_path = "res://addons/poibuilder/materials/textures/bush_
 [node name="Billboard_Sprite2" type="MeshInstance3D" parent="." unique_id=1387347723]
 transform = Transform3D(0.44485706, 0, 0.8956015, 0, 1, 0, -0.8956016, 0, 0.44485703, -243.83876, 2, -55.036575)
 cast_shadow = 2
-mesh = SubResource("ArrayMesh_r1k02")
+mesh = SubResource("ArrayMesh_t7pje")
 script = ExtResource("91_qn36o")
 pb_mesh_data = SubResource("Resource_ffry8")
 collider_type = 0
-metadata/_pb_pick_mesh_id = -9223281761507495660
+metadata/_pb_pick_mesh_id = -9223330525895094291
 metadata/_pb_pick_tmesh = Object(TriangleMesh,"script":null)
 
 metadata/_pb_pick_tris = 2
 metadata/sprite_texture_path = "res://addons/poibuilder/materials/textures/grass_tuft.png"
+
+[node name="Interactables" type="Node3D" parent="." unique_id=509819352]
+
+[node name="ManholeQuestStart" parent="Interactables" unique_id=78380535 instance=ExtResource("96_r1k02")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.65219, -0.493527, 82.53736)
