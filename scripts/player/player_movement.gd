@@ -15,6 +15,7 @@ signal slide_end()
 @export var turn_accelration: float = 100.0
 @export var friction: float = 60.0
 @export var ground_snap_distance: float = 0.3
+const FOOTSTEP_DISTANCE := 2.8
 signal walking()
 
 # ---- Jump / air ----
@@ -23,7 +24,9 @@ signal walking()
 @export var Air_Control: float = 0.2
 @export var fall_multiplier: float = 1.8
 @export var air_drag: float = 0.4
-
+const MIN_LANDING_SPEED := 2.0
+signal jump_started()
+signal landed(impact_speed: float)
 signal in_the_air
 signal stop_in_the_air
 signal in_the_air_high_speed()
@@ -78,6 +81,7 @@ var is_sliding: bool = false
 var _slide_velocity: Vector3 = Vector3.ZERO
 #----------
 var _planar_velocity: Vector3 = Vector3.ZERO
+var _distance_since_step := 0.0
 #----------
 var buffered_jump_duration :float = 0.1
 var current_buffered_jump_left : float = 0.0
@@ -170,12 +174,14 @@ func _physics_process(delta: float) -> void:
 		_apply_air_motion(delta)
 
 	var can_wall_jump = wall_jump_count < wall_jump_limit and dash_time_left <= 0.0
-	if wall_jumped and can_wall_jump and not jumped:
+	var did_wall_jump: bool = wall_jumped and can_wall_jump and not jumped
+	if did_wall_jump:
 		_apply_wall_jump()
 		current_buffered_jump_left = 0.0
 		cayote_time_left = 0.0
 
-	if dash_time_left > 0.0:
+	var dashing := dash_time_left > 0.0
+	if dashing:
 		_apply_dash(delta)
 
 	elif dash_stop_pending:
@@ -191,8 +197,19 @@ func _physics_process(delta: float) -> void:
 		wall_set = false
 	velocity.x = _planar_velocity.x
 	velocity.z = _planar_velocity.z
+
+	if not dashing and (jumped or did_wall_jump):
+		jump_started.emit()
+
+	var impact_speed := -velocity.y
 	# Move using velocity; Godot may modify it in response to collisions.
 	move_and_slide()
+
+	if not grounded and is_on_floor() and impact_speed >= MIN_LANDING_SPEED:
+		landed.emit(impact_speed)
+
+	var walking_on_floor := grounded and is_on_floor() and not is_sliding and not dashing
+	_update_footsteps(walking_on_floor and not direction.is_zero_approx())
 
 	# Godot identifies walls for us. Remove only motion pushing into the wall.
 	if is_on_wall():
@@ -269,6 +286,16 @@ func _end_slide() -> void:
 	if is_sliding:
 		is_sliding = false
 		slide_end.emit()
+
+func _update_footsteps(walking_on_floor: bool) -> void:
+	if not walking_on_floor:
+		_distance_since_step = 0.0
+		return
+
+	_distance_since_step += get_position_delta().slide(up_direction).length()
+	if _distance_since_step >= FOOTSTEP_DISTANCE:
+		_distance_since_step = fmod(_distance_since_step, FOOTSTEP_DISTANCE)
+		walking.emit()
 
 func _update_walk(move_direction ,grounded ,delta):
 	if not move_direction.is_zero_approx():

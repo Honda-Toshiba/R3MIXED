@@ -20,6 +20,23 @@
 [ext_resource type="PackedScene" path="res://scenes/ui/weapon_slots_hud.tscn" id="17_slots"]
 [ext_resource type="PackedScene" uid="uid://bdcvv7hkqvf4g" path="res://scenes/ui/abilities_hud.tscn" id="18_abilities"]
 [ext_resource type="PackedScene" path="res://scenes/ui/damage_numbers_hud.tscn" id="19_damage_numbers"]
+[ext_resource type="Script" uid="uid://depnr5vuqbfej" path="res://scripts/audio_manager/audio_manager.gd" id="20_audio"]
+[ext_resource type="AudioStream" path="res://audio/player_step.wav" id="21_step"]
+[ext_resource type="AudioStream" path="res://audio/jump.wav" id="22_jump"]
+[ext_resource type="AudioStream" path="res://audio/player_light_landing.wav" id="23_light_landing"]
+[ext_resource type="AudioStream" path="res://audio/player_heavy_landing.wav" id="24_heavy_landing"]
+[ext_resource type="AudioStream" path="res://audio/item_pickup.wav" id="25_pickup"]
+[ext_resource type="AudioStream" path="res://audio/weapon_swing.wav" id="26_swing"]
+[ext_resource type="AudioStream" path="res://audio/hit_fish_1.wav" id="27_fish_hit"]
+[ext_resource type="AudioStream" path="res://audio/hit_fish_2.wav" id="28_fish_hit"]
+[ext_resource type="AudioStream" path="res://assets/Audio/movement_effects/dash_sound.mp3" id="29_dash"]
+[ext_resource type="AudioStream" path="res://assets/Audio/movement_effects/Sliding_effect.mp3" id="30_slide"]
+[ext_resource type="AudioStream" path="res://audio/gun_hit.wav" id="31_gun_hit"]
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_fish_hit"]
+streams_count = 2
+stream_0/stream = ExtResource("27_fish_hit")
+stream_1/stream = ExtResource("28_fish_hit")
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_scvwv"]
 height = 2.0612183
@@ -3187,7 +3204,59 @@ parameters/conditions/chain_attack = false
 wait_time = 2.0
 one_shot = true
 
+[node name="AudioManager" type="Node" parent="."]
+script = ExtResource("20_audio")
+
+[node name="Footstep" type="AudioStreamPlayer" parent="AudioManager"]
+stream = ExtResource("21_step")
+volume_db = 3.0
+max_polyphony = 2
+
+[node name="Jump" type="AudioStreamPlayer" parent="AudioManager"]
+stream = ExtResource("22_jump")
+volume_db = 4.0
+
+[node name="LightLanding" type="AudioStreamPlayer" parent="AudioManager"]
+stream = ExtResource("23_light_landing")
+volume_db = -7.0
+
+[node name="HeavyLanding" type="AudioStreamPlayer" parent="AudioManager"]
+stream = ExtResource("24_heavy_landing")
+volume_db = 10.0
+
+[node name="Pickup" type="AudioStreamPlayer" parent="AudioManager"]
+stream = ExtResource("25_pickup")
+volume_db = -10.0
+
+[node name="Swing" type="AudioStreamPlayer" parent="AudioManager"]
+stream = ExtResource("26_swing")
+volume_db = -4.0
+
+[node name="FishHit" type="AudioStreamPlayer" parent="AudioManager"]
+stream = SubResource("AudioStreamRandomizer_fish_hit")
+volume_db = -6.0
+
+[node name="GunHit" type="AudioStreamPlayer" parent="AudioManager"]
+stream = ExtResource("31_gun_hit")
+
+[node name="Dash" type="AudioStreamPlayer" parent="AudioManager"]
+stream = ExtResource("29_dash")
+volume_db = 5.0
+
+[node name="Slide" type="AudioStreamPlayer" parent="AudioManager"]
+stream = ExtResource("30_slide")
+volume_db = 4.0
+
 [connection signal="timeout" from="dash_cooldown" to="." method="_on_dash_cooldown_timeout"]
+[connection signal="walking" from="." to="AudioManager/Footstep" method="play" binds=[0.29]]
+[connection signal="jump_started" from="." to="AudioManager/Jump" method="play"]
+[connection signal="landed" from="." to="AudioManager" method="_on_player_landed"]
+[connection signal="dash_used_up" from="." to="AudioManager/Dash" method="play"]
+[connection signal="slide_start" from="." to="AudioManager/Slide" method="play"]
+[connection signal="slide_end" from="." to="AudioManager/Slide" method="stop"]
+[connection signal="weapon_added" from="player_manager/player_inventory" to="AudioManager/Pickup" method="play" binds=[0.04]]
+[connection signal="weapon_swung" from="player_manager/player_combat" to="AudioManager/Swing" method="play"]
+[connection signal="damage_dealt" from="player_manager/player_combat" to="AudioManager" method="_on_damage_dealt"]
 
 [editable path="Head/PlayerCamera/WeaponCanvas/SubViewportContainer/SubViewport/WeaponCamera/player_arms"]
 [editable path="Head/PlayerCamera/WeaponCanvas/SubViewportContainer/SubViewport/WeaponCamera/player_arms/Sketchfab_Scene"]

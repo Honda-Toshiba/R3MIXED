@@ -1,6 +1,7 @@
 extends ShapeCast3D
 
 @export var forearm: PhysicalBone3D
+@export var attack_audio: AudioStreamPlayer3D
 @export var contact := 22.0 / 60.0
 @export var recovery := 0.85
 @export var hand_angle := deg_to_rad(28.0)
@@ -90,4 +91,6 @@ func update_attack(delta: float, grounded: bool, stopped: bool) -> bool:
 	rotation.y = -hand_angle
 	anim.target_yaw = atan2(-offset.x, -offset.z) + hand_angle
 	anim.change_state(&"Punch")
+	if attack_audio != null:
+		attack_audio.play()
 	return true

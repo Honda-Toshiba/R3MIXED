@@ -1,5 +1,6 @@
 extends Node
 
+signal weapon_swung()
 signal damage_dealt(amount: int, critical: bool)
 
 const BLOOD_SPLATTER := preload("res://scenes/effects/blood_splatter.tscn")
@@ -26,6 +27,7 @@ func _ready() -> void:
 func attack(swing_direction: float = 1.0) -> void:
 	if player.get_current_weapon() == null:
 		return
+	weapon_swung.emit()
 	if camera is CameraShake:
 		camera.shake_attack(swing_direction)
 	var damaged_enemies: Array[Enemy] = []
