@@ -32,6 +32,7 @@
 [ext_resource type="AudioStream" path="res://assets/Audio/movement_effects/dash_sound.mp3" id="29_dash"]
 [ext_resource type="AudioStream" path="res://assets/Audio/movement_effects/Sliding_effect.mp3" id="30_slide"]
 [ext_resource type="AudioStream" path="res://audio/gun_hit.wav" id="31_gun_hit"]
+[ext_resource type="Script" uid="uid://blnq4y0buwpm5" path="res://scripts/effects/landing_cracks.gd" id="32_landing_cracks"]
 
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_fish_hit"]
 streams_count = 2
@@ -3247,10 +3248,14 @@ volume_db = 5.0
 stream = ExtResource("30_slide")
 volume_db = 4.0
 
+[node name="LandingCracks" type="Node" parent="."]
+script = ExtResource("32_landing_cracks")
+
 [connection signal="timeout" from="dash_cooldown" to="." method="_on_dash_cooldown_timeout"]
 [connection signal="walking" from="." to="AudioManager/Footstep" method="play" binds=[0.29]]
 [connection signal="jump_started" from="." to="AudioManager/Jump" method="play"]
 [connection signal="landed" from="." to="AudioManager" method="_on_player_landed"]
+[connection signal="landed" from="." to="LandingCracks" method="_on_player_landed"]
 [connection signal="dash_used_up" from="." to="AudioManager/Dash" method="play"]
 [connection signal="slide_start" from="." to="AudioManager/Slide" method="play"]
 [connection signal="slide_end" from="." to="AudioManager/Slide" method="stop"]

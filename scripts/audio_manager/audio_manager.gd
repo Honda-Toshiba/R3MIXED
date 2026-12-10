@@ -1,7 +1,5 @@
 extends Node
 
-const HEAVY_LANDING_SPEED := 22.0
-
 @onready var player: Player = $"../player_manager"
 @onready var light_landing: AudioStreamPlayer = $LightLanding
 @onready var heavy_landing: AudioStreamPlayer = $HeavyLanding
@@ -9,7 +7,7 @@ const HEAVY_LANDING_SPEED := 22.0
 @onready var gun_hit: AudioStreamPlayer = $GunHit
 
 func _on_player_landed(impact_speed: float) -> void:
-	if impact_speed >= HEAVY_LANDING_SPEED:
+	if impact_speed >= player.player_movement.heavy_landing_speed:
 		heavy_landing.play()
 	else:
 		# Start just before the impact in the WAV.

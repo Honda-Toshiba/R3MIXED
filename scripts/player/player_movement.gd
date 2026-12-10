@@ -24,6 +24,7 @@ signal walking()
 @export var Air_Control: float = 0.2
 @export var fall_multiplier: float = 1.8
 @export var air_drag: float = 0.4
+@export var heavy_landing_speed: float = 22.0
 const MIN_LANDING_SPEED := 2.0
 signal jump_started()
 signal landed(impact_speed: float)
