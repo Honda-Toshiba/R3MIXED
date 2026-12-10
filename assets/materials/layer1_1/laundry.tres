@@ -1,0 +1,12 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://dah4i1jac1gdi"]
+
+[ext_resource type="Texture2D" uid="uid://c3cp2tysu7kxf" path="res://assets/textures/layer1_1/laundry.png" id="1_tex"]
+
+[resource]
+resource_name = "laundry"
+transparency = 2
+alpha_scissor_threshold = 0.5
+alpha_antialiasing_mode = 0
+albedo_texture = ExtResource("1_tex")
+roughness = 0.5
+texture_repeat = false

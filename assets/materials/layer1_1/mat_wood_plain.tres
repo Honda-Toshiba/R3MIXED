@@ -1,0 +1,7 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[resource]
+resource_name = "mat_wood_plain"
+albedo_color = Color(0.29245, 0.17155, 0.16692, 1)
+metallic = 0.675
+roughness = 1

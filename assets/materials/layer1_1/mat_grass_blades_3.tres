@@ -1,0 +1,13 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/layer1_1/grass3.png" id="1_tex"]
+
+[resource]
+resource_name = "mat_grass_blades_3"
+transparency = 2
+alpha_scissor_threshold = 0.5
+cull_mode = 2
+shading_mode = 0
+albedo_color = Color(1, 0.94631, 0.23113, 1)
+albedo_texture = ExtResource("1_tex")
+texture_repeat = false

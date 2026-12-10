@@ -1,0 +1,7 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[resource]
+resource_name = "mat_fence"
+albedo_color = Color(1, 1, 1, 1)
+metallic = 0
+roughness = 0.5

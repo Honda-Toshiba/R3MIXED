@@ -1,0 +1,14 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/layer1_1/stone_tile_2.jpg" id="1_tex"]
+
+[resource]
+resource_name = "mat_sidewalk"
+albedo_color = Color(0.63208, 0.63208, 0.63208, 1)
+metallic = 0
+roughness = 1
+normal_enabled = true
+normal_scale = 1
+normal_texture = ExtResource("1_tex")
+uv1_scale = Vector3(5.17, 28.2, 1)
+uv1_offset = Vector3(0, 0.8, 0)

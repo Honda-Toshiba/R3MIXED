@@ -1,0 +1,7 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[resource]
+resource_name = "Material.004"
+albedo_color = Color(0.2459, 0.12562, 0.068721, 1)
+metallic = 0
+roughness = 0.5
