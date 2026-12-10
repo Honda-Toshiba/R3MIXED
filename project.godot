@@ -15,6 +15,10 @@ run/main_scene="uid://br6ndhmt8us8h"
 config/features=PackedStringArray("4.7")
 config/icon="res://icon.svg"
 
+[audio]
+
+buses/default_bus_layout="uid://ddu8v2gryn7xd"
+
 [autoload]
 
 PartDb="*uid://is0kbpp2knew"
@@ -23,6 +27,7 @@ DialogueManager="*res://addons/dialogue_manager/dialogue_manager.gd"
 SceneTransition="*res://scenes/ui/scene_transition.tscn"
 QuestManager="*res://scripts/autoload/quest_manager.gd"
 PlayerState="*res://scripts/autoload/player_state.gd"
+Music="*res://scripts/autoload/music.gd"
 
 [display]
 

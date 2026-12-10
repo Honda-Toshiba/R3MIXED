@@ -6,6 +6,8 @@
 [ext_resource type="Script" uid="uid://deqpqkjdgd8dn" path="res://addons/poibuilder/core/pb_mesh_data.gd" id="4_xyr1x"]
 [ext_resource type="Script" uid="uid://cir4ttcnmqwsy" path="res://addons/poibuilder/core/pb_shared_vertex.gd" id="5_323rm"]
 [ext_resource type="PackedScene" uid="uid://c2a033uyre4kh" path="res://scenes/prefabs/player.tscn" id="6_s1jcr"]
+[ext_resource type="Script" uid="uid://bpmh8ugq01u4a" path="res://scripts/audio/level_music.gd" id="lm_script"]
+[ext_resource type="AudioStream" uid="uid://ben6dkxuvcb7l" path="res://assets/Audio/music/music_sewers.ogg" id="music_sewers"]
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_4cixc"]
 _surfaces = [{
@@ -254,3 +256,8 @@ metadata/_pb_pick_tris = 12
 
 [node name="Player" parent="." unique_id=1686109621 instance=ExtResource("6_s1jcr")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.37980622, 1.4500002, 2.6301405)
+
+[node name="LevelMusic" type="Node" parent="." unique_id=1478668447]
+script = ExtResource("lm_script")
+stream = ExtResource("music_sewers")
+volume_db = -10.0

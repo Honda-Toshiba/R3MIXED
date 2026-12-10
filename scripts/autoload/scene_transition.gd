@@ -11,6 +11,10 @@ signal scene_entered(path: String)
 
 @export var fade_out_time: float = 0.35
 @export var fade_in_time: float = 0.45
+## The music fades out alongside the screen; if this is longer than
+## fade_out_time the screen stays black until the music is silent. The next
+## level's music then fades in as it appears (see LevelMusic).
+@export var music_fade_out_time: float = 0.6
 
 @onready var _black: ColorRect = %Black
 @onready var _loading: Label = %Loading
@@ -38,7 +42,10 @@ func change_scene(path: String) -> void:
 	_busy = true
 	show()
 	_black.mouse_filter = Control.MOUSE_FILTER_STOP
+	Music.fade_out(music_fade_out_time)
 	await _fade(1.0, fade_out_time)
+	if music_fade_out_time > fade_out_time:
+		await get_tree().create_timer(music_fade_out_time - fade_out_time, true).timeout
 	_loading.show()
 	# Let the black frame reach the screen before the load hitch.
 	await get_tree().process_frame

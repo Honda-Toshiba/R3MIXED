@@ -97,6 +97,8 @@
 [ext_resource type="Material" uid="uid://bjbg6qxx677bu" path="res://assets/materials/layer1_1/lake_bed.tres" id="lake_bed_mat"]
 [ext_resource type="ArrayMesh" uid="uid://b7tjpxktfla2o" path="res://assets/models/layer1_1/meshes/lake_bed.obj" id="lake_bed_mesh"]
 [ext_resource type="Material" uid="uid://csmbpq2vi5xf1" path="res://assets/water/cool_water/EA_Water_Tropical.tres" id="lake_water_mat"]
+[ext_resource type="Script" uid="uid://bpmh8ugq01u4a" path="res://scripts/audio/level_music.gd" id="lm_script"]
+[ext_resource type="AudioStream" uid="uid://cg5ote50nymvv" path="res://assets/Audio/music/music_hub.ogg" id="music_hub"]
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_1"]
 panorama = ExtResource("1_texture2d")
@@ -824,7 +826,7 @@ shading_mode = 0
 albedo_texture = ExtResource("90_nek0b")
 billboard_mode = 2
 
-[sub_resource type="ArrayMesh" id="ArrayMesh_s6bs5"]
+[sub_resource type="ArrayMesh" id="ArrayMesh_oyqbl"]
 _surfaces = [{
 "aabb": AABB(-0.675, 0, 0, 1.35, 1.35, 1e-05),
 "attribute_data": PackedByteArray("AAAAAAAAgD8AAAAAAAAAAAAAgD8AAAAAAACAPwAAgD8="),
@@ -889,7 +891,7 @@ shading_mode = 0
 albedo_texture = ExtResource("96_s6bs5")
 billboard_mode = 2
 
-[sub_resource type="ArrayMesh" id="ArrayMesh_t7pje"]
+[sub_resource type="ArrayMesh" id="ArrayMesh_bn3eq"]
 _surfaces = [{
 "aabb": AABB(-0.675, 0, 0, 1.35, 1.35, 1e-05),
 "attribute_data": PackedByteArray("AAAAAAAAgD8AAAAAAAAAAAAAgD8AAAAAAACAPwAAgD8="),
@@ -6725,11 +6727,11 @@ transform = Transform3D(-0.3912972, 0, -1.972806, 0, 2.011235, 0, 1.972806, 0, -
 [node name="Billboard_Sprite" type="MeshInstance3D" parent="." unique_id=591310703]
 transform = Transform3D(0.45325828, 0, 0.89137924, 0, 1, 0, -0.89137924, 0, 0.45325828, -206.04509, 0, -38.11117)
 cast_shadow = 2
-mesh = SubResource("ArrayMesh_s6bs5")
+mesh = SubResource("ArrayMesh_oyqbl")
 script = ExtResource("91_qn36o")
 pb_mesh_data = SubResource("Resource_vil2r")
 collider_type = 0
-metadata/_pb_pick_mesh_id = -9223330525911871483
+metadata/_pb_pick_mesh_id = -9223355577348831389
 metadata/_pb_pick_tmesh = Object(TriangleMesh,"script":null)
 
 metadata/_pb_pick_tris = 2
@@ -6738,11 +6740,11 @@ metadata/sprite_texture_path = "res://addons/poibuilder/materials/textures/bush_
 [node name="Billboard_Sprite2" type="MeshInstance3D" parent="." unique_id=1387347723]
 transform = Transform3D(0.44485706, 0, 0.8956015, 0, 1, 0, -0.8956016, 0, 0.44485703, -243.83876, 2, -55.036575)
 cast_shadow = 2
-mesh = SubResource("ArrayMesh_t7pje")
+mesh = SubResource("ArrayMesh_bn3eq")
 script = ExtResource("91_qn36o")
 pb_mesh_data = SubResource("Resource_ffry8")
 collider_type = 0
-metadata/_pb_pick_mesh_id = -9223330525895094291
+metadata/_pb_pick_mesh_id = -9223355577332065835
 metadata/_pb_pick_tmesh = Object(TriangleMesh,"script":null)
 
 metadata/_pb_pick_tris = 2
@@ -6752,3 +6754,8 @@ metadata/sprite_texture_path = "res://addons/poibuilder/materials/textures/grass
 
 [node name="ManholeQuestStart" parent="Interactables" unique_id=78380535 instance=ExtResource("96_r1k02")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.65219, -0.493527, 82.53736)
+
+[node name="LevelMusic" type="Node" parent="." unique_id=1311091273]
+script = ExtResource("lm_script")
+stream = ExtResource("music_hub")
+duck_under_sounds = true
