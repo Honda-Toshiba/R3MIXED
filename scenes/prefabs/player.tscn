@@ -20,6 +20,7 @@
 [ext_resource type="PackedScene" path="res://scenes/ui/weapon_slots_hud.tscn" id="17_slots"]
 [ext_resource type="PackedScene" uid="uid://bdcvv7hkqvf4g" path="res://scenes/ui/abilities_hud.tscn" id="18_abilities"]
 [ext_resource type="PackedScene" path="res://scenes/ui/damage_numbers_hud.tscn" id="19_damage_numbers"]
+[ext_resource type="PackedScene" path="res://scenes/ui/remix_window.tscn" id="20_remix"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_scvwv"]
 height = 2.0612183
@@ -3186,6 +3187,9 @@ parameters/conditions/chain_attack = false
 [node name="dash_cooldown" type="Timer" parent="." unique_id=194684537]
 wait_time = 2.0
 one_shot = true
+
+[node name="RemixWindow" parent="." node_paths=PackedStringArray("player") instance=ExtResource("20_remix")]
+player = NodePath("../player_manager")
 
 [connection signal="timeout" from="dash_cooldown" to="." method="_on_dash_cooldown_timeout"]
 
