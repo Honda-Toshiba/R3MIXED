@@ -15,7 +15,13 @@ const SLOT_RECTS := [Rect2(688, 786, 153, 153), Rect2(883.5, 786, 153, 153),
 	Rect2(1287, 168, 213, 213), Rect2(853, 343, 213, 213)]
 
 @export var player: Player
+@export_group("Open/close animation")
+@export_range(0.0, 1.0, 0.01, "suffix:s") var open_time := 0.22
+@export_range(0.0, 1.0, 0.01, "suffix:s") var close_time := 0.14
+## How small the panel starts when it pops open from the middle (1 = no pop).
+@export_range(0.5, 1.0, 0.01) var open_from_scale := 0.9
 @onready var content: Control = $Content
+@onready var backdrop: CanvasItem = $Backdrop
 
 var is_open := false
 var working_slots: Array[Weapon] = []
@@ -30,9 +36,12 @@ var _popup_card: ItemCard
 var _popup: TextureRect
 var _popup_weapon: Weapon
 var _mouse_position := Vector2.ZERO
+var _fit := 1.0
+var _anim: Tween
 
 func _ready() -> void:
 	working_slots.resize(6)
+	content.pivot_offset = DESIGN_SIZE * 0.5  # scale around the centre
 	for index in range(SLOT_RECTS.size()):
 		var slot := Slot.new()
 		slot.name = "Slot" + str(index)
@@ -105,9 +114,9 @@ func _text(rect: Rect2, font_size: int) -> Label:
 
 func _fit_screen() -> void:
 	var screen := get_viewport().get_visible_rect().size
-	var factor := minf(screen.x / DESIGN_SIZE.x, screen.y / DESIGN_SIZE.y)
-	content.scale = Vector2.ONE * factor
-	content.position = (screen - DESIGN_SIZE * factor) * 0.5
+	_fit = minf(screen.x / DESIGN_SIZE.x, screen.y / DESIGN_SIZE.y)
+	content.scale = Vector2.ONE * _fit
+	content.position = (screen - DESIGN_SIZE) * 0.5  # centred, since the pivot is the centre
 	if _popup != null and _popup.visible:
 		_position_popup()
 
@@ -163,13 +172,26 @@ func _input(event: InputEvent) -> void:
 			close_window()
 		else:
 			open_window()
+			if not is_open:
+				return  # Blocked: leave Tab to whatever menu is open.
 		get_viewport().set_input_as_handled()
 	elif is_open and event.is_action_pressed("ui_cancel"):
 		close_window()
 		get_viewport().set_input_as_handled()
 
+## True while another menu owns the screen: the game is paused, a scene
+## transition is running, or something has locked the player's controls
+## (NPC dialogue, the manhole quest menu).
+func is_blocked_by_other_ui() -> bool:
+	if get_tree().paused or SceneTransition.is_busy():
+		return true
+	var movement := player.player_movement if is_instance_valid(player) else null
+	return movement != null and movement.controls_locked
+
 func open_window() -> void:
 	if is_open or not is_instance_valid(player) or player.inventory.weapons.size() != 3:
+		return
+	if is_blocked_by_other_ui():
 		return
 	for index in range(6):
 		working_slots[index] = player.inventory.weapons[index] if index < 3 else null
@@ -180,7 +202,7 @@ func open_window() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	_mouse_position = get_viewport().get_mouse_position()
 	_refresh()
-	show()
+	_play_open()
 
 func close_window() -> bool:
 	if not is_open:
@@ -202,11 +224,43 @@ func close_window() -> bool:
 	get_viewport().gui_cancel_drag()
 	hide_weapon_popup()
 	is_open = false
-	hide()
+	_play_close()
 	Input.mouse_mode = _mouse_mode
 	get_tree().paused = _was_paused
 	working_slots.fill(null)
 	return true
+
+## Pops the panel open from the middle while the backdrop fades in. If the
+## window is still fading out, it carries on from where it is.
+func _play_open() -> void:
+	if _anim != null:
+		_anim.kill()
+	if not visible:
+		content.scale = Vector2.ONE * _fit * open_from_scale
+		content.modulate.a = 0.0
+		backdrop.modulate.a = 0.0
+	show()
+	_anim = create_tween().set_parallel()
+	_anim.tween_property(content, "scale", Vector2.ONE * _fit, open_time) \
+		.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	_anim.tween_property(content, "modulate:a", 1.0, open_time * 0.7) \
+		.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	_anim.tween_property(backdrop, "modulate:a", 1.0, open_time * 0.8) \
+		.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+
+## Shrinks the panel a little and fades everything out, then hides the window.
+func _play_close() -> void:
+	if _anim != null:
+		_anim.kill()
+	_anim = create_tween().set_parallel()
+	var end_scale := Vector2.ONE * _fit * lerpf(open_from_scale, 1.0, 0.5)
+	_anim.tween_property(content, "scale", end_scale, close_time) \
+		.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
+	_anim.tween_property(content, "modulate:a", 0.0, close_time) \
+		.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
+	_anim.tween_property(backdrop, "modulate:a", 0.0, close_time) \
+		.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
+	_anim.chain().tween_callback(hide)
 
 func can_drop_weapon(data: Variant, target: int) -> bool:
 	if not is_open or not data is Dictionary or data.get("window") != self:
