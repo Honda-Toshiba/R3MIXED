@@ -3222,41 +3222,51 @@ script = ExtResource("20_audio")
 stream = ExtResource("21_step")
 volume_db = 3.0
 max_polyphony = 2
+bus = &"Gameplay"
 
 [node name="Jump" type="AudioStreamPlayer" parent="AudioManager"]
 stream = ExtResource("22_jump")
 volume_db = 4.0
+bus = &"Gameplay"
 
 [node name="LightLanding" type="AudioStreamPlayer" parent="AudioManager"]
 stream = ExtResource("23_light_landing")
 volume_db = -7.0
+bus = &"Gameplay"
 
 [node name="HeavyLanding" type="AudioStreamPlayer" parent="AudioManager"]
 stream = ExtResource("24_heavy_landing")
 volume_db = 10.0
+bus = &"Gameplay"
 
 [node name="Pickup" type="AudioStreamPlayer" parent="AudioManager"]
 stream = ExtResource("25_pickup")
 volume_db = -10.0
+bus = &"Gameplay"
 
 [node name="Swing" type="AudioStreamPlayer" parent="AudioManager"]
 stream = ExtResource("26_swing")
 volume_db = -4.0
+bus = &"Gameplay"
 
 [node name="FishHit" type="AudioStreamPlayer" parent="AudioManager"]
 stream = SubResource("AudioStreamRandomizer_fish_hit")
 volume_db = -6.0
+bus = &"Gameplay"
 
 [node name="GunHit" type="AudioStreamPlayer" parent="AudioManager"]
 stream = ExtResource("31_gun_hit")
+bus = &"Gameplay"
 
 [node name="Dash" type="AudioStreamPlayer" parent="AudioManager"]
 stream = ExtResource("29_dash")
 volume_db = 5.0
+bus = &"Gameplay"
 
 [node name="Slide" type="AudioStreamPlayer" parent="AudioManager"]
 stream = ExtResource("30_slide")
 volume_db = 4.0
+bus = &"Gameplay"
 
 [node name="LandingCracks" type="Node" parent="."]
 script = ExtResource("32_landing_cracks")

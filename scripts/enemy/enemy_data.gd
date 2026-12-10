@@ -11,7 +11,7 @@ extends Resource
 @export var odds_tail: Array[int]
 
 @export_group("Awareness")
-@export_range(0.5, 100.0, 0.5, "or_greater", "suffix:m") var detection_range := 12.0
+@export_range(0.5, 100.0, 0.5, "or_greater", "suffix:m") var detection_range := 14.0
 @export_range(1, 32, 1, "or_greater") var preferred_group_size := 1
 
 @export_group("Ragdoll")

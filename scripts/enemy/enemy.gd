@@ -19,11 +19,12 @@ var health: int
 var is_dead := false
 
 const Coordinator = preload("res://scripts/enemy/enemy_group_coordinator.gd")
-enum Role { DORMANT, SUPPORT, ATTACK }
+enum Role { DORMANT, SUPPORT, ATTACK, SEARCH }
 
 var encounter: Coordinator
 var encounter_role := Role.DORMANT
 var support_goal := Vector3.INF
+var last_seen_position := Vector3.INF
 @onready var detector: Area3D = $DetectionArea
 
 
@@ -33,6 +34,7 @@ func _ready() -> void:
 	detector.set_disable_scale(true)
 	sphere.radius = data.detection_range
 	detector.body_entered.connect(_on_detection)
+	detector.body_exited.connect(_on_detection_exit)
 	# A level owns its coordinator, including when a level is instanced in a test.
 	var level: Node = self
 	while level.get_parent() and not level.get_parent() is Viewport:
@@ -45,28 +47,37 @@ func _ready() -> void:
 		encounter.name = "EnemyGroupCoordinator"
 		level.set_meta(&"enemy_group_coordinator", encounter)
 		level.add_child.call_deferred(encounter)
-	encounter.register(self)
 	# Overlap signals arrive on physics sync. Seed an already-inside spawn once.
 	var initial_player := find_target()
-	if initial_player and global_position.distance_squared_to(initial_player.global_position) <= data.detection_range ** 2:
-		alert_to_player(initial_player)
+	if initial_player and detects_position(initial_player.global_position):
+		encounter.detect(self, initial_player)
 	tree_exiting.connect(_leave_encounter)
 
 
 func _on_detection(body: Node3D) -> void:
-	if body is CharacterBody3D and body.is_in_group("player"):
-		alert_to_player(body)
+	if is_instance_valid(encounter) and body is CharacterBody3D:
+		encounter.detect(self, body)
+
+
+func _on_detection_exit(body: Node3D) -> void:
+	if is_instance_valid(encounter):
+		encounter.left_range(self, body)
+
+
+func detects_position(point: Vector3) -> bool:
+	return detector.global_position.distance_squared_to(point) <= data.detection_range ** 2
 
 
 func alert_to_player(body: CharacterBody3D) -> void:
 	if is_instance_valid(encounter) and not is_dead:
-		encounter.detect(self, body)
+		encounter.detect(self, body, true)
 
 
 func set_encounter_role(role: Role, _player: CharacterBody3D) -> void:
 	encounter_role = role
 	support_goal = Vector3.INF
-	detector.set_deferred("monitoring", role == Role.DORMANT)
+	if role == Role.DORMANT:
+		last_seen_position = Vector3.INF
 
 
 func set_support_goal(goal: Vector3) -> void:

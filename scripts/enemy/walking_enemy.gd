@@ -12,6 +12,9 @@ const WAIT_INTERVAL := 0.15
 const WAIT_LIMIT := 2.5
 const QUEUE_LIMIT := 12.0
 const ROUTE_COMMITMENT := 4.0
+const SEARCH_STALL_TIME := 3.0
+const SEARCH_CHECK_INTERVAL := 0.25
+const SEARCH_PROGRESS := 0.1
 
 enum MovementState { CHASING, APPROACHING_JUMP, WAITING_TO_JUMP, JUMPING }
 
@@ -24,6 +27,9 @@ var avoidance_configured := true
 var movement_data: MovementData
 var player_body: CharacterBody3D
 var awaiting_avoidance := false
+var search_check_left := 0.0
+var search_stall_time := 0.0
+var shortest_search_path := INF
 var drop_target := Vector3.INF
 var state := MovementState.CHASING
 var pending_drop: JumpLink
@@ -47,6 +53,7 @@ func _ready() -> void:
 		set_physics_process(false)
 		return
 
+	avoidance_configured = nav_agent.avoidance_enabled
 	super._ready()
 	var capsule := body_shape.shape as CapsuleShape3D
 	if capsule:
@@ -63,7 +70,6 @@ func _ready() -> void:
 	nav_agent.link_reached.connect(_on_link_reached)
 	nav_agent.set_navigation_layer_value(2, can_jump())
 
-	avoidance_configured = nav_agent.avoidance_enabled
 	set_physics_process(false)
 	await get_tree().physics_frame
 	if not is_inside_tree() or is_dead:
@@ -96,6 +102,8 @@ func set_support_goal(goal: Vector3) -> void:
 
 func set_encounter_role(role: Role, target: CharacterBody3D) -> void:
 	if encounter_role == role and player_body == target:
+		if role == Role.SEARCH and not nav_agent.target_position.is_equal_approx(last_seen_position):
+			start_search_path()
 		return
 	super.set_encounter_role(role, target)
 	player_body = target
@@ -106,9 +114,49 @@ func set_encounter_role(role: Role, target: CharacterBody3D) -> void:
 		nav_agent.release_position()
 	nav_agent.avoidance_enabled = avoidance_configured and role != Role.DORMANT
 	nav_agent.set_navigation_layer_value(2, can_jump())
-	if role == Role.ATTACK and state != MovementState.JUMPING:
+	if role == Role.SEARCH:
+		start_search_path()
+	elif role == Role.DORMANT:
+		melee.cancel()
+		animation_tree.change_state(&"Idle")
+	elif role == Role.ATTACK and state != MovementState.JUMPING:
 		nav_agent.target_position = get_target_position()
 	set_physics_process(true)
+
+
+func start_search_path() -> void:
+	search_check_left = 0.0
+	search_stall_time = 0.0
+	shortest_search_path = INF
+	if state != MovementState.JUMPING:
+		nav_agent.target_position = last_seen_position
+
+
+func search_finished(delta: float, map_ready: bool) -> bool:
+	if state != MovementState.CHASING or not is_on_floor() or animation_tree.state == &"Punch":
+		search_stall_time = 0.0
+		shortest_search_path = INF
+		return false
+	search_stall_time += delta
+	search_check_left -= delta
+	if search_check_left > 0.0:
+		return false
+	search_check_left = SEARCH_CHECK_INTERVAL
+	if map_ready and not waiting_for_route:
+		var finished := nav_agent.is_navigation_finished()
+		var path := nav_agent.get_current_navigation_path()
+		if not path.is_empty():
+			if finished:
+				# Godot also finishes at the reachable end of a partial path.
+				return true
+			var index := clampi(nav_agent.get_current_navigation_path_index(), 0, path.size() - 1)
+			var remaining := global_position.distance_to(path[index])
+			for i in range(index + 1, path.size()):
+				remaining += path[i - 1].distance_to(path[i])
+			if remaining <= shortest_search_path - SEARCH_PROGRESS:
+				shortest_search_path = remaining
+				search_stall_time = 0.0
+	return search_stall_time >= SEARCH_STALL_TIME
 
 
 func _physics_process(delta: float) -> void:
@@ -136,6 +184,9 @@ func _physics_process(delta: float) -> void:
 
 	var map := nav_agent.get_navigation_map()
 	var map_ready := map.is_valid() and NavigationServer3D.map_get_iteration_id(map) > 0
+	if encounter_role == Role.SEARCH and search_finished(delta, map_ready):
+		encounter.finish_search(self)
+		return
 	if encounter_role == Role.ATTACK and map_ready and state == MovementState.CHASING and retry_left == 0.0 and is_on_floor():
 		nav_agent.update_position(player_body, get_target_position(), movement_data.stop_distance, delta)
 	elif animation_tree.state != &"Punch":
@@ -181,6 +232,8 @@ func _physics_process(delta: float) -> void:
 
 
 func get_target_position() -> Vector3:
+	if encounter_role == Role.SEARCH:
+		return last_seen_position
 	if encounter_role == Role.SUPPORT:
 		return support_goal if support_goal.is_finite() else global_position
 	return player_body.global_position
@@ -193,6 +246,8 @@ func get_movement_speed() -> float:
 func should_move() -> bool:
 	if nav_agent.holding_melee:
 		return false
+	if encounter_role == Role.SEARCH:
+		return true
 	if encounter_role == Role.SUPPORT:
 		return support_goal.is_finite() and not at_support_goal()
 	var in_range := in_stopping_range(get_target_position() - global_position)
@@ -516,5 +571,7 @@ func update_motion(airborne: bool, delta: float) -> void:
 	if airborne:
 		animation_tree.update_motion(get_real_velocity(), true, delta)
 	else:
-		var offset := player_body.global_position - global_position if has_target() else Vector3.ZERO
-		animation_tree.update_motion(get_real_velocity(), false, delta, offset, nav_agent.holding_melee)
+		var offset := Vector3.ZERO
+		if has_target() and encounter_role != Role.SEARCH:
+			offset = player_body.global_position - global_position
+		animation_tree.update_motion(get_real_velocity(), false, delta, offset, nav_agent.holding_melee, encounter_role == Role.SUPPORT)

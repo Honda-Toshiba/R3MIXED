@@ -2,7 +2,7 @@
 
 [sub_resource type="SphereShape3D" id="Sphere"]
 resource_local_to_scene = true
-radius = 12.0
+radius = 14.0
 
 [node name="DetectionArea" type="Area3D"]
 collision_layer = 0

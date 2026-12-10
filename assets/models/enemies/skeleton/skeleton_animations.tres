@@ -1,4 +1,4 @@
-[gd_resource type="AnimationLibrary" format=3]
+[gd_resource type="AnimationLibrary" format=3 uid="uid://cg5smsjuuq6a5"]
 
 [sub_resource type="Animation" id="Animation_nergy"]
 length = 2.4
