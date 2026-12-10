@@ -99,6 +99,21 @@
 [ext_resource type="Material" uid="uid://csmbpq2vi5xf1" path="res://assets/water/cool_water/EA_Water_Tropical.tres" id="lake_water_mat"]
 [ext_resource type="Script" uid="uid://bpmh8ugq01u4a" path="res://scripts/audio/level_music.gd" id="lm_script"]
 [ext_resource type="AudioStream" uid="uid://cg5ote50nymvv" path="res://assets/Audio/music/music_hub.ogg" id="music_hub"]
+[ext_resource type="Script" uid="uid://csawaql2p37j7" path="res://scripts/props/radio.gd" id="radio_script"]
+[ext_resource type="AudioStream" uid="uid://cfry3bcycr0te" path="res://assets/Audio/radio/radio_track_01.ogg" id="radio_track_01"]
+[ext_resource type="AudioStream" uid="uid://gjkc5so3tvus" path="res://assets/Audio/radio/radio_track_02.ogg" id="radio_track_02"]
+[ext_resource type="AudioStream" uid="uid://brcuw2ikevuco" path="res://assets/Audio/radio/radio_track_03.ogg" id="radio_track_03"]
+[ext_resource type="AudioStream" uid="uid://ciyhjt2jcsxas" path="res://assets/Audio/radio/radio_track_04.ogg" id="radio_track_04"]
+[ext_resource type="AudioStream" uid="uid://dyoi7pdc32d6r" path="res://assets/Audio/radio/radio_track_05.ogg" id="radio_track_05"]
+[ext_resource type="AudioStream" uid="uid://bfwdtrcx6rsvt" path="res://assets/Audio/radio/radio_track_06.ogg" id="radio_track_06"]
+[ext_resource type="AudioStream" uid="uid://4xu0yft30v8c" path="res://assets/Audio/radio/radio_track_07.ogg" id="radio_track_07"]
+[ext_resource type="AudioStream" uid="uid://cwe3d4e6fbcih" path="res://assets/Audio/radio/radio_track_08.ogg" id="radio_track_08"]
+[ext_resource type="AudioStream" uid="uid://cb44yt350nooq" path="res://assets/Audio/radio/radio_track_09.ogg" id="radio_track_09"]
+[ext_resource type="AudioStream" uid="uid://dlj06qbyf0gla" path="res://assets/Audio/radio/radio_track_10.ogg" id="radio_track_10"]
+[ext_resource type="AudioStream" uid="uid://1uxbsg1i3mhr" path="res://assets/Audio/radio/radio_track_11.ogg" id="radio_track_11"]
+[ext_resource type="AudioStream" uid="uid://ddp3rib3cya0c" path="res://assets/Audio/radio/radio_track_12.ogg" id="radio_track_12"]
+[ext_resource type="AudioStream" uid="uid://cxbrwb7dn0jq4" path="res://assets/Audio/radio/radio_track_13.ogg" id="radio_track_13"]
+[ext_resource type="AudioStream" uid="uid://3kdgwex3bn3" path="res://assets/Audio/radio/radio_track_14.ogg" id="radio_track_14"]
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_1"]
 panorama = ExtResource("1_texture2d")
@@ -242,6 +257,51 @@ subdivide_depth = 86
 [sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_41"]
 data = PackedVector3Array(-0.505, -0.4713571, 4.21335e-09, 0.505, -0.4713571, -4.213347e-09, 0.505, 0.4713571, -4.213347e-09, 0.505, 0.4713571, -4.213347e-09, -0.505, 0.4713571, 4.21335e-09, -0.505, -0.4713571, 4.21335e-09)
 backface_collision = true
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_radio_aim"]
+size = Vector3(1.31167, 0.54169, 0.96004)
+
+[sub_resource type="Animation" id="Animation_radio_reset"]
+length = 0.001
+tracks/0/type = "position_3d"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Mesh")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0, 1, 0, 0, 0)
+tracks/1/type = "scale_3d"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Mesh")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = PackedFloat32Array(0, 1, 1.01, 0.9427142, 0.6973599)
+
+[sub_resource type="Animation" id="Animation_radio_stretch"]
+resource_name = "stretch"
+length = 1.3333334
+loop_mode = 1
+tracks/0/type = "position_3d"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Mesh")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0, 1, 0, 0, 0, 0.6666667, 1, 0.02302, 0.1156, 0)
+tracks/1/type = "scale_3d"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Mesh")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = PackedFloat32Array(0, 1, 1.01, 0.9427142, 0.6973599, 0.6666667, 1, 0.885265, 1.1739621, 0.6973599)
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_radio"]
+_data = {
+&"RESET": SubResource("Animation_radio_reset"),
+&"stretch": SubResource("Animation_radio_stretch")
+}
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_42"]
 size = Vector3(20.95005, 37.706, 48.25441)
@@ -826,7 +886,7 @@ shading_mode = 0
 albedo_texture = ExtResource("90_nek0b")
 billboard_mode = 2
 
-[sub_resource type="ArrayMesh" id="ArrayMesh_oyqbl"]
+[sub_resource type="ArrayMesh" id="ArrayMesh_u00qj"]
 _surfaces = [{
 "aabb": AABB(-0.675, 0, 0, 1.35, 1.35, 1e-05),
 "attribute_data": PackedByteArray("AAAAAAAAgD8AAAAAAAAAAAAAgD8AAAAAAACAPwAAgD8="),
@@ -891,7 +951,7 @@ shading_mode = 0
 albedo_texture = ExtResource("96_s6bs5")
 billboard_mode = 2
 
-[sub_resource type="ArrayMesh" id="ArrayMesh_bn3eq"]
+[sub_resource type="ArrayMesh" id="ArrayMesh_b6gw5"]
 _surfaces = [{
 "aabb": AABB(-0.675, 0, 0, 1.35, 1.35, 1e-05),
 "attribute_data": PackedByteArray("AAAAAAAAgD8AAAAAAAAAAAAAgD8AAAAAAACAPwAAgD8="),
@@ -2426,17 +2486,37 @@ mesh = SubResource("PlaneMesh_lake_water")
 material_override = ExtResource("lake_bed_mat")
 mesh = ExtResource("lake_bed_mesh")
 
-[node name="Radio" type="StaticBody3D" parent="NavigationRegion3D/Map" unique_id=910385506]
+[node name="Radio" type="StaticBody3D" parent="NavigationRegion3D/Map" unique_id=910385506 node_paths=PackedStringArray("speaker")]
 transform = Transform3D(1.2405401, 0, 1.8269358, 0, 2.2083104, 0, -1.8269358, 0, 1.2405401, -15.938235, 0.9480859, 16.911476)
 collision_mask = 0
+script = ExtResource("radio_script")
+tracks = Array[AudioStream]([ExtResource("radio_track_01"), ExtResource("radio_track_02"), ExtResource("radio_track_03"), ExtResource("radio_track_04"), ExtResource("radio_track_05"), ExtResource("radio_track_06"), ExtResource("radio_track_07"), ExtResource("radio_track_08"), ExtResource("radio_track_09"), ExtResource("radio_track_10"), ExtResource("radio_track_11"), ExtResource("radio_track_12"), ExtResource("radio_track_13"), ExtResource("radio_track_14")])
+speaker = NodePath("Speaker")
 
 [node name="Mesh" type="MeshInstance3D" parent="NavigationRegion3D/Map/Radio" unique_id=1517576727]
-transform = Transform3D(1.01, 0, -8.426697e-09, 0, 0.9427142, 0, -8.426697e-09, 0, 0.6973599, 3.552714e-15, 0, 1.332268e-15)
+transform = Transform3D(1.01, 0, 5.818258e-09, 0, 0.9427142, 0, -8.426697e-09, 0, 0.6973599, 0, 0, 0)
 mesh = ExtResource("10_arraymesh")
 surface_material_override/0 = ExtResource("21_material")
 
 [node name="Radio Collision" type="CollisionShape3D" parent="NavigationRegion3D/Map/Radio" unique_id=1269734227]
 shape = SubResource("ConcavePolygonShape3D_41")
+
+[node name="Speaker" type="AudioStreamPlayer3D" parent="NavigationRegion3D/Map/Radio" unique_id=1766131609]
+volume_db = -8.0
+unit_size = 3.0
+max_db = 0.0
+max_distance = 30.0
+bus = &"SFX"
+
+[node name="Aim Box" type="CollisionShape3D" parent="NavigationRegion3D/Map/Radio" unique_id=681911815]
+editor_description = "Lets the player aim at the whole radio and press F to skip. The radio sits inside the bench's collision box, so without this only its top could be aimed at. Pokes about 8 cm out of the bench and spans 40 cm past the radio on each side."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.11578, 0.12054)
+shape = SubResource("BoxShape3D_radio_aim")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="NavigationRegion3D/Map/Radio" unique_id=612037588]
+editor_description = "Squash-and-stretch loop copied from the old game's radio (1.33 s). It only moves the Mesh, so the colliders and the Aim Box stay still."
+libraries/ = SubResource("AnimationLibrary_radio")
+autoplay = &"stretch"
 
 [node name="Building" type="StaticBody3D" parent="NavigationRegion3D/Map" unique_id=368106605]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -98.29268, 10.10497, 22.94424)
@@ -6727,11 +6807,11 @@ transform = Transform3D(-0.3912972, 0, -1.972806, 0, 2.011235, 0, 1.972806, 0, -
 [node name="Billboard_Sprite" type="MeshInstance3D" parent="." unique_id=591310703]
 transform = Transform3D(0.45325828, 0, 0.89137924, 0, 1, 0, -0.89137924, 0, 0.45325828, -206.04509, 0, -38.11117)
 cast_shadow = 2
-mesh = SubResource("ArrayMesh_oyqbl")
+mesh = SubResource("ArrayMesh_u00qj")
 script = ExtResource("91_qn36o")
 pb_mesh_data = SubResource("Resource_vil2r")
 collider_type = 0
-metadata/_pb_pick_mesh_id = -9223355577348831389
+metadata/_pb_pick_mesh_id = -9223365252114986055
 metadata/_pb_pick_tmesh = Object(TriangleMesh,"script":null)
 
 metadata/_pb_pick_tris = 2
@@ -6740,11 +6820,11 @@ metadata/sprite_texture_path = "res://addons/poibuilder/materials/textures/bush_
 [node name="Billboard_Sprite2" type="MeshInstance3D" parent="." unique_id=1387347723]
 transform = Transform3D(0.44485706, 0, 0.8956015, 0, 1, 0, -0.8956016, 0, 0.44485703, -243.83876, 2, -55.036575)
 cast_shadow = 2
-mesh = SubResource("ArrayMesh_bn3eq")
+mesh = SubResource("ArrayMesh_b6gw5")
 script = ExtResource("91_qn36o")
 pb_mesh_data = SubResource("Resource_ffry8")
 collider_type = 0
-metadata/_pb_pick_mesh_id = -9223355577332065835
+metadata/_pb_pick_mesh_id = -9223365252098209644
 metadata/_pb_pick_tmesh = Object(TriangleMesh,"script":null)
 
 metadata/_pb_pick_tris = 2
