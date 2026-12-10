@@ -1,0 +1,5 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://bk74a300ebpgx"]
+
+[resource]
+resource_name = "mat_tunnel"
+albedo_color = Color(0, 0, 0, 1)

@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://d3rgrbc5nv7jl"
+path="res://.godot/imported/tavern_door_cube_001.obj-643a50b0c7fb87ee5d160cd3bf8b05ad.mesh"
+
+[deps]
+
+files=["res://.godot/imported/tavern_door_cube_001.obj-643a50b0c7fb87ee5d160cd3bf8b05ad.mesh"]
+
+source_file="res://assets/models/layer1_1/meshes/tavern_door_cube_001.obj"
+dest_files=["res://.godot/imported/tavern_door_cube_001.obj-643a50b0c7fb87ee5d160cd3bf8b05ad.mesh", "res://.godot/imported/tavern_door_cube_001.obj-643a50b0c7fb87ee5d160cd3bf8b05ad.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

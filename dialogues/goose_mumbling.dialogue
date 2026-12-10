@@ -1,0 +1,13 @@
+# Goose (the main character of Ebebebebe 3) passed out on the ground, mumbling
+# in his sleep. Converted from dialogues/Goose_unconscious_mumbling.
+# Lines starting with % are one random group: talking to him plays one of them.
+
+~ start
+% Goose: (mmmmmmmm.......... my fiver............. mmmmmmm)
+% Goose: (Shoomimimimimimi........... Shooomimimimimimi.............)
+% Goose: (Honk...... Shooooooo.......... Honk...... Shoooooooo..........)
+% Goose: (zzzzzzzz............. mmm yes.... more beer..... please..... zzzzzzzzzz..........)
+% Goose: (zzzzzzzz....... just put it...... on my tab...... zzzzzzzzz)
+% Goose: (zzzzzzzz...... cigarettes....... beer.... mmmmm........)
+% Goose: (zzzzzzzz...... who is he.......... mustache man......... mmmmm.......)
+=> END

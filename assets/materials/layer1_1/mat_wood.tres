@@ -1,0 +1,5 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://io64d1xt63x4"]
+
+[resource]
+resource_name = "mat_wood"
+albedo_color = Color(0.58491, 0.40872, 0.35591, 1)

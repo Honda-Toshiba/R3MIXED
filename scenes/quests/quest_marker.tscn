@@ -1,0 +1,58 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/quests/quest_marker.gd" id="1_script"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_outline"]
+cull_mode = 1
+shading_mode = 0
+albedo_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_red"]
+diffuse_mode = 3
+specular_mode = 2
+albedo_color = Color(0.95, 0.1, 0.08, 1)
+emission_enabled = true
+emission = Color(0.95, 0.1, 0.08, 1)
+emission_energy_multiplier = 0.45
+
+[sub_resource type="PrismMesh" id="PrismMesh_head"]
+material = SubResource("StandardMaterial3D_red")
+size = Vector3(1.5, 1, 0.35)
+
+[sub_resource type="PrismMesh" id="PrismMesh_head_outline"]
+material = SubResource("StandardMaterial3D_outline")
+size = Vector3(1.72, 1.17, 0.47)
+
+[sub_resource type="BoxMesh" id="BoxMesh_shaft"]
+material = SubResource("StandardMaterial3D_red")
+size = Vector3(0.55, 1.2, 0.35)
+
+[sub_resource type="BoxMesh" id="BoxMesh_shaft_outline"]
+material = SubResource("StandardMaterial3D_outline")
+size = Vector3(0.67, 1.32, 0.47)
+
+[node name="QuestMarker" type="Node3D"]
+script = ExtResource("1_script")
+
+[node name="Arrow" type="Node3D" parent="."]
+unique_name_in_owner = true
+
+[node name="Head" type="MeshInstance3D" parent="Arrow"]
+transform = Transform3D(-1, 0, 0, 0, -1, 0, 0, 0, 1, 0, 0.5, 0)
+cast_shadow = 0
+mesh = SubResource("PrismMesh_head")
+
+[node name="HeadOutline" type="MeshInstance3D" parent="Arrow"]
+transform = Transform3D(-1, 0, 0, 0, -1, 0, 0, 0, 1, 0, 0.5, 0)
+cast_shadow = 0
+mesh = SubResource("PrismMesh_head_outline")
+
+[node name="Shaft" type="MeshInstance3D" parent="Arrow"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.55, 0)
+cast_shadow = 0
+mesh = SubResource("BoxMesh_shaft")
+
+[node name="ShaftOutline" type="MeshInstance3D" parent="Arrow"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.55, 0)
+cast_shadow = 0
+mesh = SubResource("BoxMesh_shaft_outline")

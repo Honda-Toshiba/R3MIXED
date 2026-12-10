@@ -1,0 +1,5 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://by27g2cwa4bfj"]
+
+[resource]
+resource_name = "mat_fence"
+roughness = 0.5

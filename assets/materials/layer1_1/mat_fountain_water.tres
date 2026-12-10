@@ -1,0 +1,7 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://chgfqo5wxh0gn"]
+
+[resource]
+resource_name = "mat_fountain_water"
+albedo_color = Color(1, 0.80934, 0.66667, 0.35294)
+metallic = 1.0
+roughness = 0.213

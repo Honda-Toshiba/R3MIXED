@@ -105,6 +105,8 @@ func die() -> void:
 	if is_dead:
 		return
 	is_dead = true
+	# Quests count kills by enemy type, e.g. "killed:enemytype_zombie_goon".
+	QuestManager.report_event(StringName("killed:" + String(data.id)))
 	_leave_encounter()
 	detector.set_deferred("monitoring", false)
 	health = 0

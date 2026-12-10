@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://crugngcyy5edr"
+path="res://.godot/imported/zala_npc_quest.dialogue-c2eccb95b0df427a2bff78dac394fe19.tres"
+
+[deps]
+
+source_file="res://dialogues/zala_npc_quest.dialogue"
+dest_files=["res://.godot/imported/zala_npc_quest.dialogue-c2eccb95b0df427a2bff78dac394fe19.tres"]
+
+[params]
+
+defaults=true
