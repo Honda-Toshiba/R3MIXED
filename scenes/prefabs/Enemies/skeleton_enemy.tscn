@@ -1,0 +1,128 @@
+[gd_scene format=4]
+
+[ext_resource type="PackedScene" uid="uid://bgyxiqrjdb4g6" path="res://assets/models/enemies/walking_enemy/walking_enemy.tscn" id="1_base"]
+[ext_resource type="PackedScene" uid="uid://djde8oh7yupt8" path="res://data/enemies/skeleton.fbx" id="2_model"]
+[ext_resource type="Resource" path="res://data/enemies/enemy_skeleton.tres" id="3_data"]
+[ext_resource type="AnimationLibrary" path="res://assets/models/enemies/skeleton/skeleton_animations.tres" id="4_animations"]
+[ext_resource type="Script" uid="uid://dck875ieg0lp1" path="res://scripts/enemy/walking_enemy_animation.gd" id="5_motion"]
+[ext_resource type="AudioStream" path="res://audio/zombie_enemy_attack.wav" id="6_attack_sound"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_body"]
+radius = 0.36
+height = 1.94
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_melee"]
+radius = 0.24
+
+[sub_resource type="StandardMaterial3D" id="Material_skull"]
+resource_name = "Skull"
+albedo_color = Color(0.8, 0.755, 0.654, 1)
+metallic = 0.18
+roughness = 0.67
+
+[sub_resource type="StandardMaterial3D" id="Material_bone"]
+resource_name = "Bone plating"
+albedo_color = Color(0.56, 0.53, 0.46, 1)
+metallic = 0.28
+roughness = 0.62
+
+[sub_resource type="StandardMaterial3D" id="Material_steel"]
+resource_name = "Gunmetal joints"
+albedo_color = Color(0.19, 0.23, 0.25, 1)
+metallic = 0.65
+roughness = 0.45
+
+[sub_resource type="StandardMaterial3D" id="Material_bronze"]
+resource_name = "Bronze linkages"
+albedo_color = Color(0.43, 0.31, 0.2, 1)
+metallic = 0.58
+roughness = 0.48
+
+[sub_resource type="StandardMaterial3D" id="Material_emissive"]
+resource_name = "Power lights"
+albedo_color = Color(0.34, 0.78, 0.69, 1)
+emission_enabled = true
+emission = Color(0.27, 0.72, 0.58, 1)
+emission_energy_multiplier = 1.25
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNode_Idle"]
+animation = &"Idle"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNode_Walk"]
+animation = &"Walk"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNode_Jump"]
+animation = &"Jump"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNode_Punch"]
+animation = &"Strike"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="Transition_Start"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="Transition_Move"]
+xfade_time = 0.14
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="Transition_Air"]
+xfade_time = 0.09
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="Transition_Punch"]
+xfade_time = 0.08
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_motion"]
+states/Start/position = Vector2(65, 110)
+states/Idle/node = SubResource("AnimationNode_Idle")
+states/Idle/position = Vector2(250, 110)
+states/Walk/node = SubResource("AnimationNode_Walk")
+states/Walk/position = Vector2(535, 110)
+states/Jump/node = SubResource("AnimationNode_Jump")
+states/Jump/position = Vector2(390, 300)
+states/Punch/node = SubResource("AnimationNode_Punch")
+states/Punch/position = Vector2(390, -55)
+states/End/position = Vector2(720, 110)
+transitions = ["Start", "Idle", SubResource("Transition_Start"), "Idle", "Walk", SubResource("Transition_Move"), "Walk", "Idle", SubResource("Transition_Move"), "Idle", "Jump", SubResource("Transition_Air"), "Walk", "Jump", SubResource("Transition_Air"), "Jump", "Idle", SubResource("Transition_Move"), "Jump", "Walk", SubResource("Transition_Move"), "Idle", "Punch", SubResource("Transition_Punch"), "Walk", "Punch", SubResource("Transition_Punch"), "Punch", "Idle", SubResource("Transition_Move"), "Punch", "Walk", SubResource("Transition_Move"), "Punch", "Jump", SubResource("Transition_Air")]
+
+[node name="SkeletonEnemy" instance=ExtResource("1_base")]
+data = ExtResource("3_data")
+
+[node name="CollisionShape3D" parent="." index="0" unique_id=1026760661]
+position = Vector3(0, 0.97, 0)
+shape = SubResource("CapsuleShape3D_body")
+
+[node name="MeleeReach" parent="Root Scene" parent_id_path=PackedInt32Array(1840065520) index="0" unique_id=631781989 node_paths=PackedStringArray("attack_audio")]
+position = Vector3(0, 1.12, 0)
+shape = SubResource("SphereShape3D_melee")
+target_position = Vector3(0, 0, -0.98)
+attack_audio = NodePath("../../AttackAudio")
+contact = 0.35
+recovery = 0.82
+hand_angle = 0.0
+
+[node name="SkeletonModel" parent="Root Scene" parent_id_path=PackedInt32Array(1840065520) index="1" instance=ExtResource("2_model")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, 0)
+
+[node name="Mesh" parent="Root Scene/SkeletonModel/Character/Skeleton3D" index="0"]
+surface_material_override/0 = SubResource("Material_skull")
+surface_material_override/1 = SubResource("Material_bone")
+surface_material_override/2 = SubResource("Material_steel")
+surface_material_override/3 = SubResource("Material_bronze")
+surface_material_override/4 = SubResource("Material_emissive")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Root Scene" parent_id_path=PackedInt32Array(1840065520) index="2"]
+libraries/ = ExtResource("4_animations")
+
+[node name="AnimationTree" type="AnimationTree" parent="Root Scene" parent_id_path=PackedInt32Array(1840065520) index="3"]
+tree_root = SubResource("AnimationNodeStateMachine_motion")
+anim_player = NodePath("../AnimationPlayer")
+script = ExtResource("5_motion")
+
+[node name="AttackAudio" type="AudioStreamPlayer3D" parent="." index="3"]
+position = Vector3(0, 1.2, 0)
+stream = ExtResource("6_attack_sound")
+volume_db = 3.0
+pitch_scale = 1.24
+unit_size = 2.0
+max_db = 5.0
+max_distance = 16.0
+
+[editable path="Root Scene/SkeletonModel"]

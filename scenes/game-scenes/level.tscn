@@ -14,6 +14,7 @@
 [ext_resource type="PackedScene" uid="uid://ch2225dahj7bg" path="res://assets/models/enemies/shooting_enemy/shooting_enemy.tscn" id="13_pehjt"]
 [ext_resource type="Script" uid="uid://lr6or6v8fdep" path="res://scripts/environment/ledge_link_generator.gd" id="16_drops"]
 [ext_resource type="Script" uid="uid://hhd6nd7ujm00" path="res://scripts/environment/enemy_jump_link.gd" id="17_jump_link"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/Enemies/skeleton_enemy.tscn" id="18_skeleton"]
 
 [sub_resource type="ProceduralSkyMaterial" id="LevelSkyMaterial"]
 
@@ -1706,6 +1707,15 @@ transform = Transform3D(1.6776676, 0, -2.9333273e-07, 0, 1.6776676, 0, 2.9333273
 
 [node name="Zombie Goon4" parent="Enemies" unique_id=239567064 instance=ExtResource("12_41yru")]
 transform = Transform3D(1.6776676, 0, -2.9333273e-07, 0, 1.6776676, 0, 2.9333273e-07, 0, 1.6776676, 7.9119034, 8.002921, 11.344315)
+
+[node name="Skeleton" parent="Enemies" instance=ExtResource("18_skeleton")]
+position = Vector3(-44, 0.04, 5)
+
+[node name="Skeleton2" parent="Enemies" instance=ExtResource("18_skeleton")]
+position = Vector3(-16, 1.04, 23)
+
+[node name="Skeleton3" parent="Enemies" instance=ExtResource("18_skeleton")]
+position = Vector3(9, 8.04, 16)
 
 [node name="ShootingEnemy" parent="Enemies" unique_id=1757840591 instance=ExtResource("13_pehjt")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 9.076786, 8.000902, 1.2341228)
