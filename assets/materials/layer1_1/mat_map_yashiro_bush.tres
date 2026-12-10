@@ -1,13 +1,13 @@
-[gd_resource type="StandardMaterial3D" format=3]
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://ds43vybs0qdw3"]
 
-[ext_resource type="Texture2D" path="res://assets/textures/layer1_1/texture_map_yashiro_leaves.png" id="1_tex"]
+[ext_resource type="Texture2D" uid="uid://4skqeoj1tjbc" path="res://assets/textures/layer1_1/texture_map_yashiro_leaves.png" id="1_tex"]
 
 [resource]
 resource_name = "mat_map_yashiro_bush"
 transparency = 2
 alpha_scissor_threshold = 0.5
+alpha_antialiasing_mode = 0
 cull_mode = 2
 albedo_color = Color(0.79194, 1, 0.45755, 1)
 albedo_texture = ExtResource("1_tex")
-metallic = 0
 roughness = 0.804

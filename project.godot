@@ -19,6 +19,8 @@ config/icon="res://icon.svg"
 
 PartDb="*uid://is0kbpp2knew"
 _mcp_game_helper="*res://addons/godot_ai/runtime/game_helper.gd"
+DialogueManager="*uid://c3rodes2l3gxb"
+QuestState="*res://scripts/autoload/quest_state.gd"
 
 [display]
 
@@ -28,7 +30,7 @@ window/size/mode=2
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/godot-neovim/plugin.cfg", "res://addons/godot_ai/plugin.cfg", "res://addons/godot_git/plugin.cfg", "res://addons/poibuilder/plugin.cfg")
+enabled=PackedStringArray("res://addons/dialogue_manager/plugin.cfg", "res://addons/godot-neovim/plugin.cfg", "res://addons/godot_ai/plugin.cfg", "res://addons/godot_git/plugin.cfg", "res://addons/poibuilder/plugin.cfg")
 
 [input]
 
@@ -102,6 +104,10 @@ ability_tail={
 "events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":69,"key_label":0,"unicode":101,"location":0,"echo":false,"script":null)
 ]
 }
+
+[internationalization]
+
+locale/translations_pot_files=PackedStringArray("res://dialogues/zala_npc_quest.dialogue")
 
 [layer_names]
 

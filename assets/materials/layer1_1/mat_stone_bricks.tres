@@ -1,14 +1,11 @@
-[gd_resource type="StandardMaterial3D" format=3]
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://cgqdbevhg06ip"]
 
-[ext_resource type="Texture2D" path="res://assets/textures/layer1_1/brick_wall.jpg" id="1_tex"]
+[ext_resource type="Texture2D" uid="uid://d1s2lmoobmsgg" path="res://assets/textures/layer1_1/brick_wall.jpg" id="1_tex"]
 
 [resource]
 resource_name = "mat_stone_bricks"
 albedo_color = Color(0.56604, 0.39783, 0.39783, 1)
-metallic = 0
-roughness = 1
 normal_enabled = true
-normal_scale = 1
 normal_texture = ExtResource("1_tex")
 uv1_scale = Vector3(-2.01, 3.27, 1)
 uv1_offset = Vector3(0, 0.73, 0)

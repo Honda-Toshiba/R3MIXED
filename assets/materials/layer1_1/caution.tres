@@ -1,13 +1,13 @@
-[gd_resource type="StandardMaterial3D" format=3]
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://degyl0hxp7piu"]
 
-[ext_resource type="Texture2D" path="res://assets/textures/layer1_1/caution.png" id="1_tex"]
+[ext_resource type="Texture2D" uid="uid://b0p51w8prvky6" path="res://assets/textures/layer1_1/caution.png" id="1_tex"]
 
 [resource]
 resource_name = "caution"
 transparency = 2
 alpha_scissor_threshold = 0.5
+alpha_antialiasing_mode = 0
 cull_mode = 2
 shading_mode = 0
-albedo_color = Color(1, 1, 1, 1)
 albedo_texture = ExtResource("1_tex")
 texture_repeat = false

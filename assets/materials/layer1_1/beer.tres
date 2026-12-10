@@ -1,14 +1,12 @@
-[gd_resource type="StandardMaterial3D" format=3]
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://44qtae7dq3p4"]
 
-[ext_resource type="Texture2D" path="res://assets/textures/layer1_1/beer.png" id="1_tex"]
+[ext_resource type="Texture2D" uid="uid://cqtp3gyd2ivtn" path="res://assets/textures/layer1_1/beer.png" id="1_tex"]
 
 [resource]
 resource_name = "beer"
 transparency = 2
 alpha_scissor_threshold = 0.5
+alpha_antialiasing_mode = 0
 cull_mode = 2
-albedo_color = Color(1, 1, 1, 1)
 albedo_texture = ExtResource("1_tex")
-metallic = 0
-roughness = 1
 texture_repeat = false

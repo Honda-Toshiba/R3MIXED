@@ -1,12 +1,10 @@
-[gd_resource type="StandardMaterial3D" format=3]
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://c71hur6foh8gf"]
 
-[ext_resource type="Texture2D" path="res://assets/textures/layer1_1/spongebob.png" id="1_tex"]
+[ext_resource type="Texture2D" uid="uid://md6t8hh5lacu" path="res://assets/textures/layer1_1/spongebob.png" id="1_tex"]
 
 [resource]
 resource_name = "spongebob"
-albedo_color = Color(1, 1, 1, 1)
 albedo_texture = ExtResource("1_tex")
-metallic = 0
 roughness = 0.5
 uv1_scale = Vector3(-14.78, -18.69, 1)
 uv1_offset = Vector3(0.92, 0.69, 0)

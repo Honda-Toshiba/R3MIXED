@@ -1,14 +1,11 @@
-[gd_resource type="StandardMaterial3D" format=3]
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://bo2n3usrtln3v"]
 
-[ext_resource type="Texture2D" path="res://assets/textures/layer1_1/stone_tile.jpg" id="1_tex"]
+[ext_resource type="Texture2D" uid="uid://c7gvf5qko20y" path="res://assets/textures/layer1_1/stone_tile.jpg" id="1_tex"]
 
 [resource]
 resource_name = "mat_street"
 albedo_color = Color(0.23585, 0.23585, 0.23585, 1)
-metallic = 0
-roughness = 1
 normal_enabled = true
-normal_scale = 1
 normal_texture = ExtResource("1_tex")
 uv1_scale = Vector3(1, 45.2, 1)
 uv1_offset = Vector3(0, 0.8, 0)

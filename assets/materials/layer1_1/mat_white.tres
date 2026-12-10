@@ -1,7 +1,4 @@
-[gd_resource type="StandardMaterial3D" format=3]
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://da3x322bblou3"]
 
 [resource]
 resource_name = "mat_white"
-albedo_color = Color(1, 1, 1, 1)
-metallic = 0
-roughness = 1
