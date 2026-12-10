@@ -38,6 +38,31 @@ signal _chosen(response: DialogueResponse)
 ## through the dialogue can't pick an answer by accident.
 @export var choice_input_delay: float = 0.35
 
+@export_group("Shouting")
+## Speakers (as written before the colon in the .dialogue file) who shout every
+## line: their text shakes the whole time it's on screen, and the dialogue box
+## jolts when each of their lines starts.
+@export var shouting_speakers: PackedStringArray = ["ZalaNPC"]
+## How often shouted letters jump to a new spot (RichTextLabel [shake] rate).
+@export var shout_shake_rate: float = 25.0
+## How far shouted letters shake at full font size ([shake] level; 10 = 1 box
+## unit). Long lines that shrink shake less, so they stay readable.
+@export var shout_shake_level: int = 8
+## How far the box jolts when a shouted line starts, in 1920x1080 reference pixels. 0 turns it off.
+@export var shout_jolt_strength: float = 10.0
+## How long the jolt takes to settle, in seconds.
+@export var shout_jolt_time: float = 0.3
+
+@export_group("Whispering")
+## Speakers who whisper every line (like Goose mumbling in his sleep): their
+## text is smaller and softer.
+@export var whispering_speakers: PackedStringArray = ["Goose"]
+## Font size for whispered lines, in box units (normal lines start at font_size).
+@export var whisper_font_size: int = 12
+## Text colour for whispered lines.
+@export var whisper_color: Color = Color(0.3, 0.3, 0.3)
+@export_group("")
+
 const REF_SIZE := Vector2(1920, 1080)
 const LAYER_SIZE := Vector2(740.7842, 407.2764)
 const LAYER_SCALE := 2.2315
@@ -87,6 +112,8 @@ var _icon_tween: Tween
 var _blink_time := 0.0
 var _prompt_box_home: Vector2
 var _choices_home: Vector2
+var _jolt_tween: Tween
+var _text_color: Color
 
 @onready var stage: Control = %Stage
 @onready var box: Control = %Box
@@ -109,6 +136,7 @@ func _ready() -> void:
 	click.hide()
 	choice_root.hide()
 	choice_template.hide()
+	_text_color = dialogue_label.get_theme_color(&"default_color")
 	_prompt_box_home = prompt_box.position
 	_choices_home = choices.position
 	dialogue_label.seconds_per_step = 1.0 / characters_per_second
@@ -180,8 +208,15 @@ func _say(line: DialogueLine) -> void:
 	else:
 		_set_speaker(line.character, true)
 
+	var whispering := line.character in whispering_speakers
+	dialogue_label.add_theme_color_override(&"default_color", whisper_color if whispering else _text_color)
 	dialogue_label.dialogue_line = line
-	_fit_text()
+	var size := _fit_text(whisper_font_size if whispering else font_size)
+	if line.character in shouting_speakers:
+		# type_out() re-reads line.text, so wrap it there.
+		var level := roundi(shout_shake_level * float(size) / font_size)
+		line.text = "[shake rate=%.1f level=%d]%s[/shake]" % [shout_shake_rate, level, line.text]
+		_jolt()
 	dialogue_label.type_out()
 	if dialogue_label.is_typing:
 		await dialogue_label.finished_typing
@@ -234,13 +269,31 @@ func _close_box() -> void:
 	_portrait = null
 
 
-## Shrinks long lines so they stay inside the white box.
-func _fit_text() -> void:
-	var size := font_size
+## Shakes the whole balloon (box, name plate and portrait) for a moment, easing
+## back to rest. Uses the CanvasLayer offset so it never fights the slide-in.
+func _jolt() -> void:
+	if shout_jolt_strength <= 0.0 or shout_jolt_time <= 0.0:
+		return
+	if _jolt_tween:
+		_jolt_tween.kill()
+	_jolt_tween = create_tween()
+	_jolt_tween.tween_method(_jolt_step, 1.0, 0.0, shout_jolt_time)
+
+
+func _jolt_step(strength: float) -> void:
+	var direction := Vector2(randf_range(-1.0, 1.0), randf_range(-1.0, 1.0))
+	offset = direction * shout_jolt_strength * strength * stage.scale.x
+
+
+## Starts at start_size and shrinks long lines so they stay inside the white
+## box (never below min_font_size). Returns the font size used.
+func _fit_text(start_size: int = font_size) -> int:
+	var size := start_size
 	dialogue_label.add_theme_font_size_override(&"normal_font_size", size)
 	while size > min_font_size and dialogue_label.get_content_height() > max_text_height:
 		size -= 1
 		dialogue_label.add_theme_font_size_override(&"normal_font_size", size)
+	return size
 
 #endregion
 

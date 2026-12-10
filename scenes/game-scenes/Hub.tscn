@@ -87,6 +87,7 @@
 [ext_resource type="MultiMesh" uid="uid://csyw0cquq45k8" path="res://assets/models/layer1_1/grass/grass_1_mat_grass_blades_4.tres" id="86_multimesh"]
 [ext_resource type="PackedScene" path="res://scenes/npcs/zala_npc.tscn" id="89_yh4ti"]
 [ext_resource type="Texture2D" uid="uid://bdud7ryvp55a2" path="res://addons/poibuilder/materials/textures/bush_foliage.png" id="90_nek0b"]
+[ext_resource type="PackedScene" path="res://scenes/npcs/goose_npc.tscn" id="90_s6bs5"]
 [ext_resource type="Script" uid="uid://bhxfae2ud711d" path="res://addons/poibuilder/core/pb_mesh.gd" id="91_qn36o"]
 [ext_resource type="Script" uid="uid://cyh03n2d6qnao" path="res://addons/poibuilder/core/pb_face.gd" id="92_r1k02"]
 [ext_resource type="Script" uid="uid://deqpqkjdgd8dn" path="res://addons/poibuilder/core/pb_mesh_data.gd" id="93_s6bs5"]
@@ -956,7 +957,7 @@ light_energy = 2.0
 shadow_enabled = true
 
 [node name="Player" parent="." unique_id=773199770 instance=ExtResource("2_packedscene")]
-transform = Transform3D(0.4281901, 0, -0.9036887, 0, 1, 0, 0.9036887, 0, 0.4281901, -45.25267, 0.40457, 58.10424)
+transform = Transform3D(0.999761, 0, -0.021863103, 0, 1, 0, 0.021863103, 0, 0.999761, -66.40572, 0.40456906, 133.33334)
 
 [node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=355546308]
 navigation_mesh = SubResource("NavigationMesh_4")
@@ -2424,7 +2425,7 @@ material_override = ExtResource("lake_bed_mat")
 mesh = ExtResource("lake_bed_mesh")
 
 [node name="Radio" type="StaticBody3D" parent="NavigationRegion3D/Map" unique_id=910385506]
-transform = Transform3D(0.5617599, 0, 0.8273003, 0, 1, 0, -0.8273003, 0, 0.5617599, -15.69668, 0.44638768, 16.55574)
+transform = Transform3D(1.2405401, 0, 1.8269358, 0, 2.2083104, 0, -1.8269358, 0, 1.2405401, -15.938235, 0.9480859, 16.911476)
 collision_mask = 0
 
 [node name="Mesh" type="MeshInstance3D" parent="NavigationRegion3D/Map/Radio" unique_id=1517576727]
@@ -2572,7 +2573,7 @@ mesh = ExtResource("10_arraymesh")
 surface_material_override/0 = ExtResource("24_material")
 
 [node name="Door (1)" type="Node3D" parent="NavigationRegion3D/Map/Building (28)" unique_id=1531940547]
-transform = Transform3D(-1.7881396e-07, 0, -1.5, 0, 1.5, 0, 1.5, 0, -1.7881396e-07, 10.516922, -10.54271, -1.5292587)
+transform = Transform3D(-1.7881396e-07, 0, -1.5, 0, 1.5, 0, 1.5, 0, -1.7881396e-07, 10.668709, -10.982176, -1.5292587)
 
 [node name="Cylinder" type="MeshInstance3D" parent="NavigationRegion3D/Map/Building (28)/Door (1)" unique_id=1207880579]
 transform = Transform3D(-3.757103, -3.284564e-07, 1.429018e-07, 4.315573e-07, -4.93644, -1.193092e-07, 5.350645e-07, -2.070729e-07, 0.8780386, -0.5394542, 2.659612, 0.09147266)
@@ -3523,7 +3524,7 @@ mesh = ExtResource("10_arraymesh")
 surface_material_override/0 = ExtResource("38_material")
 
 [node name="Door (2)" type="Node3D" parent="NavigationRegion3D/Map/Building (1)" unique_id=1636925400]
-transform = Transform3D(-1.7881396e-07, 0, -1.5, 0, 1.5, 0, 1.5, 0, -1.7881396e-07, 10.544861, -5.511867, -13.428631)
+transform = Transform3D(-1.7881396e-07, 0, -1.5, 0, 1.5, 0, 1.5, 0, -1.7881396e-07, 10.544861, -6.0792994, -13.428631)
 
 [node name="Cylinder" type="MeshInstance3D" parent="NavigationRegion3D/Map/Building (1)/Door (2)" unique_id=129912584]
 transform = Transform3D(-6.317432, -5.522875e-07, 1.689552e-07, 3.241427e-07, -3.707761, -8.961315e-08, 8.402795e-07, -2.070729e-07, 0.8780386, -0.907074, 1.997634, 0.09147291)
@@ -3596,7 +3597,7 @@ mesh = ExtResource("10_arraymesh")
 surface_material_override/0 = ExtResource("38_material")
 
 [node name="Door (2)" type="Node3D" parent="NavigationRegion3D/Map/Building (4)" unique_id=2118329668]
-transform = Transform3D(-1.9801456e-07, 0, -1.5, 0, 1.5, -3.330669e-16, 1.5, 0, -1.9801456e-07, 10.544861, -11.99173, -0.96305084)
+transform = Transform3D(-1.9801456e-07, 0, -1.5, 0, 1.5, -3.330669e-16, 1.5, 0, -1.9801456e-07, 10.544861, -12.045664, -0.96305084)
 
 [node name="Cylinder" type="MeshInstance3D" parent="NavigationRegion3D/Map/Building (4)/Door (2)" unique_id=1233611625]
 transform = Transform3D(-18.68433, -1.633436e-06, 9.27365e-07, 4.621951e-07, -5.286896, -1.277794e-07, 3.385533e-07, -2.07073e-07, 0.8780386, -2.682746, 2.848427, 0.09147315)
@@ -4301,7 +4302,7 @@ mesh = ExtResource("10_arraymesh")
 surface_material_override/0 = ExtResource("38_material")
 
 [node name="Door" type="Node3D" parent="NavigationRegion3D/Map/Building (7)" unique_id=1337138665]
-transform = Transform3D(-1.7881396e-07, 0, -1.5, 0, 1.5, 0, 1.5, 0, -1.7881396e-07, 10.614693, -1.248712, -1.3167717)
+transform = Transform3D(-1.7881396e-07, 0, -1.5, 0, 1.5, 0, 1.5, 0, -1.7881396e-07, 10.614693, -1.7052008, -1.3167717)
 
 [node name="Cylinder" type="MeshInstance3D" parent="NavigationRegion3D/Map/Building (7)/Door" unique_id=940868175]
 transform = Transform3D(-6.317433, -5.522875e-07, 1.689552e-07, 3.241427e-07, -3.707761, -8.961315e-08, 8.402796e-07, -2.070729e-07, 0.8780387, -0.9070778, 1.997634, 0.0914746)
@@ -4868,7 +4869,7 @@ mesh = ExtResource("10_arraymesh")
 surface_material_override/0 = ExtResource("38_material")
 
 [node name="Door" type="Node3D" parent="NavigationRegion3D/Map/Building (10)" unique_id=394132998]
-transform = Transform3D(-1.7881396e-07, 0, -1.5, 0, 1.5, 0, 1.5, 0, -1.7881396e-07, 10.614689, -1.248712, -1.3167725)
+transform = Transform3D(-1.7881396e-07, 0, -1.5, 0, 1.5, 0, 1.5, 0, -1.7881396e-07, 10.614689, -1.8189396, -1.3167725)
 
 [node name="Cylinder" type="MeshInstance3D" parent="NavigationRegion3D/Map/Building (10)/Door" unique_id=1323624844]
 transform = Transform3D(-6.317432, -5.522875e-07, 1.689552e-07, 3.241427e-07, -3.707761, -8.961315e-08, 8.402795e-07, -2.070729e-07, 0.8780386, -0.9070756, 1.997634, 0.09147681)
@@ -6716,7 +6717,10 @@ shape = SubResource("BoxShape3D_user_StaticBody3D3")
 [node name="NPCs" type="Node3D" parent="." unique_id=1832133232]
 
 [node name="ZalaNPC" parent="NPCs" unique_id=375100907 instance=ExtResource("89_yh4ti")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.309, -0.06, 54.077)
+transform = Transform3D(1.682859, 0, 0, 0, 1.682859, 0, 0, 0, 1.682859, -15.309, -0.06, 54.077)
+
+[node name="Goose" parent="NPCs" unique_id=720973695 instance=ExtResource("90_s6bs5")]
+transform = Transform3D(-0.3912972, 0, -1.972806, 0, 2.011235, 0, 1.972806, 0, -0.3912972, -44.559868, -0.47719717, 57.18792)
 
 [node name="Billboard_Sprite" type="MeshInstance3D" parent="." unique_id=591310703]
 transform = Transform3D(0.45325828, 0, 0.89137924, 0, 1, 0, -0.89137924, 0, 0.45325828, -206.04509, 0, -38.11117)

@@ -1,4 +1,4 @@
-[gd_scene load_steps=14 format=3]
+[gd_scene load_steps=15 format=3]
 
 [ext_resource type="Script" path="res://scripts/ui/dialogue_balloon.gd" id="1_script"]
 [ext_resource type="Script" path="res://addons/dialogue_manager/nodes/dialogue_label/dialogue_label.gd" id="2_label"]
@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" path="res://assets/textures/ui/dialogue/tex_ui_dialogue_namebox.png" id="5_name"]
 [ext_resource type="Texture2D" path="res://assets/textures/ui/dialogue/tex_ui_dialogue_click.png" id="6_click"]
 [ext_resource type="Texture2D" path="res://assets/textures/ui/dialogue/tex_ui_dialogue_icon_zala.png" id="7_zala"]
+[ext_resource type="Texture2D" path="res://assets/textures/ui/dialogue/tex_ui_dialogue_icon_goose.png" id="7_goose"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_box"]
 atlas = ExtResource("4_box")
@@ -33,7 +34,8 @@ modulate_color = Color(1, 1, 1, 0.45)
 layer = 10
 script = ExtResource("1_script")
 speaker_portraits = {
-"ZalaNPC": ExtResource("7_zala")
+"ZalaNPC": ExtResource("7_zala"),
+"Goose": ExtResource("7_goose")
 }
 
 [node name="Stage" type="Control" parent="."]

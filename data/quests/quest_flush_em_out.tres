@@ -30,7 +30,7 @@ id = &"flush_em_out"
 title = "Flush 'Em Out"
 giver = "ZalaNPC"
 difficulty = 0
-description = "Zala is furious. Zombies have been flooding the sewers for weeks, and he can't even use the bathroom in peace. Weird mechanical noises keep coming out of the manhole at the end of the road, too.
+description = "ZalaNPC is furious. Zombies have been flooding the sewers for weeks, and he can't even use the bathroom in peace. Weird mechanical noises keep coming out of the manhole at the end of the road, too.
 
 Go down there and get rid of the zombies. Be careful of that noise, though. Something about it feels fishy."
 objectives = Array[ExtResource("2_objective")]([SubResource("Objective_reach_manhole"), SubResource("Objective_kill_zombies"), SubResource("Objective_find_noise")])

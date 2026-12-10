@@ -1,6 +1,6 @@
 class_name QuestStartMenu
 extends CanvasLayer
-## Quest briefing shown at a quest's starting point (e.g. Zala's manhole): title,
+## Quest briefing shown at a quest's starting point (e.g. ZalaNPC's manhole): title,
 ## who gave it, difficulty, description and objectives, with START and BACK.
 ## START loads the quest's level (QuestData.level_scene) through SceneTransition;
 ## BACK, Esc or right click closes it. Frees itself when closed, so the opener

@@ -6,6 +6,9 @@ extends Control
 ## to track the next active quest. Untracked quests still progress and still
 ## show banners.
 ##
+## It also draws small waypoints for active QuestMarkers (the big red 3D arrows)
+## whenever their spot is off screen or hidden behind something.
+##
 ## Lives in the player's HUD layer, so it hides with the HUD during dialogue and
 ## menus. Banners wait until the HUD is visible again (and the level has faded
 ## in) so they're never missed.
@@ -19,6 +22,10 @@ extends Control
 @export var banner_hold: float = 2.2
 @export var objective_font: Font = preload("res://assets/fonts/font_takeover.ttf")
 @export var objective_font_size: int = 22
+## How far from the screen edge off-screen waypoints stop (1080p pixels).
+@export var waypoint_margin: float = 70.0
+## Bigger gap at the bottom so waypoints stay above the health and ability HUD.
+@export var waypoint_bottom_margin: float = 175.0
 
 const BANNER_COLORS := {
 	&"new": Color(1.0, 0.85, 0.25),
@@ -36,6 +43,7 @@ const SLIDE_TIME := 0.3
 @onready var _banner: Control = %Banner
 @onready var _banner_header: Label = %BannerHeader
 @onready var _banner_title: Label = %BannerTitle
+@onready var _waypoint_layer: Control = %Waypoints
 
 var _layer: CanvasLayer
 var _scale := 1.0
@@ -48,6 +56,11 @@ var _tracker_busy := false
 var _tracker_hold_until := 0.0
 var _banners: Array[Dictionary] = []
 var _banner_busy := false
+var _waypoints: Dictionary[QuestMarker, QuestWaypoint] = {}
+## Markers whose 3D arrow is hidden behind level geometry (updated each physics frame).
+var _occluded: Dictionary[QuestMarker, bool] = {}
+## Collider -> whether it has anything visible on it (cached; see _is_visible_collider).
+var _collider_visible: Dictionary[RID, bool] = {}
 
 
 func _ready() -> void:
@@ -69,12 +82,39 @@ func _ready() -> void:
 
 
 func _process(_delta: float) -> void:
+	_update_waypoints()
 	if not _can_show():
 		return
 	if _tracker_dirty and not _tracker_busy and _now() >= _tracker_hold_until:
 		_swap_tracker()
 	if not _banner_busy and not _banners.is_empty():
 		_play_banner(_banners.pop_front())
+
+
+func _physics_process(_delta: float) -> void:
+	# Is anything between the camera and each active 3D arrow?
+	_occluded.clear()
+	var camera := get_viewport().get_camera_3d()
+	if camera == null:
+		return
+	var space := camera.get_world_3d().direct_space_state
+	var exclude: Array[RID] = []
+	var body := get_tree().get_first_node_in_group(&"player") as CollisionObject3D
+	if body != null:
+		exclude.append(body.get_rid())
+	for marker in _active_markers():
+		var target := marker.get_aim_position()
+		var query := PhysicsRayQueryParameters3D.create(camera.global_position, target, 1, exclude.duplicate())
+		_occluded[marker] = false
+		# Look past invisible colliders (like the level's border walls).
+		for attempt in 4:
+			var hit := space.intersect_ray(query)
+			if hit.is_empty():
+				break
+			if _is_visible_collider(hit.collider):
+				_occluded[marker] = true
+				break
+			query.exclude += [hit.rid]
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -242,6 +282,92 @@ func _play_banner(entry: Dictionary) -> void:
 func _place_banner() -> void:
 	var screen := get_viewport_rect().size
 	_banner.position = Vector2(screen.x * 0.5 - _banner.size.x * 0.5, banner_top * _scale)
+
+
+# --- Waypoints ----------------------------------------------------------------
+
+func _update_waypoints() -> void:
+	var camera := get_viewport().get_camera_3d()
+	var shown: Array[QuestMarker] = []
+	if camera != null:
+		var screen := get_viewport_rect().size
+		var margin := waypoint_margin * _scale
+		var inner := Rect2(Vector2.ONE * margin,
+				screen - Vector2(margin * 2.0, margin + waypoint_bottom_margin * _scale))
+		for marker in _active_markers():
+			var target := marker.get_aim_position()
+			var behind := camera.is_position_behind(target)
+			var point := camera.unproject_position(target)
+			var on_screen := not behind and inner.has_point(point)
+			if on_screen and not _occluded.get(marker, false):
+				continue # The 3D arrow itself is in view.
+			var waypoint := _get_waypoint(marker)
+			if on_screen:
+				# Hidden behind something: sit on the spot, pointing down at it.
+				waypoint.angle = 0.0
+				point = camera.unproject_position(marker.get_marker_position())
+				point.y -= QuestWaypoint.ICON_SIZE.y * 0.5 * _scale
+			else:
+				# Off screen: slide to the edge and point toward it. Points behind
+				# the camera project mirrored, so flip them back.
+				if behind:
+					point = screen - point
+				var center := inner.get_center()
+				var direction := point - center
+				if behind:
+					# Behind you: keep the side, but always show it along the bottom.
+					direction.y = absf(direction.y) + screen.y * 0.25
+				if direction.length_squared() < 1.0:
+					direction = Vector2.DOWN
+				direction = direction.normalized()
+				var half := inner.size * 0.5
+				var reach := minf(half.x / maxf(absf(direction.x), 0.0001), half.y / maxf(absf(direction.y), 0.0001))
+				point = center + direction * reach
+				waypoint.angle = direction.angle() - PI * 0.5
+			waypoint.scale = Vector2.ONE * _scale
+			waypoint.position = point - waypoint.size * 0.5
+			waypoint.set_distance(camera.global_position.distance_to(marker.get_marker_position()))
+			waypoint.show()
+			shown.append(marker)
+	for marker in _waypoints.keys():
+		if marker not in shown:
+			if is_instance_valid(_waypoints[marker]):
+				_waypoints[marker].queue_free()
+			_waypoints.erase(marker)
+
+
+func _get_waypoint(marker: QuestMarker) -> QuestWaypoint:
+	if _waypoints.has(marker):
+		return _waypoints[marker]
+	var waypoint := QuestWaypoint.new()
+	waypoint.setup(objective_font)
+	_waypoint_layer.add_child(waypoint)
+	waypoint.modulate.a = 0.0
+	create_tween().tween_property(waypoint, "modulate:a", 1.0, 0.2)
+	_waypoints[marker] = waypoint
+	return waypoint
+
+
+## Invisible walls shouldn't hide a marker. A collider counts only if it has a
+## mesh (or other visual) under it, or sits under one ("Create Static Body").
+func _is_visible_collider(collider: Object) -> bool:
+	var body := collider as CollisionObject3D
+	if body == null:
+		return true
+	var rid := body.get_rid()
+	if not _collider_visible.has(rid):
+		_collider_visible[rid] = body.get_parent() is VisualInstance3D \
+				or not body.find_children("*", "VisualInstance3D", true, false).is_empty()
+	return _collider_visible[rid]
+
+
+func _active_markers() -> Array[QuestMarker]:
+	var list: Array[QuestMarker] = []
+	for node in get_tree().get_nodes_in_group(&"quest_markers"):
+		var marker := node as QuestMarker
+		if marker != null and marker.is_marker_active():
+			list.append(marker)
+	return list
 
 
 # --- Helpers ------------------------------------------------------------------
