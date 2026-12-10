@@ -1,0 +1,5 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://bylwjhaqr263c"]
+
+[resource]
+resource_name = "mat_street_line"
+albedo_color = Color(1, 0.86768, 0, 1)

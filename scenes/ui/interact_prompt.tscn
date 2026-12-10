@@ -1,0 +1,56 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/interact_prompt.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/textures/ui/tex_ui_hud_crosshair_interact.png" id="2_ring"]
+[ext_resource type="Texture2D" path="res://assets/textures/ui/tex_ui_hud_key_blank.png" id="3_key"]
+[ext_resource type="FontFile" path="res://assets/fonts/font_takeover.ttf" id="4_font"]
+
+[node name="InteractPrompt" type="CanvasLayer"]
+layer = 2
+visible = false
+script = ExtResource("1_script")
+
+[node name="Anchor" type="Control" parent="."]
+unique_name_in_owner = true
+layout_mode = 3
+anchors_preset = 0
+mouse_filter = 2
+
+[node name="Ring" type="TextureRect" parent="Anchor"]
+layout_mode = 0
+offset_left = -21.0
+offset_top = -21.0
+offset_right = 21.0
+offset_bottom = 21.0
+mouse_filter = 2
+texture = ExtResource("2_ring")
+expand_mode = 1
+
+[node name="KeyCap" type="TextureRect" parent="Anchor"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = -39.0
+offset_top = 38.0
+offset_right = 39.0
+offset_bottom = 116.0
+pivot_offset = Vector2(39, 39)
+mouse_filter = 2
+texture = ExtResource("3_key")
+expand_mode = 1
+
+[node name="KeyLabel" type="Label" parent="Anchor/KeyCap"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -1.0
+offset_bottom = -1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("4_font")
+theme_override_font_sizes/font_size = 30
+text = "F"
+horizontal_alignment = 1
+vertical_alignment = 1

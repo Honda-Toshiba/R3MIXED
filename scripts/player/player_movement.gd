@@ -89,6 +89,10 @@ var current_buffered_jump_left : float = 0.0
 #----------
 var cayote_time : float = 0.8
 var cayote_time_left: float = 0.0
+#----------
+## While true the player ignores movement, jump, slide, dash and mouse-look
+## input (gravity and momentum still apply). Set by PlayerInteract during dialogue.
+var controls_locked: bool = false
 
 
 
@@ -122,14 +126,14 @@ func _physics_process(delta: float) -> void:
 		cayote_time_left = maxf(cayote_time_left - delta, 0.0)
 		_try_grab_wall()
 
-	var input_dir: Vector2 = Input.get_vector(
+	var input_dir: Vector2 = Vector2.ZERO if controls_locked else Input.get_vector(
 		"move_left", "move_right", "move_forwards", "move_backwards"
 	)
 	var direction: Vector3 = global_transform.basis * Vector3(input_dir.x, 0.0, input_dir.y)
 	direction.y = 0.0
 	direction = direction.normalized()
 
-	var jump_pressed := Input.is_action_just_pressed("ui_accept")
+	var jump_pressed := not controls_locked and Input.is_action_just_pressed("ui_accept")
 	
 	if jump_pressed:
 		current_buffered_jump_left = buffered_jump_duration
@@ -140,7 +144,7 @@ func _physics_process(delta: float) -> void:
 	var jumped := jump_requested and (grounded or cayote_time_left > 0.0)
 	var wall_jumped := jump_requested and stuck_on_wall
 
-	var wants_slide: bool = grounded and not jumped and Input.is_action_pressed("crouch")
+	var wants_slide: bool = grounded and not jumped and not controls_locked and Input.is_action_pressed("crouch")
 	# About to leave a slide: stay low if the standing capsule wouldn't fit.
 	if is_sliding and grounded and not wants_slide:
 		var height_to_gain := standing_height - capsule.height
@@ -148,7 +152,7 @@ func _physics_process(delta: float) -> void:
 			wants_slide = true
 			jumped = false
 
-	if Input.is_action_just_pressed("dash") and dash_time_left <= 0.0 and not dash_stop_pending and dash_cooldown.is_stopped() and dash_charges > 0:
+	if not controls_locked and Input.is_action_just_pressed("dash") and dash_time_left <= 0.0 and not dash_stop_pending and dash_cooldown.is_stopped() and dash_charges > 0:
 		dash_start()
 
 	if wants_slide and not is_sliding:
@@ -226,6 +230,8 @@ func _physics_process(delta: float) -> void:
 			_end_slide()
 
 func _unhandled_input(event: InputEvent) -> void:
+	if controls_locked:
+		return
 	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		rotate_y(-event.relative.x * mouse_sens)
 		head.rotate_x(-event.relative.y * mouse_sens)

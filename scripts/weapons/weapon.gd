@@ -85,6 +85,21 @@ static func create_drop(head_pool: Array[WeaponPart], tail_pool: Array[WeaponPar
 	
 	return weapon
 
+static func remix(head_source: Weapon, tail_source: Weapon) -> Weapon:
+	if head_source == null or tail_source == null or head_source == tail_source:
+		return null
+	if head_source.head == null or tail_source.tail == null:
+		return null
+	var weapon := Weapon.new()
+	weapon.id = Crypto.new().generate_random_bytes(16).hex_encode()
+	weapon.head = head_source.head
+	weapon.tail = tail_source.tail
+	weapon.head_quality = head_source.head_quality
+	weapon.tail_quality = tail_source.tail_quality
+	weapon.name = weapon.head.name + " " + weapon.tail.name
+	weapon.damage = roundi(weapon.head.damage * weapon.head_quality) + roundi(weapon.tail.damage * weapon.tail_quality)
+	return weapon
+
 static func build_model(w: Weapon) -> Node3D:
 	if w.head == null or w.tail == null:
 		push_warning("Cannot build weapon with a null part.")

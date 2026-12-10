@@ -1,0 +1,52 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://scripts/npcs/dialogue_npc.gd" id="1_npc"]
+[ext_resource type="Texture2D" path="res://assets/textures/npcs/goose.png" id="2_tex"]
+[ext_resource type="Resource" path="res://dialogues/goose_mumbling.dialogue" id="3_dlg"]
+[ext_resource type="PackedScene" path="res://scenes/ui/dialogue_balloon.tscn" id="4_balloon"]
+[ext_resource type="Script" path="res://scripts/npcs/sleep_zzz.gd" id="5_zzz"]
+[ext_resource type="AudioStream" path="res://assets/Audio/npcs/goose_snore_1.ogg" id="6_snore1"]
+[ext_resource type="AudioStream" path="res://assets/Audio/npcs/goose_snore_2.ogg" id="7_snore2"]
+
+[sub_resource type="AudioStreamPlaylist" id="AudioStreamPlaylist_snore"]
+fade_time = 0.2
+stream_count = 2
+stream_0 = ExtResource("6_snore1")
+stream_1 = ExtResource("7_snore2")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_goose"]
+size = Vector3(0.95, 0.3, 1.85)
+
+[node name="Goose" type="StaticBody3D" node_paths=PackedStringArray("look_target")]
+collision_mask = 0
+script = ExtResource("1_npc")
+dialogue_resource = ExtResource("3_dlg")
+look_target = NodePath("LookTarget")
+balloon_scene = ExtResource("4_balloon")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, 0)
+shape = SubResource("BoxShape3D_goose")
+
+[node name="Sprite" type="Sprite3D" parent="."]
+transform = Transform3D(0.96485, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0.02, 0)
+pixel_size = 0.0045576
+alpha_cut = 1
+texture = ExtResource("2_tex")
+
+[node name="LookTarget" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.05, 0.1, -0.75)
+
+[node name="Zzz" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.05, 0.5, -0.75)
+script = ExtResource("5_zzz")
+
+[node name="Snore" type="AudioStreamPlayer3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.05, 0.1, -0.75)
+stream = SubResource("AudioStreamPlaylist_snore")
+bus = &"SFX"
+volume_db = -10.0
+unit_size = 3.0
+max_distance = 15.0
+autoplay = true
+doppler_tracking = 0

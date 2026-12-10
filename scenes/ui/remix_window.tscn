@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://bms382b254g1"]
+
+[ext_resource type="Script" uid="uid://07ar3m7o7j5k" path="res://scripts/ui/remix_window.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://bnl5a1cgdyivv" path="res://assets/textures/ui/tex_ui_hud_remix_window.png" id="2_u0wad"]
+
+[node name="RemixWindow" type="CanvasLayer" unique_id=820180547]
+process_mode = 3
+layer = 20
+visible = false
+script = ExtResource("1_script")
+
+[node name="Backdrop" type="ColorRect" parent="." unique_id=150521697]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.7)
+
+[node name="Content" type="Control" parent="." unique_id=827193640]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+mouse_filter = 1
+
+[node name="Background" type="TextureRect" parent="Content" unique_id=1029331796]
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+mouse_filter = 2
+texture = ExtResource("2_u0wad")
+expand_mode = 1

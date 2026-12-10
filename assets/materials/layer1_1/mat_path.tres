@@ -1,0 +1,11 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://c1ft48f638mvu"]
+
+[ext_resource type="Texture2D" uid="uid://c7gvf5qko20y" path="res://assets/textures/layer1_1/stone_tile.jpg" id="1_tex"]
+
+[resource]
+resource_name = "mat_path"
+albedo_color = Color(0.63208, 0.63208, 0.63208, 1)
+normal_enabled = true
+normal_texture = ExtResource("1_tex")
+uv1_scale = Vector3(5.37, 3.41, 1)
+uv1_offset = Vector3(0, 0.59, 0)

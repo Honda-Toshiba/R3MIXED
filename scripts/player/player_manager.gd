@@ -130,6 +130,27 @@ func get_current_weapon() -> Weapon:
 		return null
 	return inventory.weapons[current_slot]
 
+func apply_inventory_layout(layout: Array[Weapon]) -> bool:
+	var held_weapon := get_current_weapon()
+	var previous_head := head_ability
+	var previous_tail := tail_ability
+	head_ability = null
+	tail_ability = null
+	if not inventory.apply_layout(layout):
+		head_ability = previous_head
+		tail_ability = previous_tail
+		return false
+	var selected := inventory.weapons.find(held_weapon) if held_weapon != null else -1
+	if selected < 0:
+		selected = clampi(current_slot, 0, inventory.weapons.size() - 1)
+		if inventory.weapons[selected] == null:
+			for index in range(inventory.weapons.size()):
+				if inventory.weapons[index] != null:
+					selected = index
+					break
+	switch_slot(selected)
+	return true
+
 
 # Input handling
 func _unhandled_input(event: InputEvent) -> void:

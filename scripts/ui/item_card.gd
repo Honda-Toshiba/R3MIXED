@@ -1,8 +1,7 @@
 class_name ItemCard
 extends Node
 
-const BUFF_COLOR := "[color=#3aff26]"
-const DEBUFF_COLOR := "[color=#ff5252]"
+const PartPresentation = preload("res://scripts/ui/weapon_part_presentation.gd")
 const BASE_CARD_HEIGHT := 1167
 const BASE_STATS_TOP := 293.0
 const BASE_STATS_HEIGHT := 273.0
@@ -110,17 +109,7 @@ func _layout_content() -> void:
 	tail_icon.offset_transform_position.y = extension * 0.5
 
 func _get_part_stats_text(part: WeaponPart, quality: float) -> String:
-	var text := "[center][font=res://assets/fonts/font_cute.ttf][font_size=90]"
-	for passive in part.passives:
-		if passive == null:
-			continue
-		var color := BUFF_COLOR if passive.get_scaled_bonus(quality) >= 0.0 else DEBUFF_COLOR
-		text += color + passive.get_description(quality) + "[/color]\n"
-	for buff in part.info_buffs:
-		text += BUFF_COLOR + buff + "[/color]\n"
-	for debuff in part.info_debuffs:
-		text += DEBUFF_COLOR + debuff + "[/color]\n"
-	return text
+	return PartPresentation.stats_text(part, quality)
 
 func _display_part_ability(part: WeaponPart, icon: TextureRect, ability_name: RichTextLabel, description: RichTextLabel) -> void:
 	var info := _get_ability_info(part.model)
@@ -136,30 +125,6 @@ func _get_ability_info(model: PackedScene) -> Dictionary:
 		return {}
 	if _ability_info_cache.has(model):
 		return _ability_info_cache[model]
-	# Read scene overrides and script defaults once, without initializing an ability.
-	var instance := model.instantiate()
-	var ability := instance as PartAbility
-	var info := {}
-	if ability != null:
-		info["name"] = ability.ability_name
-		info["icon"] = _get_cropped_icon(ability.ability_icon)
-		info["description"] = ability.ability_description
-	instance.free()
+	var info := PartPresentation.ability_info(model)
 	_ability_info_cache[model] = info
 	return info
-
-func _get_cropped_icon(texture: Texture2D) -> Texture2D:
-	if texture == null:
-		return null
-	var image := texture.get_image()
-	if image == null:
-		return texture
-	if image.is_compressed():
-		image.decompress()
-	var bounds := image.get_used_rect()
-	if not bounds.has_area():
-		return texture
-	var cropped := AtlasTexture.new()
-	cropped.atlas = texture
-	cropped.region = Rect2(bounds)
-	return cropped

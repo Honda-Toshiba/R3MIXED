@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://blwo8e5gyqkmx"
+path="res://.godot/imported/goose_mumbling.dialogue-bee6ececfdc1848d870e38c38ed6424b.tres"
+
+[deps]
+
+source_file="res://dialogues/goose_mumbling.dialogue"
+dest_files=["res://.godot/imported/goose_mumbling.dialogue-bee6ececfdc1848d870e38c38ed6424b.tres"]
+
+[params]
+
+defaults=true

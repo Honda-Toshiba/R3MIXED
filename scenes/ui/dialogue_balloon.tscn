@@ -1,0 +1,226 @@
+[gd_scene load_steps=15 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/dialogue_balloon.gd" id="1_script"]
+[ext_resource type="Script" path="res://addons/dialogue_manager/nodes/dialogue_label/dialogue_label.gd" id="2_label"]
+[ext_resource type="FontFile" path="res://assets/fonts/font_takeover.ttf" id="3_font"]
+[ext_resource type="Texture2D" path="res://assets/textures/ui/dialogue/tex_ui_dialogue_textbox.png" id="4_box"]
+[ext_resource type="Texture2D" path="res://assets/textures/ui/dialogue/tex_ui_dialogue_namebox.png" id="5_name"]
+[ext_resource type="Texture2D" path="res://assets/textures/ui/dialogue/tex_ui_dialogue_click.png" id="6_click"]
+[ext_resource type="Texture2D" path="res://assets/textures/ui/dialogue/tex_ui_dialogue_icon_zala.png" id="7_zala"]
+[ext_resource type="Texture2D" path="res://assets/textures/ui/dialogue/tex_ui_dialogue_icon_goose.png" id="7_goose"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_box"]
+atlas = ExtResource("4_box")
+region = Rect2(463, 626, 1320, 387)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_plate"]
+atlas = ExtResource("5_name")
+region = Rect2(235, 920, 471, 118)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_plate"]
+texture = SubResource("AtlasTexture_plate")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_plate_pressed"]
+texture = SubResource("AtlasTexture_plate")
+modulate_color = Color(0.75, 0.75, 0.75, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_plate_disabled"]
+texture = SubResource("AtlasTexture_plate")
+modulate_color = Color(1, 1, 1, 0.45)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_focus"]
+
+[node name="DialogueBalloon" type="CanvasLayer"]
+layer = 10
+script = ExtResource("1_script")
+speaker_portraits = {
+"ZalaNPC": ExtResource("7_zala"),
+"Goose": ExtResource("7_goose")
+}
+
+[node name="Stage" type="Control" parent="."]
+unique_name_in_owner = true
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+mouse_filter = 2
+
+[node name="Box" type="Control" parent="Stage"]
+unique_name_in_owner = true
+layout_mode = 3
+anchors_preset = 0
+offset_right = 740.7842
+offset_bottom = 407.2764
+mouse_filter = 2
+
+[node name="BoxArt" type="TextureRect" parent="Stage/Box"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("4_box")
+expand_mode = 1
+
+[node name="DialogueLabel" type="RichTextLabel" parent="Stage/Box"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 246.87
+offset_top = 275.44
+offset_right = 627.39
+offset_bottom = 395.44
+rotation = -0.066497
+pivot_offset = Vector2(121.12, 25)
+mouse_filter = 2
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.2)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 2
+theme_override_fonts/normal_font = ExtResource("3_font")
+theme_override_font_sizes/normal_font_size = 21
+bbcode_enabled = true
+scroll_active = false
+visible_characters_behavior = 1
+script = ExtResource("2_label")
+skip_action = &""
+
+[node name="Click" type="TextureRect" parent="Stage/Box"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 600.8
+offset_top = 301.675
+offset_right = 646.983
+offset_bottom = 354.005
+rotation = -0.272446
+scale = Vector2(0.954785, 0.954785)
+pivot_offset = Vector2(23.0915, 26.1652)
+mouse_filter = 2
+texture = ExtResource("6_click")
+expand_mode = 1
+
+[node name="Icon" type="TextureRect" parent="Stage"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_right = 740.7842
+offset_bottom = 378.38
+mouse_filter = 2
+expand_mode = 1
+
+[node name="Namebox" type="Control" parent="Stage"]
+unique_name_in_owner = true
+layout_mode = 3
+anchors_preset = 0
+offset_right = 740.7842
+offset_bottom = 407.2764
+mouse_filter = 2
+
+[node name="NameboxArt" type="TextureRect" parent="Stage/Namebox"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("5_name")
+expand_mode = 1
+
+[node name="NameLabel" type="Label" parent="Stage/Namebox"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = -4.41
+offset_top = 361.24
+offset_right = 355.0
+offset_bottom = 411.24
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.2)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 2
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 21
+horizontal_alignment = 1
+
+[node name="Choice" type="Control" parent="Stage"]
+unique_name_in_owner = true
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+mouse_filter = 2
+
+[node name="PromptBox" type="Control" parent="Stage/Choice"]
+unique_name_in_owner = true
+layout_mode = 3
+anchors_preset = 0
+offset_left = 498.0
+offset_top = 300.0
+offset_right = 1422.0
+offset_bottom = 570.9
+mouse_filter = 2
+
+[node name="PromptBoxArt" type="TextureRect" parent="Stage/Choice/PromptBox"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("AtlasTexture_box")
+expand_mode = 1
+
+[node name="PromptLabel" type="Label" parent="Stage/Choice/PromptBox"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 101.5
+offset_top = 41.0
+offset_right = 761.5
+offset_bottom = 201.0
+rotation = -0.066497
+pivot_offset = Vector2(330, 80)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.2)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 4
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 42
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Choices" type="HBoxContainer" parent="Stage/Choice"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 460.0
+offset_top = 600.0
+offset_right = 1460.0
+offset_bottom = 690.0
+mouse_filter = 2
+theme_override_constants/separation = 70
+alignment = 1
+
+[node name="ChoiceTemplate" type="Button" parent="Stage/Choice"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(330, 83)
+layout_mode = 0
+offset_right = 330.0
+offset_bottom = 83.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 0.85, 0.25, 1)
+theme_override_colors/font_focus_color = Color(1, 0.85, 0.25, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.85, 0.25, 1)
+theme_override_colors/font_hover_pressed_color = Color(1, 0.85, 0.25, 1)
+theme_override_colors/font_disabled_color = Color(1, 1, 1, 0.45)
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 40
+theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_plate_disabled")
+theme_override_styles/hover_pressed = SubResource("StyleBoxTexture_plate_pressed")
+theme_override_styles/hover = SubResource("StyleBoxTexture_plate")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_plate_pressed")
+theme_override_styles/normal = SubResource("StyleBoxTexture_plate")
+text = "Yes"
