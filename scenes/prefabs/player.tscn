@@ -23,6 +23,7 @@
 [ext_resource type="PackedScene" path="res://scenes/ui/damage_numbers_hud.tscn" id="19_damage_numbers"]
 [ext_resource type="PackedScene" uid="uid://c4nbjcckfwuem" path="res://scenes/prefabs/ragdoll_step.tscn" id="20_step"]
 [ext_resource type="Script" uid="uid://cat1vl6pbu2jp" path="res://scripts/player/player_interact.gd" id="21_interact"]
+[ext_resource type="PackedScene" path="res://scenes/ui/remix_window.tscn" id="20_remix"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_scvwv"]
 height = 2.0612183
@@ -3203,6 +3204,9 @@ camera = NodePath("../Head/PlayerCamera")
 head = NodePath("../Head")
 crosshair = NodePath("../Head/PlayerCamera/HUDCanvas/CenterContainer/ui_hud_crosshair")
 hide_while_talking = [NodePath("../Head/PlayerCamera/HUDCanvas"), NodePath("../Head/PlayerCamera/WeaponCanvas")]
+
+[node name="RemixWindow" parent="." node_paths=PackedStringArray("player") instance=ExtResource("20_remix")]
+player = NodePath("../player_manager")
 
 [connection signal="timeout" from="dash_cooldown" to="." method="_on_dash_cooldown_timeout"]
 

@@ -6811,7 +6811,7 @@ mesh = SubResource("ArrayMesh_u00qj")
 script = ExtResource("91_qn36o")
 pb_mesh_data = SubResource("Resource_vil2r")
 collider_type = 0
-metadata/_pb_pick_mesh_id = -9223358315440808053
+metadata/_pb_pick_mesh_id = -9223369845934829536
 metadata/_pb_pick_tmesh = Object(TriangleMesh,"script":null)
 
 metadata/_pb_pick_tris = 2
@@ -6824,7 +6824,7 @@ mesh = SubResource("ArrayMesh_b6gw5")
 script = ExtResource("91_qn36o")
 pb_mesh_data = SubResource("Resource_ffry8")
 collider_type = 0
-metadata/_pb_pick_mesh_id = -9223358315424029655
+metadata/_pb_pick_mesh_id = -9223369845918053717
 metadata/_pb_pick_tmesh = Object(TriangleMesh,"script":null)
 
 metadata/_pb_pick_tris = 2
