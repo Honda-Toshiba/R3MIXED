@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://br4g7ise6mn82"]
+[gd_scene format=4 uid="uid://br4g7ise6mn82"]
 
 [ext_resource type="Texture2D" uid="uid://b0m6gdhq8c06s" path="res://assets/textures/layer1_1/FS013_Sunset.png" id="1_texture2d"]
 [ext_resource type="PackedScene" uid="uid://c2a033uyre4kh" path="res://scenes/prefabs/player.tscn" id="2_packedscene"]
@@ -86,6 +86,12 @@
 [ext_resource type="MultiMesh" uid="uid://b60xc4xo1qpmc" path="res://assets/models/layer1_1/grass/grass_1_mat_grass_blades_3.tres" id="85_multimesh"]
 [ext_resource type="MultiMesh" uid="uid://csyw0cquq45k8" path="res://assets/models/layer1_1/grass/grass_1_mat_grass_blades_4.tres" id="86_multimesh"]
 [ext_resource type="PackedScene" path="res://scenes/npcs/zala_npc.tscn" id="89_yh4ti"]
+[ext_resource type="Texture2D" uid="uid://bdud7ryvp55a2" path="res://addons/poibuilder/materials/textures/bush_foliage.png" id="90_nek0b"]
+[ext_resource type="Script" uid="uid://bhxfae2ud711d" path="res://addons/poibuilder/core/pb_mesh.gd" id="91_qn36o"]
+[ext_resource type="Script" uid="uid://cyh03n2d6qnao" path="res://addons/poibuilder/core/pb_face.gd" id="92_r1k02"]
+[ext_resource type="Script" uid="uid://deqpqkjdgd8dn" path="res://addons/poibuilder/core/pb_mesh_data.gd" id="93_s6bs5"]
+[ext_resource type="Script" uid="uid://cir4ttcnmqwsy" path="res://addons/poibuilder/core/pb_shared_vertex.gd" id="94_t7pje"]
+[ext_resource type="Texture2D" uid="uid://b5kxr7751jtd1" path="res://addons/poibuilder/materials/textures/grass_tuft.png" id="96_s6bs5"]
 [ext_resource type="Material" uid="uid://bk8m68ollkl2e" path="res://assets/materials/layer1_1/lake_bed.tres" id="lake_bed_mat"]
 [ext_resource type="ArrayMesh" uid="uid://b7tjpxktfla2o" path="res://assets/models/layer1_1/meshes/lake_bed.obj" id="lake_bed_mesh"]
 [ext_resource type="Material" uid="uid://bmgrdafc5eogo" path="res://assets/water/cool_water/EA_Water_Tropical.tres" id="lake_water_mat"]
@@ -807,6 +813,136 @@ size = Vector3(1.76825, 28.7363, 34.4967)
 [sub_resource type="BoxShape3D" id="BoxShape3D_user_StaticBody3D3"]
 size = Vector3(51.74583, 28.7363, 33.51178)
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_oyqbl"]
+transparency = 2
+alpha_scissor_threshold = 0.5
+alpha_antialiasing_mode = 0
+cull_mode = 2
+shading_mode = 0
+albedo_texture = ExtResource("90_nek0b")
+billboard_mode = 2
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_qn36o"]
+_surfaces = [{
+"aabb": AABB(-0.675, 0, 0, 1.35, 1.35, 1e-05),
+"attribute_data": PackedByteArray("AAAAAAAAgD8AAAAAAAAAAAAAgD8AAAAAAACAPwAAgD8="),
+"format": 34359742487,
+"index_count": 6,
+"index_data": PackedByteArray("AgABAAAAAwACAAAA"),
+"material": SubResource("StandardMaterial3D_oyqbl"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 4,
+"vertex_data": PackedByteArray("zcwsvwAAAAAAAAAAzcwsv83MrD8AAAAAzcwsP83MrD8AAAAAzcwsPwAAAAAAAAAA//////9/AID//////38AgP//////fwCA//////9/AIA=")
+}]
+
+[sub_resource type="Resource" id="Resource_o0l3c"]
+script = ExtResource("92_r1k02")
+indexes = PackedInt32Array(0, 1, 2, 0, 2, 3)
+manual_uv = true
+splat_bounds = PackedFloat32Array()
+
+[sub_resource type="Resource" id="Resource_jmywn"]
+script = ExtResource("94_t7pje")
+indices = PackedInt32Array(0)
+
+[sub_resource type="Resource" id="Resource_klh82"]
+script = ExtResource("94_t7pje")
+indices = PackedInt32Array(1)
+
+[sub_resource type="Resource" id="Resource_bw1fm"]
+script = ExtResource("94_t7pje")
+indices = PackedInt32Array(2)
+
+[sub_resource type="Resource" id="Resource_14cwi"]
+script = ExtResource("94_t7pje")
+indices = PackedInt32Array(3)
+
+[sub_resource type="Resource" id="Resource_vil2r"]
+script = ExtResource("93_s6bs5")
+positions = PackedVector3Array(-0.675, 0, 0, -0.675, 1.35, 0, 0.675, 1.35, 0, 0.675, 0, 0)
+textures0 = PackedVector2Array(0, 1, 0, 0, 1, 0, 1, 1)
+textures1 = PackedVector2Array()
+colors = PackedColorArray()
+tangents = PackedFloat32Array()
+faces = Array[ExtResource("92_r1k02")]([SubResource("Resource_o0l3c")])
+shared_vertices = Array[ExtResource("94_t7pje")]([SubResource("Resource_jmywn"), SubResource("Resource_klh82"), SubResource("Resource_bw1fm"), SubResource("Resource_14cwi")])
+shape_id = &"sprite"
+shape_params = {
+"billboard": 1.0,
+"cast_shadow": 1.0,
+"depth": 1.35,
+"height": 1.35,
+"lit": 0.0,
+"width": 1.35
+}
+materials = Array[Material]([SubResource("StandardMaterial3D_oyqbl")])
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2e6s6"]
+transparency = 2
+alpha_scissor_threshold = 0.5
+alpha_antialiasing_mode = 0
+cull_mode = 2
+shading_mode = 0
+albedo_texture = ExtResource("96_s6bs5")
+billboard_mode = 2
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_r1k02"]
+_surfaces = [{
+"aabb": AABB(-0.675, 0, 0, 1.35, 1.35, 1e-05),
+"attribute_data": PackedByteArray("AAAAAAAAgD8AAAAAAAAAAAAAgD8AAAAAAACAPwAAgD8="),
+"format": 34359742487,
+"index_count": 6,
+"index_data": PackedByteArray("AgABAAAAAwACAAAA"),
+"material": SubResource("StandardMaterial3D_2e6s6"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 4,
+"vertex_data": PackedByteArray("zcwsvwAAAAAAAAAAzcwsv83MrD8AAAAAzcwsP83MrD8AAAAAzcwsPwAAAAAAAAAA//////9/AID//////38AgP//////fwCA//////9/AIA=")
+}]
+
+[sub_resource type="Resource" id="Resource_u00qj"]
+script = ExtResource("92_r1k02")
+indexes = PackedInt32Array(0, 1, 2, 0, 2, 3)
+manual_uv = true
+splat_bounds = PackedFloat32Array()
+
+[sub_resource type="Resource" id="Resource_b6gw5"]
+script = ExtResource("94_t7pje")
+indices = PackedInt32Array(0)
+
+[sub_resource type="Resource" id="Resource_rsqx5"]
+script = ExtResource("94_t7pje")
+indices = PackedInt32Array(1)
+
+[sub_resource type="Resource" id="Resource_xutd7"]
+script = ExtResource("94_t7pje")
+indices = PackedInt32Array(2)
+
+[sub_resource type="Resource" id="Resource_y2eww"]
+script = ExtResource("94_t7pje")
+indices = PackedInt32Array(3)
+
+[sub_resource type="Resource" id="Resource_ffry8"]
+script = ExtResource("93_s6bs5")
+positions = PackedVector3Array(-0.675, 0, 0, -0.675, 1.35, 0, 0.675, 1.35, 0, 0.675, 0, 0)
+textures0 = PackedVector2Array(0, 1, 0, 0, 1, 0, 1, 1)
+textures1 = PackedVector2Array()
+colors = PackedColorArray()
+tangents = PackedFloat32Array()
+faces = Array[ExtResource("92_r1k02")]([SubResource("Resource_u00qj")])
+shared_vertices = Array[ExtResource("94_t7pje")]([SubResource("Resource_b6gw5"), SubResource("Resource_rsqx5"), SubResource("Resource_xutd7"), SubResource("Resource_y2eww")])
+shape_id = &"sprite"
+shape_params = {
+"billboard": 1.0,
+"cast_shadow": 1.0,
+"depth": 1.35,
+"height": 1.35,
+"lit": 0.0,
+"width": 1.35
+}
+materials = Array[Material]([SubResource("StandardMaterial3D_2e6s6")])
+
 [node name="Layer1_1" type="Node3D" unique_id=316939914]
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1845249472]
@@ -893,88 +1029,88 @@ transform = Transform3D(8.974318, 0, 0, 0, 1.5, 0, 0, 0, 224.642, 0, 0, 0)
 mesh = ExtResource("13_arraymesh")
 surface_material_override/0 = ExtResource("15_material")
 
+[node name="Street Collision" type="CollisionShape3D" parent="NavigationRegion3D/Map/Street" unique_id=1326512922]
+shape = SubResource("BoxShape3D_8")
+
 [node name="Line" type="MeshInstance3D" parent="NavigationRegion3D/Map/Street" unique_id=947581241]
-transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.0315, 0)
-mesh = ExtResource("13_arraymesh")
-surface_material_override/0 = ExtResource("16_material")
-
-[node name="Line (3)" type="MeshInstance3D" parent="NavigationRegion3D/Map/Street" unique_id=474841971]
-transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.0315, -38.77321)
-mesh = ExtResource("13_arraymesh")
-surface_material_override/0 = ExtResource("16_material")
-
-[node name="Line (6)" type="MeshInstance3D" parent="NavigationRegion3D/Map/Street" unique_id=1724789817]
-transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.0315, -78.08555)
-mesh = ExtResource("13_arraymesh")
-surface_material_override/0 = ExtResource("16_material")
-
-[node name="Line (9)" type="MeshInstance3D" parent="NavigationRegion3D/Map/Street" unique_id=1710434581]
-transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.0315, 39.28988)
-mesh = ExtResource("13_arraymesh")
-surface_material_override/0 = ExtResource("16_material")
-
-[node name="Line (12)" type="MeshInstance3D" parent="NavigationRegion3D/Map/Street" unique_id=1623724122]
-transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.0315, 79.52325)
-mesh = ExtResource("13_arraymesh")
-surface_material_override/0 = ExtResource("16_material")
-
-[node name="Line (15)" type="MeshInstance3D" parent="NavigationRegion3D/Map/Street" unique_id=22974892]
-transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.0315, 94.68658)
-mesh = ExtResource("13_arraymesh")
-surface_material_override/0 = ExtResource("16_material")
-
-[node name="Line (1)" type="MeshInstance3D" parent="NavigationRegion3D/Map/Street" unique_id=1951737237]
-transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.0315, -13.74809)
-mesh = ExtResource("13_arraymesh")
-surface_material_override/0 = ExtResource("16_material")
-
-[node name="Line (4)" type="MeshInstance3D" parent="NavigationRegion3D/Map/Street" unique_id=1503461035]
-transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.0315, -52.52129)
-mesh = ExtResource("13_arraymesh")
-surface_material_override/0 = ExtResource("16_material")
-
-[node name="Line (7)" type="MeshInstance3D" parent="NavigationRegion3D/Map/Street" unique_id=580267143]
-transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.0315, -91.83364)
-mesh = ExtResource("13_arraymesh")
-surface_material_override/0 = ExtResource("16_material")
-
-[node name="Line (10)" type="MeshInstance3D" parent="NavigationRegion3D/Map/Street" unique_id=1525873867]
-transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.0315, 25.54179)
-mesh = ExtResource("13_arraymesh")
-surface_material_override/0 = ExtResource("16_material")
-
-[node name="Line (13)" type="MeshInstance3D" parent="NavigationRegion3D/Map/Street" unique_id=1233236802]
-transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.0315, 65.77516)
-mesh = ExtResource("13_arraymesh")
-surface_material_override/0 = ExtResource("16_material")
-
-[node name="Line (2)" type="MeshInstance3D" parent="NavigationRegion3D/Map/Street" unique_id=673709114]
-transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.0315, -26.93457)
+transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.031499982, 0)
 mesh = ExtResource("13_arraymesh")
 surface_material_override/0 = ExtResource("16_material")
 
 [node name="Line (5)" type="MeshInstance3D" parent="NavigationRegion3D/Map/Street" unique_id=1028753643]
-transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.0315, -65.70778)
+transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.031499982, -65.70778)
+mesh = ExtResource("13_arraymesh")
+surface_material_override/0 = ExtResource("16_material")
+
+[node name="Line (3)" type="MeshInstance3D" parent="NavigationRegion3D/Map/Street" unique_id=474841971]
+transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.031499982, -38.77321)
+mesh = ExtResource("13_arraymesh")
+surface_material_override/0 = ExtResource("16_material")
+
+[node name="Line (9)" type="MeshInstance3D" parent="NavigationRegion3D/Map/Street" unique_id=1710434581]
+transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.031499982, 39.289875)
+mesh = ExtResource("13_arraymesh")
+surface_material_override/0 = ExtResource("16_material")
+
+[node name="Line (12)" type="MeshInstance3D" parent="NavigationRegion3D/Map/Street" unique_id=1623724122]
+transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.031499982, 79.52324)
+mesh = ExtResource("13_arraymesh")
+surface_material_override/0 = ExtResource("16_material")
+
+[node name="Line (6)" type="MeshInstance3D" parent="NavigationRegion3D/Map/Street" unique_id=1724789817]
+transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.031499982, -78.08555)
+mesh = ExtResource("13_arraymesh")
+surface_material_override/0 = ExtResource("16_material")
+
+[node name="Line (2)" type="MeshInstance3D" parent="NavigationRegion3D/Map/Street" unique_id=673709114]
+transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.031499982, -26.93457)
+mesh = ExtResource("13_arraymesh")
+surface_material_override/0 = ExtResource("16_material")
+
+[node name="Line (15)" type="MeshInstance3D" parent="NavigationRegion3D/Map/Street" unique_id=22974892]
+transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.031499982, 94.68657)
+mesh = ExtResource("13_arraymesh")
+surface_material_override/0 = ExtResource("16_material")
+
+[node name="Line (4)" type="MeshInstance3D" parent="NavigationRegion3D/Map/Street" unique_id=1503461035]
+transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.031499982, -52.52129)
+mesh = ExtResource("13_arraymesh")
+surface_material_override/0 = ExtResource("16_material")
+
+[node name="Line (7)" type="MeshInstance3D" parent="NavigationRegion3D/Map/Street" unique_id=580267143]
+transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.031499982, -91.83364)
+mesh = ExtResource("13_arraymesh")
+surface_material_override/0 = ExtResource("16_material")
+
+[node name="Line (13)" type="MeshInstance3D" parent="NavigationRegion3D/Map/Street" unique_id=1233236802]
+transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.031499982, 65.77516)
+mesh = ExtResource("13_arraymesh")
+surface_material_override/0 = ExtResource("16_material")
+
+[node name="Line (10)" type="MeshInstance3D" parent="NavigationRegion3D/Map/Street" unique_id=1525873867]
+transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.031499982, 25.54179)
+mesh = ExtResource("13_arraymesh")
+surface_material_override/0 = ExtResource("16_material")
+
+[node name="Line (1)" type="MeshInstance3D" parent="NavigationRegion3D/Map/Street" unique_id=1951737237]
+transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.031499982, -13.748089)
 mesh = ExtResource("13_arraymesh")
 surface_material_override/0 = ExtResource("16_material")
 
 [node name="Line (8)" type="MeshInstance3D" parent="NavigationRegion3D/Map/Street" unique_id=1666162060]
-transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.0315, -105.0201)
+transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.031499982, -105.02011)
 mesh = ExtResource("13_arraymesh")
 surface_material_override/0 = ExtResource("16_material")
 
 [node name="Line (11)" type="MeshInstance3D" parent="NavigationRegion3D/Map/Street" unique_id=1232805476]
-transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.0315, 12.35531)
+transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.031499982, 12.355312)
 mesh = ExtResource("13_arraymesh")
 surface_material_override/0 = ExtResource("16_material")
 
 [node name="Line (14)" type="MeshInstance3D" parent="NavigationRegion3D/Map/Street" unique_id=1863900171]
-transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.0315, 52.58868)
+transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.031499982, 52.58868)
 mesh = ExtResource("13_arraymesh")
 surface_material_override/0 = ExtResource("16_material")
-
-[node name="Street Collision" type="CollisionShape3D" parent="NavigationRegion3D/Map/Street" unique_id=1326512922]
-shape = SubResource("BoxShape3D_8")
 
 [node name="Street (20)" type="StaticBody3D" parent="NavigationRegion3D/Map" unique_id=1250659690]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -59.30197, -1.64603, -188.7658)
@@ -1077,88 +1213,88 @@ transform = Transform3D(8.974318, 0, 0, 0, 1.5, 0, 0, 0, 224.642, 0, 0, 0)
 mesh = ExtResource("13_arraymesh")
 surface_material_override/0 = ExtResource("15_material")
 
-[node name="Line" type="MeshInstance3D" parent="NavigationRegion3D/Map/Street (6)" unique_id=317413992]
-transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.0315, 0)
-mesh = ExtResource("13_arraymesh")
-surface_material_override/0 = ExtResource("16_material")
+[node name="Street (6) Collision" type="CollisionShape3D" parent="NavigationRegion3D/Map/Street (6)" unique_id=540419887]
+shape = SubResource("BoxShape3D_10")
 
-[node name="Line (3)" type="MeshInstance3D" parent="NavigationRegion3D/Map/Street (6)" unique_id=1691432269]
-transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.0315, -38.77321)
+[node name="Line" type="MeshInstance3D" parent="NavigationRegion3D/Map/Street (6)" unique_id=317413992]
+transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.031499982, 0)
 mesh = ExtResource("13_arraymesh")
 surface_material_override/0 = ExtResource("16_material")
 
 [node name="Line (6)" type="MeshInstance3D" parent="NavigationRegion3D/Map/Street (6)" unique_id=1305290785]
-transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.0315, -78.08555)
+transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.031499982, -78.08555)
 mesh = ExtResource("13_arraymesh")
 surface_material_override/0 = ExtResource("16_material")
 
-[node name="Line (9)" type="MeshInstance3D" parent="NavigationRegion3D/Map/Street (6)" unique_id=1942793899]
-transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.0315, 39.28988)
-mesh = ExtResource("13_arraymesh")
-surface_material_override/0 = ExtResource("16_material")
-
-[node name="Line (12)" type="MeshInstance3D" parent="NavigationRegion3D/Map/Street (6)" unique_id=948177913]
-transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.0315, 79.52325)
-mesh = ExtResource("13_arraymesh")
-surface_material_override/0 = ExtResource("16_material")
-
-[node name="Line (15)" type="MeshInstance3D" parent="NavigationRegion3D/Map/Street (6)" unique_id=2070525298]
-transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.0315, 94.68658)
-mesh = ExtResource("13_arraymesh")
-surface_material_override/0 = ExtResource("16_material")
-
-[node name="Line (1)" type="MeshInstance3D" parent="NavigationRegion3D/Map/Street (6)" unique_id=2014200952]
-transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.0315, -13.74809)
+[node name="Line (3)" type="MeshInstance3D" parent="NavigationRegion3D/Map/Street (6)" unique_id=1691432269]
+transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.031499982, -38.77321)
 mesh = ExtResource("13_arraymesh")
 surface_material_override/0 = ExtResource("16_material")
 
 [node name="Line (4)" type="MeshInstance3D" parent="NavigationRegion3D/Map/Street (6)" unique_id=1296024370]
-transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.0315, -52.52129)
+transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.031499982, -52.52129)
 mesh = ExtResource("13_arraymesh")
 surface_material_override/0 = ExtResource("16_material")
 
-[node name="Line (7)" type="MeshInstance3D" parent="NavigationRegion3D/Map/Street (6)" unique_id=470883945]
-transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.0315, -91.83364)
+[node name="Line (9)" type="MeshInstance3D" parent="NavigationRegion3D/Map/Street (6)" unique_id=1942793899]
+transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.031499982, 39.289875)
 mesh = ExtResource("13_arraymesh")
 surface_material_override/0 = ExtResource("16_material")
 
-[node name="Line (10)" type="MeshInstance3D" parent="NavigationRegion3D/Map/Street (6)" unique_id=513531979]
-transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.0315, 25.54179)
+[node name="Line (12)" type="MeshInstance3D" parent="NavigationRegion3D/Map/Street (6)" unique_id=948177913]
+transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.031499982, 79.52324)
 mesh = ExtResource("13_arraymesh")
 surface_material_override/0 = ExtResource("16_material")
 
-[node name="Line (13)" type="MeshInstance3D" parent="NavigationRegion3D/Map/Street (6)" unique_id=1505725736]
-transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.0315, 65.77516)
+[node name="Line (15)" type="MeshInstance3D" parent="NavigationRegion3D/Map/Street (6)" unique_id=2070525298]
+transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.031499982, 94.68657)
 mesh = ExtResource("13_arraymesh")
 surface_material_override/0 = ExtResource("16_material")
 
-[node name="Line (2)" type="MeshInstance3D" parent="NavigationRegion3D/Map/Street (6)" unique_id=1334888134]
-transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.0315, -26.93457)
+[node name="Line (1)" type="MeshInstance3D" parent="NavigationRegion3D/Map/Street (6)" unique_id=2014200952]
+transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.031499982, -13.748089)
 mesh = ExtResource("13_arraymesh")
 surface_material_override/0 = ExtResource("16_material")
 
 [node name="Line (5)" type="MeshInstance3D" parent="NavigationRegion3D/Map/Street (6)" unique_id=1861458502]
-transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.0315, -65.70778)
+transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.031499982, -65.70778)
+mesh = ExtResource("13_arraymesh")
+surface_material_override/0 = ExtResource("16_material")
+
+[node name="Line (2)" type="MeshInstance3D" parent="NavigationRegion3D/Map/Street (6)" unique_id=1334888134]
+transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.031499982, -26.93457)
+mesh = ExtResource("13_arraymesh")
+surface_material_override/0 = ExtResource("16_material")
+
+[node name="Line (7)" type="MeshInstance3D" parent="NavigationRegion3D/Map/Street (6)" unique_id=470883945]
+transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.031499982, -91.83364)
+mesh = ExtResource("13_arraymesh")
+surface_material_override/0 = ExtResource("16_material")
+
+[node name="Line (10)" type="MeshInstance3D" parent="NavigationRegion3D/Map/Street (6)" unique_id=513531979]
+transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.031499982, 25.54179)
 mesh = ExtResource("13_arraymesh")
 surface_material_override/0 = ExtResource("16_material")
 
 [node name="Line (8)" type="MeshInstance3D" parent="NavigationRegion3D/Map/Street (6)" unique_id=3928149]
-transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.0315, -105.0201)
+transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.031499982, -105.02011)
 mesh = ExtResource("13_arraymesh")
 surface_material_override/0 = ExtResource("16_material")
 
 [node name="Line (11)" type="MeshInstance3D" parent="NavigationRegion3D/Map/Street (6)" unique_id=1425281090]
-transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.0315, 12.35531)
+transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.031499982, 12.355312)
+mesh = ExtResource("13_arraymesh")
+surface_material_override/0 = ExtResource("16_material")
+
+[node name="Line (13)" type="MeshInstance3D" parent="NavigationRegion3D/Map/Street (6)" unique_id=1505725736]
+transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.031499982, 65.77516)
 mesh = ExtResource("13_arraymesh")
 surface_material_override/0 = ExtResource("16_material")
 
 [node name="Line (14)" type="MeshInstance3D" parent="NavigationRegion3D/Map/Street (6)" unique_id=1667803862]
-transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.0315, 52.58868)
+transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.031499982, 52.58868)
 mesh = ExtResource("13_arraymesh")
 surface_material_override/0 = ExtResource("16_material")
-
-[node name="Street (6) Collision" type="CollisionShape3D" parent="NavigationRegion3D/Map/Street (6)" unique_id=540419887]
-shape = SubResource("BoxShape3D_10")
 
 [node name="Street (21)" type="StaticBody3D" parent="NavigationRegion3D/Map" unique_id=532329586]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -67.03268, -1.64603, -188.7658)
@@ -1261,88 +1397,88 @@ transform = Transform3D(8.974318, 0, 0, 0, 1.5, 0, 0, 0, 224.642, 0, 0, 0)
 mesh = ExtResource("13_arraymesh")
 surface_material_override/0 = ExtResource("15_material")
 
-[node name="Line" type="MeshInstance3D" parent="NavigationRegion3D/Map/Street (7)" unique_id=1796457615]
-transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.0315, 0)
-mesh = ExtResource("13_arraymesh")
-surface_material_override/0 = ExtResource("16_material")
+[node name="Street (7) Collision" type="CollisionShape3D" parent="NavigationRegion3D/Map/Street (7)" unique_id=2119488281]
+shape = SubResource("BoxShape3D_12")
 
-[node name="Line (3)" type="MeshInstance3D" parent="NavigationRegion3D/Map/Street (7)" unique_id=1334877153]
-transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.0315, -38.77321)
+[node name="Line" type="MeshInstance3D" parent="NavigationRegion3D/Map/Street (7)" unique_id=1796457615]
+transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.031499982, 0)
 mesh = ExtResource("13_arraymesh")
 surface_material_override/0 = ExtResource("16_material")
 
 [node name="Line (6)" type="MeshInstance3D" parent="NavigationRegion3D/Map/Street (7)" unique_id=2138098696]
-transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.0315, -78.08555)
+transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.031499982, -78.08555)
+mesh = ExtResource("13_arraymesh")
+surface_material_override/0 = ExtResource("16_material")
+
+[node name="Line (3)" type="MeshInstance3D" parent="NavigationRegion3D/Map/Street (7)" unique_id=1334877153]
+transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.031499982, -38.77321)
 mesh = ExtResource("13_arraymesh")
 surface_material_override/0 = ExtResource("16_material")
 
 [node name="Line (9)" type="MeshInstance3D" parent="NavigationRegion3D/Map/Street (7)" unique_id=773382789]
-transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.0315, 39.28988)
+transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.031499982, 39.289875)
 mesh = ExtResource("13_arraymesh")
 surface_material_override/0 = ExtResource("16_material")
 
 [node name="Line (12)" type="MeshInstance3D" parent="NavigationRegion3D/Map/Street (7)" unique_id=517205485]
-transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.0315, 79.52325)
-mesh = ExtResource("13_arraymesh")
-surface_material_override/0 = ExtResource("16_material")
-
-[node name="Line (15)" type="MeshInstance3D" parent="NavigationRegion3D/Map/Street (7)" unique_id=218202751]
-transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.0315, 94.68658)
-mesh = ExtResource("13_arraymesh")
-surface_material_override/0 = ExtResource("16_material")
-
-[node name="Line (1)" type="MeshInstance3D" parent="NavigationRegion3D/Map/Street (7)" unique_id=1581689847]
-transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.0315, -13.74809)
+transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.031499982, 79.52324)
 mesh = ExtResource("13_arraymesh")
 surface_material_override/0 = ExtResource("16_material")
 
 [node name="Line (4)" type="MeshInstance3D" parent="NavigationRegion3D/Map/Street (7)" unique_id=1030381240]
-transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.0315, -52.52129)
+transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.031499982, -52.52129)
 mesh = ExtResource("13_arraymesh")
 surface_material_override/0 = ExtResource("16_material")
 
-[node name="Line (7)" type="MeshInstance3D" parent="NavigationRegion3D/Map/Street (7)" unique_id=677762129]
-transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.0315, -91.83364)
-mesh = ExtResource("13_arraymesh")
-surface_material_override/0 = ExtResource("16_material")
-
-[node name="Line (10)" type="MeshInstance3D" parent="NavigationRegion3D/Map/Street (7)" unique_id=1511980465]
-transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.0315, 25.54179)
-mesh = ExtResource("13_arraymesh")
-surface_material_override/0 = ExtResource("16_material")
-
-[node name="Line (13)" type="MeshInstance3D" parent="NavigationRegion3D/Map/Street (7)" unique_id=106402517]
-transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.0315, 65.77516)
-mesh = ExtResource("13_arraymesh")
-surface_material_override/0 = ExtResource("16_material")
-
-[node name="Line (2)" type="MeshInstance3D" parent="NavigationRegion3D/Map/Street (7)" unique_id=1958998254]
-transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.0315, -26.93457)
+[node name="Line (15)" type="MeshInstance3D" parent="NavigationRegion3D/Map/Street (7)" unique_id=218202751]
+transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.031499982, 94.68657)
 mesh = ExtResource("13_arraymesh")
 surface_material_override/0 = ExtResource("16_material")
 
 [node name="Line (5)" type="MeshInstance3D" parent="NavigationRegion3D/Map/Street (7)" unique_id=1480543854]
-transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.0315, -65.70778)
+transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.031499982, -65.70778)
+mesh = ExtResource("13_arraymesh")
+surface_material_override/0 = ExtResource("16_material")
+
+[node name="Line (2)" type="MeshInstance3D" parent="NavigationRegion3D/Map/Street (7)" unique_id=1958998254]
+transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.031499982, -26.93457)
+mesh = ExtResource("13_arraymesh")
+surface_material_override/0 = ExtResource("16_material")
+
+[node name="Line (7)" type="MeshInstance3D" parent="NavigationRegion3D/Map/Street (7)" unique_id=677762129]
+transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.031499982, -91.83364)
+mesh = ExtResource("13_arraymesh")
+surface_material_override/0 = ExtResource("16_material")
+
+[node name="Line (13)" type="MeshInstance3D" parent="NavigationRegion3D/Map/Street (7)" unique_id=106402517]
+transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.031499982, 65.77516)
+mesh = ExtResource("13_arraymesh")
+surface_material_override/0 = ExtResource("16_material")
+
+[node name="Line (1)" type="MeshInstance3D" parent="NavigationRegion3D/Map/Street (7)" unique_id=1581689847]
+transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.031499982, -13.748089)
 mesh = ExtResource("13_arraymesh")
 surface_material_override/0 = ExtResource("16_material")
 
 [node name="Line (8)" type="MeshInstance3D" parent="NavigationRegion3D/Map/Street (7)" unique_id=1480694917]
-transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.0315, -105.0201)
+transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.031499982, -105.02011)
+mesh = ExtResource("13_arraymesh")
+surface_material_override/0 = ExtResource("16_material")
+
+[node name="Line (10)" type="MeshInstance3D" parent="NavigationRegion3D/Map/Street (7)" unique_id=1511980465]
+transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.031499982, 25.54179)
 mesh = ExtResource("13_arraymesh")
 surface_material_override/0 = ExtResource("16_material")
 
 [node name="Line (11)" type="MeshInstance3D" parent="NavigationRegion3D/Map/Street (7)" unique_id=1721430305]
-transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.0315, 12.35531)
+transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.031499982, 12.355312)
 mesh = ExtResource("13_arraymesh")
 surface_material_override/0 = ExtResource("16_material")
 
 [node name="Line (14)" type="MeshInstance3D" parent="NavigationRegion3D/Map/Street (7)" unique_id=123557464]
-transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.0315, 52.58868)
+transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.031499982, 52.58868)
 mesh = ExtResource("13_arraymesh")
 surface_material_override/0 = ExtResource("16_material")
-
-[node name="Street (7) Collision" type="CollisionShape3D" parent="NavigationRegion3D/Map/Street (7)" unique_id=2119488281]
-shape = SubResource("BoxShape3D_12")
 
 [node name="Street (22)" type="StaticBody3D" parent="NavigationRegion3D/Map" unique_id=994638439]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -74.53268, -1.64603, -188.7658)
@@ -5072,6 +5208,7 @@ transform = Transform3D(-1.192093e-07, -2.220446e-16, -1, 0, 1, 0, 1, -2.646978e
 collision_mask = 0
 
 [node name="fence collider (4) Collision" type="CollisionShape3D" parent="NavigationRegion3D/Map/fence collider (4)" unique_id=1665026805]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 3.155444e-30, 1, 0, 0, 0)
 shape = SubResource("BoxShape3D_156")
 
 [node name="fence collider (6)" type="StaticBody3D" parent="NavigationRegion3D/Map" unique_id=949939627]
@@ -5086,6 +5223,7 @@ transform = Transform3D(-1.192093e-07, -2.220446e-16, -1, 0, 1, 0, 1, -2.646978e
 collision_mask = 0
 
 [node name="fence collider (5) Collision" type="CollisionShape3D" parent="NavigationRegion3D/Map/fence collider (5)" unique_id=103199461]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 3.155444e-30, 1, 0, 0, 0)
 shape = SubResource("BoxShape3D_158")
 
 [node name="fence collider (7)" type="StaticBody3D" parent="NavigationRegion3D/Map" unique_id=28069870]
@@ -6522,7 +6660,7 @@ mesh = ExtResource("10_arraymesh")
 surface_material_override/0 = ExtResource("11_material")
 
 [node name="Fence DialogueHolder" type="MeshInstance3D" parent="NavigationRegion3D/Map/Fence parent" unique_id=676895733]
-transform = Transform3D(13.32375, 0, 0, 0, 13.32375, 0, 0, 0, 13.32375, 0.78, 3.795, -59.34)
+transform = Transform3D(13.32375, 0, 0, 0, 13.32375, 0, 0, 0, 13.32375, 0.7799988, 3.795, -59.34)
 mesh = ExtResource("10_arraymesh")
 surface_material_override/0 = ExtResource("11_material")
 
@@ -6578,3 +6716,29 @@ shape = SubResource("BoxShape3D_user_StaticBody3D3")
 
 [node name="ZalaNPC" parent="NPCs" unique_id=375100907 instance=ExtResource("89_yh4ti")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.309, -0.06, 54.077)
+
+[node name="Billboard_Sprite" type="MeshInstance3D" parent="." unique_id=591310703]
+transform = Transform3D(0.45325828, 0, 0.89137924, 0, 1, 0, -0.89137924, 0, 0.45325828, -206.04509, 0, -38.11117)
+cast_shadow = 2
+mesh = SubResource("ArrayMesh_qn36o")
+script = ExtResource("91_qn36o")
+pb_mesh_data = SubResource("Resource_vil2r")
+collider_type = 0
+metadata/_pb_pick_mesh_id = -9223283871561206890
+metadata/_pb_pick_tmesh = Object(TriangleMesh,"script":null)
+
+metadata/_pb_pick_tris = 2
+metadata/sprite_texture_path = "res://addons/poibuilder/materials/textures/bush_foliage.png"
+
+[node name="Billboard_Sprite2" type="MeshInstance3D" parent="." unique_id=1387347723]
+transform = Transform3D(0.44485706, 0, 0.8956015, 0, 1, 0, -0.8956016, 0, 0.44485703, -243.83876, 2, -55.036575)
+cast_shadow = 2
+mesh = SubResource("ArrayMesh_r1k02")
+script = ExtResource("91_qn36o")
+pb_mesh_data = SubResource("Resource_ffry8")
+collider_type = 0
+metadata/_pb_pick_mesh_id = -9223281761507495660
+metadata/_pb_pick_tmesh = Object(TriangleMesh,"script":null)
+
+metadata/_pb_pick_tris = 2
+metadata/sprite_texture_path = "res://addons/poibuilder/materials/textures/grass_tuft.png"

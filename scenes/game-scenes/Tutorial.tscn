@@ -1,0 +1,581 @@
+[gd_scene format=3 uid="uid://dfonakelippjl"]
+
+[ext_resource type="ArrayMesh" uid="uid://drpl7kbmydd7p" path="res://assets/models/layer1_1/meshes/builtin_cube.obj" id="1_mdeys"]
+[ext_resource type="Material" uid="uid://bo2n3usrtln3v" path="res://assets/materials/layer1_1/mat_street.tres" id="2_qg1p3"]
+[ext_resource type="Material" uid="uid://bylwjhaqr263c" path="res://assets/materials/layer1_1/mat_street_line.tres" id="3_o7lld"]
+[ext_resource type="PackedScene" uid="uid://c2a033uyre4kh" path="res://scenes/prefabs/player.tscn" id="4_gej7d"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_h6h3t"]
+size = Vector3(8.974318, 1.5, 224.642)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_cc733"]
+size = Vector3(8.974318, 1.5, 224.6419)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ax01p"]
+size = Vector3(8.974319, 1.5, 224.642)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_oud0l"]
+size = Vector3(8.974319, 1.5, 224.6419)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_4p0oj"]
+size = Vector3(8.974319, 1.5, 224.642)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_64hkt"]
+size = Vector3(8.974319, 1.5, 224.6419)
+
+[node name="Node3D" type="Node3D" unique_id=1177319400]
+
+[node name="Street" type="StaticBody3D" parent="." unique_id=774805437]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -59.30197, -1.64603, 34.22424)
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Street" unique_id=92695908]
+transform = Transform3D(8.974318, 0, 0, 0, 1.5, 0, 0, 0, 224.642, 0, 0, 0)
+mesh = ExtResource("1_mdeys")
+surface_material_override/0 = ExtResource("2_qg1p3")
+
+[node name="Street Collision" type="CollisionShape3D" parent="Street" unique_id=371276640]
+shape = SubResource("BoxShape3D_h6h3t")
+
+[node name="Line" type="MeshInstance3D" parent="Street" unique_id=1309839738]
+transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.031499982, 0)
+mesh = ExtResource("1_mdeys")
+surface_material_override/0 = ExtResource("3_o7lld")
+
+[node name="Line (5)" type="MeshInstance3D" parent="Street" unique_id=921172474]
+transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.031499982, -65.70778)
+mesh = ExtResource("1_mdeys")
+surface_material_override/0 = ExtResource("3_o7lld")
+
+[node name="Line (3)" type="MeshInstance3D" parent="Street" unique_id=1098763813]
+transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.031499982, -38.77321)
+mesh = ExtResource("1_mdeys")
+surface_material_override/0 = ExtResource("3_o7lld")
+
+[node name="Line (9)" type="MeshInstance3D" parent="Street" unique_id=788085101]
+transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.031499982, 39.289875)
+mesh = ExtResource("1_mdeys")
+surface_material_override/0 = ExtResource("3_o7lld")
+
+[node name="Line (12)" type="MeshInstance3D" parent="Street" unique_id=65724158]
+transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.031499982, 79.52324)
+mesh = ExtResource("1_mdeys")
+surface_material_override/0 = ExtResource("3_o7lld")
+
+[node name="Line (6)" type="MeshInstance3D" parent="Street" unique_id=2141299735]
+transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.031499982, -78.08555)
+mesh = ExtResource("1_mdeys")
+surface_material_override/0 = ExtResource("3_o7lld")
+
+[node name="Line (2)" type="MeshInstance3D" parent="Street" unique_id=367797066]
+transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.031499982, -26.93457)
+mesh = ExtResource("1_mdeys")
+surface_material_override/0 = ExtResource("3_o7lld")
+
+[node name="Line (15)" type="MeshInstance3D" parent="Street" unique_id=997711992]
+transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.031499982, 94.68657)
+mesh = ExtResource("1_mdeys")
+surface_material_override/0 = ExtResource("3_o7lld")
+
+[node name="Line (4)" type="MeshInstance3D" parent="Street" unique_id=889202691]
+transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.031499982, -52.52129)
+mesh = ExtResource("1_mdeys")
+surface_material_override/0 = ExtResource("3_o7lld")
+
+[node name="Line (7)" type="MeshInstance3D" parent="Street" unique_id=1327071571]
+transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.031499982, -91.83364)
+mesh = ExtResource("1_mdeys")
+surface_material_override/0 = ExtResource("3_o7lld")
+
+[node name="Line (13)" type="MeshInstance3D" parent="Street" unique_id=1796492878]
+transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.031499982, 65.77516)
+mesh = ExtResource("1_mdeys")
+surface_material_override/0 = ExtResource("3_o7lld")
+
+[node name="Line (10)" type="MeshInstance3D" parent="Street" unique_id=1401530504]
+transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.031499982, 25.54179)
+mesh = ExtResource("1_mdeys")
+surface_material_override/0 = ExtResource("3_o7lld")
+
+[node name="Line (1)" type="MeshInstance3D" parent="Street" unique_id=91753236]
+transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.031499982, -13.748089)
+mesh = ExtResource("1_mdeys")
+surface_material_override/0 = ExtResource("3_o7lld")
+
+[node name="Line (8)" type="MeshInstance3D" parent="Street" unique_id=398891531]
+transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.031499982, -105.02011)
+mesh = ExtResource("1_mdeys")
+surface_material_override/0 = ExtResource("3_o7lld")
+
+[node name="Line (11)" type="MeshInstance3D" parent="Street" unique_id=1804372170]
+transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.031499982, 12.355312)
+mesh = ExtResource("1_mdeys")
+surface_material_override/0 = ExtResource("3_o7lld")
+
+[node name="Line (14)" type="MeshInstance3D" parent="Street" unique_id=151772841]
+transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.031499982, 52.58868)
+mesh = ExtResource("1_mdeys")
+surface_material_override/0 = ExtResource("3_o7lld")
+
+[node name="Street (20)" type="StaticBody3D" parent="." unique_id=1841374624]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -59.30197, -1.64603, -188.7658)
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Street (20)" unique_id=645144268]
+transform = Transform3D(8.974318, 0, 0, 0, 1.5, 0, 0, 0, 224.642, 0, 0, 0)
+mesh = ExtResource("1_mdeys")
+surface_material_override/0 = ExtResource("2_qg1p3")
+
+[node name="Line" type="MeshInstance3D" parent="Street (20)" unique_id=1014600472]
+transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.0315, 0)
+mesh = ExtResource("1_mdeys")
+surface_material_override/0 = ExtResource("3_o7lld")
+
+[node name="Line (3)" type="MeshInstance3D" parent="Street (20)" unique_id=701303647]
+transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.0315, -38.7732)
+mesh = ExtResource("1_mdeys")
+surface_material_override/0 = ExtResource("3_o7lld")
+
+[node name="Line (6)" type="MeshInstance3D" parent="Street (20)" unique_id=1764888505]
+transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.0315, -78.08556)
+mesh = ExtResource("1_mdeys")
+surface_material_override/0 = ExtResource("3_o7lld")
+
+[node name="Line (9)" type="MeshInstance3D" parent="Street (20)" unique_id=1832170492]
+transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.0315, 39.28988)
+mesh = ExtResource("1_mdeys")
+surface_material_override/0 = ExtResource("3_o7lld")
+
+[node name="Line (12)" type="MeshInstance3D" parent="Street (20)" unique_id=1326929710]
+transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.0315, 79.52325)
+mesh = ExtResource("1_mdeys")
+surface_material_override/0 = ExtResource("3_o7lld")
+
+[node name="Line (15)" type="MeshInstance3D" parent="Street (20)" unique_id=1346050377]
+transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.0315, 94.68659)
+mesh = ExtResource("1_mdeys")
+surface_material_override/0 = ExtResource("3_o7lld")
+
+[node name="Line (1)" type="MeshInstance3D" parent="Street (20)" unique_id=1153342545]
+transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.0315, -13.74809)
+mesh = ExtResource("1_mdeys")
+surface_material_override/0 = ExtResource("3_o7lld")
+
+[node name="Line (4)" type="MeshInstance3D" parent="Street (20)" unique_id=125308714]
+transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.0315, -52.52129)
+mesh = ExtResource("1_mdeys")
+surface_material_override/0 = ExtResource("3_o7lld")
+
+[node name="Line (7)" type="MeshInstance3D" parent="Street (20)" unique_id=1948279258]
+transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.0315, -91.83364)
+mesh = ExtResource("1_mdeys")
+surface_material_override/0 = ExtResource("3_o7lld")
+
+[node name="Line (10)" type="MeshInstance3D" parent="Street (20)" unique_id=377036381]
+transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.0315, 25.54179)
+mesh = ExtResource("1_mdeys")
+surface_material_override/0 = ExtResource("3_o7lld")
+
+[node name="Line (13)" type="MeshInstance3D" parent="Street (20)" unique_id=858634834]
+transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.0315, 65.77517)
+mesh = ExtResource("1_mdeys")
+surface_material_override/0 = ExtResource("3_o7lld")
+
+[node name="Line (2)" type="MeshInstance3D" parent="Street (20)" unique_id=1972419397]
+transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.0315, -26.93456)
+mesh = ExtResource("1_mdeys")
+surface_material_override/0 = ExtResource("3_o7lld")
+
+[node name="Line (5)" type="MeshInstance3D" parent="Street (20)" unique_id=1457790874]
+transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.0315, -65.70776)
+mesh = ExtResource("1_mdeys")
+surface_material_override/0 = ExtResource("3_o7lld")
+
+[node name="Line (8)" type="MeshInstance3D" parent="Street (20)" unique_id=704515265]
+transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.0315, -105.0201)
+mesh = ExtResource("1_mdeys")
+surface_material_override/0 = ExtResource("3_o7lld")
+
+[node name="Line (11)" type="MeshInstance3D" parent="Street (20)" unique_id=1578083242]
+transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.0315, 12.35532)
+mesh = ExtResource("1_mdeys")
+surface_material_override/0 = ExtResource("3_o7lld")
+
+[node name="Line (14)" type="MeshInstance3D" parent="Street (20)" unique_id=1323978835]
+transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.0315, 52.58868)
+mesh = ExtResource("1_mdeys")
+surface_material_override/0 = ExtResource("3_o7lld")
+
+[node name="Street (20) Collision" type="CollisionShape3D" parent="Street (20)" unique_id=1764370142]
+shape = SubResource("BoxShape3D_cc733")
+
+[node name="Street (6)" type="StaticBody3D" parent="." unique_id=1269086053]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -67.03268, -1.64603, 34.22424)
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Street (6)" unique_id=1655402641]
+transform = Transform3D(8.974318, 0, 0, 0, 1.5, 0, 0, 0, 224.642, 0, 0, 0)
+mesh = ExtResource("1_mdeys")
+surface_material_override/0 = ExtResource("2_qg1p3")
+
+[node name="Street (6) Collision" type="CollisionShape3D" parent="Street (6)" unique_id=1625262039]
+shape = SubResource("BoxShape3D_ax01p")
+
+[node name="Line" type="MeshInstance3D" parent="Street (6)" unique_id=2144176605]
+transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.031499982, 0)
+mesh = ExtResource("1_mdeys")
+surface_material_override/0 = ExtResource("3_o7lld")
+
+[node name="Line (6)" type="MeshInstance3D" parent="Street (6)" unique_id=827395211]
+transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.031499982, -78.08555)
+mesh = ExtResource("1_mdeys")
+surface_material_override/0 = ExtResource("3_o7lld")
+
+[node name="Line (3)" type="MeshInstance3D" parent="Street (6)" unique_id=1935948258]
+transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.031499982, -38.77321)
+mesh = ExtResource("1_mdeys")
+surface_material_override/0 = ExtResource("3_o7lld")
+
+[node name="Line (4)" type="MeshInstance3D" parent="Street (6)" unique_id=1563045580]
+transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.031499982, -52.52129)
+mesh = ExtResource("1_mdeys")
+surface_material_override/0 = ExtResource("3_o7lld")
+
+[node name="Line (9)" type="MeshInstance3D" parent="Street (6)" unique_id=1901978010]
+transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.031499982, 39.289875)
+mesh = ExtResource("1_mdeys")
+surface_material_override/0 = ExtResource("3_o7lld")
+
+[node name="Line (12)" type="MeshInstance3D" parent="Street (6)" unique_id=295329893]
+transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.031499982, 79.52324)
+mesh = ExtResource("1_mdeys")
+surface_material_override/0 = ExtResource("3_o7lld")
+
+[node name="Line (15)" type="MeshInstance3D" parent="Street (6)" unique_id=3932366]
+transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.031499982, 94.68657)
+mesh = ExtResource("1_mdeys")
+surface_material_override/0 = ExtResource("3_o7lld")
+
+[node name="Line (1)" type="MeshInstance3D" parent="Street (6)" unique_id=1016008971]
+transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.031499982, -13.748089)
+mesh = ExtResource("1_mdeys")
+surface_material_override/0 = ExtResource("3_o7lld")
+
+[node name="Line (5)" type="MeshInstance3D" parent="Street (6)" unique_id=585015728]
+transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.031499982, -65.70778)
+mesh = ExtResource("1_mdeys")
+surface_material_override/0 = ExtResource("3_o7lld")
+
+[node name="Line (2)" type="MeshInstance3D" parent="Street (6)" unique_id=940013126]
+transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.031499982, -26.93457)
+mesh = ExtResource("1_mdeys")
+surface_material_override/0 = ExtResource("3_o7lld")
+
+[node name="Line (7)" type="MeshInstance3D" parent="Street (6)" unique_id=1931865665]
+transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.031499982, -91.83364)
+mesh = ExtResource("1_mdeys")
+surface_material_override/0 = ExtResource("3_o7lld")
+
+[node name="Line (10)" type="MeshInstance3D" parent="Street (6)" unique_id=409324010]
+transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.031499982, 25.54179)
+mesh = ExtResource("1_mdeys")
+surface_material_override/0 = ExtResource("3_o7lld")
+
+[node name="Line (8)" type="MeshInstance3D" parent="Street (6)" unique_id=1598731377]
+transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.031499982, -105.02011)
+mesh = ExtResource("1_mdeys")
+surface_material_override/0 = ExtResource("3_o7lld")
+
+[node name="Line (11)" type="MeshInstance3D" parent="Street (6)" unique_id=1675362386]
+transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.031499982, 12.355312)
+mesh = ExtResource("1_mdeys")
+surface_material_override/0 = ExtResource("3_o7lld")
+
+[node name="Line (13)" type="MeshInstance3D" parent="Street (6)" unique_id=1255373834]
+transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.031499982, 65.77516)
+mesh = ExtResource("1_mdeys")
+surface_material_override/0 = ExtResource("3_o7lld")
+
+[node name="Line (14)" type="MeshInstance3D" parent="Street (6)" unique_id=1074280395]
+transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.031499982, 52.58868)
+mesh = ExtResource("1_mdeys")
+surface_material_override/0 = ExtResource("3_o7lld")
+
+[node name="Street (21)" type="StaticBody3D" parent="." unique_id=59091099]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -67.03268, -1.64603, -188.7658)
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Street (21)" unique_id=688225998]
+transform = Transform3D(8.974318, 0, 0, 0, 1.5, 0, 0, 0, 224.642, 0, 0, 0)
+mesh = ExtResource("1_mdeys")
+surface_material_override/0 = ExtResource("2_qg1p3")
+
+[node name="Line" type="MeshInstance3D" parent="Street (21)" unique_id=1733107338]
+transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.0315, 0)
+mesh = ExtResource("1_mdeys")
+surface_material_override/0 = ExtResource("3_o7lld")
+
+[node name="Line (3)" type="MeshInstance3D" parent="Street (21)" unique_id=1304563676]
+transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.0315, -38.7732)
+mesh = ExtResource("1_mdeys")
+surface_material_override/0 = ExtResource("3_o7lld")
+
+[node name="Line (6)" type="MeshInstance3D" parent="Street (21)" unique_id=551674977]
+transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.0315, -78.08556)
+mesh = ExtResource("1_mdeys")
+surface_material_override/0 = ExtResource("3_o7lld")
+
+[node name="Line (9)" type="MeshInstance3D" parent="Street (21)" unique_id=1412714878]
+transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.0315, 39.28988)
+mesh = ExtResource("1_mdeys")
+surface_material_override/0 = ExtResource("3_o7lld")
+
+[node name="Line (12)" type="MeshInstance3D" parent="Street (21)" unique_id=1875432893]
+transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.0315, 79.52325)
+mesh = ExtResource("1_mdeys")
+surface_material_override/0 = ExtResource("3_o7lld")
+
+[node name="Line (15)" type="MeshInstance3D" parent="Street (21)" unique_id=182207465]
+transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.0315, 94.68659)
+mesh = ExtResource("1_mdeys")
+surface_material_override/0 = ExtResource("3_o7lld")
+
+[node name="Line (1)" type="MeshInstance3D" parent="Street (21)" unique_id=209541373]
+transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.0315, -13.74809)
+mesh = ExtResource("1_mdeys")
+surface_material_override/0 = ExtResource("3_o7lld")
+
+[node name="Line (4)" type="MeshInstance3D" parent="Street (21)" unique_id=349032224]
+transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.0315, -52.52129)
+mesh = ExtResource("1_mdeys")
+surface_material_override/0 = ExtResource("3_o7lld")
+
+[node name="Line (7)" type="MeshInstance3D" parent="Street (21)" unique_id=1014628914]
+transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.0315, -91.83364)
+mesh = ExtResource("1_mdeys")
+surface_material_override/0 = ExtResource("3_o7lld")
+
+[node name="Line (10)" type="MeshInstance3D" parent="Street (21)" unique_id=315124151]
+transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.0315, 25.54179)
+mesh = ExtResource("1_mdeys")
+surface_material_override/0 = ExtResource("3_o7lld")
+
+[node name="Line (13)" type="MeshInstance3D" parent="Street (21)" unique_id=468008264]
+transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.0315, 65.77517)
+mesh = ExtResource("1_mdeys")
+surface_material_override/0 = ExtResource("3_o7lld")
+
+[node name="Line (2)" type="MeshInstance3D" parent="Street (21)" unique_id=2034182592]
+transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.0315, -26.93456)
+mesh = ExtResource("1_mdeys")
+surface_material_override/0 = ExtResource("3_o7lld")
+
+[node name="Line (5)" type="MeshInstance3D" parent="Street (21)" unique_id=674710355]
+transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.0315, -65.70776)
+mesh = ExtResource("1_mdeys")
+surface_material_override/0 = ExtResource("3_o7lld")
+
+[node name="Line (8)" type="MeshInstance3D" parent="Street (21)" unique_id=1945666951]
+transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.0315, -105.0201)
+mesh = ExtResource("1_mdeys")
+surface_material_override/0 = ExtResource("3_o7lld")
+
+[node name="Line (11)" type="MeshInstance3D" parent="Street (21)" unique_id=1477940154]
+transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.0315, 12.35532)
+mesh = ExtResource("1_mdeys")
+surface_material_override/0 = ExtResource("3_o7lld")
+
+[node name="Line (14)" type="MeshInstance3D" parent="Street (21)" unique_id=1044057838]
+transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.0315, 52.58868)
+mesh = ExtResource("1_mdeys")
+surface_material_override/0 = ExtResource("3_o7lld")
+
+[node name="Street (21) Collision" type="CollisionShape3D" parent="Street (21)" unique_id=906304099]
+shape = SubResource("BoxShape3D_oud0l")
+
+[node name="Street (7)" type="StaticBody3D" parent="." unique_id=71942230]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -74.53268, -1.64603, 34.22424)
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Street (7)" unique_id=1040768021]
+transform = Transform3D(8.974318, 0, 0, 0, 1.5, 0, 0, 0, 224.642, 0, 0, 0)
+mesh = ExtResource("1_mdeys")
+surface_material_override/0 = ExtResource("2_qg1p3")
+
+[node name="Street (7) Collision" type="CollisionShape3D" parent="Street (7)" unique_id=660793237]
+shape = SubResource("BoxShape3D_4p0oj")
+
+[node name="Line" type="MeshInstance3D" parent="Street (7)" unique_id=1382089118]
+transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.031499982, 0)
+mesh = ExtResource("1_mdeys")
+surface_material_override/0 = ExtResource("3_o7lld")
+
+[node name="Line (6)" type="MeshInstance3D" parent="Street (7)" unique_id=389011659]
+transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.031499982, -78.08555)
+mesh = ExtResource("1_mdeys")
+surface_material_override/0 = ExtResource("3_o7lld")
+
+[node name="Line (3)" type="MeshInstance3D" parent="Street (7)" unique_id=393600777]
+transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.031499982, -38.77321)
+mesh = ExtResource("1_mdeys")
+surface_material_override/0 = ExtResource("3_o7lld")
+
+[node name="Line (9)" type="MeshInstance3D" parent="Street (7)" unique_id=189307232]
+transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.031499982, 39.289875)
+mesh = ExtResource("1_mdeys")
+surface_material_override/0 = ExtResource("3_o7lld")
+
+[node name="Line (12)" type="MeshInstance3D" parent="Street (7)" unique_id=975131394]
+transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.031499982, 79.52324)
+mesh = ExtResource("1_mdeys")
+surface_material_override/0 = ExtResource("3_o7lld")
+
+[node name="Line (4)" type="MeshInstance3D" parent="Street (7)" unique_id=1882071700]
+transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.031499982, -52.52129)
+mesh = ExtResource("1_mdeys")
+surface_material_override/0 = ExtResource("3_o7lld")
+
+[node name="Line (15)" type="MeshInstance3D" parent="Street (7)" unique_id=1279423683]
+transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.031499982, 94.68657)
+mesh = ExtResource("1_mdeys")
+surface_material_override/0 = ExtResource("3_o7lld")
+
+[node name="Line (5)" type="MeshInstance3D" parent="Street (7)" unique_id=456348740]
+transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.031499982, -65.70778)
+mesh = ExtResource("1_mdeys")
+surface_material_override/0 = ExtResource("3_o7lld")
+
+[node name="Line (2)" type="MeshInstance3D" parent="Street (7)" unique_id=146297261]
+transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.031499982, -26.93457)
+mesh = ExtResource("1_mdeys")
+surface_material_override/0 = ExtResource("3_o7lld")
+
+[node name="Line (7)" type="MeshInstance3D" parent="Street (7)" unique_id=401234779]
+transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.031499982, -91.83364)
+mesh = ExtResource("1_mdeys")
+surface_material_override/0 = ExtResource("3_o7lld")
+
+[node name="Line (13)" type="MeshInstance3D" parent="Street (7)" unique_id=1657278016]
+transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.031499982, 65.77516)
+mesh = ExtResource("1_mdeys")
+surface_material_override/0 = ExtResource("3_o7lld")
+
+[node name="Line (1)" type="MeshInstance3D" parent="Street (7)" unique_id=1652477767]
+transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.031499982, -13.748089)
+mesh = ExtResource("1_mdeys")
+surface_material_override/0 = ExtResource("3_o7lld")
+
+[node name="Line (8)" type="MeshInstance3D" parent="Street (7)" unique_id=1166064739]
+transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.031499982, -105.02011)
+mesh = ExtResource("1_mdeys")
+surface_material_override/0 = ExtResource("3_o7lld")
+
+[node name="Line (10)" type="MeshInstance3D" parent="Street (7)" unique_id=760231556]
+transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.031499982, 25.54179)
+mesh = ExtResource("1_mdeys")
+surface_material_override/0 = ExtResource("3_o7lld")
+
+[node name="Line (11)" type="MeshInstance3D" parent="Street (7)" unique_id=957976965]
+transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.031499982, 12.355312)
+mesh = ExtResource("1_mdeys")
+surface_material_override/0 = ExtResource("3_o7lld")
+
+[node name="Line (14)" type="MeshInstance3D" parent="Street (7)" unique_id=1108536752]
+transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.031499982, 52.58868)
+mesh = ExtResource("1_mdeys")
+surface_material_override/0 = ExtResource("3_o7lld")
+
+[node name="Street (22)" type="StaticBody3D" parent="." unique_id=991914357]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -74.53268, -1.64603, -188.7658)
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Street (22)" unique_id=978453431]
+transform = Transform3D(8.974318, 0, 0, 0, 1.5, 0, 0, 0, 224.642, 0, 0, 0)
+mesh = ExtResource("1_mdeys")
+surface_material_override/0 = ExtResource("2_qg1p3")
+
+[node name="Line" type="MeshInstance3D" parent="Street (22)" unique_id=119121854]
+transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.0315, 0)
+mesh = ExtResource("1_mdeys")
+surface_material_override/0 = ExtResource("3_o7lld")
+
+[node name="Line (3)" type="MeshInstance3D" parent="Street (22)" unique_id=169954852]
+transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.0315, -38.7732)
+mesh = ExtResource("1_mdeys")
+surface_material_override/0 = ExtResource("3_o7lld")
+
+[node name="Line (6)" type="MeshInstance3D" parent="Street (22)" unique_id=1766454942]
+transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.0315, -78.08556)
+mesh = ExtResource("1_mdeys")
+surface_material_override/0 = ExtResource("3_o7lld")
+
+[node name="Line (9)" type="MeshInstance3D" parent="Street (22)" unique_id=319651433]
+transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.0315, 39.28988)
+mesh = ExtResource("1_mdeys")
+surface_material_override/0 = ExtResource("3_o7lld")
+
+[node name="Line (12)" type="MeshInstance3D" parent="Street (22)" unique_id=359954686]
+transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.0315, 79.52325)
+mesh = ExtResource("1_mdeys")
+surface_material_override/0 = ExtResource("3_o7lld")
+
+[node name="Line (15)" type="MeshInstance3D" parent="Street (22)" unique_id=726957093]
+transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.0315, 94.68659)
+mesh = ExtResource("1_mdeys")
+surface_material_override/0 = ExtResource("3_o7lld")
+
+[node name="Line (1)" type="MeshInstance3D" parent="Street (22)" unique_id=265887705]
+transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.0315, -13.74809)
+mesh = ExtResource("1_mdeys")
+surface_material_override/0 = ExtResource("3_o7lld")
+
+[node name="Line (4)" type="MeshInstance3D" parent="Street (22)" unique_id=1013265317]
+transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.0315, -52.52129)
+mesh = ExtResource("1_mdeys")
+surface_material_override/0 = ExtResource("3_o7lld")
+
+[node name="Line (7)" type="MeshInstance3D" parent="Street (22)" unique_id=1507707341]
+transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.0315, -91.83364)
+mesh = ExtResource("1_mdeys")
+surface_material_override/0 = ExtResource("3_o7lld")
+
+[node name="Line (10)" type="MeshInstance3D" parent="Street (22)" unique_id=152877880]
+transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.0315, 25.54179)
+mesh = ExtResource("1_mdeys")
+surface_material_override/0 = ExtResource("3_o7lld")
+
+[node name="Line (13)" type="MeshInstance3D" parent="Street (22)" unique_id=1068708623]
+transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.0315, 65.77517)
+mesh = ExtResource("1_mdeys")
+surface_material_override/0 = ExtResource("3_o7lld")
+
+[node name="Line (2)" type="MeshInstance3D" parent="Street (22)" unique_id=1454826518]
+transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.0315, -26.93456)
+mesh = ExtResource("1_mdeys")
+surface_material_override/0 = ExtResource("3_o7lld")
+
+[node name="Line (5)" type="MeshInstance3D" parent="Street (22)" unique_id=1213695281]
+transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.0315, -65.70776)
+mesh = ExtResource("1_mdeys")
+surface_material_override/0 = ExtResource("3_o7lld")
+
+[node name="Line (8)" type="MeshInstance3D" parent="Street (22)" unique_id=1672545109]
+transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.0315, -105.0201)
+mesh = ExtResource("1_mdeys")
+surface_material_override/0 = ExtResource("3_o7lld")
+
+[node name="Line (11)" type="MeshInstance3D" parent="Street (22)" unique_id=1354863068]
+transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.0315, 12.35532)
+mesh = ExtResource("1_mdeys")
+surface_material_override/0 = ExtResource("3_o7lld")
+
+[node name="Line (14)" type="MeshInstance3D" parent="Street (22)" unique_id=2106975246]
+transform = Transform3D(0.6863835, 0, 0, 0, 1.5, 0, 0, 0, 5.061184, 0, 0.0315, 52.58868)
+mesh = ExtResource("1_mdeys")
+surface_material_override/0 = ExtResource("3_o7lld")
+
+[node name="Street (22) Collision" type="CollisionShape3D" parent="Street (22)" unique_id=1118598567]
+shape = SubResource("BoxShape3D_64hkt")
+
+[node name="Player" parent="." unique_id=1686109621 instance=ExtResource("4_gej7d")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -65.97384, 0.35397005, 133.97038)

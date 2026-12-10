@@ -19,8 +19,6 @@ config/icon="res://icon.svg"
 
 PartDb="*uid://is0kbpp2knew"
 _mcp_game_helper="*res://addons/godot_ai/runtime/game_helper.gd"
-DialogueManager="*uid://c3rodes2l3gxb"
-QuestState="*res://scripts/autoload/quest_state.gd"
 
 [display]
 
@@ -30,7 +28,8 @@ window/size/mode=2
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/dialogue_manager/plugin.cfg", "res://addons/godot-neovim/plugin.cfg", "res://addons/godot_ai/plugin.cfg", "res://addons/godot_git/plugin.cfg", "res://addons/poibuilder/plugin.cfg")
+enabled=PackedStringArray("res://addons/dialogue_manager/plugin.cfg", "res://addons/godot-neovim/plugin.cfg", "res://addons/godot_ai/plugin.cfg", "res://addons/godot_git/plugin.cfg")
+<<<<<<<HEADenabled=PackedStringArray("res://addons/godot-neovim/plugin.cfg", "res://addons/godot_ai/plugin.cfg", "res://addons/godot_git/plugin.cfg")
 
 [input]
 
