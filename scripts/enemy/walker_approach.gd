@@ -4,6 +4,7 @@ extends NavigationAgent3D
 const GROUP := &"walker_approaches"
 const GROUND := 1
 const WALKER_BODY := 1 << 5
+const PARKED_LAYER := 2
 const PEER_CLEARANCE := 0.04
 const INSET := 0.09
 const ARRIVAL := 0.12
@@ -22,11 +23,24 @@ var waypoint := Vector3.INF
 var axis := Vector3.ZERO
 var outer := false
 var turn := 0.0
+var best_remaining := INF
+var stalled_checks := 0
 var refresh_left := 0.0
 var holding_melee := false
 var left_melee_spot := false
 var moving_priority := 0.5
 var hold_created_slot := false
+
+var blocked_by: WalkingEnemy
+var blocked_since := 0.0
+var blocked_origin := Vector3.INF
+var pass_end := Vector3.INF
+var pass_entry := Vector3.INF
+var pass_until := 0.0
+var pass_ready := 0.0
+var pass_revision := -1
+var pass_avoids_parked := false
+var retry_passage_after := 0.0
 
 
 func _ready() -> void:
@@ -36,6 +50,7 @@ func _ready() -> void:
 func set_melee_hold(active: bool) -> void:
 	if active == holding_melee:
 		return
+	end_passage()
 	holding_melee = active
 	left_melee_spot = not active
 	if active:
@@ -53,11 +68,12 @@ func set_melee_hold(active: bool) -> void:
 		if hold_created_slot:
 			destination = Vector3.INF
 			waypoint = Vector3.INF
-			turn = 0.0
+			reset_detour()
 		refresh_left = 0.0
 
 
 func release_position() -> void:
+	end_passage()
 	set_melee_hold(false)
 	left_melee_spot = false
 	focus = null
@@ -66,7 +82,7 @@ func release_position() -> void:
 	waypoint = Vector3.INF
 	axis = Vector3.ZERO
 	outer = false
-	turn = 0.0
+	reset_detour()
 	refresh_left = 0.0
 
 
@@ -89,6 +105,10 @@ func update_position(target: CharacterBody3D, goal: Vector3, stop: float, delta:
 		return
 	if focus != target:
 		release_position()
+	if pass_end.is_finite():
+		if follow_passage(goal):
+			return
+		end_passage()
 	refresh_left -= delta
 	if refresh_left > 0.0:
 		return
@@ -134,19 +154,23 @@ func update_position(target: CharacterBody3D, goal: Vector3, stop: float, delta:
 		if clear_of_reservations(here, peers) and usable(here) and can_plant_here():
 			destination = here
 			waypoint = here
-			turn = 0.0
+			reset_detour()
 			return
 	if outer:
 		chosen = choose_position(stop + 2.0 * radius + 0.25, previous, peers)
 	if not chosen.is_finite():
 		destination = Vector3.INF
 		waypoint = Vector3.INF
-		turn = 0.0
+		reset_detour()
 		return
-	if flat(chosen - center - previous).length() > 0.25:
-		turn = 0.0
+	if not destination.is_finite() or flat(chosen - destination).length() > 0.25:
+		reset_detour()
 	destination = chosen
 	waypoint = approach_point(stop)
+	if waypoint.is_finite() or outer or flat(origin - goal).length() <= stop + actor.movement_data.distance_tolerance:
+		blocked_by = null
+	else:
+		check_blockage(actor, stop)
 
 
 func choose_position(distance: float, previous: Vector3, peers: Array[WalkerApproach], inner := false) -> Vector3:
@@ -203,11 +227,15 @@ func clear_of_reservations(point: Vector3, peers: Array[WalkerApproach]) -> bool
 
 
 func can_plant_here() -> bool:
+	return can_plant_at(collider.global_transform, [walker.get_rid()])
+
+
+func can_plant_at(pose: Transform3D, excluded: Array[RID]) -> bool:
 	var check := PhysicsShapeQueryParameters3D.new()
 	check.shape = collider.shape
-	check.transform = collider.global_transform
+	check.transform = pose
 	check.collision_mask = WALKER_BODY
-	check.exclude = [walker.get_rid()]
+	check.exclude = excluded
 	check.margin = PEER_CLEARANCE
 	return walker.get_world_3d().direct_space_state.intersect_shape(check, 1).is_empty()
 
@@ -245,24 +273,220 @@ func usable(point: Vector3) -> bool:
 	return length <= walker.global_position.distance_to(point) + 1.0
 
 
+func end_passage() -> void:
+	blocked_by = null
+	if pass_end.is_finite():
+		avoidance_priority = moving_priority
+		set_avoidance_mask_value(PARKED_LAYER, pass_avoids_parked)
+		pass_end = Vector3.INF
+		refresh_left = 0.0
+
+
+func follow_passage(goal: Vector3) -> bool:
+	var actor := walker as WalkingEnemy
+	var now := actor.encounter.simulation_time
+	if (now >= pass_until or flat(goal - center).length() > 0.65 or actor.encounter_role != Enemy.Role.ATTACK
+			or pass_revision != actor.encounter.map_revision() or not actor.can_engage()):
+		return false
+	if now < pass_ready:
+		waypoint = Vector3.INF
+		return true
+	if flat(pass_entry - walker.global_position).length() <= 0.06:
+		pass_entry = pass_end
+	waypoint = pass_entry
+	return true
+
+
+func check_blockage(actor: WalkingEnemy, stop: float) -> void:
+	var hit := KinematicCollision3D.new()
+	if not walker.test_move(walker.global_transform, flat(destination - walker.global_position), hit):
+		blocked_by = null
+		return
+	var other := hit.get_collider() as WalkingEnemy
+	if not other or not other.can_step_aside(actor) or not actor.can_engage():
+		blocked_by = null
+		return
+	var now := actor.encounter.simulation_time
+	if blocked_by != other or flat(walker.global_position - blocked_origin).length() > 0.2:
+		blocked_by = other
+		blocked_since = now
+		blocked_origin = walker.global_position
+		return
+	var squad := actor.encounter.membership.get(actor) as Enemy.Coordinator.Squad
+	if (not squad or not squad.attacking or now < squad.next_passage
+			or now < retry_passage_after or now - blocked_since < 1.0):
+		return
+	squad.next_passage = now + 1.0
+	# A failed request must leave a turn for a squadmate with a different route.
+	retry_passage_after = now + 2.0
+	var radial := flat(walker.global_position - center).normalized()
+	var side := radial.cross(Vector3.UP)
+	# One short alignment, then a straight approach. Try the least disruption first.
+	for shift: float in [0.0, 0.55, -0.55, 1.1, -1.1, 1.45, -1.45, 0.35, -0.35]:
+		var entry := walker.global_position + side * shift
+		var direction := flat(center - entry).normalized()
+		var finish := center - direction * stop
+		if plan_passage(actor, entry, finish, direction, now):
+			squad.next_passage = now + 4.0
+			return
+
+
+func on_walkable_floor(point: Vector3) -> bool:
+	var projected := NavigationServer3D.map_get_closest_point(get_navigation_map(), point)
+	return flat(projected - point).length() <= 0.08 and absf(projected.y - center.y) < 0.15
+
+
+func supported_segment(start: Vector3, finish: Vector3) -> bool:
+	var samples := ceili(flat(finish - start).length() / 0.5)
+	for i in range(1, samples):
+		var point := start.lerp(finish, float(i) / samples)
+		if not on_walkable_floor(point):
+			return false
+		var up := Vector3.UP
+		point.y = walker.global_position.y
+		var ray := PhysicsRayQueryParameters3D.create(point + up * 0.4, point - up * 0.4, GROUND)
+		var floor_hit := walker.get_world_3d().direct_space_state.intersect_ray(ray)
+		if floor_hit.is_empty() or floor_hit.normal.y < 0.98:
+			return false
+	return true
+
+
+func plan_passage(actor: WalkingEnemy, entry: Vector3, finish: Vector3, direction: Vector3, now: float) -> bool:
+	if not on_walkable_floor(entry) or not on_walkable_floor(finish):
+		return false
+	var pose := walker.global_transform
+	pose.basis = pose.basis.rotated(Vector3.UP, flat(-pose.basis.z).signed_angle_to(direction, Vector3.UP))
+	if walker.test_move(pose, entry - pose.origin):
+		return false
+	pose.origin = entry
+	var params := PhysicsTestMotionParameters3D.new()
+	params.from = pose
+	params.motion = flat(finish - entry)
+	params.margin = 0.04
+	var result := PhysicsTestMotionResult3D.new()
+	var ignored: Array[RID] = []
+	var steps: Dictionary[WalkingEnemy, Vector3] = {}
+	var lateral := direction.cross(Vector3.UP)
+	var start := pose * collider.position
+	var delay := 0.0
+	# Exclude a potential helper only inside this prediction. Live collisions stay enabled.
+	while PhysicsServer3D.body_test_motion(walker.get_rid(), params, result):
+		var helper := result.get_collider() as WalkingEnemy
+		if steps.size() >= 2 or not helper or steps.has(helper) or not helper.can_step_aside(actor):
+			return false
+		var body := helper.body_shape
+		if not body.shape is CapsuleShape3D or not collider.shape is CapsuleShape3D:
+			return false
+		var gap := (body.global_position - start).dot(lateral)
+		var clearance := capsule_radius(collider) + capsule_radius(body) + 0.12
+		var distance := maxf(0.2, clearance - absf(gap))
+		if distance > WalkingEnemy.SIDE_STEP_LIMIT:
+			return false
+		var motion := lateral * signf(gap) * distance
+		var goal := helper.global_position + motion
+		if (absf(flat(goal - center).length() - flat(helper.global_position - center).length()) > 0.35
+				or not on_walkable_floor(goal) or helper.test_move(helper.global_transform, motion)
+				or not helper.has_floor_ahead(motion) or not supported_segment(helper.global_position, goal)
+				or not helper.detects_position(actor.player_body.global_position - motion)):
+			return false
+		for other: WalkingEnemy in steps:
+			var future := other.body_shape.global_position + steps[other] - other.global_position
+			if flat(future - body.global_position - motion).length() < capsule_radius(body) + capsule_radius(other.body_shape) + PEER_CLEARANCE:
+				return false
+		steps[helper] = goal
+		delay = maxf(delay, distance / WalkingEnemy.SIDE_STEP_SPEED)
+		ignored.append(helper.get_rid())
+		params.exclude_bodies = ignored
+	if not steps.has(blocked_by):
+		return false
+	# A clear sweep can still end too close to a bystander to plant for a swing.
+	var stance := pose * collider.transform
+	stance.origin += params.motion
+	ignored.append(walker.get_rid())
+	if (not can_plant_at(stance, ignored) or not usable(finish) or not actor.has_floor_ahead(entry - walker.global_position)
+			or not supported_segment(walker.global_position, entry) or not supported_segment(entry, finish)):
+		return false
+	# This passage has already been swept with the actual bodies and helper steps.
+	pass_avoids_parked = get_avoidance_mask_value(PARKED_LAYER)
+	set_avoidance_mask_value(PARKED_LAYER, false)
+	pass_revision = actor.encounter.map_revision()
+	pass_end = finish
+	pass_entry = entry
+	pass_ready = now + delay + 0.08
+	pass_until = pass_ready + 3.0
+	moving_priority = avoidance_priority
+	avoidance_priority = 1.0
+	for helper: WalkingEnemy in steps:
+		helper.step_aside(actor, steps[helper])
+	return true
+
+
+func capsule_radius(shape: CollisionShape3D) -> float:
+	var scale3 := shape.global_basis.get_scale().abs()
+	return (shape.shape as CapsuleShape3D).radius * maxf(scale3.x, scale3.z)
+
+
+func reset_detour() -> void:
+	blocked_by = null
+	turn = 0.0
+	best_remaining = INF
+	stalled_checks = 0
+
+
+func detour_usable(origin: Vector3, point: Vector3, remaining: float) -> bool:
+	if flat(point - destination).length() > remaining - ARRIVAL:
+		return false
+	return not walker.test_move(walker.global_transform, flat(point - origin)) and usable(point)
+
+
 func approach_point(stop: float) -> Vector3:
-	var from := flat(walker.global_position - center).normalized()
+	var origin := walker.global_position
+	var motion := flat(destination - origin)
+	var remaining := motion.length()
+	var offset := flat(origin - center)
+	var from := offset.normalized()
 	var to := flat(destination - center).normalized()
 	var angle := from.signed_angle_to(to, Vector3.UP)
 	var step := deg_to_rad(18.0 if outer else 35.0)
 	var ring := flat(destination - center).length() if outer else stop
 	var passing_distance := minf(ring + 2.0 * radius + 0.5, approach_distance - 0.1)
-	if from.is_zero_approx() or absf(angle) <= step:
-		turn = 0.0
+	# Keep room for approaching peers while still a full agent diameter outside the ring.
+	if not outer and offset.length() >= ring + 2.0 * radius and absf(angle) > step:
+		var wide := center + from.rotated(Vector3.UP, step * signf(angle)) * passing_distance
+		if detour_usable(origin, wide, remaining):
+			reset_detour()
+			return wide
+
+	# The slot already passed usable(). Sweep the actual body, including its offset.
+	if remaining <= ARRIVAL or not walker.test_move(walker.global_transform, motion):
+		reset_detour()
 		return destination
+
+	if remaining < best_remaining - ARRIVAL:
+		best_remaining = remaining
+		stalled_checks = 0
+	else:
+		stalled_checks += 1
+	if stalled_checks >= 3:
+		# Stop repeating a blocked sidestep. Continue checking the direct route.
+		if stalled_checks < 6:
+			return Vector3.INF
+		turn = -turn
+		stalled_checks = 0
+
+	if from.is_zero_approx():
+		return Vector3.INF
 	if turn == 0.0:
-		turn = signf(angle)
+		turn = -1.0 if angle < 0.0 else 1.0
 	for side in [turn, -turn]:
-		var point := center + from.rotated(Vector3.UP, step * side) * passing_distance
-		if usable(point):
-			turn = side
-			return point
-	return destination
+		var direction := from.rotated(Vector3.UP, step * side)
+		# Try the wide arc, then tighter ones. Never step away from the reserved slot.
+		for fraction: float in [1.0, 0.5, 0.0]:
+			var point := center + direction * lerpf(ring, passing_distance, fraction)
+			if detour_usable(origin, point, remaining):
+				turn = side
+				return point
+	return Vector3.INF
 
 
 func arrived(in_range: bool) -> bool:
@@ -270,6 +494,8 @@ func arrived(in_range: bool) -> bool:
 
 
 func approach_velocity(speed: float, delta: float) -> Vector3:
+	if not waypoint.is_finite():
+		return Vector3.ZERO
 	var offset := flat(waypoint - walker.global_position)
 	if offset.length() <= ARRIVAL and waypoint != destination:
 		refresh_left = 0.0

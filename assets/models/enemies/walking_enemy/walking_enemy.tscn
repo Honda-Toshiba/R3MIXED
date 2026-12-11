@@ -15,6 +15,10 @@ script = ExtResource("1_3n6nx")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1026760661]
 
+[node name="ParkedObstacle" type="NavigationObstacle3D" parent="CollisionShape3D"]
+avoidance_enabled = false
+avoidance_layers = 2
+
 [node name="Root Scene" type="Node3D" parent="." unique_id=1840065520]
 
 [node name="MeleeReach" type="ShapeCast3D" parent="Root Scene" unique_id=631781989]
@@ -26,6 +30,7 @@ script = ExtResource("6_melee")
 path_desired_distance = 0.5
 path_height_offset = 0.5
 avoidance_enabled = true
+avoidance_mask = 3
 script = ExtResource("5_approach")
 
 [node name="HoldReach" type="ShapeCast3D" parent="."]

@@ -17,6 +17,8 @@ class Squad:
 	var anchor_revision := -1
 	var anchor_distance := -1.0
 	var retry_after := 0.0
+	var pending_retreats: Dictionary[Enemy, Vector3] = {}
+	var next_passage := 0.0
 
 	func has_space() -> bool:
 		return members.size() + killed_members < limit
@@ -158,6 +160,7 @@ func leave_squad(enemy: Enemy) -> void:
 	membership.erase(enemy)
 	routes.erase(enemy)
 	squad.members.erase(enemy)
+	squad.pending_retreats.erase(enemy)
 	if enemy.is_dead:
 		squad.killed_members += 1
 	if squad.members.is_empty():
@@ -345,6 +348,7 @@ func change_owner(next: Squad) -> void:
 	for squad in alerted:
 		squad.anchor_revision = -1
 		squad.retry_after = 0.0
+		squad.pending_retreats.clear()
 	if turn.owner:
 		turn.owner.attacking = false
 		turn.owner.returning = true
@@ -371,6 +375,14 @@ func point_before_goal(points: PackedVector3Array, distance: float, fallback: Ve
 	return fallback
 
 
+# Replan on the next normal review, within the shared path budget.
+func request_support_review(member: Enemy) -> void:
+	var squad := membership.get(member) as Squad
+	if squad and not squad.attacking and member.encounter_role == Enemy.Role.SUPPORT:
+		squad.anchor_revision = -1
+		squad.retry_after = 0.0
+
+
 func place_support(squad: Squad, goal: Vector3) -> void:
 	if squad.members.is_empty() or simulation_time < squad.retry_after:
 		return
@@ -383,7 +395,10 @@ func place_support(squad: Squad, goal: Vector3) -> void:
 	if (squad.anchor_revision == revision and is_equal_approx(squad.anchor_distance, distance)
 			and squad.anchor_player.distance_squared_to(goal) < 2.25 and squad.anchor.is_finite()
 			and members.all(func(member: Enemy): return member.support_goal.is_finite())):
+		if squad.returning and not squad.pending_retreats.is_empty():
+			await resolve_retreats(squad, goal, revision, true)
 		return
+	squad.pending_retreats.clear()
 	if not leader.can_engage():
 		return
 	var route := await player_route(leader, goal)
@@ -451,12 +466,88 @@ func place_support(squad: Squad, goal: Vector3) -> void:
 			member.set_support_goal(projected)
 		else:
 			member.set_support_goal(member.global_position)
-			blocked = true
+			if squad.returning:
+				squad.pending_retreats[member] = projected
+			else:
+				blocked = true
 	squad.anchor = anchor
 	squad.anchor_player = goal
 	squad.anchor_distance = distance
 	squad.anchor_revision = -1 if blocked else revision
 	squad.retry_after = simulation_time + 1.0 if blocked else 0.0
+	if not squad.pending_retreats.is_empty():
+		await resolve_retreats(squad, goal, revision, false)
+
+
+# Reserve normal slots first. Only rejected members need another path search.
+func resolve_retreats(squad: Squad, goal: Vector3, revision: int, retry: bool) -> void:
+	for entry: Variant in squad.pending_retreats.keys():
+		if not tracking(entry, squad) or not squad.pending_retreats.has(entry):
+			squad.pending_retreats.erase(entry)
+			continue
+		var member: Enemy = entry
+		var slot: Vector3 = squad.pending_retreats[member]
+		var away := (member.global_position - goal).slide(Vector3.UP).normalized()
+		if away.is_zero_approx():
+			away = (squad.anchor - goal).slide(Vector3.UP).normalized()
+		var spacing := member.encounter_spacing()
+		var side := away.cross(Vector3.UP) * spacing
+		var radius := member.data.detection_range * 0.9
+		var distance := clampf(member.data.waiting_distance, 0.0, radius)
+		var direct := goal + away * distance
+		var back := direct + away * spacing
+		var options: Array[Vector3] = [slot + side, slot - side, direct,
+				direct + side, direct - side, back, back + side, back - side]
+		if retry:
+			options.push_front(slot)
+		var best := Vector3.INF
+		var shortest := INF
+		var checked: Array[Vector3] = []
+		for point in options:
+			var dest := NavigationServer3D.map_get_closest_point(nav_map, point)
+			if (dest.distance_to(point) > 1.0 or dest.distance_to(goal) > radius
+					or (dest - goal).dot(away) <= 0.0
+					or (dest - goal).slide(Vector3.UP).length() < distance - 0.1
+					or dest.distance_to(member.global_position) >= shortest
+					or checked.has(dest) or not retreat_space_free(member, dest)):
+				continue
+			checked.append(dest)
+			var path := await path_between(member.global_position, dest, member.encounter_navigation_layers())
+			if (not tracking(member, squad) or squad.attacking or not is_instance_valid(player)
+					or map_revision() != revision or player.global_position.distance_squared_to(goal) >= 2.25):
+				return
+			if (path.length < shortest and path_in_range(path.points, goal, member.data.detection_range)
+					and stays_on_side(path.points, goal, away)
+					and clear_of_attackers(path.points, member)):
+				best = dest
+				shortest = path.length
+				if retry and point == slot:
+					break
+		if best.is_finite() and retreat_space_free(member, best):
+			member.set_support_goal(best)
+			squad.pending_retreats.erase(member)
+	squad.retry_after = 0.0 if squad.pending_retreats.is_empty() else simulation_time + 1.0
+
+
+func stays_on_side(points: PackedVector3Array, goal: Vector3, away: Vector3) -> bool:
+	for point in points:
+		if (point - goal).dot(away) < -0.05:
+			return false
+	return true
+
+
+func retreat_space_free(member: Enemy, dest: Vector3) -> bool:
+	for squad in alerted:
+		if squad.attacking:
+			continue
+		for other in squad.members:
+			if other == member or other.encounter_role != Enemy.Role.SUPPORT:
+				continue
+			var gap := (member.encounter_spacing() + other.encounter_spacing()) * 0.5 - 0.05
+			if (dest.distance_squared_to(other.global_position) < gap * gap
+					or dest.distance_squared_to(other.support_goal) < gap * gap):
+				return false
+	return true
 
 
 func path_in_range(points: PackedVector3Array, goal: Vector3, radius: float) -> bool:

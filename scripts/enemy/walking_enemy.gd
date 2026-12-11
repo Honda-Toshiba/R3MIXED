@@ -20,6 +20,7 @@ enum MovementState { CHASING, APPROACHING_JUMP, WAITING_TO_JUMP, JUMPING }
 
 @onready var nav_agent: Approach = $NavigationAgent3D
 @onready var body_shape: CollisionShape3D = $CollisionShape3D
+@onready var parked_obstacle: NavigationObstacle3D = $CollisionShape3D/ParkedObstacle
 @onready var animation_tree = get_node_or_null("Root Scene/AnimationTree")
 @onready var melee = $"Root Scene/MeleeReach"
 
@@ -35,6 +36,7 @@ var melee_reach_limit := INF
 var normal_arrival := 1.0
 var normal_path_tolerance := 0.5
 var avoidance_configured := true
+var finishing_support := false
 var movement_data: MovementData
 var player_body: CharacterBody3D
 var awaiting_avoidance := false
@@ -51,6 +53,14 @@ var queue_left := 0.0
 var waiting_for_route := false
 var approach_left := 0.0
 var retry_left := 0.0
+
+const SIDE_STEP_SPEED := 1.25
+const SIDE_STEP_LIMIT := 0.85
+var step_requester: WalkingEnemy
+var step_player := Vector3.INF
+var step_cooldown_until := 0.0
+var step_revision := -1
+var step_until := 0.0
 
 
 func _ready() -> void:
@@ -86,6 +96,11 @@ func _ready() -> void:
 		var horizontal_offset := Vector2(offset.x, offset.z).length()
 		nav_agent.radius = scaled_radius + horizontal_offset + AVOIDANCE_CLEARANCE
 		nav_agent.height = capsule.height * shape_scale.y
+		# The obstacle inherits the capsule center. Supply its world size exactly once.
+		parked_obstacle.set_disable_scale(true)
+		parked_obstacle.position = Vector3.DOWN * capsule.height * 0.5
+		parked_obstacle.radius = scaled_radius
+		parked_obstacle.height = nav_agent.height
 	nav_agent.max_speed = get_movement_speed()
 	nav_agent.avoidance_priority = 0.5
 	nav_agent.velocity_computed.connect(_on_velocity_computed)
@@ -120,9 +135,77 @@ func encounter_spacing() -> float:
 	return nav_agent.radius * 2.0 + 0.15
 
 
+func can_step_aside(requester: WalkingEnemy) -> bool:
+	if (encounter_role != Role.SUPPORT or is_dead or is_queued_for_deletion() or not is_on_floor()
+			or state != MovementState.CHASING or is_physics_processing() or not can_process()
+			or not at_support_goal() or animation_tree.state == &"Punch" or nav_agent.holding_melee
+			or not has_target() or player_body != requester.player_body or encounter != requester.encounter
+			or nav_agent.get_navigation_map() != requester.nav_agent.get_navigation_map()
+			or step_player.is_finite() or encounter.simulation_time < step_cooldown_until):
+		return false
+	var turn := encounter.turns.get(data.id) as Coordinator.AttackTurn
+	return turn != null and turn.challenger != encounter.membership.get(self)
+
+
+func step_aside(requester: WalkingEnemy, point: Vector3) -> void:
+	parked_obstacle.avoidance_enabled = false
+	step_requester = requester
+	step_until = requester.nav_agent.pass_ready
+	step_player = player_body.global_position
+	step_revision = encounter.map_revision()
+	step_cooldown_until = encounter.simulation_time + 6.0
+	super.set_support_goal(point)
+	set_physics_process(true)
+
+
+func move_aside(delta: float) -> void:
+	var motion := (support_goal - global_position).slide(Vector3.UP)
+	var step := motion.limit_length(SIDE_STEP_SPEED * delta)
+	if (not is_instance_valid(step_requester) or step_requester.is_dead or step_requester.is_queued_for_deletion()
+			or encounter.simulation_time >= step_until or not has_target()
+			or (player_body.global_position - step_player).slide(Vector3.UP).length() > 0.65
+			or not step_requester.nav_agent.pass_end.is_finite() or not is_on_floor()
+			or motion.length() < 0.015 or step_revision != encounter.map_revision()
+			or test_move(global_transform, step) or not has_floor_ahead(step)):
+		step_until = 0.0
+		step_requester = null
+		super.set_support_goal(global_position)
+		apply_movement(Vector3.ZERO)
+		return
+	# Keep the body orientation used for the sweep. Only the model turns to watch the player.
+	apply_movement(step / delta)
+
+
+# The moving agent reserves room to turn. For the last agent radius of a
+# straight walk to a waiting spot, use the real swept shape if it fits.
+func update_parking_mask(direction: Vector3) -> void:
+	var finish := false
+	if (not direction.is_zero_approx() and state == MovementState.CHASING and is_on_floor()
+			and support_goal.is_finite() and (finishing_support or nav_agent.get_avoidance_mask_value(Approach.PARKED_LAYER))):
+		var offset := (support_goal - global_position).slide(Vector3.UP)
+		var travel := offset.length() - (nav_agent.target_desired_distance + 0.05)
+		var forward := direction.normalized()
+		if travel > 0.0 and travel <= nav_agent.radius and forward.dot(offset.normalized()) > 0.99:
+			var sweep := forward * (travel + get_movement_speed() * get_physics_process_delta_time())
+			finish = not test_move(global_transform, sweep, null, Approach.PEER_CLEARANCE)
+	if finish != finishing_support:
+		finishing_support = finish
+		nav_agent.set_avoidance_mask_value(Approach.PARKED_LAYER, not finish)
+
+
 func set_support_goal(goal: Vector3) -> void:
+	# The side step becomes this waiter's spot. Don't immediately send it back.
+	if step_player.is_finite():
+		if (has_target() and step_revision == encounter.map_revision()
+				and step_player.distance_squared_to(player_body.global_position) < 2.25):
+			return
+		step_player = Vector3.INF
+		step_until = 0.0
+		step_requester = null
 	if support_goal.is_finite() and support_goal.distance_squared_to(goal) < 0.04:
 		return
+	update_parking_mask(Vector3.ZERO)
+	parked_obstacle.avoidance_enabled = false
 	super.set_support_goal(goal)
 	if state == MovementState.CHASING:
 		nav_agent.target_position = goal
@@ -135,6 +218,11 @@ func set_encounter_role(role: Role, target: CharacterBody3D) -> void:
 		if role == Role.SEARCH and not nav_agent.target_position.is_equal_approx(last_seen_position):
 			start_search_path()
 		return
+	step_until = 0.0
+	step_requester = null
+	step_player = Vector3.INF
+	update_parking_mask(Vector3.ZERO)
+	parked_obstacle.avoidance_enabled = false
 	super.set_encounter_role(role, target)
 	player_body = target
 	if target and not ranged_attack:
@@ -306,9 +394,16 @@ func _physics_process(delta: float) -> void:
 		var within_radius := desired <= 0.0 or distance <= desired + movement_data.distance_tolerance
 		var can_swing := encounter_role == Role.ATTACK and within_radius and (not retreating or at_retreat_goal())
 		nav_agent.set_melee_hold(melee.update_attack(delta, grounded, can_swing))
+	if encounter_role == Role.SUPPORT and step_until > 0.0:
+		move_aside(delta)
+		return
 	if encounter_role == Role.SUPPORT and grounded and at_support_goal() and animation_tree.state != &"Punch":
 		awaiting_avoidance = false
+		update_parking_mask(Vector3.ZERO)
 		nav_agent.avoidance_enabled = false
+		if avoidance_configured and not parked_obstacle.avoidance_enabled and parked_obstacle.radius > 0.0:
+			parked_obstacle.set_navigation_map(map)
+			parked_obstacle.avoidance_enabled = true
 		apply_movement(Vector3.ZERO)
 		if animation_tree.state != &"Walk":
 			set_physics_process(false)
@@ -326,7 +421,9 @@ func _physics_process(delta: float) -> void:
 		move_drop(delta)
 		return
 	if not desired_velocity.is_zero_approx():
-		if (state == MovementState.APPROACHING_JUMP and is_instance_valid(pending_drop)
+		if nav_agent.pass_end.is_finite():
+			face_body(nav_agent.flat(nav_agent.center - nav_agent.pass_end))
+		elif (state == MovementState.APPROACHING_JUMP and is_instance_valid(pending_drop)
 				and (pending_drop.get_global_start_position() - global_position).slide(Vector3.UP).length() < nav_agent.radius):
 			face_body((pending_drop.get_global_end_position() - global_position).slide(Vector3.UP))
 		else:
@@ -337,6 +434,8 @@ func _physics_process(delta: float) -> void:
 	else:
 		velocity.y = 0.0
 
+	if encounter_role == Role.SUPPORT:
+		update_parking_mask(desired_velocity)
 	awaiting_avoidance = map_ready and nav_agent.avoidance_enabled
 	if awaiting_avoidance:
 		nav_agent.velocity = desired_velocity
@@ -401,6 +500,7 @@ func has_target() -> bool:
 func stop_living_behavior() -> void:
 	super.stop_living_behavior()
 	$RagdollStep.queue_free()
+	parked_obstacle.avoidance_enabled = false
 	awaiting_avoidance = false
 	nav_agent.avoidance_enabled = false
 	nav_agent.release_position()
@@ -665,6 +765,23 @@ func has_floor_ahead(motion: Vector3) -> bool:
 	return not hit.is_empty() and hit.normal.y >= cos(floor_max_angle)
 
 
+# Forecast from the same 3D origin used by detects_position().
+func retreat_risks_losing_player(motion: Vector3) -> bool:
+	if (encounter_role != Role.SUPPORT or state != MovementState.CHASING
+			or step_until > 0.0 or not support_goal.is_finite() or not has_target()):
+		return false
+	var offset := detector.global_position - player_body.global_position
+	if offset.dot(motion) <= 0.0:
+		return false
+	var player_velocity := player_body.get_real_velocity()
+	var predicted := offset + (motion - player_velocity) * Coordinator.UPDATE_INTERVAL
+	# Keep the same 10% margin as slot planning while the player is moving away.
+	var limit := data.detection_range
+	if offset.dot(player_velocity) < 0.0:
+		limit *= 0.9
+	return predicted.length_squared() >= limit * limit and predicted.length_squared() > offset.length_squared()
+
+
 func apply_movement(horizontal_velocity: Vector3) -> void:
 	if is_on_floor() and not horizontal_velocity.is_zero_approx():
 		if not has_floor_ahead(horizontal_velocity * get_physics_process_delta_time()):
@@ -679,14 +796,40 @@ func apply_movement(horizontal_velocity: Vector3) -> void:
 			if state == MovementState.CHASING and floor_repath_left == 0.0:
 				floor_repath_left = 0.25
 				nav_agent.target_position = get_target_position()
+		if retreat_risks_losing_player(horizontal_velocity):
+			horizontal_velocity = Vector3.ZERO
+			set_support_goal(global_position)
+			encounter.request_support_review(self)
 	velocity.x = horizontal_velocity.x
 	velocity.z = horizontal_velocity.z
 	move_and_slide()
 	update_motion(false, get_physics_process_delta_time())
 
 
+# The model turns independently. Only rotate the offset body through clear space.
+func can_turn_body(angle: float) -> bool:
+	var pose := body_shape.global_transform
+	var offset := pose.origin - global_position
+	var radius := offset.slide(Vector3.UP).length()
+	if is_zero_approx(radius):
+		return true
+	var samples := maxi(1, ceili(absf(angle) * radius / Approach.PEER_CLEARANCE))
+	var excluded: Array[RID] = [get_rid()]
+	# Check the end first so a blocked turn usually costs just one query.
+	for i in range(samples, 0, -1):
+		var turn := angle * float(i) / samples
+		pose.origin = global_position + offset.rotated(Vector3.UP, turn)
+		pose.basis = body_shape.global_basis.rotated(Vector3.UP, turn)
+		if not nav_agent.can_plant_at(pose, excluded):
+			return false
+	return true
+
+
 func face_body(direction: Vector3) -> void:
 	if direction.is_zero_approx():
+		return
+	var angle := (-global_basis.z).signed_angle_to(direction, Vector3.UP)
+	if is_zero_approx(angle) or not can_turn_body(angle):
 		return
 	look_at(global_position + direction.normalized(), Vector3.UP)
 	animation_tree.preserve_facing()
@@ -702,4 +845,4 @@ func update_motion(airborne: bool, delta: float) -> void:
 		var desired := preferred_melee_distance()
 		var long_melee: bool = desired > animation_tree.face_player_distance and offset.length() <= desired + movement_data.distance_tolerance
 		var aiming := encounter_role == Role.ATTACK and (ranged_attack != null or long_melee)
-		animation_tree.update_motion(get_real_velocity(), false, delta, offset, nav_agent.holding_melee, encounter_role == Role.SUPPORT, aiming)
+		animation_tree.update_motion(get_real_velocity(), false, delta, offset, nav_agent.holding_melee, encounter_role == Role.SUPPORT, aiming or is_instance_valid(step_requester))
