@@ -1,3 +1,5 @@
 [gd_scene format=3 uid="uid://ch2225dahj7bg"]
 
-[node name="Node3D" type="Node3D" unique_id=527579754]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/Enemies/ranged_zombie_goon.tscn" id="1_walker"]
+
+[node name="Ranged Zombie Goon" instance=ExtResource("1_walker")]

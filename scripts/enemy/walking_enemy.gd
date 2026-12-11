@@ -23,6 +23,17 @@ enum MovementState { CHASING, APPROACHING_JUMP, WAITING_TO_JUMP, JUMPING }
 @onready var animation_tree = get_node_or_null("Root Scene/AnimationTree")
 @onready var melee = $"Root Scene/MeleeReach"
 
+@onready var muzzle: EnemyRangedAttack = $"Root Scene/Muzzle"
+var ranged_attack: RangedAttackData
+var retreat_goal := Vector3.INF
+var retreating := false
+var clear_aim := false
+var firing_goal := Vector3.INF
+var ranged_in_position := false
+var spacing_left := 0.0
+var melee_reach_limit := INF
+var normal_arrival := 1.0
+var normal_path_tolerance := 0.5
 var avoidance_configured := true
 var movement_data: MovementData
 var player_body: CharacterBody3D
@@ -43,7 +54,7 @@ var retry_left := 0.0
 
 
 func _ready() -> void:
-	if animation_tree == null or body_shape.shape == null or melee.shape == null:
+	if animation_tree == null or body_shape.shape == null:
 		set_physics_process(false)
 		return
 
@@ -53,6 +64,17 @@ func _ready() -> void:
 		set_physics_process(false)
 		return
 
+	var melee_attack := movement_data.attack as MeleeAttackData
+	ranged_attack = movement_data.attack as RangedAttackData
+	if melee_attack and melee.shape:
+		melee_attack.configure_reach(melee)
+		melee_attack.configure_reach(melee.hold_reach)
+	elif not ranged_attack:
+		push_error("%s needs a ranged attack or a melee attack with a reach shape." % name)
+		set_physics_process(false)
+		return
+	normal_arrival = nav_agent.target_desired_distance
+	normal_path_tolerance = nav_agent.path_desired_distance
 	avoidance_configured = nav_agent.avoidance_enabled
 	super._ready()
 	var capsule := body_shape.shape as CapsuleShape3D
@@ -79,7 +101,15 @@ func _ready() -> void:
 
 
 func can_engage() -> bool:
+	return movement_data != null and movement_data.attack_damage > 0 and (not ranged_attack or ranged_attack.projectile_scene != null)
+
+
+func can_pursue() -> bool:
 	return true
+
+
+func has_clear_shot(target: CharacterBody3D) -> bool:
+	return ranged_attack != null and data.attack_damage > 0 and muzzle.clear_shot(self, target, ranged_attack)
 
 
 func encounter_navigation_layers() -> int:
@@ -107,6 +137,9 @@ func set_encounter_role(role: Role, target: CharacterBody3D) -> void:
 		return
 	super.set_encounter_role(role, target)
 	player_body = target
+	if target and not ranged_attack:
+		melee_reach_limit = melee.maximum_stop_distance(target, movement_data.attack.attack_range)
+	clear_combat_distance()
 	awaiting_avoidance = false
 	if state != MovementState.JUMPING:
 		clear_drop()
@@ -122,6 +155,79 @@ func set_encounter_role(role: Role, target: CharacterBody3D) -> void:
 	elif role == Role.ATTACK and state != MovementState.JUMPING:
 		nav_agent.target_position = get_target_position()
 	set_physics_process(true)
+
+
+func preferred_melee_distance() -> float:
+	return minf(movement_data.stop_distance, melee_reach_limit)
+
+
+func clear_combat_distance() -> void:
+	retreating = false
+	retreat_goal = Vector3.INF
+	spacing_left = 0.0
+	clear_aim = false
+	firing_goal = Vector3.INF
+	ranged_in_position = false
+	nav_agent.target_desired_distance = normal_arrival
+	nav_agent.path_desired_distance = normal_path_tolerance
+
+
+func update_combat_distance(delta: float) -> void:
+	var offset := player_body.global_position - global_position
+	var horizontal := offset.slide(Vector3.UP).length()
+	var desired := preferred_melee_distance()
+	var distance := horizontal
+	var tolerance := movement_data.distance_tolerance
+	var preferred_horizontal := desired
+	spacing_left -= delta
+	var refresh := spacing_left <= 0.0
+	if refresh:
+		spacing_left = maxf(0.05, nav_agent.refresh_interval)
+	if ranged_attack:
+		desired = ranged_attack.attack_range * clampf(movement_data.ranged_distance_fraction, 0.0, 1.0)
+		# Turning a model with a forward muzzle should not move its preferred fighting ring.
+		var height_difference := muzzle.aim_point(player_body).y - muzzle.global_position.y
+		distance = Vector2(horizontal, height_difference).length()
+		preferred_horizontal = sqrt(maxf(0.0, desired * desired - height_difference * height_difference))
+		if refresh:
+			clear_aim = has_clear_shot(player_body)
+			if not clear_aim and distance <= desired + tolerance:
+				firing_goal = nav_agent.firing_position(player_body, preferred_horizontal, firing_goal)
+			else:
+				firing_goal = Vector3.INF
+	var too_close := distance < desired - tolerance
+	if retreating:
+		too_close = distance < desired - minf(0.1, tolerance)
+	var want_retreat: bool = too_close and animation_tree.state != &"Punch"
+	if ranged_attack:
+		want_retreat = firing_goal.is_finite() or (want_retreat and clear_aim)
+	else:
+		want_retreat = want_retreat and absf(offset.y) < 1.5
+		if want_retreat and is_on_floor():
+			# A step back uphill can put a downhill target below melee reach.
+			var normal := get_floor_normal()
+			var uphill_grade := normal.dot(offset.slide(Vector3.UP).normalized()) / normal.y
+			var rise := (desired - horizontal) * uphill_grade
+			if rise > 0.0 and offset.y - rise < MIN_TARGET_HEIGHT:
+				want_retreat = false
+	if want_retreat:
+		if firing_goal.is_finite():
+			retreat_goal = firing_goal
+		elif not retreating or refresh:
+			retreat_goal = nav_agent.retreat_destination(player_body.global_position, preferred_horizontal)
+		if not retreating:
+			nav_agent.release_position()
+			nav_agent.target_desired_distance = 0.12
+			nav_agent.path_desired_distance = 0.12
+			nav_agent.set_navigation_layer_value(2, false)
+		retreating = true
+	elif retreating:
+		clear_combat_distance()
+		nav_agent.set_navigation_layer_value(2, can_jump())
+		nav_agent.target_position = player_body.global_position
+	if not ranged_attack and not retreating:
+		nav_agent.update_position(player_body, player_body.global_position, preferred_melee_distance(), delta)
+	ranged_in_position = ranged_attack != null and clear_aim and distance <= desired + tolerance
 
 
 func start_search_path() -> void:
@@ -188,11 +294,18 @@ func _physics_process(delta: float) -> void:
 		encounter.finish_search(self)
 		return
 	if encounter_role == Role.ATTACK and map_ready and state == MovementState.CHASING and retry_left == 0.0 and is_on_floor():
-		nav_agent.update_position(player_body, get_target_position(), movement_data.stop_distance, delta)
+		update_combat_distance(delta)
 	elif animation_tree.state != &"Punch":
 		nav_agent.release_position()
 	var grounded := map_ready and state == MovementState.CHASING and is_on_floor() and not waiting_for_route
-	nav_agent.set_melee_hold(melee.update_attack(delta, grounded, encounter_role == Role.ATTACK))
+	if ranged_attack:
+		muzzle.update_attack(self, player_body, ranged_attack, grounded and encounter_role == Role.ATTACK)
+	else:
+		var desired := preferred_melee_distance()
+		var distance := (player_body.global_position - global_position).slide(Vector3.UP).length()
+		var within_radius := desired <= 0.0 or distance <= desired + movement_data.distance_tolerance
+		var can_swing := encounter_role == Role.ATTACK and within_radius and (not retreating or at_retreat_goal())
+		nav_agent.set_melee_hold(melee.update_attack(delta, grounded, can_swing))
 	if encounter_role == Role.SUPPORT and grounded and at_support_goal() and animation_tree.state != &"Punch":
 		awaiting_avoidance = false
 		nav_agent.avoidance_enabled = false
@@ -236,6 +349,8 @@ func get_target_position() -> Vector3:
 		return last_seen_position
 	if encounter_role == Role.SUPPORT:
 		return support_goal if support_goal.is_finite() else global_position
+	if retreating:
+		return retreat_goal
 	return player_body.global_position
 
 
@@ -250,10 +365,20 @@ func should_move() -> bool:
 		return true
 	if encounter_role == Role.SUPPORT:
 		return support_goal.is_finite() and not at_support_goal()
+	if state != MovementState.CHASING:
+		return true
+	if retreating:
+		return not at_retreat_goal()
+	if ranged_attack:
+		return not ranged_in_position
 	var in_range := in_stopping_range(get_target_position() - global_position)
 	if nav_agent.destination.is_finite():
 		return not nav_agent.arrived(in_range)
 	return not in_range
+
+
+func at_retreat_goal() -> bool:
+	return (retreat_goal - global_position).slide(Vector3.UP).length() <= 0.14
 
 
 func at_support_goal() -> bool:
@@ -266,7 +391,7 @@ func can_jump() -> bool:
 
 
 func in_stopping_range(to_player: Vector3) -> bool:
-	return Vector2(to_player.x, to_player.z).length() <= movement_data.stop_distance and to_player.y >= MIN_TARGET_HEIGHT
+	return Vector2(to_player.x, to_player.z).length() <= preferred_melee_distance() and to_player.y >= MIN_TARGET_HEIGHT
 
 
 func has_target() -> bool:
@@ -489,7 +614,7 @@ func move_drop(delta: float) -> void:
 func get_chase_velocity() -> Vector3:
 	if nav_agent.destination.is_finite():
 		return nav_agent.approach_velocity(get_movement_speed(), get_physics_process_delta_time())
-	if nav_agent.target_position.distance_to(get_target_position()) > movement_data.repath_distance:
+	if nav_agent.target_position.distance_to(get_target_position()) > (0.08 if retreating else movement_data.repath_distance):
 		nav_agent.target_position = get_target_position()
 
 	if nav_agent.is_navigation_finished():
@@ -523,7 +648,7 @@ func _on_velocity_computed(safe_velocity: Vector3) -> void:
 		apply_movement(Vector3.ZERO)
 		return
 	var to_player := get_target_position() - global_position
-	if encounter_role == Role.ATTACK and in_stopping_range(to_player):
+	if encounter_role == Role.ATTACK and not ranged_attack and not retreating and in_stopping_range(to_player):
 		to_player.y = 0.0
 		# Make room for nearby walkers without letting them push us into the player.
 		var inward := to_player.normalized()
@@ -574,4 +699,7 @@ func update_motion(airborne: bool, delta: float) -> void:
 		var offset := Vector3.ZERO
 		if has_target() and encounter_role != Role.SEARCH:
 			offset = player_body.global_position - global_position
-		animation_tree.update_motion(get_real_velocity(), false, delta, offset, nav_agent.holding_melee, encounter_role == Role.SUPPORT)
+		var desired := preferred_melee_distance()
+		var long_melee: bool = desired > animation_tree.face_player_distance and offset.length() <= desired + movement_data.distance_tolerance
+		var aiming := encounter_role == Role.ATTACK and (ranged_attack != null or long_melee)
+		animation_tree.update_motion(get_real_velocity(), false, delta, offset, nav_agent.holding_melee, encounter_role == Role.SUPPORT, aiming)

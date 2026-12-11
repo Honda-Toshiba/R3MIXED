@@ -21,6 +21,20 @@ var last_clear_offset := Vector2.ZERO
 var missed_reach_time := 0.0
 
 
+# Body origins can be farther apart than the cast length when the two shapes touch.
+func maximum_stop_distance(body: CharacterBody3D, reach: float) -> float:
+	var radius := 0.0
+	var sphere := shape as SphereShape3D
+	if sphere:
+		var scale3 := global_basis.get_scale().abs()
+		radius = sphere.radius * minf(scale3.x, scale3.z)
+	var collider := body.get_node_or_null("CollisionShape3D") as CollisionShape3D
+	if collider and collider.shape is CapsuleShape3D:
+		var scale3 := collider.global_basis.get_scale().abs()
+		radius += (collider.shape as CapsuleShape3D).radius * minf(scale3.x, scale3.z)
+	return maxf(0.0, reach + radius - WalkerApproach.INSET)
+
+
 func reaches(body: CharacterBody3D) -> bool:
 	force_shapecast_update()
 	return get_collision_count() == 1 and get_collider(0) == body

@@ -28,7 +28,6 @@ SceneTransition="*res://scenes/ui/scene_transition.tscn"
 QuestManager="*res://scripts/autoload/quest_manager.gd"
 PlayerState="*res://scripts/autoload/player_state.gd"
 Music="*res://scripts/autoload/music.gd"
-DebugTools="*res://scripts/autoload/debug_tools.gd"
 
 [display]
 

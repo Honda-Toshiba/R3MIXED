@@ -1,0 +1,81 @@
+[gd_scene format=3 uid="uid://c1adn0pi65r0w"]
+
+[ext_resource type="PackedScene" path="res://assets/models/enemies/walking_enemy/walking_enemy.tscn" id="walker"]
+[ext_resource type="Script" path="res://scripts/enemy/zombie_goon.gd" id="goon"]
+[ext_resource type="Resource" path="res://data/enemies/enemy_ranged_zombie_goon.tres" id="stats"]
+[ext_resource type="PackedScene" path="res://assets/models/enemies/shooting_enemy/shooting_enemy_model.tscn" id="model"]
+[ext_resource type="Script" path="res://scripts/enemy/walking_enemy_animation.gd" id="motion"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_dujup"]
+radius = 0.47070313
+height = 1.528601
+
+[sub_resource type="AnimationNodeAnimation" id="Idle"]
+animation = &"CharacterArmature|Idle"
+use_custom_timeline = true
+timeline_length = 1.0
+stretch_time_scale = false
+loop_mode = 1
+
+[sub_resource type="AnimationNodeAnimation" id="Walk"]
+animation = &"CharacterArmature|Walk"
+use_custom_timeline = true
+timeline_length = 1.3333334
+stretch_time_scale = false
+loop_mode = 1
+
+[sub_resource type="AnimationNodeAnimation" id="Jump"]
+animation = &"CharacterArmature|Jump_Idle"
+use_custom_timeline = true
+timeline_length = 0.5
+stretch_time_scale = false
+loop_mode = 1
+
+[sub_resource type="AnimationNodeAnimation" id="CombatReady"]
+animation = &"CharacterArmature|Idle_Attack"
+use_custom_timeline = true
+timeline_length = 0.4
+stretch_time_scale = false
+start_offset = 0.5
+loop_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="StartIdle"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="Blend"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachine" id="Locomotion"]
+states/Idle/node = SubResource("Idle")
+states/Idle/position = Vector2(260, 110)
+states/Walk/node = SubResource("Walk")
+states/Walk/position = Vector2(485, 110)
+states/Jump/node = SubResource("Jump")
+states/Jump/position = Vector2(380, 255)
+states/CombatReady/node = SubResource("CombatReady")
+states/CombatReady/position = Vector2(380, -40)
+transitions = ["Start", "Idle", SubResource("StartIdle"), "Idle", "Walk", SubResource("Blend"), "Idle", "Jump", SubResource("Blend"), "Idle", "CombatReady", SubResource("Blend"), "Walk", "Idle", SubResource("Blend"), "Walk", "Jump", SubResource("Blend"), "Walk", "CombatReady", SubResource("Blend"), "Jump", "Idle", SubResource("Blend"), "Jump", "Walk", SubResource("Blend"), "Jump", "CombatReady", SubResource("Blend"), "CombatReady", "Idle", SubResource("Blend"), "CombatReady", "Walk", SubResource("Blend"), "CombatReady", "Jump", SubResource("Blend")]
+
+[node name="Ranged Zombie Goon" node_paths=PackedStringArray("ragdoll") instance=ExtResource("walker")]
+script = ExtResource("goon")
+data = ExtResource("stats")
+ragdoll = NodePath("Root Scene/ShooterModel/RootNode/CharacterArmature/Skeleton3D/PhysicalBoneSimulator3D")
+
+[node name="CollisionShape3D" parent="." index="0"]
+position = Vector3(0, 0.7659729, 0.13315082)
+shape = SubResource("CapsuleShape3D_dujup")
+
+[node name="Muzzle" parent="Root Scene" index="1"]
+position = Vector3(0, 1.04, -0.42)
+
+[node name="ShooterModel" parent="Root Scene" instance=ExtResource("model")]
+rotation = Vector3(0, 3.1415927, 0)
+
+[node name="AnimationTree" type="AnimationTree" parent="Root Scene"]
+tree_root = SubResource("Locomotion")
+anim_player = NodePath("../ShooterModel/AnimationPlayer")
+root_node = NodePath("../ShooterModel")
+script = ExtResource("motion")
+
+[node name="RagdollStep" parent="." index="4"]
+position = Vector3(0, 0.14, 0.13315082)

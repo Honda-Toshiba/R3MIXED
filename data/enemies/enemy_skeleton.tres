@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="WalkingEnemyData" format=3]
+[gd_resource type="Resource" script_class="WalkingEnemyData" format=3 uid="uid://c64xedr4saf3p"]
 
 [ext_resource type="Script" uid="uid://by0ccj0yidt22" path="res://scripts/weapons/part.gd" id="1_part"]
 [ext_resource type="Script" uid="uid://bdxgatvfvjhge" path="res://scripts/enemy/walking_enemy_data.gd" id="2_data"]
@@ -7,17 +7,23 @@
 [ext_resource type="Resource" uid="uid://djfh2p4em5fk4" path="res://data/parts/heads/head_eye.tres" id="5_eye"]
 [ext_resource type="Resource" uid="uid://qdjn7huqvlc0" path="res://data/parts/tails/tail_torch.tres" id="6_torch"]
 [ext_resource type="Resource" uid="uid://db0i3ah03a622" path="res://data/parts/tails/tail_arrow.tres" id="7_arrow"]
+[ext_resource type="Script" uid="uid://beup5om718op6" path="res://scripts/enemy/melee_attack_data.gd" id="melee_profile"]
+
+[sub_resource type="Resource" id="Melee"]
+script = ExtResource("melee_profile")
+attack_range = 0.98
 
 [resource]
 script = ExtResource("2_data")
+attack = SubResource("Melee")
+walk_speed = 3.52
+stop_distance = 1.48
 id = &"enemytype_skeleton"
 name = "Skeleton"
 max_health = 95
-walk_speed = 3.2
-stop_distance = 1.48
-attack_damage = 7
-attack_interval = 1.7
 head_pool = Array[ExtResource("1_part")]([ExtResource("3_gun"), ExtResource("4_fish"), ExtResource("5_eye")])
 tail_pool = Array[ExtResource("1_part")]([ExtResource("6_torch"), ExtResource("7_arrow")])
 odds_head = Array[int]([70, 0, 25, 5, 0])
 odds_tail = Array[int]([0, 80, 20, 0, 0])
+attack_damage = 7
+attack_interval = 1.7

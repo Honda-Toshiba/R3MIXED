@@ -88,6 +88,14 @@ func can_engage() -> bool:
 	return false
 
 
+func can_pursue() -> bool:
+	return false
+
+
+func has_clear_shot(_target: CharacterBody3D) -> bool:
+	return false
+
+
 func encounter_navigation_layers() -> int:
 	return 1
 
@@ -202,6 +210,8 @@ func nudge_ragdoll(contact: PhysicalBone3D, direction: Vector3, speed: float) ->
 			bone.apply_central_impulse(axis * added_speed * bone.mass)
 
 func drop_weapon() -> Weapon:
+	if data.head_pool.is_empty() or data.tail_pool.is_empty():
+		return null
 	var weapon = Weapon.create_drop(data.head_pool, data.tail_pool, data.odds_head, data.odds_tail)
 	var model = Weapon.build_model(weapon)
 	get_tree().current_scene.add_child(model)

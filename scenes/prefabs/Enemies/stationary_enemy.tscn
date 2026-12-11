@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/prefabs/enemy.tscn" id="1_enemy"]
+[ext_resource type="Script" path="res://scripts/enemy/stationary_enemy.gd" id="2_stationary"]
+[ext_resource type="Resource" path="res://data/enemies/enemy_stationary.tres" id="3_data"]
+[ext_resource type="Script" path="res://scripts/enemy/enemy_ranged_attack.gd" id="4_muzzle"]
+
+[node name="StationaryEnemy" instance=ExtResource("1_enemy")]
+collision_layer = 48
+script = ExtResource("2_stationary")
+data = ExtResource("3_data")
+
+[node name="CollisionShape3D" parent="." index="0"]
+position = Vector3(0, 1, 0)
+
+[node name="MeshInstance3D" parent="." index="1"]
+position = Vector3(0, 1, 0)
+
+[node name="Muzzle" type="Marker3D" parent="."]
+position = Vector3(0, 1.25, 0)
+script = ExtResource("4_muzzle")

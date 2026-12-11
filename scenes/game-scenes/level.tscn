@@ -11,7 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://dnxotpnrwms5s" path="res://scenes/prefabs/blockout/pillar.tscn" id="9_fa57r"]
 [ext_resource type="PackedScene" uid="uid://cqni1vjfw2jot" path="res://scenes/prefabs/blockout/slope_small.tscn" id="10_emypf"]
 [ext_resource type="PackedScene" uid="uid://ey2o30gs3f5h" path="res://scenes/prefabs/Enemies/zombie_goon.tscn" id="12_41yru"]
-[ext_resource type="PackedScene" uid="uid://ch2225dahj7bg" path="res://assets/models/enemies/shooting_enemy/shooting_enemy.tscn" id="13_pehjt"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/Enemies/ranged_zombie_goon.tscn" id="13_pehjt"]
 [ext_resource type="Script" uid="uid://lr6or6v8fdep" path="res://scripts/environment/ledge_link_generator.gd" id="16_drops"]
 [ext_resource type="Script" uid="uid://hhd6nd7ujm00" path="res://scripts/environment/enemy_jump_link.gd" id="17_jump_link"]
 [ext_resource type="PackedScene" path="res://scenes/prefabs/Enemies/skeleton_enemy.tscn" id="18_skeleton"]
@@ -1717,41 +1717,53 @@ position = Vector3(-16, 1.04, 23)
 [node name="Skeleton3" parent="Enemies" instance=ExtResource("18_skeleton")]
 position = Vector3(9, 8.04, 16)
 
-[node name="ShootingEnemy" parent="Enemies" unique_id=1757840591 instance=ExtResource("13_pehjt")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 9.076786, 8.000902, 1.2341228)
+[node name="Ranged Zombie Goon" parent="Enemies" unique_id=1757840591 instance=ExtResource("13_pehjt")]
+position = Vector3(9.076786, 8.000902, 1.2341228)
+rotation = Vector3(0, -1.57079637, 0)
 
-[node name="ShootingEnemy2" parent="Enemies" unique_id=1484733081 instance=ExtResource("13_pehjt")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 8.42655, 8.000902, 21.937656)
+[node name="Ranged Zombie Goon2" parent="Enemies" unique_id=1484733081 instance=ExtResource("13_pehjt")]
+position = Vector3(8.42655, 8.000902, 21.937656)
+rotation = Vector3(0, -1.57079637, 0)
 
-[node name="ShootingEnemy3" parent="Enemies" unique_id=887846071 instance=ExtResource("13_pehjt")]
-transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -4.5407186, 1.0009018, 24.223951)
+[node name="Ranged Zombie Goon3" parent="Enemies" unique_id=887846071 instance=ExtResource("13_pehjt")]
+position = Vector3(-4.5407186, 1.0009018, 24.223951)
+rotation = Vector3(0, 3.14159257, 0)
 
-[node name="ShootingEnemy4" parent="Enemies" unique_id=1667589524 instance=ExtResource("13_pehjt")]
-transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -13.995997, 1.0009018, 24.453064)
+[node name="Ranged Zombie Goon4" parent="Enemies" unique_id=1667589524 instance=ExtResource("13_pehjt")]
+position = Vector3(-13.995997, 1.0009018, 24.453064)
+rotation = Vector3(0, 3.14159257, 0)
 
-[node name="ShootingEnemy5" parent="Enemies" unique_id=1867212434 instance=ExtResource("13_pehjt")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.075794, 1.0009018, -0.2684965)
+[node name="Ranged Zombie Goon5" parent="Enemies" unique_id=1867212434 instance=ExtResource("13_pehjt")]
+position = Vector3(-4.075794, 1.0009018, -0.2684965)
+rotation = Vector3(0, 0, 0)
 
-[node name="ShootingEnemy6" parent="Enemies" unique_id=1580502013 instance=ExtResource("13_pehjt")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.300802, 1.0009018, -0.094872475)
+[node name="Ranged Zombie Goon6" parent="Enemies" unique_id=1580502013 instance=ExtResource("13_pehjt")]
+position = Vector3(-14.300802, 1.0009018, -0.094872475)
+rotation = Vector3(0, 0, 0)
 
-[node name="ShootingEnemy7" parent="Enemies" unique_id=912698047 instance=ExtResource("13_pehjt")]
-transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -38.761265, 22.500902, 31.458069)
+[node name="Ranged Zombie Goon7" parent="Enemies" unique_id=912698047 instance=ExtResource("13_pehjt")]
+position = Vector3(-38.761265, 22.500902, 31.458069)
+rotation = Vector3(0, 3.14159257, 0)
 
-[node name="ShootingEnemy8" parent="Enemies" unique_id=413495321 instance=ExtResource("13_pehjt")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -47.306023, 21.500902, 5.228234)
+[node name="Ranged Zombie Goon8" parent="Enemies" unique_id=413495321 instance=ExtResource("13_pehjt")]
+position = Vector3(-47.306023, 21.500902, 5.228234)
+rotation = Vector3(0, 1.57079637, 0)
 
-[node name="ShootingEnemy9" parent="Enemies" unique_id=227193801 instance=ExtResource("13_pehjt")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.6835, 24.500902, -8.080139)
+[node name="Ranged Zombie Goon9" parent="Enemies" unique_id=227193801 instance=ExtResource("13_pehjt")]
+position = Vector3(-17.6835, 24.500902, -8.080139)
+rotation = Vector3(0, 0, 0)
 
-[node name="ShootingEnemy10" parent="Enemies" unique_id=285346280 instance=ExtResource("13_pehjt")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 9.100178, 24.000902, 9.139541)
+[node name="Ranged Zombie Goon10" parent="Enemies" unique_id=285346280 instance=ExtResource("13_pehjt")]
+position = Vector3(9.100178, 24.000902, 9.139541)
+rotation = Vector3(0, -1.57079637, 0)
 
-[node name="ShootingEnemy11" parent="Enemies" unique_id=915051767 instance=ExtResource("13_pehjt")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 10.528054, 24.000902, 12.133118)
+[node name="Ranged Zombie Goon11" parent="Enemies" unique_id=915051767 instance=ExtResource("13_pehjt")]
+position = Vector3(10.528054, 24.000902, 12.133118)
+rotation = Vector3(0, -1.57079637, 0)
 
-[node name="ShootingEnemy12" parent="Enemies" unique_id=394028670 instance=ExtResource("13_pehjt")]
-transform = Transform3D(-0.1736482, 0, -0.9848077, 0, 1, 0, 0.9848077, 0, -0.1736482, 8.516084, 24.000902, 14.796812)
+[node name="Ranged Zombie Goon12" parent="Enemies" unique_id=394028670 instance=ExtResource("13_pehjt")]
+position = Vector3(8.516084, 24.000902, 14.796812)
+rotation = Vector3(0, -1.74532928, 0)
 
 [node name="Zombie Goon" parent="." unique_id=809465558 instance=ExtResource("12_41yru")]
 transform = Transform3D(1.6776676, 0, -2.9333273e-07, 0, 1.6776676, 0, 2.9333273e-07, 0, 1.6776676, -16.94971, 8.085232, -6.420107)

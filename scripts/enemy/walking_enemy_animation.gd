@@ -39,7 +39,7 @@ func preserve_facing() -> void:
 	model.rotation.y = yaw - body.global_rotation.y
 
 
-func update_motion(movement: Vector3, jumping: bool, delta: float, to_player := Vector3.ZERO, holding := false, supporting := false) -> void:
+func update_motion(movement: Vector3, jumping: bool, delta: float, to_player := Vector3.ZERO, holding := false, supporting := false, aiming := false) -> void:
 	if state == &"Punch" and not jumping:
 		return
 	var speed := Vector2(movement.x, movement.z).length()
@@ -47,13 +47,13 @@ func update_motion(movement: Vector3, jumping: bool, delta: float, to_player := 
 	# Keep the arms facing the player when avoidance makes the walker sidestep.
 	var limit := face_player_distance + (0.35 if facing_player else 0.0)
 	var watching := supporting and speed <= minf(walk_stop, walk_start)
-	facing_player = not jumping and distance > 0.1 and (watching or (face_player_distance > 0.0 and distance <= limit))
+	facing_player = not jumping and distance > 0.1 and (aiming or watching or (face_player_distance > 0.0 and distance <= limit))
 	if facing_player:
 		target_yaw = atan2(-to_player.x, -to_player.z)
 	elif speed > facing_threshold:
 		target_yaw = atan2(-movement.x, -movement.z)
 
-	var rest_pose: StringName = ready_pose if supporting else &"Idle"
+	var rest_pose: StringName = ready_pose if supporting or aiming else &"Idle"
 	if jumping:
 		idle_time = 0.0
 		change_state(&"Jump")

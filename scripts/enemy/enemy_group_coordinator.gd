@@ -3,7 +3,6 @@ extends Node
 const SWITCH_MARGIN := 2.0
 const SWITCH_DELAY := 0.6
 const UPDATE_INTERVAL := 0.25
-const SUPPORT_DISTANCE := 8.5
 const QUERY_BUDGET := 3
 
 class Squad:
@@ -12,9 +11,11 @@ class Squad:
 	var limit: int
 	var killed_members := 0
 	var attacking := false
+	var returning := false
 	var anchor := Vector3.INF
 	var anchor_player := Vector3.INF
 	var anchor_revision := -1
+	var anchor_distance := -1.0
 	var retry_after := 0.0
 
 	func has_space() -> bool:
@@ -22,6 +23,13 @@ class Squad:
 
 	func accepts(enemy: Enemy) -> bool:
 		return kind == enemy.data.id and limit == maxi(1, enemy.data.preferred_group_size) and has_space()
+
+# Each enemy resource ID has its own fight for the same player.
+class AttackTurn:
+	var squads: Array[Squad] = []
+	var owner: Squad
+	var challenger: Squad
+	var challenger_since := 0.0
 
 class Route:
 	var start: Vector3
@@ -38,9 +46,7 @@ var routes: Dictionary[Enemy, Route] = {}
 # The detection areas supply this small set even when a supporting walker is asleep.
 var nearby: Dictionary[Enemy, bool] = {}
 var player: CharacterBody3D
-var owner_squad: Squad
-var challenger: Squad
-var challenger_since := 0.0
+var turns: Dictionary[StringName, AttackTurn] = {}
 var simulation_time := 0.0
 var next_review := 0.0
 var busy := false
@@ -84,7 +90,12 @@ func observe(enemy: Enemy, point: Vector3, in_range: bool) -> void:
 
 
 func recruit(enemy: Enemy) -> Squad:
-	var squad := owner_squad
+	var kind := enemy.data.id
+	var turn := turns.get(kind) as AttackTurn
+	if not turn:
+		turn = AttackTurn.new()
+		turns[kind] = turn
+	var squad := turn.owner
 	if not squad or not squad.accepts(enemy):
 		squad = null
 		for available in recruiting:
@@ -93,8 +104,9 @@ func recruit(enemy: Enemy) -> Squad:
 				break
 	if not squad:
 		squad = Squad.new()
-		squad.kind = enemy.data.id
+		squad.kind = kind
 		squad.limit = maxi(1, enemy.data.preferred_group_size)
+		turn.squads.append(squad)
 		alerted.append(squad)
 		recruiting.append(squad)
 	squad.members.append(enemy)
@@ -113,7 +125,7 @@ func left_range(enemy: Enemy, body: Node3D) -> void:
 
 func begin_search(enemy: Enemy) -> void:
 	enemy.set_encounter_role(Enemy.Role.SEARCH, player)
-	if not enemy.can_engage():
+	if not enemy.can_pursue():
 		# It cannot walk any closer. Resolve the hit that reported the sighting first.
 		finish_search.call_deferred(enemy)
 	next_review = 0.0
@@ -151,10 +163,14 @@ func leave_squad(enemy: Enemy) -> void:
 	if squad.members.is_empty():
 		alerted.erase(squad)
 		recruiting.erase(squad)
-		if owner_squad == squad:
-			owner_squad = null
-		if challenger == squad:
-			challenger = null
+		var turn := turns[squad.kind]
+		turn.squads.erase(squad)
+		if turn.owner == squad:
+			turn.owner = null
+		if turn.challenger == squad:
+			turn.challenger = null
+		if turn.squads.is_empty():
+			turns.erase(squad.kind)
 	elif squad.has_space() and not recruiting.has(squad):
 		recruiting.append(squad)
 	next_review = 0.0
@@ -162,8 +178,7 @@ func leave_squad(enemy: Enemy) -> void:
 
 func _player_left() -> void:
 	player = null
-	challenger = null
-	owner_squad = null
+	turns.clear()
 	for enemy in membership:
 		enemy.set_encounter_role(Enemy.Role.DORMANT, null)
 	membership.clear()
@@ -192,8 +207,6 @@ func _physics_process(delta: float) -> void:
 			if not enemy.detector.overlaps_body(player):
 				nearby.erase(enemy)
 	if busy or alerted.is_empty() or simulation_time < next_review:
-		return
-	if not nav_map.is_valid() or NavigationServer3D.map_get_iteration_id(nav_map) == 0:
 		return
 	next_review = simulation_time + UPDATE_INTERVAL
 	busy = true
@@ -248,105 +261,140 @@ func tracking(enemy: Variant, squad: Squad) -> bool:
 	return is_instance_valid(enemy) and squad != null and membership.get(enemy) == squad and enemy.encounter_role != Enemy.Role.SEARCH
 
 
+func map_revision() -> int:
+	return NavigationServer3D.map_get_iteration_id(nav_map) if nav_map.is_valid() else 0
+
+
 func review() -> void:
-	if alerted.size() == 1:
-		if owner_squad != alerted[0] and alerted[0].members.any(func(member: Enemy): return member.can_engage() and member.encounter_role != Enemy.Role.SEARCH):
-			change_owner(alerted[0])
+	var target := player
+	for turn: AttackTurn in turns.values():
+		if player != target or not is_instance_valid(target):
+			return
+		if not turn.squads.is_empty():
+			await review_turn(turn, target.global_position, map_revision())
+	if player != target or not is_instance_valid(target) or map_revision() == 0:
 		return
-	var goal := player.global_position
-	var revision := NavigationServer3D.map_get_iteration_id(nav_map)
+	for squad: Squad in alerted.duplicate():
+		if player != target or not is_instance_valid(target):
+			return
+		var turn := turns.get(squad.kind) as AttackTurn
+		if turn and not squad.attacking and squad != turn.challenger and not squad.members.is_empty():
+			await place_support(squad, target.global_position)
+
+
+func review_turn(turn: AttackTurn, goal: Vector3, revision: int) -> void:
+	if turn.squads.size() == 1:
+		if turn.owner != turn.squads[0] and turn.squads[0].members.any(func(member: Enemy):
+			return member.encounter_role != Enemy.Role.SEARCH and member.can_engage() and (
+					(member.can_pursue() and revision > 0) or member.has_clear_shot(player))):
+			change_owner(turn.squads[0])
+		return
 	var best: Squad
 	var shortest := INF
-	var candidates := alerted.duplicate()
-	if owner_squad:
-		candidates.erase(owner_squad)
-		candidates.push_front(owner_squad)
+	var candidates := turn.squads.duplicate()
+	if turn.owner:
+		candidates.erase(turn.owner)
+		candidates.push_front(turn.owner)
 	for squad: Squad in candidates:
 		for entry: Variant in squad.members.duplicate():
 			if not tracking(entry, squad) or not entry.can_engage():
 				continue
 			var enemy: Enemy = entry
 			# A route including its endpoint offsets is at least this long.
-			if enemy.global_position.distance_to(goal) >= shortest:
+			var distance := enemy.global_position.distance_to(goal)
+			if distance >= shortest:
 				continue
-			var route := await player_route(enemy, goal)
-			if not tracking(enemy, squad):
-				continue
-			if route.length < shortest:
+			if not enemy.has_clear_shot(player):
+				if not enemy.can_pursue() or revision == 0:
+					continue
+				var route := await player_route(enemy, goal)
+				if not tracking(enemy, squad):
+					continue
+				distance = route.length
+			if distance < shortest:
 				best = squad
-				shortest = route.length
-		if squad == owner_squad and best == owner_squad:
+				shortest = distance
+		if squad == turn.owner and best == turn.owner:
 			shortest -= SWITCH_MARGIN
-	if not is_instance_valid(player):
+	if not is_instance_valid(player) or turn.squads.is_empty() or turns.get(turn.squads[0].kind) != turn:
 		return
-	if revision != NavigationServer3D.map_get_iteration_id(nav_map) or player.global_position.distance_squared_to(goal) > 2.25:
+	if revision != map_revision() or player.global_position.distance_squared_to(goal) > 2.25:
 		# A long, budgeted review may finish after the player moved on.
-		challenger = null
+		turn.challenger = null
 		next_review = 0.0
 		return
-	if best and best in alerted and best != owner_squad:
-		if challenger != best:
-			challenger = best
-			challenger_since = simulation_time
-		if not owner_squad or simulation_time - challenger_since >= SWITCH_DELAY:
+	if best and best in turn.squads and best != turn.owner:
+		if turn.challenger != best:
+			turn.challenger = best
+			turn.challenger_since = simulation_time
+		if not turn.owner or simulation_time - turn.challenger_since >= SWITCH_DELAY:
 			change_owner(best)
+		else:
+			# Do not walk away from the player on a stale support order during the delay.
+			best.anchor_revision = -1
+			best.retry_after = 0.0
+			for member in best.members:
+				if member.encounter_role == Enemy.Role.SUPPORT and member.can_pursue() and member.is_on_floor():
+					member.set_support_goal(member.global_position)
 	else:
-		challenger = null
-	for squad: Squad in alerted.duplicate():
-		if squad != owner_squad and squad != challenger:
-			await place_support(squad, goal)
+		turn.challenger = null
 
 
 func change_owner(next: Squad) -> void:
+	var turn := turns[next.kind]
 	for squad in alerted:
 		squad.anchor_revision = -1
 		squad.retry_after = 0.0
-	if owner_squad:
-		owner_squad.attacking = false
-		owner_squad.anchor = Vector3.INF
-		for enemy in owner_squad.members:
+	if turn.owner:
+		turn.owner.attacking = false
+		turn.owner.returning = true
+		turn.owner.anchor = Vector3.INF
+		for enemy in turn.owner.members:
 			if enemy.encounter_role != Enemy.Role.SEARCH:
 				enemy.set_encounter_role(Enemy.Role.SUPPORT, player)
-	owner_squad = next
-	owner_squad.attacking = true
-	challenger = null
+	turn.owner = next
+	turn.owner.attacking = true
+	turn.owner.returning = false
+	turn.challenger = null
 	for enemy in next.members:
 		if enemy.encounter_role != Enemy.Role.SEARCH:
 			enemy.set_encounter_role(Enemy.Role.ATTACK, player)
 
 
-func point_before_goal(points: PackedVector3Array, distance: float) -> Vector3:
+func point_before_goal(points: PackedVector3Array, distance: float, fallback: Vector3) -> Vector3:
 	for i in range(points.size()-1, 0, -1):
 		var length := points[i].distance_to(points[i-1])
-		if length > distance:
+		if length > 0.0 and length >= distance:
 			return points[i].lerp(points[i-1], distance / length)
 		distance -= length
-	return points[0]
+	# Endpoint offsets in Route.length are outside the path and cannot fit a slot.
+	return fallback
 
 
 func place_support(squad: Squad, goal: Vector3) -> void:
 	if squad.members.is_empty() or simulation_time < squad.retry_after:
 		return
-	var members := squad.members.filter(func(member: Enemy): return member.encounter_role == Enemy.Role.SUPPORT)
+	var members := squad.members.filter(func(member: Enemy): return member.encounter_role == Enemy.Role.SUPPORT and member.can_pursue())
 	if members.is_empty():
 		return
-	var revision := NavigationServer3D.map_get_iteration_id(nav_map)
-	if squad.anchor_revision == revision and squad.anchor_player.distance_squared_to(goal) < 2.25:
-		if squad.anchor.is_finite():
-			if members.all(func(member: Enemy): return member.support_goal.is_finite()):
-				return
 	var leader: Enemy = members[0]
+	var distance := clampf(leader.data.waiting_distance, 0.0, leader.data.detection_range * 0.9)
+	var revision := NavigationServer3D.map_get_iteration_id(nav_map)
+	if (squad.anchor_revision == revision and is_equal_approx(squad.anchor_distance, distance)
+			and squad.anchor_player.distance_squared_to(goal) < 2.25 and squad.anchor.is_finite()
+			and members.all(func(member: Enemy): return member.support_goal.is_finite())):
+		return
 	if not leader.can_engage():
 		return
 	var route := await player_route(leader, goal)
-	if not tracking(leader, squad) or squad == owner_squad:
+	if not tracking(leader, squad) or squad.attacking:
 		return
 	if not is_finite(route.length):
 		return
 	var away := (leader.global_position - goal).slide(Vector3.UP).normalized()
 	if away.is_zero_approx():
 		away = Vector3.BACK
-	var anchor := point_before_goal(route.points, SUPPORT_DISTANCE) if route.length >= SUPPORT_DISTANCE else goal + away * SUPPORT_DISTANCE
+	var anchor := point_before_goal(route.points, distance, goal + away * distance)
 	anchor = NavigationServer3D.map_get_closest_point(nav_map, anchor)
 	var side := away.cross(Vector3.UP)
 	var blocked := false
@@ -357,18 +405,34 @@ func place_support(squad: Squad, goal: Vector3) -> void:
 			continue
 		var occupied := false
 		for other in alerted:
-			if other != squad and other != owner_squad and other.anchor.distance_squared_to(alternate) < 14.0:
+			if other != squad and not other.attacking and other.anchor.distance_squared_to(alternate) < 14.0:
 				occupied = true
 				break
 		if not occupied:
 			anchor = alternate
 			break
+	# Only a displaced group needs to leave the fight in lateral order.
+	# Keep the original queue when the full row would not fit on the navmesh.
+	var middle := floori((members.size() - 1) * 0.5)
+	var use_row := squad.returning and members.size() > 1
+	if use_row:
+		if not members.all(func(member): return tracking(member, squad)):
+			return
+		var step := leader.encounter_spacing()
+		for edge in [-middle, members.size() - 1 - middle]:
+			var end := anchor + side * float(edge) * step
+			if NavigationServer3D.map_get_closest_point(nav_map, end).distance_to(end) > step * 0.45:
+				use_row = false
+				break
+	if use_row:
+		members.sort_custom(func(a: Enemy, b: Enemy): return side.dot(a.global_position) < side.dot(b.global_position))
 	for index in members.size():
-		if not tracking(members[index], squad) or squad == owner_squad:
+		var lateral := ceili(index * 0.5) * (1 if index % 2 == 1 else -1)
+		var slot_index := middle + lateral if use_row else index
+		if not tracking(members[slot_index], squad) or squad.attacking:
 			continue
-		var member: Enemy = members[index]
+		var member: Enemy = members[slot_index]
 		var spacing := member.encounter_spacing()
-		var lateral := 0.0 if index == 0 else ceilf(index / 2.0) * (1 if index % 2 == 1 else -1)
 		var slot := anchor + side * lateral * spacing
 		var projected := NavigationServer3D.map_get_closest_point(nav_map, slot)
 		# On narrow floors form a loose queue on the approach side.
@@ -380,7 +444,7 @@ func place_support(squad: Squad, goal: Vector3) -> void:
 		if projected.distance_squared_to(goal) > radius * radius:
 			projected = NavigationServer3D.map_get_closest_point(nav_map, goal + (projected - goal).limit_length(radius))
 		var path := await path_between(member.global_position, projected, member.encounter_navigation_layers())
-		if not tracking(member, squad) or squad == owner_squad:
+		if not tracking(member, squad) or squad.attacking:
 			continue
 		if (is_finite(path.length) and path_in_range(path.points, goal, member.data.detection_range)
 				and clear_of_attackers(path.points, member)):
@@ -390,6 +454,7 @@ func place_support(squad: Squad, goal: Vector3) -> void:
 			blocked = true
 	squad.anchor = anchor
 	squad.anchor_player = goal
+	squad.anchor_distance = distance
 	squad.anchor_revision = -1 if blocked else revision
 	squad.retry_after = simulation_time + 1.0 if blocked else 0.0
 
@@ -402,18 +467,19 @@ func path_in_range(points: PackedVector3Array, goal: Vector3, radius: float) -> 
 
 
 func clear_of_attackers(points: PackedVector3Array, member: Enemy) -> bool:
-	if not owner_squad:
-		return true
-	for attacker in owner_squad.members:
-		if attacker.encounter_role == Enemy.Role.SEARCH:
+	for turn: AttackTurn in turns.values():
+		if not turn.owner:
 			continue
-		var here := attacker.global_position
-		var clearance := maxf(1.5, (member.encounter_spacing() + attacker.encounter_spacing()) * 0.5)
-		for i in range(1, points.size()):
-			if points[i-1].is_equal_approx(points[i]):
+		for attacker in turn.owner.members:
+			if attacker.encounter_role == Enemy.Role.SEARCH:
 				continue
-			var closest := Geometry3D.get_closest_point_to_segment(here, points[i-1], points[i])
-			# Members leaving melee may start inside the clearance radius.
-			if closest.distance_to(here) + 0.05 < minf(clearance, member.global_position.distance_to(here)):
-				return false
+			var here := attacker.global_position
+			var clearance := maxf(1.5, (member.encounter_spacing() + attacker.encounter_spacing()) * 0.5)
+			for i in range(1, points.size()):
+				if points[i-1].is_equal_approx(points[i]):
+					continue
+				var closest := Geometry3D.get_closest_point_to_segment(here, points[i-1], points[i])
+				# Members leaving melee may start inside the clearance radius.
+				if closest.distance_to(here) + 0.05 < minf(clearance, member.global_position.distance_to(here)):
+					return false
 	return true

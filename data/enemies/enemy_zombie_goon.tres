@@ -7,9 +7,17 @@
 [ext_resource type="Script" uid="uid://bdxgatvfvjhge" path="res://scripts/enemy/walking_enemy_data.gd" id="5_jodbm"]
 [ext_resource type="Resource" uid="uid://qdjn7huqvlc0" path="res://data/parts/tails/tail_torch.tres" id="6_cxy47"]
 [ext_resource type="Resource" uid="uid://db0i3ah03a622" path="res://data/parts/tails/tail_arrow.tres" id="7_mfalh"]
+[ext_resource type="Script" uid="uid://beup5om718op6" path="res://scripts/enemy/melee_attack_data.gd" id="melee_profile"]
+
+[sub_resource type="Resource" id="Melee"]
+script = ExtResource("melee_profile")
+attack_range = 1.4092408
 
 [resource]
 script = ExtResource("5_jodbm")
+attack = SubResource("Melee")
+walk_speed = 3.8
+stop_distance = 1.8
 id = &"enemytype_zombie_goon"
 name = "Zombie Goon"
 max_health = 150

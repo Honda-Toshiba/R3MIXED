@@ -106,18 +106,19 @@ func update_position(target: CharacterBody3D, goal: Vector3, stop: float, delta:
 	center = floor_hit.position + Vector3.UP * path_height_offset
 	var peers: Array[WalkerApproach] = []
 	var actor := walker as WalkingEnemy
-	var squad = actor.encounter.membership.get(actor)
-	if not squad:
-		return
-	for member in squad.members:
-		var other := member.get_node_or_null("NavigationAgent3D") as WalkerApproach
-		if not other or other == self or other.focus != target or other.get_navigation_map() != get_navigation_map():
+	# Melee walkers from different attacking types can reserve the same ring.
+	for attack_turn in actor.encounter.turns.values():
+		if not attack_turn.owner:
 			continue
-		if not other.walker.is_physics_processing() or not other.walker.can_process() or other.walker.is_queued_for_deletion():
-			continue
-		peers.append(other)
-		if axis.is_zero_approx() and not other.axis.is_zero_approx():
-			axis = other.axis
+		for member in attack_turn.owner.members:
+			var other := member.get_node_or_null("NavigationAgent3D") as WalkerApproach
+			if not other or other == self or other.focus != target or other.get_navigation_map() != get_navigation_map():
+				continue
+			if not other.walker.is_physics_processing() or not other.walker.can_process() or other.walker.is_queued_for_deletion():
+				continue
+			peers.append(other)
+			if axis.is_zero_approx() and not other.axis.is_zero_approx():
+				axis = other.axis
 	if peers.is_empty() and not destination.is_finite():
 		return
 	if axis.is_zero_approx():
@@ -273,3 +274,90 @@ func approach_velocity(speed: float, delta: float) -> Vector3:
 	if offset.length() <= ARRIVAL and waypoint != destination:
 		refresh_left = 0.0
 	return (offset / delta).limit_length(speed)
+
+
+# Only active attackers ask for a retreat. Prefer the direct step away, then try
+# sideways alternatives if a wall or the edge of the walkable floor cuts it short.
+func retreat_destination(target: Vector3, preferred_radius: float) -> Vector3:
+	var start := walker.global_position
+	var away := flat(start - target)
+	var distance := away.length()
+	var step := preferred_radius - distance
+	if step <= 0.05:
+		return start
+	away = away.normalized() if distance > 0.01 else walker.global_basis.z.normalized()
+	var map := get_navigation_map()
+	var best := start
+	var best_distance := distance + 0.08
+	for angle: float in [0.0, PI / 4.0, -PI / 4.0, PI / 2.0, -PI / 2.0]:
+		var request := start + away.rotated(Vector3.UP, angle) * step
+		var point := NavigationServer3D.map_get_closest_point(map, request + Vector3.UP * path_height_offset)
+		var separation := flat(point - target).length()
+		if separation <= best_distance or separation > preferred_radius + radius:
+			continue
+		if ground_path_clear(start, point, target, distance - 0.15):
+			best = point
+			best_distance = separation
+			if separation >= preferred_radius - 0.15:
+				break
+	return best
+
+
+# Pick a clear angle on the firing ring without crossing a drop or cutting through the player.
+func firing_position(target: CharacterBody3D, distance: float, previous: Vector3) -> Vector3:
+	var actor := walker as WalkingEnemy
+	var start := walker.global_position
+	var center_point := target.global_position
+	var away := flat(start - center_point)
+	var separation := away.length()
+	var tolerance := actor.movement_data.distance_tolerance
+	var muzzle_offset := actor.muzzle.global_position - start
+	var map := get_navigation_map()
+	var elevation := Vector3.UP * path_height_offset
+	if previous.is_finite() and flat(previous - start).length() > ARRIVAL:
+		var previous_radius := flat(previous - center_point).length()
+		if absf(previous_radius - distance) <= tolerance and actor.muzzle.clear_shot(
+				actor, target, actor.ranged_attack, previous - elevation + muzzle_offset):
+			return previous
+
+	away = away.normalized() if separation > 0.01 else walker.global_basis.z.normalized()
+	var path_checks := 0
+	for degrees: float in [20.0, -20.0, 35.0, -35.0, 50.0, -50.0]:
+		var angle := deg_to_rad(degrees)
+		var request := center_point + away.rotated(Vector3.UP, angle) * distance
+		request.y = start.y + path_height_offset
+		var point := NavigationServer3D.map_get_closest_point(map, request)
+		if point.distance_to(request) > radius or absf(flat(point - center_point).length() - distance) > tolerance:
+			continue
+		var origin := point - elevation + muzzle_offset.rotated(Vector3.UP, angle)
+		if not actor.muzzle.clear_shot(actor, target, actor.ranged_attack, origin):
+			continue
+		if ground_path_clear(start, point, center_point, minf(separation, distance) * 0.85):
+			return point
+		path_checks += 1
+		if path_checks >= 2:
+			break
+
+	# Terrain may require a route around cover or down a ledge. Allies only require space.
+	var ray := PhysicsRayQueryParameters3D.create(actor.muzzle.global_position, actor.muzzle.aim_point(target), GROUND)
+	ray.hit_from_inside = true
+	if not walker.get_world_3d().direct_space_state.intersect_ray(ray).is_empty():
+		return Vector3.INF
+	if separation < distance - tolerance:
+		return retreat_destination(center_point, distance)
+	return start
+
+
+func ground_path_clear(start: Vector3, point: Vector3, target: Vector3, minimum: float) -> bool:
+	# Layer 1 excludes the one-way drop links. Reject partial paths and inward detours.
+	var path := NavigationServer3D.map_get_path(get_navigation_map(), start, point, true, GROUND)
+	if path.is_empty() or path[-1].distance_to(point) > 0.25:
+		return false
+	for i in range(1, path.size()):
+		var from := flat(path[i - 1] - target)
+		var to := flat(path[i] - target)
+		if from.is_equal_approx(to):
+			continue
+		if Geometry3D.get_closest_point_to_segment(Vector3.ZERO, from, to).length() < minimum:
+			return false
+	return true
