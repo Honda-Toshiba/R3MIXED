@@ -1,0 +1,40 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/factory/oose/egg.gd" id="Egg"]
+
+[ext_resource type="Material" path="res://scenes/factory/oose/gold.tres" id="Gold"]
+
+[ext_resource type="AudioStream" path="res://audio/egg_burst.wav" id="Sound"]
+
+[sub_resource type="StandardMaterial3D" id="Warning"]
+shading_mode = 0
+albedo_color = Color(1, 0.33, 0.025, 1)
+
+[sub_resource type="TorusMesh" id="Ring"]
+material = SubResource("Warning")
+inner_radius = 1.37
+outer_radius = 1.46
+rings = 40
+ring_segments = 5
+
+[sub_resource type="SphereMesh" id="Eggshell"]
+material = ExtResource("Gold")
+radius = 0.33
+height = 0.92
+radial_segments = 18
+rings = 10
+
+[node name="Egg" type="Node3D"]
+script = ExtResource("Egg")
+
+[node name="Marker" type="MeshInstance3D" parent="."]
+mesh = SubResource("Ring")
+cast_shadow = 0
+
+[node name="Shell" type="MeshInstance3D" parent="."]
+mesh = SubResource("Eggshell")
+
+[node name="Crack" type="AudioStreamPlayer3D" parent="."]
+stream = ExtResource("Sound")
+volume_db = -17.0
+bus = &"SFX"

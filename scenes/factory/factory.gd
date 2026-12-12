@@ -19,7 +19,7 @@ func _ready() -> void:
 func _current_checkpoint() -> Marker3D:
 	var checkpoint: Marker3D
 	for room in $SurvivalRooms.get_children():
-		if not QuestManager.is_objective_done(QUEST, room.objective_id):
+		if not room.exit_is_open():
 			break
 		checkpoint = room.get_node("BeyondGate")
 	return checkpoint
@@ -53,6 +53,11 @@ func playtest_room_targets() -> Array[Enemy]:
 			var bird := child as Enemy
 			if bird and not bird.is_dead and _over_floor(bird, floor_node):
 				targets.append(bird)
+		if floor_node.name == &"ArenaFloor":
+			var boss: Enemy = $OoseEncounter/Oose
+			if $OoseEncounter/BossHUD.visible and not boss.is_dead:
+				targets.append(boss)
+				targets.append_array($OoseEncounter.flock)
 		break
 	return targets
 

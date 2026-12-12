@@ -79,7 +79,9 @@ func damage_enemy(enemy: Enemy, value: int) -> void:
 		enemy.alert_to_player(player.get_parent() as CharacterBody3D)
 		_spawn_blood_splatter(enemy)
 		damage_dealt.emit(enemy.incoming_damage(damage), critical)
+	var previous_hp := enemy.health
 	enemy.take_damage(damage)
+	RunStats.record_strike(previous_hp - maxi(enemy.health, 0), enemy.is_dead)
 
 func _spawn_blood_splatter(enemy: Enemy) -> void:
 	var hit_position := enemy.global_position

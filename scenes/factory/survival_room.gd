@@ -4,6 +4,7 @@ const QUEST := &"golden_oose"
 const ShutterGate = preload("res://scenes/prefabs/sewer_finale/sluice_gate.gd")
 
 @export var objective_id: StringName
+@export var exit_objective: StringName
 @onready var _gate: ShutterGate = $Gate
 @onready var _bounds := ($Bounds.shape as BoxShape3D).size * 0.5
 
@@ -17,7 +18,7 @@ func _ready() -> void:
 	body_exited.connect(_on_exited)
 	QuestManager.stage_revealed.connect(_refresh)
 	QuestManager.objective_completed.connect(_on_completed)
-	_gate.set_open(QuestManager.is_objective_done(QUEST, objective_id), true)
+	_gate.set_open(exit_is_open(), true)
 	_refresh(QuestManager.get_quest(QUEST))
 
 func _refresh(quest: QuestData) -> void:
@@ -52,7 +53,13 @@ func _physics_process(delta: float) -> void:
 		_elapsed -= seconds
 		QuestManager.advance(QUEST, objective_id, seconds)
 
+func exit_is_open() -> bool:
+	return QuestManager.is_objective_done(QUEST, exit_objective if exit_objective else objective_id)
+
 func _on_completed(quest: QuestData, objective: QuestObjective) -> void:
-	if quest.id == QUEST and objective.id == objective_id:
+	if quest.id != QUEST:
+		return
+	if objective.id == objective_id:
 		set_physics_process(false)
+	if objective.id == (exit_objective if exit_objective else objective_id):
 		_gate.set_open(true)

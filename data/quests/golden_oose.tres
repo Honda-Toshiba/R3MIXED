@@ -44,26 +44,33 @@ text = "Survive in Transfer Hall (seconds)"
 count = 4
 stage = 5
 
+[sub_resource type="Resource" id="Boss"]
+script = ExtResource("Objective")
+id = &"almighty_oose"
+text = "Defeat The Almighty Golden Oose"
+event = &"defeated:almighty_oose"
+stage = 6
+
 [sub_resource type="Resource" id="Tea"]
 script = ExtResource("Objective")
 id = &"tea"
 text = "Find leftover tea in the old dispatch bay"
 event = &"collected:gargle_tea"
-stage = 6
+stage = 7
 
 [sub_resource type="Resource" id="Return"]
 script = ExtResource("Objective")
 id = &"return_to_town"
 text = "Return to the surface with the tea"
 event = &"entered:hub"
-stage = 7
+stage = 8
 
 [sub_resource type="Resource" id="Speak"]
 script = ExtResource("Objective")
 id = &"turn_in"
 text = "Bring the tea to Gargle"
 event = &"spoken:gargle_tea"
-stage = 8
+stage = 9
 
 [resource]
 script = ExtResource("Quest")
@@ -72,5 +79,5 @@ title = "Golden Oose"
 giver = "Gargle"
 difficulty = 4
 description = "Tea production stopped when Golden Oose Inc. bought the factory. Follow the old production line to dispatch and bring Gargle a box of leftover tea."
-objectives = Array[ExtResource("Objective")]([SubResource("Enter"), SubResource("Receiving"), SubResource("Sorting"), SubResource("KettleHall"), SubResource("Packing"), SubResource("TransferHall"), SubResource("Tea"), SubResource("Return"), SubResource("Speak")])
+objectives = Array[ExtResource("Objective")]([SubResource("Enter"), SubResource("Receiving"), SubResource("Sorting"), SubResource("KettleHall"), SubResource("Packing"), SubResource("TransferHall"), SubResource("Boss"), SubResource("Tea"), SubResource("Return"), SubResource("Speak")])
 level_scene = "res://scenes/game-scenes/golden_oose.tscn"

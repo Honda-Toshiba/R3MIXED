@@ -9,14 +9,15 @@
 [ext_resource type="PackedScene" path="res://scenes/factory/graybox/dispatch_bay.tscn" id="DispatchBay"]
 [ext_resource type="Script" uid="uid://ch8v46b5y0jrd" path="res://scenes/factory/factory.gd" id="Factory"]
 [ext_resource type="PackedScene" path="res://scenes/prefabs/Enemies/factory_goose.tscn" id="GooseEnemy"]
+[ext_resource type="AudioStream" uid="uid://bphvrthkqtawb" path="res://assets/Audio/music/music_golden_oose.ogg" id="Jazz"]
 [ext_resource type="PackedScene" path="res://scenes/factory/graybox/kettle_hall.tscn" id="KettleHall"]
-[ext_resource type="PackedScene" path="res://scenes/factory/graybox/packing.tscn" id="Packing"]
+[ext_resource type="Script" uid="uid://bpmh8ugq01u4a" path="res://scripts/audio/level_music.gd" id="LevelMusic"]
+[ext_resource type="PackedScene" path="res://scenes/factory/oose/encounter.tscn" id="OoseEncounter"]
+[ext_resource type="PackedScene" uid="uid://bo5g6qrkc1nbb" path="res://scenes/factory/graybox/packing.tscn" id="Packing"]
 [ext_resource type="PackedScene" uid="uid://c2a033uyre4kh" path="res://scenes/prefabs/player.tscn" id="Player"]
 [ext_resource type="PackedScene" uid="uid://cbdugxdk2q7m" path="res://scenes/factory/graybox/receiving.tscn" id="Receiving"]
 [ext_resource type="PackedScene" path="res://scenes/factory/graybox/sorting.tscn" id="Sorting"]
 [ext_resource type="PackedScene" path="res://scenes/factory/survival_rooms.tscn" id="SurvivalRooms"]
-[ext_resource type="Script" path="res://scripts/audio/level_music.gd" id="LevelMusic"]
-[ext_resource type="AudioStream" path="res://assets/Audio/music/music_golden_oose.ogg" id="Jazz"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ReflectedDaylight"]
 sky_top_color = Color(0.6, 0.76, 0.88, 1)
@@ -51,12 +52,15 @@ transform = Transform3D(0.841901, 0.4325798, -0.32261038, 0, 0.597834, 0.8016199
 light_color = Color(1, 0.95, 0.84, 1)
 light_energy = 0.26
 
-[node name="LevelMusic" type="Node" parent="."]
+[node name="LevelMusic" type="Node" parent="." unique_id=48338744]
 script = ExtResource("LevelMusic")
 stream = ExtResource("Jazz")
 duck_under_sounds = true
 
-[node name="SurvivalRooms" parent="." instance=ExtResource("SurvivalRooms")]
+[node name="SurvivalRooms" parent="." unique_id=266712436 instance=ExtResource("SurvivalRooms")]
+
+[node name="OoseEncounter" parent="." unique_id=48250526 instance=ExtResource("OoseEncounter")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -70, 20, -18)
 
 [node name="Rooms" type="NavigationRegion3D" parent="." unique_id=502226489]
 navigation_mesh = ExtResource("ChickenNavigation")

@@ -5,10 +5,10 @@ extends MeshInstance3D
 @export var warning := 0.6
 @export var clearance := 0.52
 @export var damage := 8
-const START := 2.8
+@export var start_radius := 2.8
 const EDGE := 0.035
 var player: PlayerMovement
-var radius := START
+var radius := 0.0
 var delay := 0.0
 var previous_distance := 0.0
 var spent := false
@@ -20,7 +20,7 @@ func _ready() -> void:
 func begin(center: Vector3, body: PlayerMovement) -> void:
 	player = body
 	global_position = center + Vector3.UP * 0.10
-	radius = START
+	radius = start_radius
 	delay = warning
 	spent = false
 	previous_distance = _distance()

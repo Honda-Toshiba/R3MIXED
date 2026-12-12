@@ -1718,11 +1718,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 1.04, 23)
 [node name="Skeleton3" parent="Enemies" unique_id=1201394489 instance=ExtResource("18_skeleton")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 8.04, 16)
 
-[node name="Egg" parent="Enemies" instance=ExtResource("19_egg")]
-position = Vector3(-48, 0.04, 3)
+[node name="Egg" parent="Enemies" unique_id=1385745483 instance=ExtResource("19_egg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -48, 0.04, 3)
 
-[node name="Egg2" parent="Enemies" instance=ExtResource("19_egg")]
-position = Vector3(-7, 1.04, 21)
+[node name="Egg2" parent="Enemies" unique_id=608600802 instance=ExtResource("19_egg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 1.04, 21)
 
 [node name="Ranged Zombie Goon" parent="Enemies" unique_id=1757840591 instance=ExtResource("13_pehjt")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 9.076786, 8.000902, 1.2341228)

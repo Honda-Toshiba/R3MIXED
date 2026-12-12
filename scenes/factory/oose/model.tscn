@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/enemies/factory/goose.glb" id="Goose"]
+
+[ext_resource type="Material" path="res://scenes/factory/oose/gold.tres" id="Gold"]
+
+[node name="Model" instance=ExtResource("Goose")]
+
+[node name="Node" parent="." index="0"]
+material_override = ExtResource("Gold")

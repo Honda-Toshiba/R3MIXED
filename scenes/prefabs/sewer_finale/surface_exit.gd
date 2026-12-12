@@ -9,5 +9,5 @@ func can_interact() -> bool:
 
 func interact(_player: Node) -> Node:
 	if can_interact():
-		SceneTransition.change_scene("res://scenes/game-scenes/Hub.tscn")
+		RunStats.return_to_hub()
 	return null

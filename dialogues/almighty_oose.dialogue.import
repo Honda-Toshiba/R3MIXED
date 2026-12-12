@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://bj2torw4brs3m"
+path="res://.godot/imported/almighty_oose.dialogue-bd4f946f86474f4e3daada4dbedd139e.tres"
+
+[deps]
+
+source_file="res://dialogues/almighty_oose.dialogue"
+dest_files=["res://.godot/imported/almighty_oose.dialogue-bd4f946f86474f4e3daada4dbedd139e.tres"]
+
+[params]
+
+defaults=true

@@ -111,7 +111,7 @@ func _run() -> void:
 	await _say("arrival")
 	while not _inside_town_arch():
 		await get_tree().physics_frame
-	SceneTransition.change_scene("res://scenes/game-scenes/Hub.tscn")
+	RunStats.return_to_hub()
 
 func _inside_town_arch() -> bool:
 	var offset: Vector3 = player.global_position - $TunnelExit.global_position

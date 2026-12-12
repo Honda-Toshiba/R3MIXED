@@ -159,6 +159,7 @@ collision_mask = 2
 monitorable = false
 script = ExtResource("Room")
 objective_id = &"survive_transfer_hall"
+exit_objective = &"almighty_oose"
 
 [node name="BeyondGate" type="Marker3D" parent="TransferHall"]
 position = Vector3(-17.5, -5.11, 0.5)
