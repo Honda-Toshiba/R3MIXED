@@ -11,7 +11,7 @@
 
 [sub_resource type="Resource" id="Melee"]
 script = ExtResource("melee_profile")
-attack_range = 1.4092408
+attack_range = 1.48
 
 [resource]
 script = ExtResource("5_jodbm")
