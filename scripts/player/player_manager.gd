@@ -118,22 +118,26 @@ func drop_weapon(slot: int) -> void:
 		switch_slot(current_slot)
 	
 func switch_slot(slot: int) -> void:
+	if inventory == null or slot < 0 or slot >= inventory.weapons.size():
+		return
+	var weapon := inventory.weapons[slot]
+	var viewmodel: Node3D = inventory.models[weapon.id] if weapon != null else null
+	var mounted := player_weapon.get_child(0) if player_weapon.get_child_count() > 0 else null
+	if mounted != viewmodel:
+		for child in player_weapon.get_children():
+			for part in child.get_children():
+				if part is PartAbility:
+					part.end_duration()
+			player_weapon.remove_child(child)
+		if viewmodel != null:
+			player_weapon.add_child(viewmodel)
 	current_slot = slot
 	head_ability = null
 	tail_ability = null
-	for child in player_weapon.get_children():
-		player_weapon.remove_child(child)
-	
-	if inventory.weapons[current_slot] == null:
-		slot_changed.emit(current_slot)
-		return
-	
-	var viewmodel: Node3D = inventory.models[get_current_weapon().id]
-	player_weapon.add_child(viewmodel)
 	# Weapon.build_viewmodel adds the head first and the tail second.
-	if viewmodel.get_child_count() > 0:
+	if viewmodel != null and viewmodel.get_child_count() > 0:
 		head_ability = viewmodel.get_child(0) as PartAbility
-	if viewmodel.get_child_count() > 1:
+	if viewmodel != null and viewmodel.get_child_count() > 1:
 		tail_ability = viewmodel.get_child(1) as PartAbility
 	slot_changed.emit(current_slot)
 

@@ -84,7 +84,7 @@ func _finish_cooldown() -> void:
 	_cooldown_timer = null
 
 func _notification(what: int) -> void:
-	# Inventory viewmodels leave the tree when switching weapons; their timers keep running.
+	# Destroying an ability cleans up its effect without creating an unused cooldown.
 	if what == NOTIFICATION_PREDELETE:
 		end_duration(false)
 
