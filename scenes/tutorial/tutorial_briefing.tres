@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="QuestData" format=3 uid="uid://dq57ufl7tal55"]
+
+[ext_resource type="Script" uid="uid://bxvjtdbc645y0" path="res://scripts/quests/quest_objective.gd" id="objective"]
+[ext_resource type="Script" uid="uid://b7r7dnbtv16c6" path="res://scripts/quests/quest_data.gd" id="quest"]
+
+[sub_resource type="Resource" id="Finish"]
+script = ExtResource("objective")
+text = "Follow John along the road to town."
+
+[resource]
+script = ExtResource("quest")
+title = "Tutorial"
+giver = "John Aratron"
+difficulty = 0
+description = "Head back to the road to practice jumping, dashing, sliding and R3MIXing with John."
+objectives = Array[ExtResource("objective")]([SubResource("Finish")])
+level_scene = "res://scenes/game-scenes/Tutorial.tscn"

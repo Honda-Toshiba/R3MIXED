@@ -6,6 +6,8 @@ extends CanvasLayer
 ## Emitted just before the old level is freed (screen already black), so things
 ## like PlayerState can take what they need from it.
 signal scene_leaving(path: String)
+## The swap succeeded and the incoming scene has yet to enter the tree.
+signal scene_committed(path: String)
 ## Emitted once the new level is in the tree, while the screen is still black.
 signal scene_entered(path: String)
 
@@ -58,6 +60,7 @@ func change_scene(path: String) -> bool:
 	scene_leaving.emit(path)
 	var error := get_tree().change_scene_to_file(path)
 	if error == OK:
+		scene_committed.emit(path)
 		await get_tree().scene_changed
 		scene_entered.emit(path)
 		await _warm_combat_effects(_pending_combat_effects())

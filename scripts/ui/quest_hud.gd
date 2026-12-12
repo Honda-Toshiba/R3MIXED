@@ -67,6 +67,7 @@ func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_layer = _find_layer()
 	_cycle_key.text = _key_text(cycle_action)
+	%ReplayBadge.visible = not QuestManager.replay_path.is_empty()
 	_tracker.hide()
 	_banner.hide()
 	QuestManager.quest_accepted.connect(_on_quest_accepted)
@@ -377,6 +378,8 @@ func _fit_to_screen() -> void:
 	# Sizes are for a 1080p screen; keep them proportional to the screen height.
 	var screen := get_viewport_rect().size
 	_scale = screen.y / 1080.0
+	%ReplayBadge.scale = Vector2.ONE * _scale
+	%ReplayBadge.position = Vector2(40, 30) * _scale
 	_tracker.scale = Vector2.ONE * _scale
 	_tracker_home = Vector2(screen.x - (tracker_margin.x + tracker_width) * _scale, tracker_margin.y * _scale)
 	if not _tracker_busy:

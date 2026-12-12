@@ -19,10 +19,12 @@ var _entry_weapons: Array[Weapon] = []
 var _entry_slot := 0
 var _entry_health := 0
 var _restarting := false
+var _before_tutorial: Dictionary
 
 
 func _ready() -> void:
 	SceneTransition.scene_leaving.connect(_on_scene_leaving)
+	SceneTransition.scene_committed.connect(_on_scene_committed)
 	get_tree().scene_changed.connect(_on_scene_changed)
 
 
@@ -109,6 +111,25 @@ func _on_scene_leaving(_path: String) -> void:
 		capture()
 
 
+func _on_scene_committed(path: String) -> void:
+	if not _restarting or not RunStats.STORY.has(path):
+		return
+	# F6 can open a previously completed campaign scene without using a Hub entrance.
+	if QuestManager.replay_path.is_empty() and RunStats.can_replay(path):
+		QuestManager.begin_replay(path)
+	QuestManager.reset_level_quests(RunStats.STORY[path])
+
+
 func _on_scene_changed() -> void:
+	var path := get_tree().current_scene.scene_file_path
+	if path == RunStats.TUTORIAL and QuestManager.replay_path == path and _before_tutorial.is_empty():
+		_before_tutorial = {"weapons": _weapons, "slot": _slot, "health": _health}
+		_has_snapshot = false
+	elif path != RunStats.TUTORIAL and not _before_tutorial.is_empty():
+		_weapons = _before_tutorial.weapons
+		_slot = _before_tutorial.slot
+		_health = _before_tutorial.health
+		_has_snapshot = true
+		_before_tutorial = {}
 	restore()
 	capture_level_entry()

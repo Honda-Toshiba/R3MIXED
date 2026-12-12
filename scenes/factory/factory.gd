@@ -8,27 +8,6 @@ func _ready() -> void:
 		QuestManager.accept(QUEST)
 	# Godot does not emit scene_changed for the game's initial scene (including F6).
 	QuestManager.advance(QUEST, &"factory_door")
-	var checkpoint := _current_checkpoint()
-	if checkpoint:
-		$Player.global_transform = checkpoint.global_transform
-		$Player.reset_physics_interpolation()
-	$Player/player_manager.died.connect(_on_player_died)
-
-
-func _current_checkpoint() -> Marker3D:
-	var checkpoint: Marker3D
-	for room in $SurvivalRooms.get_children():
-		if not room.exit_is_open():
-			break
-		checkpoint = room.get_node("BeyondGate")
-	return checkpoint
-
-
-func _on_player_died() -> void:
-	for room in $SurvivalRooms.get_children():
-		if not QuestManager.is_objective_done(QUEST, room.objective_id):
-			QuestManager.restart_objective(QUEST, room.objective_id)
-			break
 
 
 # The existing playtest menu asks a level for the enemies in the player's room.

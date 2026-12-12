@@ -112,6 +112,7 @@
 [ext_resource type="AudioStream" uid="uid://ddp3rib3cya0c" path="res://assets/Audio/radio/radio_track_12.ogg" id="radio_track_12"]
 [ext_resource type="AudioStream" uid="uid://cxbrwb7dn0jq4" path="res://assets/Audio/radio/radio_track_13.ogg" id="radio_track_13"]
 [ext_resource type="AudioStream" uid="uid://3kdgwex3bn3" path="res://assets/Audio/radio/radio_track_14.ogg" id="radio_track_14"]
+[ext_resource type="Resource" uid="uid://dq57ufl7tal55" path="res://scenes/tutorial/tutorial_briefing.tres" id="tutorial_briefing"]
 [ext_resource type="PackedScene" path="res://scenes/npcs/john_aratronics.tscn" id="tutorial_john"]
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_1"]
@@ -758,6 +759,9 @@ size = Vector3(0.7875209, 1.224834, 5.564895)
 
 [sub_resource type="BoxShape3D" id="FactoryDoorShape"]
 size = Vector3(1.75, 3.8, 0.16)
+
+[sub_resource type="BoxShape3D" id="TutorialTunnelAim"]
+size = Vector3(25, 0.2, 13)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_177"]
 size = Vector3(46.13203, 92.26409, 46.13205)
@@ -6243,6 +6247,12 @@ surface_material_override/0 = ExtResource("29_material")
 [node name="Tunnel" type="StaticBody3D" parent="NavigationRegion3D/Map" unique_id=1924532232]
 transform = Transform3D(1, 0, 0, 0, -1.192093e-07, 1, 0, -1, -1.192093e-07, -66.59767, -0.28103, 182.9942)
 collision_mask = 0
+script = ExtResource("factory_start")
+quest = ExtResource("tutorial_briefing")
+
+[node name="EntranceInteraction" type="CollisionShape3D" parent="NavigationRegion3D/Map/Tunnel" unique_id=1630525331]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 47.45, 6.5)
+shape = SubResource("TutorialTunnelAim")
 
 [node name="Mesh" type="MeshInstance3D" parent="NavigationRegion3D/Map/Tunnel" unique_id=2035614215]
 transform = Transform3D(46.13203, 0, 0, 0, 46.13203, -4.671982e-15, 0, -5.571386e-15, 46.13203, 0, -2.842171e-14, 0)

@@ -17,18 +17,13 @@ func _ready() -> void:
 		QuestManager.accept(QUEST) # Also allow running this scene directly.
 	QuestManager.objective_completed.connect(_on_completed)
 	$Finale.defeated.connect(func(): QuestManager.report_event(&"defeated:elevator"))
-	var checkpoint := Transform3D.IDENTITY
 	for gate in $Gates.get_children():
 		if QuestManager.is_objective_done(QUEST, gate.name):
-			checkpoint = gate.get_node("Checkpoint").global_transform
 			gate.set_open(true, true)
 			pending[gate.name].free()
 			pending.erase(gate.name)
 		elif active_room == &"":
 			_activate(gate.name)
-	if checkpoint != Transform3D.IDENTITY:
-		$Player.global_transform = checkpoint
-		$Player.reset_physics_interpolation()
 	if QuestManager.is_objective_done(&"mechanical_monstrosity", &"elevator"):
 		$Finale.restore_exit()
 	_finish_entry()

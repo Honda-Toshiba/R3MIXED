@@ -12,6 +12,7 @@ var text_color := Color.BLACK
 
 var _checkbox: QuestCheckbox
 var _label: Label
+var preview_from_start := false
 var _was_done := false
 var _last_count := -1
 
@@ -53,7 +54,7 @@ func setup(p_quest: QuestData, p_objective: QuestObjective, font: Font, font_siz
 ## Updates the text and tick. With animate, a count change flashes the text and
 ## a finished objective pops its tick.
 func refresh(animate: bool = true) -> void:
-	var count := QuestManager.get_progress(quest.id, objective.id)
+	var count := 0 if preview_from_start else QuestManager.get_progress(quest.id, objective.id)
 	var done := count >= objective.count
 	var text := objective.text
 	if objective.optional:

@@ -12,7 +12,7 @@ extends Node
 ##
 ## Dialogue files can call the public functions directly, e.g.
 ## `do QuestManager.accept("flush_em_out")` or `if QuestManager.has_flag("zala_met")`.
-## Nothing here is saved to disk yet.
+## RunStats retains completed level objectives alongside their replay records.
 
 enum Status { NOT_STARTED, ACTIVE, COMPLETED }
 
@@ -38,8 +38,83 @@ var _tracked: StringName = &""
 var _flags: Dictionary[StringName, bool] = {}
 
 
+var replay_path := ""
+var _campaign: Dictionary
+var _skip_entry_event := false
+
+
+func begin_replay(path: String) -> void:
+	assert(replay_path.is_empty())
+	_campaign = {"status": _status, "progress": _progress, "active": _active,
+			"tracked": _tracked, "flags": _flags}
+	_status = {}
+	_progress = {}
+	_active = []
+	_tracked = &""
+	_flags = {}
+	replay_path = path
+
+
+func end_replay() -> void:
+	if replay_path.is_empty():
+		return
+	_status = _campaign.status
+	_progress = _campaign.progress
+	_active = _campaign.active
+	_tracked = _campaign.tracked
+	_flags = _campaign.flags
+	_campaign = {}
+	replay_path = ""
+	tracked_quest_changed.emit(get_tracked_quest())
+
+
+func _before_scene_ready(path: String) -> void:
+	if not replay_path.is_empty() and replay_path != path:
+		end_replay()
+		_skip_entry_event = true
+
+
+## Called after a retry commits and before the incoming room and boss nodes read objectives.
+func reset_level_quests(ids: Array) -> void:
+	for id: StringName in ids:
+		_status.erase(id)
+		_progress.erase(id)
+		_active.erase(id)
+		if _tracked == id:
+			_tracked = &""
+
+
+## Only the objectives of a finished level are kept between launches.
+func finished_story(ids: Array) -> Dictionary:
+	var story := {}
+	for id: StringName in ids:
+		if is_accepted(id):
+			story[id] = _progress[id].duplicate()
+	return story
+
+
+func restore_finished_story(ids: Array, story: Dictionary) -> void:
+	for id: StringName in ids:
+		var quest := get_quest(id)
+		if quest == null or not story.get(id) is Dictionary or is_accepted(id):
+			continue
+		_progress[id] = {}
+		for objective in quest.objectives:
+			var count: Variant = story[id].get(objective.id, 0)
+			if count is int:
+				_progress[id][objective.id] = clampi(count, 0, objective.count)
+		if get_current_stage(quest) == 1 << 30:
+			_status[id] = Status.COMPLETED
+		else:
+			_status[id] = Status.ACTIVE
+			_active.append(id)
+			if _tracked == &"":
+				_tracked = id
+
+
 func _ready() -> void:
 	_load_quests()
+	SceneTransition.scene_committed.connect(_before_scene_ready)
 	get_tree().scene_changed.connect(_on_scene_changed)
 
 
@@ -115,10 +190,10 @@ func is_objective_done(id: StringName, objective_id: StringName) -> bool:
 
 ## The lowest stage that still has unfinished required objectives. Objectives in
 ## this stage and earlier ones are shown.
-func get_current_stage(quest: QuestData) -> int:
+func get_current_stage(quest: QuestData, fresh := false) -> int:
 	var stage := -1
 	for objective in quest.objectives:
-		if objective.optional or _is_done(quest, objective):
+		if objective.optional or (not fresh and _is_done(quest, objective)):
 			continue
 		if stage == -1 or objective.stage < stage:
 			stage = objective.stage
@@ -128,9 +203,9 @@ func get_current_stage(quest: QuestData) -> int:
 
 
 ## Objectives the player can currently see, in the quest's order.
-func get_shown_objectives(quest: QuestData) -> Array[QuestObjective]:
+func get_shown_objectives(quest: QuestData, fresh := false) -> Array[QuestObjective]:
 	var shown: Array[QuestObjective] = []
-	var stage := get_current_stage(quest)
+	var stage := get_current_stage(quest, fresh)
 	for objective in quest.objectives:
 		if objective.always_visible or objective.stage <= stage:
 			shown.append(objective)
@@ -272,5 +347,9 @@ func _complete_quest(quest: QuestData) -> void:
 func _on_scene_changed() -> void:
 	var scene := get_tree().current_scene
 	if scene == null or scene.scene_file_path.is_empty():
+		return
+	_before_scene_ready(scene.scene_file_path) # Also covers direct scene changes.
+	if _skip_entry_event:
+		_skip_entry_event = false
 		return
 	report_event(StringName("entered:" + scene.scene_file_path.get_file().get_basename().to_lower()))

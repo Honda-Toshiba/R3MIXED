@@ -27,6 +27,7 @@ signal start_pressed(quest: QuestData)
 @onready var _start_button: Button = %StartButton
 @onready var _back_button: Button = %BackButton
 
+var replay := false
 var _ready_for_input := false
 var _closing := false
 var _mouse_mode_before: Input.MouseMode
@@ -94,13 +95,25 @@ func _on_start() -> void:
 		queue_free()
 		return
 	# Stay on screen under the fade; the level change frees the menu.
-	SceneTransition.change_scene(quest.level_scene)
+	var started: bool
+	if replay:
+		started = await RunStats.start_replay(quest.level_scene)
+	else:
+		started = await SceneTransition.change_scene(quest.level_scene)
+	if not started and is_inside_tree():
+		_closing = false
+		_set_buttons_enabled(true)
+		_start_button.grab_focus()
 
 
 func _fill() -> void:
 	if quest == null:
 		return
-	_title.text = QuestManager.display_title(quest).to_upper()
+	_title.text = quest.title.to_upper() if replay else QuestManager.display_title(quest).to_upper()
+	if replay:
+		_start_button.text = "REPLAY"
+		%RunComparison.fill(RunStats.records_for(quest.level_scene))
+		%RunRule.visible = %RunComparison.visible
 	_giver.text = quest.giver if not quest.giver.is_empty() else "-"
 	_difficulty.text = quest.get_difficulty_name()
 	_difficulty.add_theme_color_override(&"font_color", quest.get_difficulty_color())
@@ -109,8 +122,9 @@ func _fill() -> void:
 	var style := _panel.get_theme_stylebox(&"panel")
 	var text_width := _panel.custom_minimum_size.x - style.get_margin(SIDE_LEFT) - style.get_margin(SIDE_RIGHT)
 	_description.custom_minimum_size.x = text_width
-	for objective in QuestManager.get_shown_objectives(quest):
+	for objective in QuestManager.get_shown_objectives(quest, replay):
 		var row := QuestObjectiveRow.new()
+		row.preview_from_start = replay
 		_objectives.add_child(row)
 		row.setup(quest, objective, objective_font, objective_font_size, text_width)
 

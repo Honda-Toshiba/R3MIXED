@@ -88,14 +88,14 @@ func _center_card() -> void:
 	card.scale = Vector2.ONE * factor
 	card.position = (-card.size * factor * 0.5).round()
 
-func _show_results(level_name: String, seconds: int, kills: int, dealt: int, taken: int, deaths: int) -> void:
-	%LevelName.text = level_name
-	%TimeValue.text = ("%d:%02d:%02d" % [seconds / 3600, (seconds / 60) % 60, seconds % 60]
-			if seconds >= 3600 else "%d:%02d" % [seconds / 60, seconds % 60])
-	%KillsValue.text = str(kills)
-	%DealtValue.text = str(dealt)
-	%TakenValue.text = str(taken)
-	%DeathsValue.text = str(deaths)
+func _show_results(level_name: String, run: Dictionary, previous_records: Dictionary, replay: bool) -> void:
+	%LevelName.text = level_name + ("  ·  REPLAY" if replay else "")
+	%TimeValue.text = RunStats.time_text(run.ms, replay)
+	%KillsValue.text = str(run.kills)
+	%DealtValue.text = str(run.dealt)
+	%TakenValue.text = str(run.taken)
+	%DeathsValue.text = str(run.deaths)
+	%RunComparison.fill(previous_records if replay else {})
 	_open()
 	_show_page(%ResultsPage, "Level complete", %Continue)
 

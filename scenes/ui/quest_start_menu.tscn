@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="Script" path="res://scripts/ui/run_comparison.gd" id="comparison"]
 [ext_resource type="Script" path="res://scripts/ui/quest_start_menu.gd" id="1_script"]
 [ext_resource type="FontFile" path="res://assets/fonts/font_takeover.ttf" id="2_font"]
 [ext_resource type="Texture2D" path="res://assets/textures/ui/dialogue/tex_ui_dialogue_namebox.png" id="3_name"]
@@ -200,6 +201,21 @@ unique_name_in_owner = true
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 10
+
+[node name="RunRule" type="ColorRect" parent="Stage/Card/Panel/Content"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(0, 3)
+color = Color(0, 0, 0, 1)
+mouse_filter = 2
+
+[node name="RunComparison" type="GridContainer" parent="Stage/Card/Panel/Content"]
+unique_name_in_owner = true
+visible = false
+columns = 3
+theme_override_constants/h_separation = 16
+theme_override_constants/v_separation = 0
+script = ExtResource("comparison")
 
 [node name="BottomSpace" type="Control" parent="Stage/Card/Panel/Content"]
 custom_minimum_size = Vector2(0, 40)
