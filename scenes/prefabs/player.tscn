@@ -15,6 +15,7 @@
 [ext_resource type="Texture2D" uid="uid://b8254jvtewgba" path="res://assets/models/player/model_player_arms_0.png" id="12_lagtt"]
 [ext_resource type="Texture2D" uid="uid://c2y45fjy7g4mq" path="res://assets/textures/ui/tex_ui_hud_enemy_health_fg.png" id="12_va4sl"]
 [ext_resource type="PackedScene" path="res://scenes/effects/weapon_swing_smear.tscn" id="14_smear"]
+[ext_resource type="Script" uid="uid://dvc45nhmybr7v" path="res://scripts/effects/combat_effects_warmup.gd" id="warmup_script"]
 [ext_resource type="Script" uid="uid://dygek4ygbkyv" path="res://scripts/player/player_camera_shake.gd" id="15_shake"]
 [ext_resource type="Script" uid="uid://bcgebex4nhdqf" path="res://scripts/ui/player_health_hud.gd" id="16_health"]
 [ext_resource type="PackedScene" path="res://scenes/ui/weapon_slots_hud.tscn" id="17_slots"]
@@ -3281,6 +3282,10 @@ hide_while_talking = [NodePath("../Head/PlayerCamera/HUDCanvas"), NodePath("../H
 
 [node name="RemixWindow" parent="." node_paths=PackedStringArray("player") instance=ExtResource("20_remix")]
 player = NodePath("../player_manager")
+
+[node name="CombatEffectsWarmup" type="Node3D" parent="." unique_id=1289942727 node_paths=PackedStringArray("weapon_trail") groups=["combat_effects_warmup"]]
+script = ExtResource("warmup_script")
+weapon_trail = NodePath("../Head/PlayerCamera/WeaponCanvas/SubViewportContainer/SubViewport/WeaponCamera/WeaponSwingSmear")
 
 [connection signal="timeout" from="dash_cooldown" to="." method="_on_dash_cooldown_timeout"]
 [connection signal="walking" from="." to="AudioManager/Footstep" method="play" binds=[0.29]]

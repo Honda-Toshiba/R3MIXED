@@ -52,7 +52,7 @@ func take_melee_damage(amount: int) -> void:
 
 
 func take_enemy_damage(amount: int) -> void:
-	if amount <= 0 or health <= 0 or not is_zero_approx(_enemy_hit_left):
+	if not can_process() or Playtest.infinite_health or amount <= 0 or health <= 0 or not is_zero_approx(_enemy_hit_left):
 		return
 	_enemy_hit_left = melee_spacing
 	health -= amount

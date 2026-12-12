@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://jc8p8i0qsgfe"
+path="res://.godot/imported/elevator_intro.dialogue-0caaa477391a8de7eb43dfc96e255ca2.tres"
+
+[deps]
+
+source_file="res://dialogues/elevator_intro.dialogue"
+dest_files=["res://.godot/imported/elevator_intro.dialogue-0caaa477391a8de7eb43dfc96e255ca2.tres"]
+
+[params]
+
+defaults=true

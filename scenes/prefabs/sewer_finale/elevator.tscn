@@ -1,0 +1,169 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/prefabs/sewer_finale/elevator.gd" id="script"]
+[ext_resource type="Script" path="res://scripts/enemy/enemy_data.gd" id="stats"]
+[ext_resource type="Texture2D" path="res://assets/textures/elevator/elevator-face.png" id="face"]
+[ext_resource type="Texture2D" path="res://assets/textures/elevator/elevator-sides.png" id="side"]
+[ext_resource type="AudioStream" path="res://audio/player_heavy_landing.wav" id="sound"]
+
+[ext_resource type="Shader" path="res://assets/textures/elevator/cab_finish.gdshader" id="finish"]
+[ext_resource type="Texture2D" path="res://assets/textures/elevator/cab_badge.png" id="badge"]
+
+[ext_resource type="PackedScene" path="res://scenes/prefabs/sewer_finale/shockwave.tscn" id="wave"]
+
+[sub_resource type="Resource" id="ElevatorStats"]
+script = ExtResource("stats")
+id = &"elevator"
+name = "Elevator"
+max_health = 2100
+
+[sub_resource type="FastNoiseLite" id="GrainNoise"]
+frequency = 0.09
+fractal_octaves = 3
+
+[sub_resource type="NoiseTexture2D" id="Grain"]
+width = 256
+height = 256
+seamless = true
+noise = SubResource("GrainNoise")
+
+[sub_resource type="ShaderMaterial" id="Cab"]
+resource_local_to_scene = true
+shader = ExtResource("finish")
+shader_parameter/artwork = ExtResource("side")
+shader_parameter/ink_bounds = Vector4(0, 0.0234, 1, 0.9766)
+shader_parameter/grain_map = SubResource("Grain")
+shader_parameter/panel_tint = Color(0.65, 0.62, 0.60, 1)
+
+[sub_resource type="ShaderMaterial" id="Face"]
+resource_local_to_scene = true
+shader = ExtResource("finish")
+shader_parameter/artwork = ExtResource("face")
+shader_parameter/grain_map = SubResource("Grain")
+shader_parameter/ink_bounds = Vector4(0.1152, 0.0527, 0.911, 0.7910)
+shader_parameter/face_panel = true
+
+[sub_resource type="ShaderMaterial" id="Tongue"]
+shader = ExtResource("finish")
+shader_parameter/artwork = ExtResource("face")
+shader_parameter/grain_map = SubResource("Grain")
+shader_parameter/ink_bounds = Vector4(0.1152, 0.8184, 0.911, 0.97)
+shader_parameter/tongue_tip = true
+
+[sub_resource type="StandardMaterial3D" id="Badge"]
+shading_mode = 0
+albedo_texture = ExtResource("badge")
+
+[sub_resource type="QuadMesh" id="BadgePlate"]
+size = Vector2(0.90, 0.87)
+material = SubResource("Badge")
+
+[sub_resource type="QuadMesh" id="TonguePlate"]
+size = Vector2(4.39, 0.68)
+material = SubResource("Tongue")
+
+[sub_resource type="StandardMaterial3D" id="Warning"]
+albedo_color = Color(1, 0.40, 0.075, 1)
+shading_mode = 0
+emission_enabled = true
+emission = Color(1, 0.40, 0.075, 1)
+emission_energy_multiplier = 1.6
+
+[sub_resource type="BoxMesh" id="Block"]
+
+[sub_resource type="QuadMesh" id="FacePlate"]
+size = Vector2(4.8, 4.765)
+
+[sub_resource type="BoxShape3D" id="Box"]
+size = Vector3(4.8, 4.8, 4.8)
+
+[sub_resource type="TorusMesh" id="Target"]
+inner_radius = 2.78
+outer_radius = 2.95
+rings = 60
+ring_segments = 8
+
+[sub_resource type="BoxMesh" id="Fragment"]
+size = Vector3(0.42,0.28,0.17)
+material = SubResource("Cab")
+
+[node name="Elevator" type="CharacterBody3D" groups=["boss"]]
+script = ExtResource("script")
+data = SubResource("ElevatorStats")
+collision_layer = 0
+collision_mask = 0
+
+[node name="DetectionArea" type="Area3D" parent="."]
+monitoring = false
+monitorable = false
+collision_layer = 0
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+position = Vector3(0, 2.4, 0)
+shape = SubResource("Box")
+
+[node name="Hull" type="Node3D" parent="."]
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="Cab" type="MeshInstance3D" parent="Hull"]
+position = Vector3(0, 2.4, 0)
+scale = Vector3(4.8, 4.8, 4.8)
+mesh = SubResource("Block")
+material_override = SubResource("Cab")
+
+[node name="Face" type="MeshInstance3D" parent="Hull"]
+rotation_degrees = Vector3(0, 180, 0)
+position = Vector3(0, 2.4175, -2.408)
+mesh = SubResource("FacePlate")
+material_override = SubResource("Face")
+
+[node name="TongueLip" type="MeshInstance3D" parent="Hull"]
+position = Vector3(0.035, 0.035, -2.748)
+rotation_degrees = Vector3(-90, 180, 0)
+mesh = SubResource("TonguePlate")
+
+[node name="CabBadge" type="MeshInstance3D" parent="Hull"]
+position = Vector3(2.406, 3.91, -1.32)
+rotation_degrees = Vector3(0, 90, 0)
+mesh = SubResource("BadgePlate")
+
+[node name="BurstLight" type="OmniLight3D" parent="."]
+visible = false
+position = Vector3(0, 2.6, 0)
+omni_range = 13.0
+light_color = Color(1,0.52,0.16,1)
+light_energy = 5.0
+shadow_enabled = false
+
+[node name="Fragments" type="CPUParticles3D" parent="."]
+position = Vector3(0,2.0,0)
+emitting = false
+amount = 36
+one_shot = true
+lifetime = 0.9
+explosiveness = 1.0
+direction = Vector3(0,1,0)
+spread = 83.0
+gravity = Vector3(0,-17,0)
+initial_velocity_min = 3.2
+initial_velocity_max = 9.0
+angular_velocity_min = -300.0
+angular_velocity_max = 300.0
+scale_amount_min = 0.5
+scale_amount_max = 1.4
+mesh = SubResource("Fragment")
+
+[node name="LandingRing" type="MeshInstance3D" parent="."]
+visible = false
+mesh = SubResource("Target")
+material_override = SubResource("Warning")
+cast_shadow = 0
+
+[node name="Crash" type="AudioStreamPlayer3D" parent="."]
+stream = ExtResource("sound")
+unit_size = 12
+pitch_scale = 0.68
+bus = &"Gameplay"
+
+[node name="Shockwave" parent="." instance=ExtResource("wave")]

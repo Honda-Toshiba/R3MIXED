@@ -1,23 +1,30 @@
-# ZalaNPC's sewer quest, converted from dialogues/ZalaNPC_quest.
+# The ZalaNPC's sewer quest, converted from dialogues/ZalaNPC_quest.
 # Lines followed by responses (the accept-quest question) open the choice box
 # instead of the dialogue box.
 
 ~ start
+if QuestManager.is_completed("mechanical_monstrosity")
+	The ZalaNPC: FINALLY! SOME PEACE AND QUIET DOWN THERE.
+	=> END
+if QuestManager.is_objective_done("mechanical_monstrosity", "return_surface")
+	The ZalaNPC: YOU TOOK CARE OF THE ZOMBIES AND THAT RACKET? I CAN FINALLY USE MY BATHROOM AGAIN!
+	do QuestManager.report_event("spoken:zala_sewer_clear")
+	=> END
 if QuestManager.has_flag("zala_met")
 	=> second_talk
-ZalaNPC: GRR I'M SO ANGRY!!!
+The ZalaNPC: GRR I'M SO ANGRY!!!
 Protagonist: Why is that?
-ZalaNPC: THESE STUPID ZOMBIES HAVE BEEN FLOODING THE SEWERS FOR WEEKS.
-ZalaNPC: CAN'T EVEN GO TO THE BATHROOM IN PEACE THESE DAYS. THERE'S JUST ALWAYS SOME ZOMBIE ARM STICKING OUT OF THE TOILET TRYING TO-
-ZalaNPC: ...NEVERMIND. THERE'S ALSO SOME WEIRD MECHANICAL NOISES THAT KEEP COMING OUT OF THAT MANHOLE COVER OVER THERE.
-ZalaNPC: HEY IF YOU COULD GO IN THAT MANHOLE AT THE END OF THE ROAD TO GET RID OF THOSE ANNOYING ZOMBIES. I'D BE REAL GRATEFUL.
+The ZalaNPC: THESE STUPID ZOMBIES HAVE BEEN FLOODING THE SEWERS FOR WEEKS.
+The ZalaNPC: CAN'T EVEN GO TO THE BATHROOM IN PEACE THESE DAYS. THERE'S JUST ALWAYS SOME ZOMBIE ARM STICKING OUT OF THE TOILET TRYING TO-
+The ZalaNPC: ...NEVERMIND. THERE'S ALSO SOME WEIRD MECHANICAL NOISES THAT KEEP COMING OUT OF THAT MANHOLE COVER OVER THERE.
+The ZalaNPC: HEY IF YOU COULD GO IN THAT MANHOLE AT THE END OF THE ROAD TO GET RID OF THOSE ANNOYING ZOMBIES. I'D BE REAL GRATEFUL.
 Protagonist: Ok man, sure I'll look into it. Also, you don't have to keep shouting...
-ZalaNPC: BE CAREFUL OF THAT NOISE THOUGH, SOMETHING ABOUT IT FEELS FISHY!
+The ZalaNPC: BE CAREFUL OF THAT NOISE THOUGH, SOMETHING ABOUT IT FEELS FISHY!
 do QuestManager.set_flag("zala_met")
 => quest_prompt
 
 ~ second_talk
-ZalaNPC: HAVE YOU GONE INTO THE SEWERS YET?
+The ZalaNPC: HAVE YOU GONE INTO THE SEWERS YET?
 if QuestManager.is_accepted("flush_em_out")
 	=> END
 => quest_prompt

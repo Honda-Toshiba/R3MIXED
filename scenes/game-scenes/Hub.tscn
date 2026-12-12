@@ -6662,7 +6662,7 @@ shape = SubResource("BoxShape3D_user_StaticBody3D3")
 
 [node name="NPCs" type="Node3D" parent="." unique_id=1832133232]
 
-[node name="ZalaNPC" parent="NPCs" unique_id=375100907 instance=ExtResource("89_yh4ti")]
+[node name="The ZalaNPC" parent="NPCs" unique_id=375100907 instance=ExtResource("89_yh4ti")]
 transform = Transform3D(1.682859, 0, 0, 0, 1.682859, 0, 0, 0, 1.682859, -15.309, -0.06, 54.077)
 
 [node name="Goose" parent="NPCs" unique_id=720973695 instance=ExtResource("90_s6bs5")]

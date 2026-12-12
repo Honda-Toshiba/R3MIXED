@@ -135,7 +135,7 @@ layout_mode = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("2_font")
 theme_override_font_sizes/font_size = 32
-text = "ZalaNPC"
+text = "The ZalaNPC"
 vertical_alignment = 1
 
 [node name="Filler" type="Control" parent="Stage/Card/Panel/Content/InfoRow"]

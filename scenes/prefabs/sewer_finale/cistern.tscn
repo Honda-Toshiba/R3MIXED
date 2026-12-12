@@ -1,0 +1,289 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/prefabs/sewer_finale/cistern.gd" id="script"]
+[ext_resource type="Script" path="res://scenes/prefabs/sewer_finale/surface_exit.gd" id="exit"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/sewer_finale/elevator.tscn" id="boss"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/sewer_finale/sluice_gate.tscn" id="gate"]
+[ext_resource type="PackedScene" path="res://scenes/quests/quest_marker.tscn" id="marker"]
+[ext_resource type="Resource" path="res://data/quests/mechanical_monstrosity.tres" id="quest"]
+[ext_resource type="Material" path="res://assets/environment/sewer_tunnel/materials/cast_iron.tres" id="iron"]
+[ext_resource type="FontFile" path="res://assets/fonts/font_cute.ttf" id="enemy_name_font"]
+[ext_resource type="FontFile" path="res://assets/fonts/font_denk_one.ttf" id="body"]
+[ext_resource type="AudioStream" path="res://assets/environment/sewer_atmosphere/audio/grate_runoff.ogg" id="water"]
+
+[ext_resource type="Texture2D" path="res://assets/textures/ui/tex_ui_hud_enemy_health_bg.png" id="enemy_track"]
+[ext_resource type="Texture2D" path="res://assets/textures/ui/tex_ui_hud_enemy_health_fg.png" id="enemy_fill"]
+
+[ext_resource type="PackedScene" path="res://scenes/prefabs/sewer_finale/wreck.tscn" id="wreck"]
+
+[ext_resource type="Script" path="res://scenes/prefabs/sewer_finale/summon_warmup.gd" id="summon_warmup"]
+
+[sub_resource type="BoxMesh" id="Block"]
+
+
+[sub_resource type="BoxShape3D" id="Entry"]
+size = Vector3(3, 10, 12)
+
+[sub_resource type="CylinderShape3D" id="Switch"]
+radius = 1.3
+height = 0.45
+
+[sub_resource type="CylinderMesh" id="Lift"]
+top_radius = 1.3
+bottom_radius = 1.45
+height = 0.32
+
+[sub_resource type="TorusMesh" id="Halo"]
+inner_radius = 1.16
+outer_radius = 1.26
+rings = 48
+ring_segments = 8
+
+[sub_resource type="StandardMaterial3D" id="Lamp"]
+albedo_color = Color(0.28, 0.94, 0.88, 1)
+emission_enabled = true
+emission = Color(0.28, 0.94, 0.88, 1)
+emission_energy_multiplier = 1.6
+
+[sub_resource type="AtlasTexture" id="Track"]
+atlas = ExtResource("enemy_track")
+region = Rect2(180, 474, 1559, 223)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Fill"]
+atlas = ExtResource("enemy_fill")
+region = Rect2(0, 0, 1501, 165)
+margin = Rect2(29, 23, 58, 58)
+
+[sub_resource type="BoxShape3D" id="LintelBox"]
+size = Vector3(8.5, 0.8, 5.4)
+
+
+[sub_resource type="BoxShape3D" id="LeftJambBox"]
+size = Vector3(0.65, 6.6, 5.4)
+
+
+[sub_resource type="BoxShape3D" id="RightJambBox"]
+size = Vector3(0.65, 6.6, 5.4)
+
+[node name="Finale" type="Node3D"]
+script = ExtResource("script")
+
+[node name="Threshold" type="Area3D" parent="."]
+position = Vector3(-20, 4.5, 0)
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Threshold"]
+shape = SubResource("Entry")
+
+[node name="PlayerStart" type="Marker3D" parent="."]
+position = Vector3(-18, 0.88, 0)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="ArmsMount" type="Marker3D" parent="."]
+position = Vector3(-18, 1.8, 0)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="ArmsShot" type="Marker3D" parent="."]
+position = Vector3(-15.1, 2.35, 2.65)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="FlushShot" type="Marker3D" parent="."]
+position = Vector3(6.8, 3.8, 6.8)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="ReturnShot" type="Marker3D" parent="."]
+position = Vector3(-17.8, 1.82, 0)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="CutsceneCamera" type="Camera3D" parent="."]
+fov = 65
+current = false
+
+[node name="Discharge" type="Node3D" parent="."]
+position = Vector3(18.9, 0, 0)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="Lintel" type="StaticBody3D" parent="Discharge"]
+position = Vector3(0, 6.55, -2.2)
+
+[node name="Plate" type="MeshInstance3D" parent="Discharge/Lintel"]
+position = Vector3(0, 0, 0)
+scale = Vector3(8.5, 0.8, 5.4)
+mesh = SubResource("Block")
+material_override = ExtResource("iron")
+
+[node name="Collider" type="CollisionShape3D" parent="Discharge/Lintel"]
+shape = SubResource("LintelBox")
+
+[node name="LeftJamb" type="StaticBody3D" parent="Discharge"]
+position = Vector3(-4, 3.1, -2.2)
+
+[node name="Plate" type="MeshInstance3D" parent="Discharge/LeftJamb"]
+position = Vector3(0, 0, 0)
+scale = Vector3(0.65, 6.6, 5.4)
+mesh = SubResource("Block")
+material_override = ExtResource("iron")
+
+[node name="Collider" type="CollisionShape3D" parent="Discharge/LeftJamb"]
+shape = SubResource("LeftJambBox")
+
+[node name="RightJamb" type="StaticBody3D" parent="Discharge"]
+position = Vector3(4, 3.1, -2.2)
+
+[node name="Plate" type="MeshInstance3D" parent="Discharge/RightJamb"]
+position = Vector3(0, 0, 0)
+scale = Vector3(0.65, 6.6, 5.4)
+mesh = SubResource("Block")
+material_override = ExtResource("iron")
+
+[node name="Collider" type="CollisionShape3D" parent="Discharge/RightJamb"]
+shape = SubResource("RightJambBox")
+
+[node name="Shutter" parent="Discharge" instance=ExtResource("gate")]
+position = Vector3(0, 0.02, 0)
+scale = Vector3(0.65, 0.65, 1)
+lift_height = 7.2
+
+[node name="Elevator" parent="." instance=ExtResource("boss")]
+position = Vector3(21.6, 0.08, 0)
+
+[node name="CrewSpawns" type="Node3D" parent="."]
+
+[node name="Outlet1" type="Marker3D" parent="CrewSpawns"]
+position = Vector3(0, 0.12, 13)
+
+[node name="Outlet2" type="Marker3D" parent="CrewSpawns"]
+position = Vector3(0, 0.12, -13)
+
+[node name="Outlet3" type="Marker3D" parent="CrewSpawns"]
+position = Vector3(11, 0.12, 6)
+
+[node name="Outlet4" type="Marker3D" parent="CrewSpawns"]
+position = Vector3(11, 0.12, -6)
+
+[node name="Outlet5" type="Marker3D" parent="CrewSpawns"]
+position = Vector3(-10, 0.12, 7)
+
+[node name="Outlet6" type="Marker3D" parent="CrewSpawns"]
+position = Vector3(-10, 0.12, -7)
+
+[node name="Outlet7" type="Marker3D" parent="CrewSpawns"]
+position = Vector3(5, 0.12, 16)
+
+[node name="Outlet8" type="Marker3D" parent="CrewSpawns"]
+position = Vector3(-5, 0.12, -16)
+
+[node name="FlushAudio" type="AudioStreamPlayer3D" parent="."]
+position = Vector3(15, 2, 0)
+stream = ExtResource("water")
+bus = &"Gameplay"
+unit_size = 15
+max_db = 0
+
+[node name="Exit" type="StaticBody3D" parent="."]
+visible = false
+collision_layer = 0
+collision_mask = 0
+script = ExtResource("exit")
+
+[node name="Lift" type="MeshInstance3D" parent="Exit"]
+position = Vector3(0, 0.16, 0)
+mesh = SubResource("Lift")
+material_override = ExtResource("iron")
+
+[node name="Rim" type="MeshInstance3D" parent="Exit"]
+position = Vector3(0, 0.34, 0)
+mesh = SubResource("Halo")
+material_override = SubResource("Lamp")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Exit"]
+position = Vector3(0, 0.18, 0)
+shape = SubResource("Switch")
+
+[node name="QuestMarker" parent="Exit" instance=ExtResource("marker")]
+position = Vector3(0, 1.7, 0)
+quest = ExtResource("quest")
+objective_id = &"return_surface"
+
+[node name="BossHUD" type="CanvasLayer" parent="."]
+layer = 3
+visible = false
+
+[node name="Panel" type="Control" parent="BossHUD"]
+anchor_left = 0.5
+anchor_right = 0.5
+mouse_filter = 2
+
+[node name="Rows" type="Control" parent="BossHUD/Panel"]
+offset_left = -335.0
+offset_top = 9.0
+offset_right = 335.0
+offset_bottom = 94.0
+mouse_filter = 2
+
+[node name="Health" type="TextureProgressBar" parent="BossHUD/Panel/Rows"]
+anchor_right = 1.0
+offset_top = 34.0
+offset_bottom = 82.0
+mouse_filter = 2
+nine_patch_stretch = true
+texture_under = SubResource("Track")
+texture_progress = SubResource("Fill")
+
+[node name="Name" type="Label" parent="BossHUD/Panel/Rows"]
+anchor_right = 0.5
+offset_left = 9.0
+offset_bottom = 43.0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("enemy_name_font")
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 35
+text = "Elevator"
+
+[node name="Status" type="Label" parent="BossHUD/Panel/Rows"]
+anchor_left = 0.5
+anchor_right = 1.0
+offset_top = 8.0
+offset_right = -9.0
+offset_bottom = 42.0
+horizontal_alignment = 2
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("body")
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 22
+
+[node name="FaceShot" type="Marker3D" parent="."]
+position = Vector3(-7.2, 2.85, 0.48)
+
+[node name="Continue" type="CanvasLayer" parent="."]
+visible = false
+layer = 8
+
+[node name="Prompt" type="Label" parent="Continue"]
+anchor_top = 0.84
+anchor_bottom = 0.84
+anchor_right = 1.0
+horizontal_alignment = 1
+theme_override_fonts/font = ExtResource("body")
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 30
+text = "Click to continue"
+
+[node name="Outlet9" type="Marker3D" parent="CrewSpawns"]
+position = Vector3(7,0.12,-12)
+
+[node name="Outlet10" type="Marker3D" parent="CrewSpawns"]
+position = Vector3(-7,0.12,12)
+
+[node name="Outlet11" type="Marker3D" parent="CrewSpawns"]
+position = Vector3(16,0.12,2)
+
+[node name="Outlet12" type="Marker3D" parent="CrewSpawns"]
+position = Vector3(-16,0.12,-2)
+
+[node name="ElevatorWreck" parent="." instance=ExtResource("wreck")]
+
+[node name="SummonWarmup" type="Node3D" parent="." groups=["combat_effects_warmup"]]
+script = ExtResource("summon_warmup")

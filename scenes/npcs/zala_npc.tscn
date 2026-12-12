@@ -1,4 +1,4 @@
-[gd_scene load_steps=7 format=3]
+[gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/npcs/dialogue_npc.gd" id="1_npc"]
 [ext_resource type="Script" path="res://scripts/npcs/face_camera_y.gd" id="2_face"]
@@ -6,11 +6,14 @@
 [ext_resource type="Resource" path="res://dialogues/zala_npc_quest.dialogue" id="4_dlg"]
 [ext_resource type="PackedScene" path="res://scenes/ui/dialogue_balloon.tscn" id="5_balloon"]
 
+[ext_resource type="PackedScene" path="res://scenes/quests/quest_marker.tscn" id="marker"]
+[ext_resource type="Resource" path="res://data/quests/mechanical_monstrosity.tres" id="quest"]
+
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_zala"]
 radius = 0.74
 height = 2.27
 
-[node name="ZalaNPC" type="StaticBody3D" node_paths=PackedStringArray("look_target")]
+[node name="The ZalaNPC" type="StaticBody3D" node_paths=PackedStringArray("look_target")]
 collision_mask = 0
 script = ExtResource("1_npc")
 dialogue_resource = ExtResource("4_dlg")
@@ -32,3 +35,8 @@ texture = ExtResource("3_tex")
 
 [node name="LookTarget" type="Node3D" parent="Billboard"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.95, 0)
+
+[node name="TurnInMarker" parent="." instance=ExtResource("marker")]
+position = Vector3(0, 3.1, 0)
+quest = ExtResource("quest")
+objective_id = &"turn_in"

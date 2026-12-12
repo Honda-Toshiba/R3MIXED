@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/prefabs/Enemies/skeleton_enemy.tscn" id="base"]
+
+[sub_resource type="CapsuleShape3D" id="Body"]
+radius = 0.52
+height = 2.08
+
+[node name="Crew" instance=ExtResource("base")]
+
+[node name="CollisionShape3D" parent="." index="0"]
+position = Vector3(0, 1.04, 0)
+shape = SubResource("Body")

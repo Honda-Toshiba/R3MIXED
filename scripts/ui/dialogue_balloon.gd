@@ -42,7 +42,7 @@ signal _chosen(response: DialogueResponse)
 ## Speakers (as written before the colon in the .dialogue file) who shout every
 ## line: their text shakes the whole time it's on screen, and the dialogue box
 ## jolts when each of their lines starts.
-@export var shouting_speakers: PackedStringArray = ["ZalaNPC"]
+@export var shouting_speakers: PackedStringArray = ["The ZalaNPC"]
 ## How often shouted letters jump to a new spot (RichTextLabel [shake] rate).
 @export var shout_shake_rate: float = 25.0
 ## How far shouted letters shake at full font size ([shake] level; 10 = 1 box

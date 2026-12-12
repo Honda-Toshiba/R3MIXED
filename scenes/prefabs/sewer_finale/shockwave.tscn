@@ -1,0 +1,19 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/prefabs/sewer_finale/shockwave.gd" id="script"]
+[sub_resource type="StandardMaterial3D" id="Glow"]
+shading_mode = 0
+albedo_color = Color(1,0.46,0.08,1)
+emission_enabled = true
+emission = Color(1,0.26,0.04,1)
+emission_energy_multiplier = 1.4
+[sub_resource type="TorusMesh" id="Front"]
+inner_radius = 0.965
+outer_radius = 1.035
+rings = 96
+ring_segments = 8
+material = SubResource("Glow")
+[node name="Shockwave" type="MeshInstance3D"]
+mesh = SubResource("Front")
+cast_shadow = 0
+script = ExtResource("script")

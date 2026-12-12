@@ -209,6 +209,12 @@ func _physics_process(delta: float) -> void:
 	var impact_speed := -velocity.y
 	# Move using velocity; Godot may modify it in response to collisions.
 	move_and_slide()
+	for index in get_slide_collision_count():
+		var contact := get_slide_collision(index)
+		var other := contact.get_collider()
+		if other and other.has_method(&"push_wreck"):
+			other.push_wreck(_planar_velocity, contact.get_normal(), contact.get_position(), delta)
+			break
 
 	if not grounded and is_on_floor() and impact_speed >= MIN_LANDING_SPEED:
 		landed.emit(impact_speed)

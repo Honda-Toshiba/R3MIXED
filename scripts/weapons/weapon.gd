@@ -105,7 +105,8 @@ static func build_model(w: Weapon) -> Node3D:
 		push_warning("Cannot build weapon with a null part.")
 		return null
 	
-	var root := RigidBody3D.new()
+	var root := preload("res://scripts/weapons/dropped_weapon_body.gd").new()
+	root.continuous_cd = true
 	root.name = "weapon_inst_" + w.id 
 	
 	var head_node := w.head.model.instantiate() as Node3D
@@ -189,6 +190,7 @@ static func _hoist_shapes(root: Node3D, part: Node) -> void:
 		while n != root:
 			xf = (n as Node3D).transform * xf
 			n = n.get_parent()
+		shape.owner = null
 		shape.get_parent().remove_child(shape)
 		root.add_child(shape)
 		shape.transform = xf

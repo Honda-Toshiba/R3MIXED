@@ -130,11 +130,19 @@ func get_current_stage(quest: QuestData) -> int:
 ## Objectives the player can currently see, in the quest's order.
 func get_shown_objectives(quest: QuestData) -> Array[QuestObjective]:
 	var shown: Array[QuestObjective] = []
-	var stage := get_current_stage(quest) if is_active(quest.id) else 1 << 30
+	var stage := get_current_stage(quest)
 	for objective in quest.objectives:
-		if objective.stage <= stage:
+		if objective.always_visible or objective.stage <= stage:
 			shown.append(objective)
 	return shown
+
+
+func display_title(quest: QuestData) -> String:
+	var title := quest.title
+	for objective in get_shown_objectives(quest):
+		if not objective.tracker_title.is_empty():
+			title = objective.tracker_title
+	return title
 
 
 ## Moves every shown, unfinished objective that listens for this event.

@@ -1,6 +1,8 @@
 class_name Enemy
 extends CharacterBody3D
 
+signal died
+
 @export var data: EnemyData
 @export var ragdoll: PhysicalBoneSimulator3D
 
@@ -116,14 +118,18 @@ func find_target() -> CharacterBody3D:
 func take_damage(value: int) -> void:
 	if is_dead:
 		return
-	health -= value
+	health -= incoming_damage(value)
 	if health <= 0:
 		die()
+
+func incoming_damage(value: int) -> int:
+	return value
 
 func die() -> void:
 	if is_dead:
 		return
 	is_dead = true
+	died.emit()
 	# Quests count kills by enemy type, e.g. "killed:enemytype_zombie_goon".
 	QuestManager.report_event(StringName("killed:" + String(data.id)))
 	_leave_encounter()
@@ -213,15 +219,27 @@ func drop_weapon() -> Weapon:
 	if data.head_pool.is_empty() or data.tail_pool.is_empty():
 		return null
 	var weapon = Weapon.create_drop(data.head_pool, data.tail_pool, data.odds_head, data.odds_tail)
-	var model = Weapon.build_model(weapon)
+	var model := Weapon.build_model(weapon) as RigidBody3D
+	var orientation := Basis.from_euler(Vector3(randf() * TAU, randf() * TAU, randf() * TAU))
+	var spawn := global_position + Vector3.UP * 0.9
+	var ray := PhysicsRayQueryParameters3D.create(spawn, global_position - Vector3.UP * 1.5, GROUND_MASK)
+	var floor_hit := get_world_3d().direct_space_state.intersect_ray(ray)
+	if not floor_hit.is_empty():
+		var normal: Vector3 = floor_hit.normal
+		for child in model.get_children():
+			var collider := child as CollisionShape3D
+			if not collider or not collider.shape is BoxShape3D:
+				continue
+			var half_size: Vector3 = collider.shape.size * 0.5
+			var bounds := AABB(-half_size, half_size * 2.0)
+			for i in 8:
+				var corner := spawn + orientation * (collider.transform * bounds.get_endpoint(i))
+				var clearance := normal.dot(corner - Vector3(floor_hit.position))
+				if clearance < 0.08:
+					spawn += normal * (0.08 - clearance)
+	model.top_level = true
+	model.transform = Transform3D(orientation, spawn)
 	get_tree().current_scene.add_child(model)
-	
-	model.global_position = global_position
-	model.rotation = Vector3(
-		randf_range(0.0, TAU),
-		randf_range(0.0, TAU),
-		randf_range(0.0, TAU)
-	)
 	launch_random(model)
 	
 	return weapon

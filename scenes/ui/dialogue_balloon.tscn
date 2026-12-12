@@ -34,7 +34,7 @@ modulate_color = Color(1, 1, 1, 0.45)
 layer = 10
 script = ExtResource("1_script")
 speaker_portraits = {
-"ZalaNPC": ExtResource("7_zala"),
+"The ZalaNPC": ExtResource("7_zala"),
 "Goose": ExtResource("7_goose")
 }
 
