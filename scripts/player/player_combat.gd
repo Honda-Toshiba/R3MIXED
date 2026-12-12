@@ -1,6 +1,7 @@
 extends Node
 
 signal damage_dealt(amount: int, critical: bool)
+signal enemy_hit(enemy: Enemy, amount: int, critical: bool)
 
 const BLOOD_SPLATTER := preload("res://scenes/effects/blood_splatter.tscn")
 const WeaponSwingSmear = preload("res://scripts/effects/weapon_swing_smear.gd")
@@ -72,6 +73,7 @@ func damage_enemy(enemy: Enemy, value: int) -> void:
 		return
 	var critical := value > 0 and player.roll_crit()
 	var scaled_damage := value * player.get_weapon_damage_multiplier()
+	scaled_damage *= enemy.get_incoming_weapon_damage_multiplier(player.get_current_weapon())
 	if critical:
 		scaled_damage *= player.get_crit_damage_multiplier()
 	var damage := roundi(scaled_damage)
@@ -79,6 +81,7 @@ func damage_enemy(enemy: Enemy, value: int) -> void:
 		enemy.alert_to_player(player.get_parent() as CharacterBody3D)
 		_spawn_blood_splatter(enemy)
 		damage_dealt.emit(damage, critical)
+		enemy_hit.emit(enemy, damage, critical)
 	enemy.take_damage(damage)
 
 func _spawn_blood_splatter(enemy: Enemy) -> void:

@@ -8,14 +8,15 @@
 [ext_resource type="Resource" uid="uid://qdjn7huqvlc0" path="res://data/parts/tails/tail_torch.tres" id="6_cxy47"]
 [ext_resource type="Resource" uid="uid://db0i3ah03a622" path="res://data/parts/tails/tail_arrow.tres" id="7_mfalh"]
 [ext_resource type="Resource" uid="uid://dmbchuas77f2r" path="res://data/parts/heads/head_grum.tres" id="8_grum"]
-[ext_resource type="Resource" path="res://data/parts/tails/tail_angel.tres" id="9_angel"]
+[ext_resource type="Resource" uid="uid://clpw5vhjqaw1l" path="res://data/parts/tails/tail_angel.tres" id="9_angel"]
+[ext_resource type="Resource" path="res://data/parts/heads/head_namsa.tres" id="10_namsa"]
 
 [resource]
 script = ExtResource("5_jodbm")
 id = &"enemytype_zombie_goon"
 name = "Zombie Goon"
 max_health = 150
-head_pool = Array[ExtResource("1_t6ip2")]([ExtResource("2_pfv4b"), ExtResource("3_7qydi"), ExtResource("4_lgk0q"), ExtResource("8_grum")])
+head_pool = Array[ExtResource("1_t6ip2")]([ExtResource("2_pfv4b"), ExtResource("3_7qydi"), ExtResource("4_lgk0q"), ExtResource("8_grum"), ExtResource("10_namsa")])
 tail_pool = Array[ExtResource("1_t6ip2")]([ExtResource("6_cxy47"), ExtResource("7_mfalh"), ExtResource("9_angel")])
 odds_head = Array[int]([70, 0, 25, 5, 0])
 odds_tail = Array[int]([0, 75, 20, 5, 0])

@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://bbbmw7vua3mre"]
 
+[ext_resource type="Script" uid="uid://cykyuxyc5bdqs" path="res://scripts/weapons/part_abilities/abl_sip_of_grum.gd" id="1_ability"]
 [ext_resource type="PackedScene" uid="uid://byavp1ik0cvmf" path="res://assets/models/parts/heads/model_head_grum/model_head_grum.glb" id="3_2ygek"]
-[ext_resource type="Script" path="res://scripts/weapons/part_abilities/abl_sip_of_grum.gd" id="1_ability"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_t4i1k"]
-size = Vector3(0.34763336, 0.4694519, 0.48876953)
+size = Vector3(0.25023842, 0.5395355, 0.23498535)
 
 [node name="head" type="Node3D" unique_id=1386308882]
 script = ExtResource("1_ability")
@@ -13,7 +13,7 @@ script = ExtResource("1_ability")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.0038398653, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=341304179]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.00049209595, 0.16736794, 0.0061035156)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0008535385, 0.20240974, 0.016540527)
 shape = SubResource("BoxShape3D_t4i1k")
 
 [node name="model_head_grum" parent="." unique_id=866664258 instance=ExtResource("3_2ygek")]
