@@ -1,0 +1,87 @@
+[gd_scene format=3]
+
+[ext_resource type="AudioStream" path="res://audio/egg_burst.wav" id="1_sound"]
+[ext_resource type="Script" path="res://scripts/effects/egg_burst.gd" id="2_effect"]
+
+[sub_resource type="StandardMaterial3D" id="Material_shell"]
+transparency = 1
+vertex_color_use_as_albedo = true
+albedo_color = Color(0.99, 0.89, 0.73, 1)
+roughness = 0.8
+
+[sub_resource type="PrismMesh" id="Prism_shard"]
+material = SubResource("Material_shell")
+size = Vector3(0.12, 0.11, 0.035)
+
+[sub_resource type="Gradient" id="Gradient_shards"]
+offsets = PackedFloat32Array(0, 0.68, 1)
+colors = PackedColorArray(1, 0.93, 0.76, 1, 1, 0.75, 0.54, 1, 0.93, 0.44, 0.28, 0)
+
+[sub_resource type="StandardMaterial3D" id="Material_flash"]
+transparency = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_color = Color(1, 0.79, 0.33, 1)
+
+[sub_resource type="SphereMesh" id="Sphere_flash"]
+material = SubResource("Material_flash")
+radius = 0.48
+height = 0.96
+radial_segments = 12
+rings = 6
+
+[sub_resource type="Curve" id="Curve_flash"]
+_data = [Vector2(0, 0.34), 0.0, 0.0, 0, 0, Vector2(0.25, 0.94), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Gradient" id="Gradient_flash"]
+offsets = PackedFloat32Array(0, 0.25, 1)
+colors = PackedColorArray(1, 0.95, 0.65, 0.85, 1, 0.7, 0.35, 0.5, 1, 0.23, 0.06, 0)
+
+[node name="EggBurst" type="CPUParticles3D"]
+visible = false
+cast_shadow = 0
+emitting = false
+amount = 28
+lifetime = 0.8
+one_shot = true
+explosiveness = 1.0
+lifetime_randomness = 0.22
+mesh = SubResource("Prism_shard")
+emission_shape = 1
+emission_sphere_radius = 0.21
+direction = Vector3(0, 0.75, 0)
+spread = 112.0
+gravity = Vector3(0, -11, 0)
+initial_velocity_min = 2.8
+initial_velocity_max = 6.3
+angular_velocity_min = -440.0
+angular_velocity_max = 440.0
+angle_min = -180.0
+angle_max = 180.0
+scale_amount_min = 0.65
+scale_amount_max = 1.6
+color_ramp = SubResource("Gradient_shards")
+script = ExtResource("2_effect")
+
+[node name="Flash" type="CPUParticles3D" parent="."]
+cast_shadow = 0
+emitting = false
+amount = 1
+lifetime = 0.21
+one_shot = true
+explosiveness = 1.0
+mesh = SubResource("Sphere_flash")
+gravity = Vector3(0, 0, 0)
+scale_amount_min = 2.65
+scale_amount_max = 2.65
+scale_amount_curve = SubResource("Curve_flash")
+color_ramp = SubResource("Gradient_flash")
+
+[node name="Pop" type="AudioStreamPlayer3D" parent="."]
+stream = ExtResource("1_sound")
+volume_db = -8.0
+unit_size = 2.3
+max_distance = 20.0
+
+[connection signal="finished" from="." to="." method="queue_free"]

@@ -11,7 +11,7 @@
 
 [sub_resource type="Resource" id="Melee"]
 script = ExtResource("melee_profile")
-attack_range = 0.98
+attack_range = 1.04
 
 [resource]
 script = ExtResource("2_data")

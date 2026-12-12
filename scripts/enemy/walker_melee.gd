@@ -29,7 +29,7 @@ func maximum_stop_distance(body: CharacterBody3D, reach: float) -> float:
 		var scale3 := global_basis.get_scale().abs()
 		radius = sphere.radius * minf(scale3.x, scale3.z)
 	var collider := body.get_node_or_null("CollisionShape3D") as CollisionShape3D
-	if collider and collider.shape is CapsuleShape3D:
+	if collider and collider.is_inside_tree() and collider.shape is CapsuleShape3D:
 		var scale3 := collider.global_basis.get_scale().abs()
 		radius += (collider.shape as CapsuleShape3D).radius * minf(scale3.x, scale3.z)
 	return maxf(0.0, reach + radius - WalkerApproach.INSET)

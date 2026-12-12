@@ -1,0 +1,80 @@
+[gd_scene format=4]
+
+[ext_resource type="PackedScene" uid="uid://bgyxiqrjdb4g6" path="res://assets/models/enemies/walking_enemy/walking_enemy.tscn" id="1_base"]
+[ext_resource type="Resource" path="res://data/enemies/enemy_egg.tres" id="2_data"]
+[ext_resource type="Script" path="res://scripts/enemy/egg_charge.gd" id="3_charge"]
+[ext_resource type="PackedScene" path="res://assets/models/enemies/egg/egg_model.tscn" id="4_model"]
+[ext_resource type="AnimationLibrary" path="res://assets/models/enemies/egg/egg_animations.tres" id="5_animations"]
+[ext_resource type="Script" uid="uid://dck875ieg0lp1" path="res://scripts/enemy/walking_enemy_animation.gd" id="6_motion"]
+[ext_resource type="PackedScene" path="res://scenes/effects/egg_burst.tscn" id="7_burst"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_body"]
+radius = 0.39
+height = 1.52
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_charge_range"]
+radius = 2.45
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNode_Idle"]
+animation = &"Idle"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNode_Walk"]
+animation = &"Walk"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNode_Jump"]
+animation = &"Jump"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNode_Brace"]
+animation = &"Brace"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="Transition_Start"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="Transition_Walk"]
+xfade_time = 0.12
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="Transition_Jump"]
+xfade_time = 0.08
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="Transition_Brace"]
+xfade_time = 0.07
+
+[sub_resource type="AnimationNodeStateMachine" id="StateMachine_motion"]
+states/Start/position = Vector2(70, 110)
+states/Idle/node = SubResource("AnimationNode_Idle")
+states/Idle/position = Vector2(235, 110)
+states/Walk/node = SubResource("AnimationNode_Walk")
+states/Walk/position = Vector2(530, 110)
+states/Jump/node = SubResource("AnimationNode_Jump")
+states/Jump/position = Vector2(385, 275)
+states/CombatReady/node = SubResource("AnimationNode_Brace")
+states/CombatReady/position = Vector2(385, -55)
+states/End/position = Vector2(700, 110)
+transitions = ["Start", "Idle", SubResource("Transition_Start"), "Idle", "Walk", SubResource("Transition_Walk"), "Walk", "Idle", SubResource("Transition_Walk"), "Idle", "Jump", SubResource("Transition_Jump"), "Walk", "Jump", SubResource("Transition_Jump"), "Jump", "Idle", SubResource("Transition_Walk"), "Jump", "Walk", SubResource("Transition_Walk"), "Idle", "CombatReady", SubResource("Transition_Brace"), "Walk", "CombatReady", SubResource("Transition_Brace"), "Jump", "CombatReady", SubResource("Transition_Brace"), "CombatReady", "Idle", SubResource("Transition_Walk"), "CombatReady", "Walk", SubResource("Transition_Walk"), "CombatReady", "Jump", SubResource("Transition_Jump")]
+
+[node name="EggEnemy" instance=ExtResource("1_base")]
+data = ExtResource("2_data")
+
+[node name="CollisionShape3D" parent="." index="0" unique_id=1026760661]
+position = Vector3(0, 0.76, 0)
+shape = SubResource("CapsuleShape3D_body")
+
+[node name="MeleeReach" parent="Root Scene" parent_id_path=PackedInt32Array(1840065520) index="0" unique_id=631781989 node_paths=PackedStringArray("egg_model", "shell")]
+position = Vector3(0, 0.96, 0)
+shape = SubResource("SphereShape3D_charge_range")
+target_position = Vector3(0, 0, 0)
+script = ExtResource("3_charge")
+egg_model = NodePath("../EggModel")
+shell = NodePath("../EggModel/Shell/EggAsset/Cube_001_Cube_000")
+
+[node name="EggModel" parent="Root Scene" parent_id_path=PackedInt32Array(1840065520) index="2" instance=ExtResource("4_model")]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Root Scene" parent_id_path=PackedInt32Array(1840065520) index="3"]
+libraries/ = ExtResource("5_animations")
+
+[node name="AnimationTree" type="AnimationTree" parent="Root Scene" parent_id_path=PackedInt32Array(1840065520) index="4"]
+tree_root = SubResource("StateMachine_motion")
+anim_player = NodePath("../AnimationPlayer")
+script = ExtResource("6_motion")
+
+[node name="EggBurst" parent="." index="6" instance=ExtResource("7_burst")]

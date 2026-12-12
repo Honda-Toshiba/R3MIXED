@@ -12,7 +12,7 @@ radius = 0.36
 height = 1.94
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_melee"]
-radius = 0.24
+radius = 0.30
 
 [sub_resource type="StandardMaterial3D" id="Material_skull"]
 resource_name = "Skull"
