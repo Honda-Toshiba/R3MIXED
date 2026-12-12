@@ -4,7 +4,10 @@ extends Node3D
 const BASE_CRIT_DAMAGE_MULTIPLIER: float = 3.0
 
 signal health_changed(current_health: int, maximum_health: int)
+signal healed(amount: int)
 signal slot_changed(slot: int)
+
+var _healing_remainder: float = 0.0
 
 @export var max_health: int:
 	set(value):
@@ -14,6 +17,8 @@ signal slot_changed(slot: int)
 var health: int:
 	set(value):
 		health = clampi(value, 0, max_health)
+		if health <= 0 or health >= max_health:
+			_healing_remainder = 0.0
 		health_changed.emit(health, max_health)
 
 @export_range(0.1, 2.0, 0.05, "or_greater", "suffix:s") var melee_spacing := 0.5
@@ -55,6 +60,18 @@ func take_melee_damage(amount: int) -> void:
 		return
 	_melee_hit_left = melee_spacing
 	health -= amount
+
+func heal(amount: float) -> void:
+	if amount <= 0.0 or health <= 0 or health >= max_health:
+		return
+	# Health is stored as integers; carry fractional healing into later hits.
+	var total := _healing_remainder + amount
+	var whole := floori(total + 0.000001)
+	_healing_remainder = maxf(total - whole, 0.0)
+	if whole > 0:
+		var previous_health := health
+		health += whole
+		healed.emit(health - previous_health)
 
 func roll_crit() -> bool:
 	return randf() < get_crit_chance() / 100.0

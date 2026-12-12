@@ -2972,8 +2972,9 @@ shape = SubResource("BoxShape3D_1jdho")
 [node name="HUDCanvas" type="CanvasLayer" parent="Head/PlayerCamera" unique_id=822434012]
 layer = 2
 
-[node name="DamageNumbersHUD" parent="Head/PlayerCamera/HUDCanvas" unique_id=1922495270 node_paths=PackedStringArray("combat") instance=ExtResource("19_damage_numbers")]
+[node name="DamageNumbersHUD" parent="Head/PlayerCamera/HUDCanvas" unique_id=1922495270 node_paths=PackedStringArray("combat", "player") instance=ExtResource("19_damage_numbers")]
 combat = NodePath("../../../../player_manager/player_combat")
+player = NodePath("../../../../player_manager")
 
 [node name="AbilitiesHUD" parent="Head/PlayerCamera/HUDCanvas" unique_id=177877095 node_paths=PackedStringArray("player") instance=ExtResource("18_abilities")]
 player = NodePath("../../../../player_manager")
