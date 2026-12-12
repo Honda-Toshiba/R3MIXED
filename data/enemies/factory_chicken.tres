@@ -8,12 +8,11 @@
 [ext_resource type="Resource" uid="uid://db0i3ah03a622" path="res://data/parts/tails/tail_arrow.tres" id="7_mfalh"]
 [ext_resource type="Script" uid="uid://beup5om718op6" path="res://scripts/enemy/melee_attack_data.gd" id="Attack"]
 [ext_resource type="Script" uid="uid://bdxgatvfvjhge" path="res://scripts/enemy/walking_enemy_data.gd" id="Data"]
-
-[ext_resource type="Resource" path="res://data/parts/heads/head_grum.tres" id="head_grum"]
-[ext_resource type="Resource" path="res://data/parts/tails/tail_angel.tres" id="tail_angel"]
-[ext_resource type="Resource" path="res://data/parts/heads/head_namsa.tres" id="head_namsa"]
-[ext_resource type="Resource" path="res://data/parts/heads/head_neta.tres" id="head_neta"]
-[ext_resource type="Resource" path="res://data/parts/tails/tail_monk.tres" id="tail_monk"]
+[ext_resource type="Resource" uid="uid://dmbchuas77f2r" path="res://data/parts/heads/head_grum.tres" id="head_grum"]
+[ext_resource type="Resource" uid="uid://dyq5r0e3x52mk" path="res://data/parts/heads/head_namsa.tres" id="head_namsa"]
+[ext_resource type="Resource" uid="uid://b8nsf5v243gne" path="res://data/parts/heads/head_neta.tres" id="head_neta"]
+[ext_resource type="Resource" uid="uid://clpw5vhjqaw1l" path="res://data/parts/tails/tail_angel.tres" id="tail_angel"]
+[ext_resource type="Resource" uid="uid://cr3wasxyal7q3" path="res://data/parts/tails/tail_monk.tres" id="tail_monk"]
 
 [sub_resource type="Resource" id="Profile"]
 script = ExtResource("Attack")
