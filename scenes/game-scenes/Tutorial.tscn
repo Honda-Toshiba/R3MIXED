@@ -5,6 +5,7 @@
 [ext_resource type="Material" uid="uid://bylwjhaqr263c" path="res://assets/materials/layer1_1/mat_street_line.tres" id="3_o7lld"]
 [ext_resource type="PackedScene" uid="uid://c2a033uyre4kh" path="res://scenes/prefabs/player.tscn" id="4_gej7d"]
 [ext_resource type="Texture2D" uid="uid://b0m6gdhq8c06s" path="res://assets/textures/layer1_1/FS013_Sunset.png" id="5_qg1p3"]
+[ext_resource type="PackedScene" uid="uid://by5dc1gvh7rvc" path="res://scenes/tutorial/course.tscn" id="course"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_h6h3t"]
 size = Vector3(8.974318, 1.5, 224.642)
@@ -601,7 +602,7 @@ surface_material_override/0 = ExtResource("3_o7lld")
 shape = SubResource("BoxShape3D_64hkt")
 
 [node name="Player" parent="." unique_id=1686109621 instance=ExtResource("4_gej7d")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -65.97384, 0.35397005, 133.97038)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -67, 3.35397, 133.97038)
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=421786332]
 environment = SubResource("Environment_gej7d")
@@ -611,3 +612,6 @@ transform = Transform3D(0.139057, -0.7768293, 0.6141657, -0.5912446, 0.4323944, 
 light_color = Color(1, 0.735, 0.513, 1)
 light_energy = 2.0
 shadow_enabled = true
+
+[node name="Course" parent="." unique_id=679250343 instance=ExtResource("course")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -67, -0.89603, 134)

@@ -108,6 +108,7 @@
 [ext_resource type="AudioStream" uid="uid://ddp3rib3cya0c" path="res://assets/Audio/radio/radio_track_12.ogg" id="radio_track_12"]
 [ext_resource type="AudioStream" uid="uid://cxbrwb7dn0jq4" path="res://assets/Audio/radio/radio_track_13.ogg" id="radio_track_13"]
 [ext_resource type="AudioStream" uid="uid://3kdgwex3bn3" path="res://assets/Audio/radio/radio_track_14.ogg" id="radio_track_14"]
+[ext_resource type="PackedScene" path="res://scenes/npcs/john_aratronics.tscn" id="tutorial_john"]
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_1"]
 panorama = ExtResource("1_texture2d")
@@ -6326,7 +6327,7 @@ mesh = ExtResource("54_arraymesh")
 surface_material_override/0 = ExtResource("15_material")
 
 [node name="lamp (1)" type="StaticBody3D" parent="NavigationRegion3D/Map" unique_id=1210927211]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -80.32499, -0.36001, 50.115)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -80.32499, -0.4811276, 50.115)
 collision_mask = 0
 
 [node name="Cube" type="MeshInstance3D" parent="NavigationRegion3D/Map/lamp (1)" unique_id=1685284368]
@@ -6664,6 +6665,9 @@ shape = SubResource("BoxShape3D_user_StaticBody3D3")
 
 [node name="The ZalaNPC" parent="NPCs" unique_id=375100907 instance=ExtResource("89_yh4ti")]
 transform = Transform3D(1.682859, 0, 0, 0, 1.682859, 0, 0, 0, 1.682859, -15.309, -0.06, 54.077)
+
+[node name="John Aratronics" parent="NPCs" unique_id=1986751475 instance=ExtResource("tutorial_john")]
+transform = Transform3D(1.4881415, 0, 0, 0, 1.4881415, 0, 0, 0, 1.4881415, -12.25, 0.03, 50.76)
 
 [node name="Goose" parent="NPCs" unique_id=720973695 instance=ExtResource("90_s6bs5")]
 transform = Transform3D(-0.3912972, 0, -1.972806, 0, 2.011235, 0, 1.972806, 0, -0.3912972, -44.559868, -0.47719717, 57.18792)

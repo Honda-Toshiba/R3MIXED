@@ -9,6 +9,13 @@
 [ext_resource type="Texture2D" path="res://assets/textures/ui/dialogue/tex_ui_dialogue_icon_zala.png" id="7_zala"]
 [ext_resource type="Texture2D" path="res://assets/textures/ui/dialogue/tex_ui_dialogue_icon_goose.png" id="7_goose"]
 
+[ext_resource type="Texture2D" path="res://assets/textures/npcs/john_aratronics.png" id="john"]
+
+[sub_resource type="AtlasTexture" id="JohnPortrait"]
+atlas = ExtResource("john")
+region = Rect2(152, 1, 246, 163)
+margin = Rect2(132, 350, 911, 428)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_box"]
 atlas = ExtResource("4_box")
 region = Rect2(463, 626, 1320, 387)
@@ -35,6 +42,7 @@ layer = 10
 script = ExtResource("1_script")
 speaker_portraits = {
 "The ZalaNPC": ExtResource("7_zala"),
+"John Aratronics": SubResource("JohnPortrait"),
 "Goose": ExtResource("7_goose")
 }
 
@@ -131,10 +139,12 @@ expand_mode = 1
 [node name="NameLabel" type="Label" parent="Stage/Namebox"]
 unique_name_in_owner = true
 layout_mode = 0
-offset_left = -4.41
-offset_top = 361.24
-offset_right = 355.0
-offset_bottom = 411.24
+offset_left = 111.0
+offset_top = 346.0
+offset_right = 251.0
+offset_bottom = 391.0
+vertical_alignment = 1
+clip_text = true
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.2)
 theme_override_constants/shadow_offset_x = 1

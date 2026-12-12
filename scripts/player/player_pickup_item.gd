@@ -46,5 +46,8 @@ func look_raycast() -> Dictionary:
 # Pick up weapon if interact
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("interact") and target_weapon != null:
-		player.pickup_weapon(target_weapon, Weapon.build_viewmodel(target_weapon))
-		target_node.get_parent().queue_free() # Delete weapon drop
+		var weapon := target_weapon
+		target_node.get_parent().queue_free()
+		target_weapon = null
+		target_node = null
+		player.pickup_weapon(weapon, Weapon.build_viewmodel(weapon))

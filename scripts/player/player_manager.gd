@@ -83,9 +83,11 @@ func remove_guaranteed_crit_source(ability: PartAbility) -> void:
 
 # Weapons and Inventory
 func pickup_weapon(w: Weapon, model: Node3D) -> void:
-	if inventory.weapons[current_slot] != null:
+	if get_current_weapon() != null:
+		if inventory.add_weapon(w, model) != null:
+			return
 		drop_weapon(current_slot)
-	
+
 	inventory.set_weapon(current_slot, w, model)
 	switch_slot(current_slot)
 	

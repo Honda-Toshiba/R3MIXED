@@ -1,0 +1,36 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" uid="uid://b34daspqkriyd" path="res://assets/materials/layer1_1/fence.tres" id="fence"]
+
+[sub_resource type="BoxShape3D" id="DashFenceShape"]
+size = Vector3(32, 4.2528563, 0.22)
+
+[sub_resource type="QuadMesh" id="DashFencePanel"]
+material = ExtResource("fence")
+size = Vector2(6.4, 3.65)
+
+[node name="DashFence" type="StaticBody3D" unique_id=755998209]
+
+[node name="Collision" type="CollisionShape3D" parent="." unique_id=1099543191]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.1264277, 0)
+shape = SubResource("DashFenceShape")
+
+[node name="Panel1" type="MeshInstance3D" parent="." unique_id=1764768438]
+transform = Transform3D(1, 0, 0, 0, 1.336702, 0, 0, 0, 1, -12.8, 2.056434, 0)
+mesh = SubResource("DashFencePanel")
+
+[node name="Panel2" type="MeshInstance3D" parent="." unique_id=904325214]
+transform = Transform3D(1, 0, 0, 0, 1.336702, 0, 0, 0, 1, -6.4, 2.056434, 0)
+mesh = SubResource("DashFencePanel")
+
+[node name="Panel3" type="MeshInstance3D" parent="." unique_id=2623455]
+transform = Transform3D(1, 0, 0, 0, 1.336702, 0, 0, 0, 1, 0, 2.056434, 0)
+mesh = SubResource("DashFencePanel")
+
+[node name="Panel4" type="MeshInstance3D" parent="." unique_id=87213591]
+transform = Transform3D(1, 0, 0, 0, 1.336702, 0, 0, 0, 1, 6.4, 2.056434, 0)
+mesh = SubResource("DashFencePanel")
+
+[node name="Panel5" type="MeshInstance3D" parent="." unique_id=332430123]
+transform = Transform3D(1, 0, 0, 0, 1.336702, 0, 0, 0, 1, 12.8, 2.056434, 0)
+mesh = SubResource("DashFencePanel")
