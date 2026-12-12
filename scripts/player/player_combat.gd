@@ -4,6 +4,7 @@ signal damage_dealt(amount: int, critical: bool)
 signal enemy_hit(enemy: Enemy, amount: int, critical: bool)
 
 const BLOOD_SPLATTER := preload("res://scenes/effects/blood_splatter.tscn")
+const IMPATIENCE_EXPLOSION := preload("res://scenes/effects/impatience_explosion.tscn")
 const WeaponSwingSmear = preload("res://scripts/effects/weapon_swing_smear.gd")
 const CameraShake = preload("res://scripts/player/player_camera_shake.gd")
 
@@ -77,6 +78,36 @@ func damage_enemy(enemy: Enemy, value: int) -> void:
 	if critical:
 		scaled_damage *= player.get_crit_damage_multiplier()
 	var damage := roundi(scaled_damage)
+	_apply_enemy_damage(enemy, damage, critical)
+
+func detonate_fodder_marks(damage: int) -> void:
+	var targets: Array[Enemy] = []
+	for marker in get_tree().get_nodes_in_group(&"fodder_markers"):
+		var enemy := marker.get_parent() as Enemy
+		if marker.is_active() and enemy != null and not enemy.is_dead and enemy.health > 0 and not enemy.is_queued_for_deletion() and enemy not in targets:
+			targets.append(enemy)
+	# Consume all marks first so their normal 2x hit bonus cannot multiply the blast.
+	for enemy in targets:
+		enemy.clear_fodder_mark()
+	for enemy in targets:
+		_spawn_impatience_explosion(enemy)
+		_apply_enemy_damage(enemy, damage, false)
+
+func _spawn_impatience_explosion(enemy: Enemy) -> void:
+	if not is_instance_valid(enemy) or enemy.is_dead or enemy.health <= 0 or enemy.is_queued_for_deletion():
+		return
+	var hit_position := enemy.global_position
+	var collider := enemy.get_node_or_null("CollisionShape3D") as CollisionShape3D
+	if collider != null:
+		hit_position = collider.global_position
+	var explosion := IMPATIENCE_EXPLOSION.instantiate() as Node3D
+	# The level owns the burst so a killing hit cannot remove it with the enemy.
+	get_tree().current_scene.add_child(explosion)
+	explosion.global_transform = Transform3D(Basis.IDENTITY, hit_position)
+
+func _apply_enemy_damage(enemy: Enemy, damage: int, critical: bool) -> void:
+	if not is_instance_valid(enemy) or enemy.is_dead or enemy.health <= 0 or enemy.is_queued_for_deletion():
+		return
 	if damage > 0:
 		enemy.alert_to_player(player.get_parent() as CharacterBody3D)
 		_spawn_blood_splatter(enemy)

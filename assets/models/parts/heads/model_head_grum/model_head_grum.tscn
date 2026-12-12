@@ -8,6 +8,7 @@ size = Vector3(0.25023842, 0.5395355, 0.23498535)
 
 [node name="head" type="Node3D" unique_id=1386308882]
 script = ExtResource("1_ability")
+ability_name = "Sip of Grum"
 
 [node name="link_head" type="Marker3D" parent="." unique_id=1999763956]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.0038398653, 0)

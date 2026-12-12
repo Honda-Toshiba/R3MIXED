@@ -45,6 +45,15 @@ var _guaranteed_crit_sources: Array[PartAbility] = []
 func _ready() -> void:
 	health = max_health
 
+func _process(delta: float) -> void:
+	if inventory == null:
+		return
+	var recovery_speed := get_ability_recovery_speed_multiplier()
+	for model: Node3D in inventory.models.values():
+		for part in model.get_children():
+			if part is PartAbility:
+				part.advance_cooldown_recovery(delta, recovery_speed)
+
 func _physics_process(delta: float) -> void:
 	_melee_start_left = maxf(0.0, _melee_start_left - delta)
 	_melee_hit_left = maxf(0.0, _melee_hit_left - delta)
@@ -94,6 +103,9 @@ func get_attack_speed_multiplier() -> float:
 
 func get_weapon_damage_multiplier() -> float:
 	return maxf(weapon_damage_multiplier, 0.0)
+
+func get_ability_recovery_speed_multiplier() -> float:
+	return _get_weapon_passive_multiplier(PartStatBonus.Stat.ABILITY_RECOVERY_SPEED)
 
 func _get_weapon_passive_multiplier(stat: PartStatBonus.Stat) -> float:
 	var weapon := get_current_weapon()

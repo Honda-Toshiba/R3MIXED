@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://by0ccj0yidt22" path="res://scripts/weapons/part.gd" id="1_cr4v4"]
 [ext_resource type="PackedScene" uid="uid://7641fnoaviy8" path="res://assets/models/parts/heads/model_head_gun/model_head_gun.tscn" id="1_rcqng"]
+[ext_resource type="Script" uid="uid://bpw4v73o1e27d" path="res://scripts/weapons/part_stat_bonus.gd" id="2_c3iys"]
 
 [resource]
 script = ExtResource("1_cr4v4")
@@ -10,6 +11,4 @@ name = "Cleaner"
 rarity = 1
 model = ExtResource("1_rcqng")
 damage = 25
-info_buffs = Array[String](["+10% Maximum Health"])
-info_debuffs = Array[String](["-10% Kill Fellers"])
 metadata/_custom_type_script = "uid://by0ccj0yidt22"

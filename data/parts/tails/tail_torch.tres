@@ -2,14 +2,13 @@
 
 [ext_resource type="PackedScene" uid="uid://bueq3fqse8hca" path="res://assets/models/parts/tails/model_tail_torch/model_tail_torch.tscn" id="1_0fjbv"]
 [ext_resource type="Script" uid="uid://by0ccj0yidt22" path="res://scripts/weapons/part.gd" id="1_tg4lx"]
+[ext_resource type="Script" uid="uid://bpw4v73o1e27d" path="res://scripts/weapons/part_stat_bonus.gd" id="2_dnuy0"]
 
 [resource]
 script = ExtResource("1_tg4lx")
 id = &"tail_torch"
 name = "Torch"
-rarity = 2
+rarity = 1
 model = ExtResource("1_0fjbv")
 damage = 5
-info_buffs = Array[String](["+100% Jump Height"])
-info_debuffs = Array[String](["-99% Sprint Speed"])
 metadata/_custom_type_script = "uid://by0ccj0yidt22"

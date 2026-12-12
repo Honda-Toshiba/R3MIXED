@@ -24,6 +24,7 @@ func _init() -> void:
 	add_child(_lifetime)
 
 func _ready() -> void:
+	add_to_group(&"fodder_markers")
 	_target = get_parent() as Node3D
 	_height_above_target = position.y * _target.global_basis.get_scale().y
 	# Follow the enemy's position without inheriting its turns or animation sway.
