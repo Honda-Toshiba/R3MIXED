@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="R3MIXED"
-run/main_scene="uid://br6ndhmt8us8h"
+run/main_scene="res://scenes/ui/main_menu.tscn"
 config/features=PackedStringArray("4.7")
 config/icon="res://icon.svg"
 

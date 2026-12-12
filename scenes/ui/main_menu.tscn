@@ -1,0 +1,170 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/main_menu.gd" id="1_menu"]
+[ext_resource type="Texture2D" path="res://main menu assets/main_menu without buttons.png" id="2_background"]
+[ext_resource type="Texture2D" path="res://main menu assets/fill color of hovering over play.png" id="3_play_paint"]
+[ext_resource type="Texture2D" path="res://main menu assets/fill color of hovering over quit.png" id="4_quit_paint"]
+[ext_resource type="Texture2D" path="res://main menu assets/unbolded_play.png" id="5_play"]
+[ext_resource type="Texture2D" path="res://main menu assets/bolded_play.png" id="6_play_bold"]
+[ext_resource type="Texture2D" path="res://main menu assets/unbolded_quit.png" id="7_quit"]
+[ext_resource type="Texture2D" path="res://main menu assets/bolded_quit.png" id="8_quit_bold"]
+[ext_resource type="Shader" path="res://assets/shaders/ui/menu_brush_reveal.gdshader" id="9_reveal"]
+[ext_resource type="Texture2D" path="res://main menu assets/unbolded_settings.png" id="10_settings"]
+[ext_resource type="Texture2D" path="res://main menu assets/fill color of hovering over settings.png" id="11_settings_paint"]
+[ext_resource type="Shader" path="res://assets/shaders/ui/menu_ink_weight.gdshader" id="12_ink"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_play"]
+resource_local_to_scene = true
+shader = ExtResource("9_reveal")
+shader_parameter/progress = 0.0
+shader_parameter/paint_bounds = Vector4(0, 376, 612, 342)
+shader_parameter/slant = 0.72
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_quit"]
+resource_local_to_scene = true
+shader = ExtResource("9_reveal")
+shader_parameter/progress = 0.0
+shader_parameter/paint_bounds = Vector4(516, 334, 500, 214)
+shader_parameter/slant = 0.18
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_play"]
+atlas = ExtResource("5_play")
+region = Rect2(104, 372, 384, 292)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_play_bold"]
+atlas = ExtResource("6_play_bold")
+region = Rect2(104, 372, 384, 292)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_quit"]
+atlas = ExtResource("7_quit")
+region = Rect2(621, 329, 341, 177)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_quit_bold"]
+atlas = ExtResource("8_quit_bold")
+region = Rect2(621, 329, 341, 177)
+filter_clip = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_settings_paint"]
+resource_local_to_scene = true
+shader = ExtResource("9_reveal")
+shader_parameter/progress = 0.0
+shader_parameter/paint_bounds = Vector4(0, 323, 1024, 525)
+shader_parameter/slant = 0.55
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_settings_ink"]
+resource_local_to_scene = true
+shader = ExtResource("12_ink")
+shader_parameter/stroke_width = 0.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_settings"]
+atlas = ExtResource("10_settings")
+region = Rect2(16, 366, 948, 398)
+filter_clip = true
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_menu")
+
+[node name="Paper" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 1, 1, 1)
+
+[node name="Artwork" type="Control" parent="."]
+layout_mode = 0
+offset_right = 1024.0
+offset_bottom = 1024.0
+mouse_filter = 2
+
+[node name="Background" type="TextureRect" parent="Artwork"]
+layout_mode = 0
+offset_right = 1024.0
+offset_bottom = 1024.0
+mouse_filter = 2
+texture = ExtResource("2_background")
+
+[node name="PlayPaint" type="TextureRect" parent="Artwork"]
+visible = false
+material = SubResource("ShaderMaterial_play")
+layout_mode = 0
+offset_right = 1024.0
+offset_bottom = 1024.0
+mouse_filter = 2
+texture = ExtResource("3_play_paint")
+
+[node name="QuitPaint" type="TextureRect" parent="Artwork"]
+visible = false
+material = SubResource("ShaderMaterial_quit")
+layout_mode = 0
+offset_right = 1024.0
+offset_bottom = 1024.0
+mouse_filter = 2
+texture = ExtResource("4_quit_paint")
+
+[node name="Play" type="TextureButton" parent="Artwork"]
+layout_mode = 0
+offset_left = 104.0
+offset_top = 372.0
+offset_right = 488.0
+offset_bottom = 664.0
+mouse_default_cursor_shape = 2
+accessibility_name = "Play"
+texture_normal = SubResource("AtlasTexture_play")
+texture_hover = SubResource("AtlasTexture_play_bold")
+texture_pressed = SubResource("AtlasTexture_play_bold")
+texture_focused = SubResource("AtlasTexture_play_bold")
+
+[node name="Quit" type="TextureButton" parent="Artwork"]
+layout_mode = 0
+offset_left = 621.0
+offset_top = 329.0
+offset_right = 962.0
+offset_bottom = 506.0
+mouse_default_cursor_shape = 2
+accessibility_name = "Quit"
+texture_normal = SubResource("AtlasTexture_quit")
+texture_hover = SubResource("AtlasTexture_quit_bold")
+texture_pressed = SubResource("AtlasTexture_quit_bold")
+texture_focused = SubResource("AtlasTexture_quit_bold")
+
+[node name="SettingsArtwork" type="Control" parent="Artwork"]
+layout_mode = 0
+offset_left = 592.0
+offset_top = 427.0
+offset_right = 1616.0
+offset_bottom = 1451.0
+scale = Vector2(0.38, 0.38)
+mouse_filter = 2
+
+[node name="SettingsPaint" type="TextureRect" parent="Artwork/SettingsArtwork"]
+visible = false
+material = SubResource("ShaderMaterial_settings_paint")
+layout_mode = 0
+offset_right = 1024.0
+offset_bottom = 1024.0
+mouse_filter = 2
+texture = ExtResource("11_settings_paint")
+
+[node name="Settings" type="TextureButton" parent="Artwork/SettingsArtwork"]
+material = SubResource("ShaderMaterial_settings_ink")
+layout_mode = 0
+offset_left = 16.0
+offset_top = 366.0
+offset_right = 964.0
+offset_bottom = 764.0
+mouse_default_cursor_shape = 2
+accessibility_name = "Settings"
+texture_normal = SubResource("AtlasTexture_settings")
