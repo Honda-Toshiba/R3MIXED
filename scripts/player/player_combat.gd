@@ -31,7 +31,7 @@ func _ready() -> void:
 # Main combat functionality
 
 func attack(swing_direction: float = 1.0) -> void:
-	if player.get_current_weapon() == null:
+	if player.is_dead or player.get_current_weapon() == null:
 		return
 	if camera is CameraShake:
 		camera.shake_attack(swing_direction, player.get_attack_speed_multiplier())

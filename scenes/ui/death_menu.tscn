@@ -1,0 +1,24 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/ui/choice_popup.tscn" id="1_popup"]
+[ext_resource type="Script" path="res://scripts/ui/death_menu.gd" id="2_script"]
+
+[node name="DeathMenu" instance=ExtResource("1_popup")]
+script = ExtResource("2_script")
+secondary_enabled = false
+
+[node name="Dim" parent="." index="0"]
+color = Color(0.02, 0.03, 0.05, 0.78)
+
+[node name="Description" parent="Stage/Card/Panel/Content" index="4"]
+text = "Restart this level with the inventory you had when you entered. Weapons picked up or remixed during this attempt will be lost."
+
+[node name="Title" parent="Stage/Card/TitlePlate" index="0"]
+text = "YOU DIED"
+
+[node name="BackButton" parent="Stage/Card/Buttons" index="0"]
+tooltip_text = "Main menu is not available yet."
+text = "MAIN MENU"
+
+[node name="StartButton" parent="Stage/Card/Buttons" index="1"]
+text = "RESTART LEVEL"

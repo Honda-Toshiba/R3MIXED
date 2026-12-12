@@ -32,14 +32,17 @@ func is_busy() -> bool:
 	return _busy
 
 
-## Awaitable. Returns once the new level has faded in.
-func change_scene(path: String) -> void:
+## Awaitable. Returns whether the new level loaded, after fading back in.
+func change_scene(path: String) -> bool:
 	if _busy:
-		return
+		return false
 	if not ResourceLoader.exists(path):
 		push_error("SceneTransition: no scene at '%s'." % path)
-		return
+		return false
+	var was_paused := get_tree().paused
 	_busy = true
+	# Freeze both levels during the fades, including normal travel into a level.
+	get_tree().paused = true
 	show()
 	_black.mouse_filter = Control.MOUSE_FILTER_STOP
 	Music.fade_out(music_fade_out_time)
@@ -61,6 +64,8 @@ func change_scene(path: String) -> void:
 	_black.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	hide()
 	_busy = false
+	get_tree().paused = false if error == OK else was_paused
+	return error == OK
 
 
 func _fade(alpha: float, time: float) -> Signal:

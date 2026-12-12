@@ -6,8 +6,10 @@ const BASE_CRIT_DAMAGE_MULTIPLIER: float = 3.0
 signal health_changed(current_health: int, maximum_health: int)
 signal healed(amount: int)
 signal slot_changed(slot: int)
+signal died
 
 var _healing_remainder: float = 0.0
+var is_dead: bool = false
 
 @export var max_health: int:
 	set(value):
@@ -16,10 +18,14 @@ var _healing_remainder: float = 0.0
 
 var health: int:
 	set(value):
+		var previous_health := health
 		health = clampi(value, 0, max_health)
 		if health <= 0 or health >= max_health:
 			_healing_remainder = 0.0
 		health_changed.emit(health, max_health)
+		if previous_health > 0 and health == 0 and not is_dead:
+			is_dead = true
+			died.emit()
 
 @export_range(0.1, 2.0, 0.05, "or_greater", "suffix:s") var melee_spacing := 0.5
 var _melee_start_left := 0.0
@@ -199,6 +205,8 @@ func apply_inventory_layout(layout: Array[Weapon]) -> bool:
 
 # Input handling
 func _unhandled_input(event: InputEvent) -> void:
+	if is_dead:
+		return
 	for action in InputMap.get_actions():
 		# Switch slot
 		if action.begins_with("slot_") and event.is_action_pressed(action):

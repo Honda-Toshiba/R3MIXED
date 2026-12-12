@@ -163,6 +163,8 @@ func hide_weapon_popup() -> void:
 	_popup_card.card_viewport.render_target_update_mode = SubViewport.UPDATE_DISABLED
 
 func _input(event: InputEvent) -> void:
+	if is_instance_valid(player) and player.is_dead:
+		return
 	if event is InputEventMouse:
 		_mouse_position = event.position
 	if event.is_echo():
@@ -183,7 +185,7 @@ func _input(event: InputEvent) -> void:
 ## transition is running, or something has locked the player's controls
 ## (NPC dialogue, the manhole quest menu).
 func is_blocked_by_other_ui() -> bool:
-	if get_tree().paused or SceneTransition.is_busy():
+	if get_tree().paused or SceneTransition.is_busy() or (is_instance_valid(player) and player.is_dead):
 		return true
 	var movement := player.player_movement if is_instance_valid(player) else null
 	return movement != null and movement.controls_locked

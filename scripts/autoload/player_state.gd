@@ -6,11 +6,19 @@ extends Node
 ## The same Weapon resources move over, so anything stored on them (parts,
 ## quality, future part XP) comes along. Viewmodels are rebuilt, which means
 ## ability cooldowns and movement state (dash charges etc.) start fresh.
+## A separate copy of the state on level entry is kept for death retries, so
+## loot and remixes from a failed attempt never overwrite that checkpoint.
 
 var _has_snapshot := false
 var _weapons: Array[Weapon] = []
 var _slot := 0
 var _health := 0
+
+var _entry_scene := ""
+var _entry_weapons: Array[Weapon] = []
+var _entry_slot := 0
+var _entry_health := 0
+var _restarting := false
 
 
 func _ready() -> void:
@@ -38,15 +46,45 @@ func restore() -> void:
 	var player := find_player()
 	if player == null:
 		return
-	_has_snapshot = false
 	var inventory := player.inventory
+	var layout: Array[Weapon] = []
+	layout.resize(inventory.weapons.size())
 	for slot in mini(_weapons.size(), inventory.weapons.size()):
-		var weapon := _weapons[slot]
-		if weapon != null:
-			inventory.set_weapon(slot, weapon, Weapon.build_viewmodel(weapon))
+		layout[slot] = _weapons[slot]
+	if not player.apply_inventory_layout(layout):
+		return
+	_has_snapshot = false
 	# Don't carry a dead player into the next level.
 	player.health = _health if _health > 0 else player.max_health
 	player.switch_slot(clampi(_slot, 0, inventory.weapons.size() - 1))
+
+## Save only after the incoming state has been restored and the level is ready.
+func capture_level_entry() -> void:
+	var player := find_player()
+	var scene := get_tree().current_scene
+	if player == null or scene == null:
+		return
+	_entry_scene = scene.scene_file_path
+	_entry_weapons = _copy_weapons(player.inventory.weapons)
+	_entry_slot = player.current_slot
+	_entry_health = player.health
+
+func can_restart_level() -> bool:
+	return not _entry_scene.is_empty() and ResourceLoader.exists(_entry_scene)
+
+func restart_current_level() -> bool:
+	if SceneTransition.is_busy() or not can_restart_level():
+		return false
+	_restarting = true
+	var succeeded: bool = await SceneTransition.change_scene(_entry_scene)
+	_restarting = false
+	return succeeded
+
+func _copy_weapons(weapons: Array[Weapon]) -> Array[Weapon]:
+	var copies: Array[Weapon] = []
+	for weapon in weapons:
+		copies.append(weapon.copy_state() if weapon != null else null)
+	return copies
 
 
 ## The Player (player_manager) node of the current level, or null.
@@ -61,8 +99,16 @@ func find_player() -> Player:
 
 
 func _on_scene_leaving(_path: String) -> void:
-	capture()
+	if _restarting:
+		# Do not replace the entry inventory with the dead player's failed run.
+		_weapons = _copy_weapons(_entry_weapons)
+		_slot = _entry_slot
+		_health = _entry_health
+		_has_snapshot = true
+	else:
+		capture()
 
 
 func _on_scene_changed() -> void:
 	restore()
+	capture_level_entry()
