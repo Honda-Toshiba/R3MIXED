@@ -6,6 +6,8 @@
 [ext_resource type="PackedScene" uid="uid://c2a033uyre4kh" path="res://scenes/prefabs/player.tscn" id="4_gej7d"]
 [ext_resource type="Texture2D" uid="uid://b0m6gdhq8c06s" path="res://assets/textures/layer1_1/FS013_Sunset.png" id="5_qg1p3"]
 [ext_resource type="PackedScene" uid="uid://by5dc1gvh7rvc" path="res://scenes/tutorial/course.tscn" id="course"]
+[ext_resource type="Script" path="res://scripts/audio/level_music.gd" id="level_music"]
+[ext_resource type="AudioStream" path="res://assets/Audio/music/Bar.mp3" id="bar_music"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_h6h3t"]
 size = Vector3(8.974318, 1.5, 224.642)
@@ -615,3 +617,7 @@ shadow_enabled = true
 
 [node name="Course" parent="." unique_id=679250343 instance=ExtResource("course")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -67, -0.89603, 134)
+
+[node name="LevelMusic" type="Node" parent="."]
+script = ExtResource("level_music")
+stream = ExtResource("bar_music")

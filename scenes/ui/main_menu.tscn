@@ -12,6 +12,9 @@
 [ext_resource type="Texture2D" path="res://main menu assets/unbolded_settings.png" id="10_settings"]
 [ext_resource type="Texture2D" path="res://main menu assets/fill color of hovering over settings.png" id="11_settings_paint"]
 [ext_resource type="Shader" path="res://assets/shaders/ui/menu_ink_weight.gdshader" id="12_ink"]
+[ext_resource type="Script" path="res://scripts/audio/level_music.gd" id="level_music"]
+[ext_resource type="AudioStream" path="res://assets/Audio/music/Bar.mp3" id="bar_music"]
+[ext_resource type="AudioStream" path="res://assets/Audio/ui/menu_scratch.wav" id="scratch"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_play"]
 resource_local_to_scene = true
@@ -168,3 +171,13 @@ offset_bottom = 764.0
 mouse_default_cursor_shape = 2
 accessibility_name = "Settings"
 texture_normal = SubResource("AtlasTexture_settings")
+
+[node name="LevelMusic" type="Node" parent="."]
+script = ExtResource("level_music")
+stream = ExtResource("bar_music")
+
+[node name="HoverScratch" type="AudioStreamPlayer" parent="."]
+process_mode = 3
+stream = ExtResource("scratch")
+volume_db = -9.0
+bus = &"SFX"

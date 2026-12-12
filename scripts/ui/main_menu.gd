@@ -1,6 +1,6 @@
 extends Control
 
-const MAIN_LEVEL := "res://scenes/game-scenes/level.tscn"
+const TUTORIAL := "res://scenes/game-scenes/Tutorial.tscn"
 # Frame the painted title and buttons with room for both hover strokes.
 const ARTWORK_FRAME := Rect2(-16.0, -73.0, 1136.0, 856.0)
 
@@ -9,6 +9,7 @@ const ARTWORK_FRAME := Rect2(-16.0, -73.0, 1136.0, 856.0)
 @onready var _quit: TextureButton = $Artwork/Quit
 @onready var _settings: TextureButton = $Artwork/SettingsArtwork/Settings
 
+var _next_scratch_ms := 0
 var _brush_tweens: Dictionary[TextureRect, Tween] = {}
 
 
@@ -23,7 +24,7 @@ func _ready() -> void:
 	_settings.mouse_exited.connect(func(): _set_settings_ink(_settings.has_focus()))
 	_settings.focus_entered.connect(_set_settings_ink.bind(true))
 	_settings.focus_exited.connect(func(): _set_settings_ink(_settings.is_hovered()))
-	_settings.pressed.connect(_quit_game)
+	_settings.pressed.connect(GameMenu.open_title_settings)
 	_play.pressed.connect(_play_level)
 	_quit.pressed.connect(_quit_game)
 
@@ -40,6 +41,7 @@ func _set_settings_ink(bold: bool) -> void:
 
 
 func _connect_brush(button: TextureButton, brush: TextureRect) -> void:
+	button.mouse_entered.connect(_play_scratch)
 	button.mouse_entered.connect(_animate_brush.bind(brush, true))
 	button.mouse_exited.connect(_animate_brush.bind(brush, false))
 
@@ -59,8 +61,15 @@ func _animate_brush(brush: TextureRect, hovered: bool) -> void:
 		tween.tween_callback(brush.hide)
 
 
+func _play_scratch() -> void:
+	var now := Time.get_ticks_msec()
+	if now >= _next_scratch_ms and not SceneTransition.is_busy():
+		_next_scratch_ms = now + 90
+		$HoverScratch.play()
+
+
 func _play_level() -> void:
-	SceneTransition.change_scene(MAIN_LEVEL)
+	SceneTransition.change_scene(TUTORIAL)
 
 
 func _quit_game() -> void:

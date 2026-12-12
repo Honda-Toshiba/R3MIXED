@@ -3,6 +3,7 @@ extends CanvasLayer
 @onready var card: PanelContainer = %Card
 @onready var settings = $Settings
 var page: Control
+var _from_title := false
 var _previous_mouse := Input.MOUSE_MODE_CAPTURED
 var _previous_focus: WeakRef
 
@@ -23,6 +24,13 @@ func _ready() -> void:
 	%Continue.pressed.connect(_close)
 	for button: Button in card.find_children("*", "Button", true, false):
 		button.mouse_entered.connect(button.grab_focus)
+
+func open_title_settings() -> void:
+	if visible or SceneTransition.is_busy():
+		return
+	_from_title = true
+	_open()
+	_pause_page(%Audio)
 
 func _input(event: InputEvent) -> void:
 	if not visible:
@@ -61,7 +69,9 @@ func _open() -> void:
 
 func _pause_page(focus: Control) -> void:
 	settings.save_changes()
-	_show_page(%PausePage, "Paused", focus)
+	%Resume.text = "Back" if _from_title else "Resume"
+	%Exit.visible = not _from_title
+	_show_page(%PausePage, "Settings" if _from_title else "Paused", focus)
 
 func _show_page(next: Control, title: String, focus: Control) -> void:
 	for child: Control in %Pages.get_children():
@@ -95,6 +105,7 @@ func _close() -> void:
 	settings.save_changes()
 	hide()
 	page = null
+	_from_title = false
 	get_tree().paused = false
 	Input.mouse_mode = _previous_mouse
 	if _previous_focus:
