@@ -1,5 +1,10 @@
 [gd_scene format=4]
 
+[ext_resource type="PackedScene" path="res://scenes/prefabs/environment/sewer_atmosphere/channel_drip.tscn" id="fx_channel_drip"]
+[ext_resource type="Texture2D" path="res://assets/environment/sewer_atmosphere/decals/lime_trails.png" id="fx_lime_trails"]
+[ext_resource type="Texture2D" path="res://assets/environment/sewer_atmosphere/decals/oxide_trails.png" id="fx_oxide_trails"]
+[ext_resource type="Texture2D" path="res://assets/environment/sewer_atmosphere/decals/tide_deposit.png" id="fx_tide_deposit"]
+
 [ext_resource type="PackedScene" path="res://scenes/prefabs/environment/sewer_rooms/ribbed_vault.tscn" id="vault"]
 
 [ext_resource type="PackedScene" path="res://scenes/prefabs/environment/sewer_tunnel/arch.tscn" id="arch"]
@@ -68,6 +73,7 @@ position = Vector3(0, 0, 16.86)
 rotation_degrees = Vector3(0, 90, 0)
 
 [node name="Banks" type="MeshInstance3D" parent="."]
+layers = 524289
 mesh = SubResource("OverflowBanks")
 material_override = ExtResource("paving")
 
@@ -317,7 +323,7 @@ position = Vector3(14, 3.9, -16.92)
 
 [node name="SluiceBounce" type="OmniLight3D" parent="."]
 position = Vector3(0, 7.5, 10.1)
-light_color = Color(0.55,0.74,0.78,1)
+light_color = Color(0.50,0.66,0.79,1)
 light_energy = 2.15
 omni_range = 21
 omni_attenuation = 1.26
@@ -334,3 +340,62 @@ omni_attenuation = 1.26
 distance_fade_enabled = true
 distance_fade_begin = 48.0
 distance_fade_length = 10.0
+
+[node name="Atmosphere" type="Node3D" parent="."]
+
+[node name="OverflowLeak" parent="Atmosphere" instance=ExtResource("fx_channel_drip")]
+position = Vector3(0, -0.034, 9.5)
+fall_height = 14.765
+first_drop_delay = 2.25
+
+[node name="LeftGateScale" type="Decal" parent="Atmosphere"]
+transform = Transform3D(-1, 0, 0, 0, 0, -1, 0, -1, 0, -14.8, 2.15, 16.95)
+size = Vector3(3.2, 0.5, 4.15)
+texture_albedo = ExtResource("fx_lime_trails")
+modulate = Color(1,1,1,0.89)
+cull_mask = 524288
+normal_fade = 0.42
+upper_fade = 0.28
+lower_fade = 0.28
+distance_fade_enabled = true
+distance_fade_begin = 24
+distance_fade_length = 9
+
+[node name="RightGateRust" type="Decal" parent="Atmosphere"]
+transform = Transform3D(-1, 0, 0, 0, 0, -1, 0, -1, 0, 7.85, 2.36, 16.95)
+size = Vector3(2.7, 0.5, 4.6)
+texture_albedo = ExtResource("fx_oxide_trails")
+modulate = Color(1,1,1,0.89)
+cull_mask = 524288
+normal_fade = 0.42
+upper_fade = 0.28
+lower_fade = 0.28
+distance_fade_enabled = true
+distance_fade_begin = 24
+distance_fade_length = 9
+
+[node name="EastFloodLine" type="Decal" parent="Atmosphere"]
+transform = Transform3D(0, -1, 0, 0, 0, -1, 1, 0, 0, 19.96, 1.08, 10.4)
+size = Vector3(8, 0.4, 1.28)
+texture_albedo = ExtResource("fx_tide_deposit")
+modulate = Color(1,1,1,0.89)
+cull_mask = 524288
+normal_fade = 0.42
+upper_fade = 0.28
+lower_fade = 0.28
+distance_fade_enabled = true
+distance_fade_begin = 24
+distance_fade_length = 9
+
+[node name="SiltAtBend" type="Decal" parent="Atmosphere"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.55, 0.018, 7.8)
+size = Vector3(1, 0.16, 3.65)
+texture_albedo = ExtResource("fx_tide_deposit")
+modulate = Color(1,1,1,0.89)
+cull_mask = 524288
+normal_fade = 0.42
+upper_fade = 0.28
+lower_fade = 0.28
+distance_fade_enabled = true
+distance_fade_begin = 24
+distance_fade_length = 9

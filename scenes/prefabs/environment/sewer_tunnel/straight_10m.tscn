@@ -103,13 +103,13 @@ _surfaces = [{
 [node name="Straight10m" type="Node3D" unique_id=770965736]
 
 [node name="BrickLining" type="MeshInstance3D" parent="." unique_id=1981976478]
-layers = 1025
+layers = 525313
 cast_shadow = 2
 material_override = ExtResource("1_e5eu2")
 mesh = SubResource("ArrayMesh_uyoiy")
 
 [node name="FlagstoneWalks" type="MeshInstance3D" parent="." unique_id=1796458815]
-layers = 1025
+layers = 525313
 material_override = ExtResource("2_5h6je")
 mesh = SubResource("ArrayMesh_fx7an")
 

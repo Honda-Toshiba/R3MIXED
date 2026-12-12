@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://assets/environment/sewer_atmosphere/materials/surface_wake.gdshader" id="fx_foam"]
+
+[sub_resource type="ShaderMaterial" id="Foam"]
+render_priority = 3
+shader = ExtResource("fx_foam")
+shader_parameter/single_impact = false
+
+[sub_resource type="PlaneMesh" id="Wake"]
+material = SubResource("Foam")
+size = Vector2(1, 1)
+
+[node name="SurfaceWake" type="MeshInstance3D"]
+cast_shadow = 0
+visibility_range_end = 36
+mesh = SubResource("Wake")

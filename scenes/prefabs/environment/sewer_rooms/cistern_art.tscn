@@ -1,5 +1,10 @@
 [gd_scene format=4]
 
+[ext_resource type="Texture2D" path="res://assets/environment/sewer_atmosphere/decals/lime_trails.png" id="fx_lime_trails"]
+[ext_resource type="Texture2D" path="res://assets/environment/sewer_atmosphere/decals/oxide_trails.png" id="fx_oxide_trails"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/environment/sewer_atmosphere/skylight_motes.tscn" id="fx_skylight_motes"]
+[ext_resource type="Texture2D" path="res://assets/environment/sewer_atmosphere/decals/tide_deposit.png" id="fx_tide_deposit"]
+
 [ext_resource type="Material" path="res://assets/environment/sewer_tunnel/materials/brick.tres" id="brick"]
 
 [ext_resource type="Material" path="res://assets/environment/sewer_tunnel/materials/arch_stone.tres" id="stone"]
@@ -475,7 +480,7 @@ rotation_degrees = Vector3(0, 180, 0)
 
 [node name="SkylightBounce" type="OmniLight3D" parent="."]
 position = Vector3(0, 11.5, 0)
-light_color = Color(0.55,0.74,0.78,1)
+light_color = Color(0.49,0.69,0.84,1)
 light_energy = 3.1
 omni_range = 25
 omni_attenuation = 1.26
@@ -512,3 +517,86 @@ omni_attenuation = 1.26
 distance_fade_enabled = true
 distance_fade_begin = 48.0
 distance_fade_length = 10.0
+
+[node name="Atmosphere" type="Node3D" parent="."]
+
+[node name="ShaftMotes" parent="Atmosphere" instance=ExtResource("fx_skylight_motes")]
+position = Vector3(0, 8.5, 0)
+
+[node name="BayPatina1" type="Decal" parent="Atmosphere"]
+transform = Transform3D(0.7986355, -0.601815, 0, 0, 0, -1, 0.601815, 0.7986355, 0, 14.35329, 3.5, -19.04746)
+size = Vector3(3.2, 0.82, 5.9)
+texture_albedo = ExtResource("fx_lime_trails")
+modulate = Color(1,1,1,0.89)
+cull_mask = 524288
+normal_fade = 0.42
+upper_fade = 0.28
+lower_fade = 0.28
+distance_fade_enabled = true
+distance_fade_begin = 24
+distance_fade_length = 9
+
+[node name="BayPatina2" type="Decal" parent="Atmosphere"]
+transform = Transform3D(0.5299193, -0.8480481, 0, 0, 0, -1, 0.8480481, 0.5299193, 0, 20.22595, 1.2, -12.63857)
+size = Vector3(7.6, 0.82, 1.4)
+texture_albedo = ExtResource("fx_tide_deposit")
+modulate = Color(1,1,1,0.89)
+cull_mask = 524288
+normal_fade = 0.42
+upper_fade = 0.28
+lower_fade = 0.28
+distance_fade_enabled = true
+distance_fade_begin = 24
+distance_fade_length = 9
+
+[node name="BayPatina3" type="Decal" parent="Atmosphere"]
+transform = Transform3D(-0.2079117, -0.9781476, 0, 0, 0, -1, 0.9781476, -0.2079117, 0, 23.32882, 2.25, 4.958694)
+size = Vector3(2.9, 0.82, 4.1)
+texture_albedo = ExtResource("fx_oxide_trails")
+modulate = Color(1,1,1,0.89)
+cull_mask = 524288
+normal_fade = 0.42
+upper_fade = 0.28
+lower_fade = 0.28
+distance_fade_enabled = true
+distance_fade_begin = 24
+distance_fade_length = 9
+
+[node name="BayPatina4" type="Decal" parent="Atmosphere"]
+transform = Transform3D(-0.7986355, -0.601815, 0, 0, 0, -1, 0.601815, -0.7986355, 0, 14.35329, 3.35, 19.04746)
+size = Vector3(3.1, 0.82, 5.7)
+texture_albedo = ExtResource("fx_lime_trails")
+modulate = Color(1,1,1,0.89)
+cull_mask = 524288
+normal_fade = 0.42
+upper_fade = 0.28
+lower_fade = 0.28
+distance_fade_enabled = true
+distance_fade_begin = 24
+distance_fade_length = 9
+
+[node name="BayPatina5" type="Decal" parent="Atmosphere"]
+transform = Transform3D(-0.9396926, 0.3420201, 0, 0, 0, -1, -0.3420201, -0.9396926, 0, -8.15718, 1.15, 22.41167)
+size = Vector3(7.2, 0.82, 1.5)
+texture_albedo = ExtResource("fx_tide_deposit")
+modulate = Color(1,1,1,0.89)
+cull_mask = 524288
+normal_fade = 0.42
+upper_fade = 0.28
+lower_fade = 0.28
+distance_fade_enabled = true
+distance_fade_begin = 24
+distance_fade_length = 9
+
+[node name="BayPatina6" type="Decal" parent="Atmosphere"]
+transform = Transform3D(-0.4539905, 0.8910065, 0, 0, 0, -1, -0.8910065, -0.4539905, 0, -21.25051, 2.9, 10.82767)
+size = Vector3(2.9, 0.82, 5.5)
+texture_albedo = ExtResource("fx_lime_trails")
+modulate = Color(1,1,1,0.89)
+cull_mask = 524288
+normal_fade = 0.42
+upper_fade = 0.28
+lower_fade = 0.28
+distance_fade_enabled = true
+distance_fade_begin = 24
+distance_fade_length = 9

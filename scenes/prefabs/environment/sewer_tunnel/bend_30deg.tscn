@@ -103,13 +103,13 @@ _surfaces = [{
 [node name="Bend30Deg" type="Node3D" unique_id=1168773767]
 
 [node name="BrickLining" type="MeshInstance3D" parent="." unique_id=1310403039]
-layers = 1025
+layers = 525313
 cast_shadow = 2
 material_override = ExtResource("1_akd45")
 mesh = SubResource("ArrayMesh_5fk8s")
 
 [node name="FlagstoneWalks" type="MeshInstance3D" parent="." unique_id=636877989]
-layers = 1025
+layers = 525313
 material_override = ExtResource("2_qpphk")
 mesh = SubResource("ArrayMesh_j8xcj")
 

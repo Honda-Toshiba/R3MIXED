@@ -1,5 +1,9 @@
 [gd_scene format=4]
 
+[ext_resource type="PackedScene" path="res://scenes/prefabs/environment/sewer_atmosphere/outfall_impact.tscn" id="fx_outfall_impact"]
+[ext_resource type="Texture2D" path="res://assets/environment/sewer_atmosphere/decals/oxide_trails.png" id="fx_oxide_trails"]
+[ext_resource type="Texture2D" path="res://assets/environment/sewer_atmosphere/decals/tide_deposit.png" id="fx_tide_deposit"]
+
 [ext_resource type="Material" path="res://assets/environment/sewer_tunnel/materials/arch_stone.tres" id="1_io5io"]
 [ext_resource type="Material" path="res://assets/environment/sewer_tunnel/materials/recess.tres" id="2_qumaf"]
 [ext_resource type="Material" path="res://assets/environment/sewer_tunnel/materials/cast_iron.tres" id="3_6rv5e"]
@@ -78,3 +82,34 @@ mesh = SubResource("ArrayMesh_tvpr4")
 material_override = ExtResource("4_kfu2q")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_mro6a")
+
+[node name="Atmosphere" type="Node3D" parent="."]
+
+[node name="Impact" parent="Atmosphere" instance=ExtResource("fx_outfall_impact")]
+position = Vector3(0, 0, 0)
+
+[node name="OxideBelowFrame" type="Decal" parent="Atmosphere"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, -0.45, 0.18)
+size = Vector3(1.88, 1.35, 1.85)
+texture_albedo = ExtResource("fx_oxide_trails")
+modulate = Color(1,1,1,0.89)
+cull_mask = 524288
+normal_fade = 0.42
+upper_fade = 0.28
+lower_fade = 0.28
+distance_fade_enabled = true
+distance_fade_begin = 24
+distance_fade_length = 9
+
+[node name="ScupperApron" type="Decal" parent="Atmosphere"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.06, -1.442, 1.61)
+size = Vector3(1.32, 0.15, 2.3)
+texture_albedo = ExtResource("fx_tide_deposit")
+modulate = Color(1,1,1,0.78)
+cull_mask = 524288
+normal_fade = 0.42
+upper_fade = 0.28
+lower_fade = 0.28
+distance_fade_enabled = true
+distance_fade_begin = 24
+distance_fade_length = 9

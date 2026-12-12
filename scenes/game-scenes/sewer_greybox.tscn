@@ -1,5 +1,11 @@
 [gd_scene format=4 uid="uid://dfxs21oxrmr28"]
 
+[ext_resource type="PackedScene" path="res://scenes/prefabs/environment/sewer_atmosphere/channel_drip.tscn" id="fx_channel_drip"]
+[ext_resource type="Texture2D" path="res://assets/environment/sewer_atmosphere/decals/lime_trails.png" id="fx_lime_trails"]
+[ext_resource type="Texture2D" path="res://assets/environment/sewer_atmosphere/decals/oxide_trails.png" id="fx_oxide_trails"]
+[ext_resource type="AudioStream" path="res://assets/environment/sewer_atmosphere/audio/tunnel_air.ogg" id="fx_tunnel_air"]
+[ext_resource type="Texture2D" path="res://assets/environment/sewer_atmosphere/decals/worn_flow_mark.png" id="fx_worn_flow_mark"]
+
 [ext_resource type="PackedScene" path="res://scenes/prefabs/environment/sewer_tunnel/arch.tscn" id="finish_arch"]
 [ext_resource type="PackedScene" path="res://scenes/prefabs/environment/sewer_tunnel/bend_30deg.tscn" id="finish_bend"]
 [ext_resource type="PackedScene" path="res://scenes/prefabs/environment/sewer_rooms/cistern_art.tscn" id="finish_cistern"]
@@ -1108,6 +1114,7 @@ shape = SubResource("BoxShape3D_klbn0")
 [node name="North" type="StaticBody3D" parent="02_Intake" unique_id=1253886763]
 
 [node name="Mesh" type="MeshInstance3D" parent="02_Intake/North" unique_id=1611151472]
+layers = 524289
 material_override = ExtResource("pump_wall")
 cast_shadow = 2
 mesh = SubResource("ArrayMesh_sj6hc")
@@ -1118,6 +1125,7 @@ shape = SubResource("ConcavePolygonShape3D_8uou1")
 [node name="South" type="StaticBody3D" parent="02_Intake" unique_id=1819040968]
 
 [node name="Mesh" type="MeshInstance3D" parent="02_Intake/South" unique_id=4778337]
+layers = 524289
 material_override = ExtResource("pump_wall")
 cast_shadow = 2
 mesh = SubResource("ArrayMesh_rrlfs")
@@ -1363,6 +1371,7 @@ shape = SubResource("ConcavePolygonShape3D_mqsoi")
 [node name="South" type="StaticBody3D" parent="04_PumpHall" unique_id=1155066724]
 
 [node name="Mesh" type="MeshInstance3D" parent="04_PumpHall/South" unique_id=921324919]
+layers = 524289
 material_override = ExtResource("pump_wall")
 cast_shadow = 2
 mesh = SubResource("ArrayMesh_bj66l")
@@ -1633,6 +1642,7 @@ shape = SubResource("ConcavePolygonShape3D_gcki4")
 [node name="South" type="StaticBody3D" parent="06_Overflow" unique_id=1108102946]
 
 [node name="Mesh" type="MeshInstance3D" parent="06_Overflow/South" unique_id=2092030930]
+layers = 524289
 material_override = ExtResource("pump_wall")
 cast_shadow = 2
 mesh = SubResource("ArrayMesh_g21bm")
@@ -1653,6 +1663,7 @@ shape = SubResource("ConcavePolygonShape3D_et2on")
 [node name="East" type="StaticBody3D" parent="06_Overflow" unique_id=1885098918]
 
 [node name="Mesh" type="MeshInstance3D" parent="06_Overflow/East" unique_id=829473168]
+layers = 524289
 material_override = ExtResource("pump_wall")
 cast_shadow = 2
 mesh = SubResource("ArrayMesh_2dqj0")
@@ -2030,6 +2041,7 @@ shape = SubResource("ConcavePolygonShape3D_8a880")
 [node name="Perimeter" type="StaticBody3D" parent="08_BossCistern" unique_id=1195743871]
 
 [node name="Mesh" type="MeshInstance3D" parent="08_BossCistern/Perimeter" unique_id=1375178293]
+layers = 524289
 material_override = ExtResource("pump_wall")
 cast_shadow = 2
 mesh = SubResource("ArrayMesh_ywpy1")
@@ -2078,3 +2090,152 @@ mesh = SubResource("BoxMesh_yvkjm")
 shape = SubResource("BoxShape3D_gqtf4")
 
 [node name="CisternArt" parent="08_BossCistern" unique_id=1363509526 instance=ExtResource("finish_cistern")]
+
+[node name="Atmosphere" type="Node3D" parent="01_Entrance"]
+
+[node name="RoomTone" type="AudioStreamPlayer" parent="01_Entrance/Atmosphere"]
+stream = ExtResource("fx_tunnel_air")
+volume_db = -13
+autoplay = true
+bus = &"SFX"
+
+[node name="WornDirection" type="Decal" parent="01_Entrance/Atmosphere"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0.018, -2.48)
+size = Vector3(1.33, 0.16, 0.64)
+texture_albedo = ExtResource("fx_worn_flow_mark")
+modulate = Color(1,1,1,0.89)
+cull_mask = 524288
+normal_fade = 0.42
+upper_fade = 0.28
+lower_fade = 0.28
+distance_fade_enabled = true
+distance_fade_begin = 24
+distance_fade_length = 9
+
+[node name="SaltJoint" type="Decal" parent="01_Entrance/Atmosphere"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 16.5, 2.35, -5.84)
+size = Vector3(2, 0.94, 3.8)
+texture_albedo = ExtResource("fx_lime_trails")
+modulate = Color(1,1,1,0.89)
+cull_mask = 524288
+normal_fade = 0.42
+upper_fade = 0.28
+lower_fade = 0.28
+distance_fade_enabled = true
+distance_fade_begin = 24
+distance_fade_length = 9
+
+[node name="Atmosphere" type="Node3D" parent="03_PumpApproach"]
+
+[node name="BrickSeep" type="Decal" parent="03_PumpApproach/Atmosphere"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 8.4, 1.85, -5.72)
+size = Vector3(1.9, 1.08, 3.1)
+texture_albedo = ExtResource("fx_oxide_trails")
+modulate = Color(1,1,1,0.89)
+cull_mask = 524288
+normal_fade = 0.42
+upper_fade = 0.28
+lower_fade = 0.28
+distance_fade_enabled = true
+distance_fade_begin = 24
+distance_fade_length = 9
+
+[node name="EastWalkMark" type="Decal" parent="03_PumpApproach/Atmosphere"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.8, 0.016, 2.38)
+size = Vector3(1.23, 0.16, 0.64)
+texture_albedo = ExtResource("fx_worn_flow_mark")
+modulate = Color(1,1,1,0.89)
+cull_mask = 524288
+normal_fade = 0.42
+upper_fade = 0.28
+lower_fade = 0.28
+distance_fade_enabled = true
+distance_fade_begin = 24
+distance_fade_length = 9
+
+[node name="SouthWalkMark" type="Decal" parent="03_PumpApproach/Atmosphere"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 43.65, 0.016, 24.8)
+size = Vector3(1.21, 0.16, 0.59)
+texture_albedo = ExtResource("fx_worn_flow_mark")
+modulate = Color(1,1,1,0.89)
+cull_mask = 524288
+normal_fade = 0.42
+upper_fade = 0.28
+lower_fade = 0.28
+distance_fade_enabled = true
+distance_fade_begin = 24
+distance_fade_length = 9
+
+[node name="Atmosphere" type="Node3D" parent="05_OverflowApproach"]
+
+[node name="CalciteJoint" type="Decal" parent="05_OverflowApproach/Atmosphere"]
+transform = Transform3D(-1, 0, 0, 0, 0, -1, 0, -1, 0, -17.2, 2.53, 5.88)
+size = Vector3(2.5, 0.95, 4.08)
+texture_albedo = ExtResource("fx_lime_trails")
+modulate = Color(1,1,1,0.89)
+cull_mask = 524288
+normal_fade = 0.42
+upper_fade = 0.28
+lower_fade = 0.28
+distance_fade_enabled = true
+distance_fade_begin = 24
+distance_fade_length = 9
+
+[node name="WestWalkMark" type="Decal" parent="05_OverflowApproach/Atmosphere"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -21.3, 0.015, 2.47)
+size = Vector3(1.36, 0.16, 0.64)
+texture_albedo = ExtResource("fx_worn_flow_mark")
+modulate = Color(1,1,1,0.89)
+cull_mask = 524288
+normal_fade = 0.42
+upper_fade = 0.28
+lower_fade = 0.28
+distance_fade_enabled = true
+distance_fade_begin = 24
+distance_fade_length = 9
+
+[node name="Atmosphere" type="Node3D" parent="07_CisternApproach"]
+
+[node name="SouthWalkMark" type="Decal" parent="07_CisternApproach/Atmosphere"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 2.39, 0.015, 7.8)
+size = Vector3(1.18, 0.16, 0.63)
+texture_albedo = ExtResource("fx_worn_flow_mark")
+modulate = Color(1,1,1,0.89)
+cull_mask = 524288
+normal_fade = 0.42
+upper_fade = 0.28
+lower_fade = 0.28
+distance_fade_enabled = true
+distance_fade_begin = 24
+distance_fade_length = 9
+
+[node name="FinalWalkMark" type="Decal" parent="07_CisternApproach/Atmosphere"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35, 0.015, 32.56)
+size = Vector3(1.24, 0.16, 0.62)
+texture_albedo = ExtResource("fx_worn_flow_mark")
+modulate = Color(1,1,1,0.89)
+cull_mask = 524288
+normal_fade = 0.42
+upper_fade = 0.28
+lower_fade = 0.28
+distance_fade_enabled = true
+distance_fade_begin = 24
+distance_fade_length = 9
+
+[node name="CisternSeep" type="Decal" parent="07_CisternApproach/Atmosphere"]
+transform = Transform3D(-1, 0, 0, 0, 0, -1, 0, -1, 0, 38.4, 2.4, 40.85)
+size = Vector3(2.74, 1.05, 4.28)
+texture_albedo = ExtResource("fx_lime_trails")
+modulate = Color(1,1,1,0.89)
+cull_mask = 524288
+normal_fade = 0.42
+upper_fade = 0.28
+lower_fade = 0.28
+distance_fade_enabled = true
+distance_fade_begin = 24
+distance_fade_length = 9
+
+[node name="LastJointLeak" parent="07_CisternApproach/Atmosphere" instance=ExtResource("fx_channel_drip")]
+position = Vector3(33, -0.034, 35)
+fall_height = 9.185
+first_drop_delay = 1.6
