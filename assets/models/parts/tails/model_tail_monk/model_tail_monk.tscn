@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://u5x0x1ueowhj"]
+
+[ext_resource type="PackedScene" uid="uid://csebx2jhi8fhd" path="res://assets/models/parts/tails/model_tail_monk/model_tail_monk.glb" id="1_iqv5k"]
+[ext_resource type="Script" uid="uid://bw8kils7ousmy" path="res://scripts/weapons/part_abilities/abl_nimbus.gd" id="2_ability"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_dsodg"]
+size = Vector3(0.072265625, 0.8857422, 0.09706116)
+
+[node name="ModelTailTorch" type="Node3D" unique_id=54589515]
+script = ExtResource("2_ability")
+
+[node name="link_tail" type="Marker3D" parent="." unique_id=166265757]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.39305425, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1122092433]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0041503906, 0.11279297, -0.0022964478)
+shape = SubResource("BoxShape3D_dsodg")
+
+[node name="Sketchfab_Scene" parent="." unique_id=998241881 instance=ExtResource("1_iqv5k")]
+transform = Transform3D(-8.742278e-11, -0.0020000003, -8.742279e-11, 0, -8.742279e-11, 0.0020000003, -0.002, 8.742279e-11, 3.8213714e-18, 0, 0.17882544, 0.018024921)
