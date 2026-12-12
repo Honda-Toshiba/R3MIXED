@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://b6orw2ede58aq"]
+
+[ext_resource type="Script" uid="uid://c266jvkj4koaa" path="res://scripts/weapons/part_abilities/abl_impatience.gd" id="1_gkqya"]
+[ext_resource type="PackedScene" uid="uid://dth0lum2dhybr" path="res://assets/models/parts/heads/model_head_neta/model_head_neta.glb" id="2_7vkyv"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_t4i1k"]
+size = Vector3(0.2554903, 0.40777206, 0.27005005)
+
+[node name="head" type="Node3D" unique_id=1386308882]
+script = ExtResource("1_gkqya")
+
+[node name="link_head" type="Marker3D" parent="." unique_id=1999763956]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.0038398653, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=341304179]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0017724037, 0.19371414, 0.0026397705)
+shape = SubResource("BoxShape3D_t4i1k")
+
+[node name="Sketchfab_Scene" parent="." unique_id=1120535144 instance=ExtResource("2_7vkyv")]
+transform = Transform3D(0.21044078, 0.22508332, 0.1762873, 0.09839707, 0.14850186, -0.3070671, -0.26843575, 0.23088899, 0.02564311, 0, 0.19537419, 0)

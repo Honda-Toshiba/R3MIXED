@@ -1,0 +1,24 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/ui/quest_start_menu.tscn" id="1_quest"]
+[ext_resource type="Script" path="res://scripts/ui/choice_popup.gd" id="2_script"]
+
+[node name="ChoicePopup" instance=ExtResource("1_quest")]
+process_mode = 3
+layer = 40
+script = ExtResource("2_script")
+
+[node name="InfoRow" parent="Stage/Card/Panel/Content" index="1"]
+visible = false
+
+[node name="Rule" parent="Stage/Card/Panel/Content" index="2"]
+visible = false
+
+[node name="DescriptionHeader" parent="Stage/Card/Panel/Content" index="3"]
+visible = false
+
+[node name="ObjectivesHeader" parent="Stage/Card/Panel/Content" index="5"]
+visible = false
+
+[node name="Objectives" parent="Stage/Card/Panel/Content" index="6"]
+visible = false

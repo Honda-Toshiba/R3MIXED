@@ -1,6 +1,7 @@
 extends Label
 
 const CRIT_COLOR := Color(1.0, 0.12, 0.10, 1.0)
+const HEAL_COLOR := Color(0.2, 1.0, 0.35, 1.0)
 
 @export_range(0.1, 2.0) var lifetime: float = 0.9
 @export var gravity: float = 780.0
@@ -19,6 +20,10 @@ func _ready() -> void:
 
 func launch(amount: int, screen_center: Vector2, critical: bool = false) -> void:
 	launch_text(str(amount), screen_center, critical)
+
+func launch_healing(amount: int, screen_center: Vector2) -> void:
+	launch_text("+" + str(amount), screen_center)
+	add_theme_color_override("font_color", HEAL_COLOR)
 
 func launch_text(message: String, screen_center: Vector2, critical: bool = false) -> void:
 	text = message

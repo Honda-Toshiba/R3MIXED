@@ -11,11 +11,27 @@
 
 [ext_resource type="PackedScene" path="res://scenes/prefabs/sewer_finale/shockwave.tscn" id="wave"]
 
+[ext_resource type="Resource" path="res://data/parts/heads/head_fish.tres" id="head_fish"]
+[ext_resource type="Resource" path="res://data/parts/heads/head_gun.tres" id="head_gun"]
+[ext_resource type="Resource" path="res://data/parts/tails/tail_torch.tres" id="tail_torch"]
+[ext_resource type="Resource" path="res://data/parts/heads/head_eye.tres" id="head_eye"]
+[ext_resource type="Resource" path="res://data/parts/tails/tail_arrow.tres" id="tail_arrow"]
+[ext_resource type="Resource" path="res://data/parts/heads/head_grum.tres" id="head_grum"]
+[ext_resource type="Resource" path="res://data/parts/tails/tail_angel.tres" id="tail_angel"]
+[ext_resource type="Resource" path="res://data/parts/heads/head_namsa.tres" id="head_namsa"]
+[ext_resource type="Resource" path="res://data/parts/heads/head_neta.tres" id="head_neta"]
+[ext_resource type="Resource" path="res://data/parts/tails/tail_monk.tres" id="tail_monk"]
+[ext_resource type="Script" path="res://scripts/weapons/part.gd" id="part"]
+
 [sub_resource type="Resource" id="ElevatorStats"]
 script = ExtResource("stats")
 id = &"elevator"
 name = "Elevator"
 max_health = 2100
+head_pool = Array[ExtResource("part")]([ExtResource("head_fish"), ExtResource("head_gun"), ExtResource("head_eye"), ExtResource("head_grum"), ExtResource("head_namsa"), ExtResource("head_neta")])
+tail_pool = Array[ExtResource("part")]([ExtResource("tail_torch"), ExtResource("tail_arrow"), ExtResource("tail_angel"), ExtResource("tail_monk")])
+odds_head = Array[int]([50, 35, 10, 5, 0])
+odds_tail = Array[int]([50, 35, 10, 5, 0])
 
 [sub_resource type="FastNoiseLite" id="GrainNoise"]
 frequency = 0.09

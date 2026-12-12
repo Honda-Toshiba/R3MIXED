@@ -59,6 +59,8 @@ func die() -> void:
 	if is_dead:
 		return
 	is_dead = true
+	clear_fodder_mark()
+	drop_weapon()
 	health = 0
 	phase = Phase.DEAD
 	collision_layer = 0

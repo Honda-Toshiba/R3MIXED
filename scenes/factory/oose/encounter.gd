@@ -98,7 +98,7 @@ func _reveal() -> void:
 	var stats: Player = player.get_node("player_manager")
 	if stats.inventory.weapons.all(func(weapon): return weapon == null):
 		var starter := Weapon.create_drop([preload("res://data/parts/heads/head_fish.tres")],
-				[preload("res://data/parts/tails/tail_torch.tres")], [0, 0, 100, 0, 0], [0, 100, 0, 0, 0])
+				[preload("res://data/parts/tails/tail_torch.tres")], [0, 0, 100, 0, 0], [100, 0, 0, 0, 0])
 		stats.pickup_weapon(starter, Weapon.build_viewmodel(starter))
 	$BossHUD.show()
 	Music.play(TRACK, -10.0, true, 0.24, true)

@@ -100,6 +100,18 @@ static func remix(head_source: Weapon, tail_source: Weapon) -> Weapon:
 	weapon.damage = roundi(weapon.head.damage * weapon.head_quality) + roundi(weapon.tail.damage * weapon.tail_quality)
 	return weapon
 
+func copy_state() -> Weapon:
+	# Keep mutable per-weapon values separate from the level-entry checkpoint.
+	var copy := Weapon.new()
+	copy.id = id
+	copy.name = name
+	copy.head = head
+	copy.tail = tail
+	copy.head_quality = head_quality
+	copy.tail_quality = tail_quality
+	copy.damage = damage
+	return copy
+
 static func build_model(w: Weapon) -> Node3D:
 	if w.head == null or w.tail == null:
 		push_warning("Cannot build weapon with a null part.")

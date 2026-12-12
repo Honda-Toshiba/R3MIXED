@@ -58,6 +58,10 @@ unique_name_in_owner = true
 unique_name_in_owner = true
 text = "Restore health"
 
+[node name="Drop" type="Button" parent="Shade/Center/Panel/Margins/Rows"]
+unique_name_in_owner = true
+text = "Drop weapon from nearest enemy"
+
 [node name="Clear" type="Button" parent="Shade/Center/Panel/Margins/Rows"]
 unique_name_in_owner = true
 text = "Kill enemies in this room"

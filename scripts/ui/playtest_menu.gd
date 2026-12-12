@@ -16,6 +16,7 @@ func _ready() -> void:
 	%Damage.item_selected.connect(func(index: int): damage_multiplier = %Damage.get_item_id(index))
 	%God.toggled.connect(_toggle_health)
 	%Heal.pressed.connect(_heal)
+	%Drop.pressed.connect(_drop_nearest)
 	%Clear.pressed.connect(_clear)
 	%Resume.pressed.connect(_close)
 	get_tree().scene_changed.connect(_close)
@@ -79,6 +80,28 @@ func _room_targets() -> Array[Enemy]:
 			if actor is Enemy and not actor.is_dead:
 				targets.append(actor)
 	return targets
+
+func _drop_nearest() -> void:
+	var body := _body()
+	if not body:
+		return
+	var nearest: Enemy
+	var best_distance := INF
+	for node in get_tree().current_scene.find_children("*", "CharacterBody3D", true, false):
+		var enemy := node as Enemy
+		if not enemy or enemy.is_dead or not enemy.is_visible_in_tree() or enemy.is_queued_for_deletion():
+			continue
+		var distance := body.global_position.distance_squared_to(enemy.global_position)
+		if distance < best_distance:
+			nearest = enemy
+			best_distance = distance
+	if not nearest:
+		%Feedback.text = "No living enemy nearby"
+		return
+	_close()
+	await get_tree().physics_frame
+	if is_instance_valid(nearest) and not nearest.is_dead and not nearest.is_queued_for_deletion():
+		nearest.drop_weapon()
 
 func _clear() -> void:
 	var targets := _room_targets()

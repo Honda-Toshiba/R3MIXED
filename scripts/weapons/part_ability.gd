@@ -72,6 +72,14 @@ func get_duration_progress() -> float:
 		return 0.0
 	return clampf(_duration_timer.time_left / _active_duration, 0.0, 1.0)
 
+func advance_cooldown_recovery(delta: float, recovery_speed: float) -> void:
+	if _cooldown_timer == null:
+		return
+	# SceneTreeTimer already counts at normal speed, even for unequipped weapons.
+	# The player applies the held weapon's extra recovery to every inventory ability.
+	var extra_recovery := delta * (maxf(recovery_speed, 0.0) - 1.0)
+	_cooldown_timer.time_left = maxf(_cooldown_timer.time_left - extra_recovery, 0.0)
+
 func get_cooldown_progress() -> float:
 	if is_active:
 		return 0.0
@@ -84,7 +92,7 @@ func _finish_cooldown() -> void:
 	_cooldown_timer = null
 
 func _notification(what: int) -> void:
-	# Inventory viewmodels leave the tree when switching weapons; their timers keep running.
+	# Destroying an ability cleans up its effect without creating an unused cooldown.
 	if what == NOTIFICATION_PREDELETE:
 		end_duration(false)
 

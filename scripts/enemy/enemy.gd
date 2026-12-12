@@ -21,8 +21,10 @@ var health: int
 var is_dead := false
 
 const Coordinator = preload("res://scripts/enemy/enemy_group_coordinator.gd")
+const FodderMarker = preload("res://scripts/effects/fodder_marker.gd")
 enum Role { DORMANT, SUPPORT, ATTACK, SEARCH }
 
+var _fodder_marker: FodderMarker
 var encounter: Coordinator
 var encounter_role := Role.DORMANT
 var support_goal := Vector3.INF
@@ -115,6 +117,32 @@ func find_target() -> CharacterBody3D:
 
 # Health and Death
 
+func apply_fodder_mark(duration: float = 30.0) -> void:
+	if is_dead or health <= 0 or is_queued_for_deletion() or not is_inside_tree() or duration <= 0.0:
+		return
+	if not is_instance_valid(_fodder_marker) or _fodder_marker.is_queued_for_deletion():
+		_fodder_marker = FodderMarker.new()
+		_fodder_marker.position = Vector3(0.0, 1.35, 0.0)
+		var collider := get_node_or_null("CollisionShape3D") as CollisionShape3D
+		if collider != null and collider.shape != null:
+			var bounds := collider.transform * collider.shape.get_debug_mesh().get_aabb()
+			_fodder_marker.position = Vector3(0.0, bounds.end.y + 0.35, 0.0)
+		add_child(_fodder_marker)
+	_fodder_marker.refresh(duration)
+
+func has_fodder_mark() -> bool:
+	return is_instance_valid(_fodder_marker) and _fodder_marker.is_active()
+
+func clear_fodder_mark() -> void:
+	if is_instance_valid(_fodder_marker):
+		_fodder_marker.clear()
+	_fodder_marker = null
+
+func get_incoming_weapon_damage_multiplier(weapon: Weapon) -> float:
+	if has_fodder_mark() and weapon != null and weapon.head != null and weapon.head.id != &"head_namsa":
+		return 2.0
+	return 1.0
+
 func take_damage(value: int) -> void:
 	if is_dead:
 		return
@@ -129,6 +157,7 @@ func die() -> void:
 	if is_dead:
 		return
 	is_dead = true
+	clear_fodder_mark()
 	died.emit()
 	# Quests count kills by enemy type, e.g. "killed:enemytype_zombie_goon".
 	QuestManager.report_event(StringName("killed:" + String(data.id)))
@@ -146,7 +175,6 @@ func die() -> void:
 
 func stop_living_behavior() -> void:
 	set_physics_process(false)
-	set_process_unhandled_input(false)
 
 func start_ragdoll(inherited_velocity: Vector3) -> void:
 	ragdoll.physical_bones_start_simulation()
@@ -243,12 +271,6 @@ func drop_weapon() -> Weapon:
 	launch_random(model)
 	
 	return weapon
-
-# For testing
-func _unhandled_input(event: InputEvent) -> void:
-	if event is InputEventKey and event.pressed:
-		if event.keycode == KEY_E:
-			drop_weapon()
 
 # Helpers
 

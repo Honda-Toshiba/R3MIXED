@@ -24,7 +24,7 @@ func _ready() -> void:
 	swing_camera.attributes = attributes
 	swing_camera.make_current()
 
-func shake_attack(direction: float = 1.0) -> void:
+func shake_attack(direction: float = 1.0, speed_multiplier: float = 1.0) -> void:
 	_cancel_tween()
 	_recovering = false
 	var sign_direction := -1.0 if direction < 0.0 else 1.0
@@ -42,6 +42,7 @@ func shake_attack(direction: float = 1.0) -> void:
 	# Load the shoulder, drive through the swing, then spring back and settle.
 	# A combo starts from the current pose instead of snapping back to neutral.
 	_swing_tween = create_tween()
+	_swing_tween.set_speed_scale(maxf(speed_multiplier, 0.01))
 	_add_pose(-follow_position * 0.35, -follow_rotation * 0.35, windup_time, Tween.EASE_OUT)
 	_add_pose(follow_position, follow_rotation, strike_time, Tween.EASE_IN)
 	_add_pose(-follow_position * 0.10, -follow_rotation * 0.10, recovery_time * 0.6, Tween.EASE_OUT)

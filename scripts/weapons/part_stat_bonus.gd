@@ -4,6 +4,9 @@ extends Resource
 enum Stat {
 	CRIT_CHANCE = 0,
 	CRIT_DAMAGE = 1,
+	MOVEMENT_SPEED = 2,
+	ATTACK_SPEED = 3,
+	ABILITY_RECOVERY_SPEED = 4,
 }
 
 @export var stat: Stat = Stat.CRIT_CHANCE
@@ -20,5 +23,11 @@ func get_description(quality: float = 1.0) -> String:
 			label = "Critical Hit Chance"
 		Stat.CRIT_DAMAGE:
 			label = "Critical Hit Damage"
+		Stat.MOVEMENT_SPEED:
+			label = "Movement Speed"
+		Stat.ATTACK_SPEED:
+			label = "Attack Speed"
+		Stat.ABILITY_RECOVERY_SPEED:
+			label = "Ability Recovery Speed (All Weapons)"
 	var value := floori(get_scaled_bonus(quality))
 	return "%s%d%% %s" % ["+" if value >= 0 else "", value, label]

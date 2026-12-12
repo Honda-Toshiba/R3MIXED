@@ -4,7 +4,12 @@ extends Node3D
 const BASE_CRIT_DAMAGE_MULTIPLIER: float = 3.0
 
 signal health_changed(current_health: int, maximum_health: int)
+signal healed(amount: int)
 signal slot_changed(slot: int)
+signal died
+
+var _healing_remainder: float = 0.0
+var is_dead: bool = false
 
 @export var max_health: int:
 	set(value):
@@ -13,8 +18,14 @@ signal slot_changed(slot: int)
 
 var health: int:
 	set(value):
+		var previous_health := health
 		health = clampi(value, 0, max_health)
+		if health <= 0 or health >= max_health:
+			_healing_remainder = 0.0
 		health_changed.emit(health, max_health)
+		if previous_health > 0 and health == 0 and not is_dead:
+			is_dead = true
+			died.emit()
 
 @export_range(0.1, 2.0, 0.05, "or_greater", "suffix:s") var melee_spacing := 0.5
 var _melee_start_left := 0.0
@@ -23,6 +34,9 @@ var _enemy_hit_left := 0.0
 @export_range(0.0, 100.0, 0.1, "suffix:%") var crit_chance: float = 2.5
 @export_range(0.0, 10.0, 0.05, "or_greater") var crit_chance_multiplier: float = 1.0
 @export_range(0.0, 10.0, 0.05, "or_greater") var crit_damage_multiplier: float = 1.0
+@export_range(0.0, 10.0, 0.05, "or_greater") var movement_speed_multiplier: float = 1.0
+@export_range(0.0, 10.0, 0.05, "or_greater") var attack_speed_multiplier: float = 1.0
+@export_range(0.0, 10.0, 0.05, "or_greater") var weapon_damage_multiplier: float = 1.0
 
 @export var inventory: PlayerInventory
 var current_slot: int = 0
@@ -36,6 +50,15 @@ var _guaranteed_crit_sources: Array[PartAbility] = []
 
 func _ready() -> void:
 	health = max_health
+
+func _process(delta: float) -> void:
+	if inventory == null:
+		return
+	var recovery_speed := get_ability_recovery_speed_multiplier()
+	for model: Node3D in inventory.models.values():
+		for part in model.get_children():
+			if part is PartAbility:
+				part.advance_cooldown_recovery(delta, recovery_speed)
 
 func _physics_process(delta: float) -> void:
 	_melee_start_left = maxf(0.0, _melee_start_left - delta)
@@ -57,6 +80,18 @@ func take_enemy_damage(amount: int) -> void:
 	_enemy_hit_left = melee_spacing
 	health -= amount
 
+func heal(amount: float) -> void:
+	if amount <= 0.0 or health <= 0 or health >= max_health:
+		return
+	# Health is stored as integers; carry fractional healing into later hits.
+	var total := _healing_remainder + amount
+	var whole := floori(total + 0.000001)
+	_healing_remainder = maxf(total - whole, 0.0)
+	if whole > 0:
+		var previous_health := health
+		health += whole
+		healed.emit(health - previous_health)
+
 func roll_crit() -> bool:
 	return randf() < get_crit_chance() / 100.0
 
@@ -69,6 +104,18 @@ func get_crit_chance() -> float:
 func get_crit_damage_multiplier() -> float:
 	var passive_multiplier := _get_weapon_passive_multiplier(PartStatBonus.Stat.CRIT_DAMAGE)
 	return BASE_CRIT_DAMAGE_MULTIPLIER * maxf(crit_damage_multiplier, 0.0) * passive_multiplier
+
+func get_movement_speed_multiplier() -> float:
+	return maxf(movement_speed_multiplier, 0.0) * _get_weapon_passive_multiplier(PartStatBonus.Stat.MOVEMENT_SPEED)
+
+func get_attack_speed_multiplier() -> float:
+	return maxf(attack_speed_multiplier, 0.0) * _get_weapon_passive_multiplier(PartStatBonus.Stat.ATTACK_SPEED)
+
+func get_weapon_damage_multiplier() -> float:
+	return maxf(weapon_damage_multiplier, 0.0)
+
+func get_ability_recovery_speed_multiplier() -> float:
+	return _get_weapon_passive_multiplier(PartStatBonus.Stat.ABILITY_RECOVERY_SPEED)
 
 func _get_weapon_passive_multiplier(stat: PartStatBonus.Stat) -> float:
 	var weapon := get_current_weapon()
@@ -112,22 +159,26 @@ func drop_weapon(slot: int) -> void:
 		switch_slot(current_slot)
 	
 func switch_slot(slot: int) -> void:
+	if inventory == null or slot < 0 or slot >= inventory.weapons.size():
+		return
+	var weapon := inventory.weapons[slot]
+	var viewmodel: Node3D = inventory.models[weapon.id] if weapon != null else null
+	var mounted := player_weapon.get_child(0) if player_weapon.get_child_count() > 0 else null
+	if mounted != viewmodel:
+		for child in player_weapon.get_children():
+			for part in child.get_children():
+				if part is PartAbility:
+					part.end_duration()
+			player_weapon.remove_child(child)
+		if viewmodel != null:
+			player_weapon.add_child(viewmodel)
 	current_slot = slot
 	head_ability = null
 	tail_ability = null
-	for child in player_weapon.get_children():
-		player_weapon.remove_child(child)
-	
-	if inventory.weapons[current_slot] == null:
-		slot_changed.emit(current_slot)
-		return
-	
-	var viewmodel: Node3D = inventory.models[get_current_weapon().id]
-	player_weapon.add_child(viewmodel)
 	# Weapon.build_viewmodel adds the head first and the tail second.
-	if viewmodel.get_child_count() > 0:
+	if viewmodel != null and viewmodel.get_child_count() > 0:
 		head_ability = viewmodel.get_child(0) as PartAbility
-	if viewmodel.get_child_count() > 1:
+	if viewmodel != null and viewmodel.get_child_count() > 1:
 		tail_ability = viewmodel.get_child(1) as PartAbility
 	slot_changed.emit(current_slot)
 
@@ -160,6 +211,8 @@ func apply_inventory_layout(layout: Array[Weapon]) -> bool:
 
 # Input handling
 func _unhandled_input(event: InputEvent) -> void:
+	if is_dead:
+		return
 	for action in InputMap.get_actions():
 		# Switch slot
 		if action.begins_with("slot_") and event.is_action_pressed(action):

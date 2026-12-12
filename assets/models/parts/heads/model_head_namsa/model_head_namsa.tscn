@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://cyyt854vwbtos"]
+
+[ext_resource type="Script" uid="uid://byeb0bbbhn283" path="res://scripts/weapons/part_abilities/abl_fodder.gd" id="1_1qocx"]
+[ext_resource type="PackedScene" uid="uid://b141n3ksplarq" path="res://assets/models/parts/heads/model_head_namsa/model_head_namsa.glb" id="2_ow8h0"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_t4i1k"]
+size = Vector3(0.08452797, 0.4147873, 0.28334045)
+
+[node name="head" type="Node3D" unique_id=1386308882]
+script = ExtResource("1_1qocx")
+ability_description = "For 10 seconds, hits with this weapon apply a Fodder mark on enemies. A Fodder mark lasts 30 seconds, and doubles damage received from any non-Namsa weapon.
+60-second cooldown."
+
+[node name="Sketchfab_Scene" parent="." unique_id=1750374107 instance=ExtResource("2_ow8h0")]
+transform = Transform3D(-1.4933996e-06, 0, 34.165, 0, 34.165, 0, -34.165, 0, -1.4933996e-06, 0, 0.17153412, 0)
+
+[node name="link_head" type="Marker3D" parent="." unique_id=1999763956]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.0038398653, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=341304179]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0025949478, 0.16712761, 0.0018692017)
+shape = SubResource("BoxShape3D_t4i1k")

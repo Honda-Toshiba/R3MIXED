@@ -10,6 +10,12 @@
 [ext_resource type="Script" uid="uid://ddil5y7qcdfd7" path="res://scripts/enemy/factory_goose_data.gd" id="Data"]
 [ext_resource type="PackedScene" path="res://scenes/prefabs/Enemies/factory_egg.tscn" id="Egg"]
 
+[ext_resource type="Resource" path="res://data/parts/heads/head_grum.tres" id="head_grum"]
+[ext_resource type="Resource" path="res://data/parts/tails/tail_angel.tres" id="tail_angel"]
+[ext_resource type="Resource" path="res://data/parts/heads/head_namsa.tres" id="head_namsa"]
+[ext_resource type="Resource" path="res://data/parts/heads/head_neta.tres" id="head_neta"]
+[ext_resource type="Resource" path="res://data/parts/tails/tail_monk.tres" id="tail_monk"]
+
 [sub_resource type="Resource" id="Profile"]
 script = ExtResource("Attack")
 projectile_scene = ExtResource("Egg")
@@ -22,10 +28,10 @@ attack = SubResource("Profile")
 id = &"factory_goose"
 name = "Goose"
 max_health = 64
-head_pool = Array[ExtResource("1_t6ip2")]([ExtResource("2_pfv4b"), ExtResource("3_7qydi"), ExtResource("4_lgk0q")])
-tail_pool = Array[ExtResource("1_t6ip2")]([ExtResource("6_cxy47"), ExtResource("7_mfalh")])
-odds_head = Array[int]([70, 0, 25, 5, 0])
-odds_tail = Array[int]([0, 80, 20, 0, 0])
+head_pool = Array[ExtResource("1_t6ip2")]([ExtResource("2_pfv4b"), ExtResource("3_7qydi"), ExtResource("4_lgk0q"), ExtResource("head_grum"), ExtResource("head_namsa"), ExtResource("head_neta")])
+tail_pool = Array[ExtResource("1_t6ip2")]([ExtResource("6_cxy47"), ExtResource("7_mfalh"), ExtResource("tail_angel"), ExtResource("tail_monk")])
+odds_head = Array[int]([50, 35, 10, 5, 0])
+odds_tail = Array[int]([50, 35, 10, 5, 0])
 detection_range = 42.0
 preferred_group_size = 16
 attack_damage = 4

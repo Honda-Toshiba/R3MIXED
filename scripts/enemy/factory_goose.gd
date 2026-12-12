@@ -13,7 +13,6 @@ var windup_left := 0.0
 
 
 func _ready() -> void:
-	set_process_unhandled_input(false)
 	if not goose_stats:
 		push_error("Factory goose requires its goose data resource.")
 		set_physics_process(false)

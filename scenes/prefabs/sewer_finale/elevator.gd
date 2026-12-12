@@ -62,6 +62,8 @@ func die() -> void:
 	if is_dead:
 		return
 	is_dead = true
+	clear_fodder_mark()
+	drop_weapon()
 	if phase == Phase.FLIGHT:
 		target.remove_collision_exception_with(self)
 	health = 0

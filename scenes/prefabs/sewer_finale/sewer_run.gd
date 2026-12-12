@@ -4,7 +4,6 @@ const QUEST := &"flush_em_out"
 var pending: Dictionary[StringName, Node] = {}
 var active_room: StringName
 var remaining := 0
-var retrying := false
 
 func _enter_tree() -> void:
 	# Hold later rosters outside the physics world until their gate opens.
@@ -17,7 +16,6 @@ func _ready() -> void:
 	if not QuestManager.is_accepted(QUEST):
 		QuestManager.accept(QUEST) # Also allow running this scene directly.
 	QuestManager.objective_completed.connect(_on_completed)
-	$Player/player_manager.health_changed.connect(_on_health_changed)
 	$Finale.defeated.connect(func(): QuestManager.report_event(&"defeated:elevator"))
 	var checkpoint := Transform3D.IDENTITY
 	for gate in $Gates.get_children():
@@ -46,7 +44,7 @@ func _finish_entry() -> void:
 		if weapon:
 			return
 	var starter := Weapon.create_drop([preload("res://data/parts/heads/head_fish.tres")],
-			[preload("res://data/parts/tails/tail_torch.tres")], [0,0,100,0,0], [0,100,0,0,0])
+			[preload("res://data/parts/tails/tail_torch.tres")], [0,0,100,0,0], [100, 0, 0, 0, 0])
 	stats.pickup_weapon(starter, Weapon.build_viewmodel(starter))
 
 func _activate(id: StringName) -> void:
@@ -74,17 +72,6 @@ func _on_completed(quest: QuestData, objective: QuestObjective) -> void:
 	var next := gate.get_index() + 1
 	if next < $Gates.get_child_count():
 		_activate.call_deferred($Gates.get_child(next).name)
-
-func _on_health_changed(hp: int, _maximum: int) -> void:
-	if hp != 0 or retrying:
-		return
-	retrying = true
-	_retry.call_deferred()
-
-func _retry() -> void:
-	while SceneTransition.is_busy():
-		await get_tree().process_frame
-	await SceneTransition.change_scene(scene_file_path)
 
 func _exit_tree() -> void:
 	for roster: Node in pending.values():

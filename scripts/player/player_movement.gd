@@ -11,6 +11,7 @@ signal slide_end()
 
 # ---- Movement ----
 @export var SPEED: float = 8.0
+@export var player: Player
 @export var accelration: float = 60.0
 @export var turn_accelration: float = 100.0
 @export var friction: float = 60.0
@@ -66,6 +67,9 @@ var dash_stop_pending: bool = false
 var dash_direction: Vector3 = Vector3.ZERO
 var dash_time_left: float = 0.0
 var dash_charges: int = 3
+var _air_dash_source: Node
+var _air_dash_capacity: int = 0
+var _air_dash_charges: int = 0
 #----------
 var _pending_launch_speed: float = 0.0
 
@@ -118,6 +122,7 @@ func _physics_process(delta: float) -> void:
 	if wall_set:
 		_check_wall_contact()
 	if grounded:
+		_refill_air_dashes()
 		stop_in_the_air.emit()
 		_reset_wall_state_on_ground()
 		cayote_time_left = cayote_time
@@ -152,7 +157,7 @@ func _physics_process(delta: float) -> void:
 			wants_slide = true
 			jumped = false
 
-	if not controls_locked and Input.is_action_just_pressed("dash") and dash_time_left <= 0.0 and not dash_stop_pending and dash_cooldown.is_stopped() and dash_charges > 0:
+	if Input.is_action_just_pressed("dash") and can_dash():
 		dash_start()
 
 	if wants_slide and not is_sliding:
@@ -277,13 +282,14 @@ func _start_slide(direction : Vector3):
 			slide_dir = slide_dir.normalized()
 
 	# Set the slide velocity once, when the slide starts.
-	_slide_velocity = slide_dir * maxf(_planar_velocity.length(), slide_speed)
+	_slide_velocity = slide_dir * maxf(_planar_velocity.length(), slide_speed * _get_speed_multiplier())
 	slide_start.emit()
 
 func _update_slide(side_input, delta):
 	var speed: float = _slide_velocity.length()
-	if speed > slide_speed:
-		speed = move_toward(speed, slide_speed, slide_friction * delta)
+	var target_speed := slide_speed * _get_speed_multiplier()
+	if speed > target_speed:
+		speed = move_toward(speed, target_speed, slide_friction * delta)
 		_slide_velocity = _slide_velocity.normalized() * speed
 
 	# A temporary view-relative offset, not acceleration or rotation.
@@ -314,9 +320,9 @@ func _update_walk(move_direction ,grounded ,delta):
 		# Negative dot: desired movement opposes current momentum.
 		if _planar_velocity.dot(move_direction) < 0.0:
 			rate = turn_accelration
-		var top_speed: float = SPEED
+		var top_speed := get_movement_speed()
 		if not grounded:
-			top_speed = maxf(SPEED, _planar_velocity.length())
+			top_speed = maxf(top_speed, _planar_velocity.length())
 			rate *= Air_Control
 		# Approach the target velocity by acceleration times elapsed seconds.
 		_planar_velocity = _planar_velocity.move_toward(
@@ -325,6 +331,12 @@ func _update_walk(move_direction ,grounded ,delta):
 	elif grounded:
 		# Approach the target velocity by acceleration times elapsed seconds.
 		_planar_velocity = _planar_velocity.move_toward(Vector3.ZERO, friction * delta)
+
+func get_movement_speed() -> float:
+	return SPEED * _get_speed_multiplier()
+
+func _get_speed_multiplier() -> float:
+	return player.get_movement_speed_multiplier() if is_instance_valid(player) else 1.0
 
 func _reset_wall_state_on_ground() -> void:
 	wall_jump_count = 0
@@ -371,10 +383,43 @@ func _apply_dash(delta):
 	dash_time_left -= step_time
 	dash_stop_pending = dash_time_left <= 0.0
 
-func dash_start():
+func grant_air_dashes(source: Node, charges: int) -> void:
+	if not is_instance_valid(source) or charges <= 0:
+		return
+	_air_dash_source = source
+	_air_dash_capacity = charges
+	_air_dash_charges = charges
+	dash_recharged.emit()
+
+func revoke_air_dashes(source: Node) -> void:
+	if _air_dash_source != source:
+		return
+	_air_dash_source = null
+	_air_dash_capacity = 0
+	_air_dash_charges = 0
+
+func _refill_air_dashes() -> void:
+	if is_instance_valid(_air_dash_source) and _air_dash_charges < _air_dash_capacity:
+		_air_dash_charges = _air_dash_capacity
+		dash_recharged.emit()
+
+func get_available_dash_charges() -> int:
+	return _air_dash_charges if is_instance_valid(_air_dash_source) else dash_charges
+
+func can_dash() -> bool:
+	if controls_locked or (is_instance_valid(player) and player.is_dead):
+		return false
+	return dash_time_left <= 0.0 and not dash_stop_pending and get_available_dash_charges() > 0 and (is_instance_valid(_air_dash_source) or dash_cooldown.is_stopped())
+
+func dash_start() -> void:
+	if not can_dash():
+		return
 	dash_direction = (-head.global_transform.basis.z).normalized()
 	dash_time_left = dash_duration
-	dash_charges -= 1
+	if is_instance_valid(_air_dash_source):
+		_air_dash_charges -= 1
+	# Spending temporary air dashes cannot leave extra normal charges behind.
+	dash_charges = maxi(dash_charges - 1, 0)
 	dash_used_up.emit() #updates ui perhaps
 	dash_cooldown.start()
 

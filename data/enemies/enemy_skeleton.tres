@@ -9,6 +9,12 @@
 [ext_resource type="Resource" uid="uid://db0i3ah03a622" path="res://data/parts/tails/tail_arrow.tres" id="7_arrow"]
 [ext_resource type="Script" uid="uid://beup5om718op6" path="res://scripts/enemy/melee_attack_data.gd" id="melee_profile"]
 
+[ext_resource type="Resource" path="res://data/parts/heads/head_grum.tres" id="head_grum"]
+[ext_resource type="Resource" path="res://data/parts/tails/tail_angel.tres" id="tail_angel"]
+[ext_resource type="Resource" path="res://data/parts/heads/head_namsa.tres" id="head_namsa"]
+[ext_resource type="Resource" path="res://data/parts/heads/head_neta.tres" id="head_neta"]
+[ext_resource type="Resource" path="res://data/parts/tails/tail_monk.tres" id="tail_monk"]
+
 [sub_resource type="Resource" id="Melee"]
 script = ExtResource("melee_profile")
 attack_range = 1.04
@@ -21,9 +27,9 @@ stop_distance = 1.48
 id = &"enemytype_skeleton"
 name = "Skeleton"
 max_health = 95
-head_pool = Array[ExtResource("1_part")]([ExtResource("3_gun"), ExtResource("4_fish"), ExtResource("5_eye")])
-tail_pool = Array[ExtResource("1_part")]([ExtResource("6_torch"), ExtResource("7_arrow")])
-odds_head = Array[int]([70, 0, 25, 5, 0])
-odds_tail = Array[int]([0, 80, 20, 0, 0])
+head_pool = Array[ExtResource("1_part")]([ExtResource("4_fish"), ExtResource("3_gun"), ExtResource("5_eye"), ExtResource("head_grum"), ExtResource("head_namsa"), ExtResource("head_neta")])
+tail_pool = Array[ExtResource("1_part")]([ExtResource("6_torch"), ExtResource("7_arrow"), ExtResource("tail_angel"), ExtResource("tail_monk")])
+odds_head = Array[int]([50, 35, 10, 5, 0])
+odds_tail = Array[int]([50, 35, 10, 5, 0])
 attack_damage = 7
 attack_interval = 1.7

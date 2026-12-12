@@ -16,6 +16,11 @@
 [ext_resource type="AudioStream" path="res://assets/Audio/music/Bar.mp3" id="bar_music"]
 [ext_resource type="AudioStream" path="res://assets/Audio/ui/menu_scratch.wav" id="scratch"]
 
+[ext_resource type="Texture2D" path="res://main menu assets/stencil_background.png" id="stencil"]
+
+[sub_resource type="CanvasItemMaterial" id="title_ink"]
+blend_mode = 3
+
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_play"]
 resource_local_to_scene = true
 shader = ExtResource("9_reveal")
@@ -76,7 +81,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_menu")
 
-[node name="Paper" type="ColorRect" parent="."]
+[node name="Paper" type="TextureRect" parent="."]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -84,7 +89,8 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-color = Color(1, 1, 1, 1)
+texture = ExtResource("stencil")
+expand_mode = 1
 
 [node name="Artwork" type="Control" parent="."]
 layout_mode = 0
@@ -97,6 +103,7 @@ layout_mode = 0
 offset_right = 1024.0
 offset_bottom = 1024.0
 mouse_filter = 2
+material = SubResource("title_ink")
 texture = ExtResource("2_background")
 
 [node name="PlayPaint" type="TextureRect" parent="Artwork"]
