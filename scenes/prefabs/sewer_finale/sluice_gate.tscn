@@ -1,0 +1,154 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/prefabs/sewer_finale/sluice_gate.gd" id="script"]
+[ext_resource type="Material" path="res://assets/environment/sewer_tunnel/materials/cast_iron.tres" id="iron"]
+[ext_resource type="Material" path="res://assets/environment/sewer_tunnel/materials/valve_paint.tres" id="paint"]
+
+[sub_resource type="BoxMesh" id="Block"]
+
+[sub_resource type="BoxShape3D" id="Barrier"]
+size = Vector3(12.4, 10, 0.52)
+
+[node name="SluiceGate" type="AnimatableBody3D"]
+script = ExtResource("script")
+collision_mask = 0
+sync_to_physics = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+position = Vector3(0, 4.86, 0)
+shape = SubResource("Barrier")
+
+[node name="Bar0" type="MeshInstance3D" parent="."]
+position = Vector3(-5.76, 4.84, 0)
+scale = Vector3(0.23, 10, 0.37)
+mesh = SubResource("Block")
+material_override = ExtResource("iron")
+
+[node name="Bar1" type="MeshInstance3D" parent="."]
+position = Vector3(-5.04, 4.84, 0)
+scale = Vector3(0.23, 10, 0.37)
+mesh = SubResource("Block")
+material_override = ExtResource("iron")
+
+[node name="Bar2" type="MeshInstance3D" parent="."]
+position = Vector3(-4.32, 4.84, 0)
+scale = Vector3(0.23, 10, 0.37)
+mesh = SubResource("Block")
+material_override = ExtResource("iron")
+
+[node name="Bar3" type="MeshInstance3D" parent="."]
+position = Vector3(-3.5999999999999996, 4.84, 0)
+scale = Vector3(0.23, 10, 0.37)
+mesh = SubResource("Block")
+material_override = ExtResource("iron")
+
+[node name="Bar4" type="MeshInstance3D" parent="."]
+position = Vector3(-2.88, 4.84, 0)
+scale = Vector3(0.23, 10, 0.37)
+mesh = SubResource("Block")
+material_override = ExtResource("iron")
+
+[node name="Bar5" type="MeshInstance3D" parent="."]
+position = Vector3(-2.16, 4.84, 0)
+scale = Vector3(0.23, 10, 0.37)
+mesh = SubResource("Block")
+material_override = ExtResource("iron")
+
+[node name="Bar6" type="MeshInstance3D" parent="."]
+position = Vector3(-1.44, 4.84, 0)
+scale = Vector3(0.23, 10, 0.37)
+mesh = SubResource("Block")
+material_override = ExtResource("iron")
+
+[node name="Bar7" type="MeshInstance3D" parent="."]
+position = Vector3(-0.72, 4.84, 0)
+scale = Vector3(0.23, 10, 0.37)
+mesh = SubResource("Block")
+material_override = ExtResource("iron")
+
+[node name="Bar8" type="MeshInstance3D" parent="."]
+position = Vector3(0.0, 4.84, 0)
+scale = Vector3(0.23, 10, 0.37)
+mesh = SubResource("Block")
+material_override = ExtResource("iron")
+
+[node name="Bar9" type="MeshInstance3D" parent="."]
+position = Vector3(0.72, 4.84, 0)
+scale = Vector3(0.23, 10, 0.37)
+mesh = SubResource("Block")
+material_override = ExtResource("iron")
+
+[node name="Bar10" type="MeshInstance3D" parent="."]
+position = Vector3(1.44, 4.84, 0)
+scale = Vector3(0.23, 10, 0.37)
+mesh = SubResource("Block")
+material_override = ExtResource("iron")
+
+[node name="Bar11" type="MeshInstance3D" parent="."]
+position = Vector3(2.16, 4.84, 0)
+scale = Vector3(0.23, 10, 0.37)
+mesh = SubResource("Block")
+material_override = ExtResource("iron")
+
+[node name="Bar12" type="MeshInstance3D" parent="."]
+position = Vector3(2.88, 4.84, 0)
+scale = Vector3(0.23, 10, 0.37)
+mesh = SubResource("Block")
+material_override = ExtResource("iron")
+
+[node name="Bar13" type="MeshInstance3D" parent="."]
+position = Vector3(3.5999999999999996, 4.84, 0)
+scale = Vector3(0.23, 10, 0.37)
+mesh = SubResource("Block")
+material_override = ExtResource("iron")
+
+[node name="Bar14" type="MeshInstance3D" parent="."]
+position = Vector3(4.32, 4.84, 0)
+scale = Vector3(0.23, 10, 0.37)
+mesh = SubResource("Block")
+material_override = ExtResource("iron")
+
+[node name="Bar15" type="MeshInstance3D" parent="."]
+position = Vector3(5.04, 4.84, 0)
+scale = Vector3(0.23, 10, 0.37)
+mesh = SubResource("Block")
+material_override = ExtResource("iron")
+
+[node name="Bar16" type="MeshInstance3D" parent="."]
+position = Vector3(5.76, 4.84, 0)
+scale = Vector3(0.23, 10, 0.37)
+mesh = SubResource("Block")
+material_override = ExtResource("iron")
+
+[node name="RivetBand0" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.3, 0)
+scale = Vector3(12.4, 0.48, 0.46)
+mesh = SubResource("Block")
+material_override = ExtResource("paint")
+
+[node name="RivetBand1" type="MeshInstance3D" parent="."]
+position = Vector3(0, 2.9, 0)
+scale = Vector3(12.4, 0.48, 0.46)
+mesh = SubResource("Block")
+material_override = ExtResource("paint")
+
+[node name="RivetBand2" type="MeshInstance3D" parent="."]
+position = Vector3(0, 5.55, 0)
+scale = Vector3(12.4, 0.48, 0.46)
+mesh = SubResource("Block")
+material_override = ExtResource("paint")
+
+[node name="RivetBand3" type="MeshInstance3D" parent="."]
+position = Vector3(0, 8.15, 0)
+scale = Vector3(12.4, 0.48, 0.46)
+mesh = SubResource("Block")
+material_override = ExtResource("paint")
+
+[node name="SluiceKickPlate" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.84, 0)
+scale = Vector3(12.4, 1.65, 0.38)
+mesh = SubResource("Block")
+material_override = ExtResource("iron")
+
+[node name="Checkpoint" type="Marker3D" parent="."]
+position = Vector3(0, 0.88, -2)

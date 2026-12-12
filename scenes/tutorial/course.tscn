@@ -1,0 +1,624 @@
+[gd_scene format=3 uid="uid://by5dc1gvh7rvc"]
+
+[ext_resource type="PackedScene" path="res://scenes/tutorial/dash_fence.tscn" id="dash_fence"]
+[ext_resource type="PackedScene" path="res://scenes/tutorial/balcony.tscn" id="balcony"]
+[ext_resource type="PackedScene" path="res://scenes/tutorial/guide_bubble.tscn" id="bubble"]
+[ext_resource type="PackedScene" path="res://scenes/tutorial/corner_house.tscn" id="corner_house"]
+[ext_resource type="Material" uid="uid://b34daspqkriyd" path="res://assets/materials/layer1_1/fence.tres" id="fence"]
+[ext_resource type="PackedScene" path="res://scenes/tutorial/hub_arch.tscn" id="hub_arch"]
+[ext_resource type="PackedScene" path="res://scenes/npcs/john_aratronics.tscn" id="john"]
+[ext_resource type="Script" uid="uid://cv8kcbkc4djx7" path="res://scenes/tutorial/tutorial.gd" id="lesson"]
+[ext_resource type="Material" uid="uid://d227cd1hm4qxa" path="res://assets/materials/layer1_1/mat_sidewalk.tres" id="mat_sidewalk"]
+[ext_resource type="Material" uid="uid://bo2n3usrtln3v" path="res://assets/materials/layer1_1/mat_street.tres" id="mat_street"]
+[ext_resource type="Material" uid="uid://bylwjhaqr263c" path="res://assets/materials/layer1_1/mat_street_line.tres" id="mat_street_line"]
+[ext_resource type="PackedScene" path="res://scenes/tutorial/narrow_house.tscn" id="narrow_house"]
+
+[sub_resource type="BoxMesh" id="RoadUpperMesh"]
+material = ExtResource("mat_street")
+size = Vector3(24, 0.38, 76)
+
+[sub_resource type="BoxShape3D" id="RoadUpperShape"]
+size = Vector3(24, 0.38, 76)
+
+[sub_resource type="BoxMesh" id="RoadSlopeMesh"]
+material = ExtResource("mat_street")
+size = Vector3(24, 0.38, 16.2788)
+
+[sub_resource type="BoxShape3D" id="RoadSlopeShape"]
+size = Vector3(24, 0.38, 16.2788)
+
+[sub_resource type="BoxMesh" id="LeftWalkUpperMesh"]
+material = ExtResource("mat_sidewalk")
+size = Vector3(3.8, 0.5, 76)
+
+[sub_resource type="BoxShape3D" id="LeftWalkUpperShape"]
+size = Vector3(3.8, 0.5, 76)
+
+[sub_resource type="BoxMesh" id="LeftWalkSlopeMesh"]
+material = ExtResource("mat_sidewalk")
+size = Vector3(3.8, 0.5, 16.2788)
+
+[sub_resource type="BoxShape3D" id="LeftWalkSlopeShape"]
+size = Vector3(3.8, 0.5, 16.2788)
+
+[sub_resource type="BoxMesh" id="LeftLowerWalkMesh"]
+material = ExtResource("mat_sidewalk")
+size = Vector3(3.8, 0.5, 126)
+
+[sub_resource type="BoxShape3D" id="LeftLowerWalkShape"]
+size = Vector3(3.8, 0.5, 126)
+
+[sub_resource type="BoxMesh" id="RightWalkUpperMesh"]
+material = ExtResource("mat_sidewalk")
+size = Vector3(3.8, 0.5, 76)
+
+[sub_resource type="BoxShape3D" id="RightWalkUpperShape"]
+size = Vector3(3.8, 0.5, 76)
+
+[sub_resource type="BoxMesh" id="RightWalkSlopeMesh"]
+material = ExtResource("mat_sidewalk")
+size = Vector3(3.8, 0.5, 16.2788)
+
+[sub_resource type="BoxShape3D" id="RightWalkSlopeShape"]
+size = Vector3(3.8, 0.5, 16.2788)
+
+[sub_resource type="BoxMesh" id="RightLowerWalkMesh"]
+material = ExtResource("mat_sidewalk")
+size = Vector3(3.8, 0.5, 126)
+
+[sub_resource type="BoxShape3D" id="RightLowerWalkShape"]
+size = Vector3(3.8, 0.5, 126)
+
+[sub_resource type="BoxMesh" id="Paint0_0Mesh"]
+material = ExtResource("mat_street_line")
+size = Vector3(0.55, 0.015, 4.8)
+
+[sub_resource type="BoxMesh" id="Paint0_1Mesh"]
+material = ExtResource("mat_street_line")
+size = Vector3(0.55, 0.015, 4.8)
+
+[sub_resource type="BoxMesh" id="Paint0_2Mesh"]
+material = ExtResource("mat_street_line")
+size = Vector3(0.55, 0.015, 4.8)
+
+[sub_resource type="BoxMesh" id="Paint0_3Mesh"]
+material = ExtResource("mat_street_line")
+size = Vector3(0.55, 0.015, 4.8)
+
+[sub_resource type="BoxMesh" id="Paint0_4Mesh"]
+material = ExtResource("mat_street_line")
+size = Vector3(0.55, 0.015, 4.8)
+
+[sub_resource type="BoxMesh" id="Paint8_0Mesh"]
+material = ExtResource("mat_street_line")
+size = Vector3(0.55, 0.015, 4.8)
+
+[sub_resource type="BoxMesh" id="Paint8_1Mesh"]
+material = ExtResource("mat_street_line")
+size = Vector3(0.55, 0.015, 4.8)
+
+[sub_resource type="BoxMesh" id="Paint8_2Mesh"]
+material = ExtResource("mat_street_line")
+size = Vector3(0.55, 0.015, 4.8)
+
+[sub_resource type="BoxMesh" id="Paint8_3Mesh"]
+material = ExtResource("mat_street_line")
+size = Vector3(0.55, 0.015, 4.8)
+
+[sub_resource type="BoxMesh" id="Paint8_4Mesh"]
+material = ExtResource("mat_street_line")
+size = Vector3(0.55, 0.015, 4.8)
+
+[sub_resource type="BoxMesh" id="Paint15_0Mesh"]
+material = ExtResource("mat_street_line")
+size = Vector3(0.55, 0.015, 4.8)
+
+[sub_resource type="BoxMesh" id="Paint15_1Mesh"]
+material = ExtResource("mat_street_line")
+size = Vector3(0.55, 0.015, 4.8)
+
+[sub_resource type="BoxMesh" id="Paint15_2Mesh"]
+material = ExtResource("mat_street_line")
+size = Vector3(0.55, 0.015, 4.8)
+
+[sub_resource type="BoxMesh" id="Paint15_3Mesh"]
+material = ExtResource("mat_street_line")
+size = Vector3(0.55, 0.015, 4.8)
+
+[sub_resource type="BoxMesh" id="Paint15_4Mesh"]
+material = ExtResource("mat_street_line")
+size = Vector3(0.55, 0.015, 4.8)
+
+[sub_resource type="BoxShape3D" id="JumpFenceShape"]
+size = Vector3(32, 0.98, 0.22)
+
+[sub_resource type="QuadMesh" id="JumpFencePanel"]
+material = ExtResource("fence")
+size = Vector2(2.6667, 0.98)
+
+[sub_resource type="BoxShape3D" id="SlideFenceShape"]
+size = Vector3(32, 48, 0.22)
+
+[sub_resource type="QuadMesh" id="SlideFencePanel"]
+material = ExtResource("fence")
+size = Vector2(16, 8)
+
+[sub_resource type="StandardMaterial3D" id="Ripple"]
+shading_mode = 0
+albedo_color = Color(0.95, 0.8, 0.45, 1)
+
+[sub_resource type="TorusMesh" id="RippleMesh"]
+material = SubResource("Ripple")
+inner_radius = 0.92
+rings = 32
+ring_segments = 6
+
+[sub_resource type="BoxShape3D" id="AirLimitShape"]
+size = Vector3(36, 1, 216)
+
+[sub_resource type="BoxShape3D" id="RearStopShape"]
+size = Vector3(34, 52, 1)
+
+[sub_resource type="BoxShape3D" id="FarStopShape"]
+size = Vector3(34, 52, 1)
+
+[sub_resource type="NavigationMesh" id="CombatNav"]
+vertices = PackedVector3Array(-11, 0.5, -77, 11, 0.5, -77, 11, 0.5, -136, -11, 0.5, -136)
+polygons = [PackedInt32Array(0, 3, 2, 1)]
+
+[sub_resource type="StandardMaterial3D" id="Dust"]
+albedo_color = Color(0.73, 0.65, 0.48, 1)
+
+[sub_resource type="BoxMesh" id="DustMesh"]
+material = SubResource("Dust")
+size = Vector3(0.11, 0.09, 0.1)
+
+[node name="Course" type="Node3D" unique_id=887520259]
+script = ExtResource("lesson")
+
+[node name="RoadUpper" type="StaticBody3D" parent="." unique_id=1680847650]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.81, -22)
+
+[node name="Mesh" type="MeshInstance3D" parent="RoadUpper" unique_id=606174955]
+mesh = SubResource("RoadUpperMesh")
+
+[node name="Collision" type="CollisionShape3D" parent="RoadUpper" unique_id=1996404724]
+shape = SubResource("RoadUpperShape")
+
+[node name="RoadSlope" type="StaticBody3D" parent="." unique_id=995099382]
+transform = Transform3D(1, 0, 0, 0, 0.9828722, 0.18428853, 0, -0.18428853, 0.9828722, 0, 1.31325, -67.965)
+
+[node name="Mesh" type="MeshInstance3D" parent="RoadSlope" unique_id=1970734462]
+mesh = SubResource("RoadSlopeMesh")
+
+[node name="Collision" type="CollisionShape3D" parent="RoadSlope" unique_id=467274603]
+shape = SubResource("RoadSlopeShape")
+
+[node name="LeftWalkUpper" type="StaticBody3D" parent="." unique_id=811337936]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.8, 2.93, -22)
+
+[node name="Mesh" type="MeshInstance3D" parent="LeftWalkUpper" unique_id=626931669]
+mesh = SubResource("LeftWalkUpperMesh")
+
+[node name="Collision" type="CollisionShape3D" parent="LeftWalkUpper" unique_id=1103030020]
+shape = SubResource("LeftWalkUpperShape")
+
+[node name="LeftWalkSlope" type="StaticBody3D" parent="." unique_id=723261213]
+transform = Transform3D(1, 0, 0, 0, 0.9828722, 0.18428853, 0, -0.18428853, 0.9828722, -13.8, 1.43428, -67.9539)
+
+[node name="Mesh" type="MeshInstance3D" parent="LeftWalkSlope" unique_id=350149420]
+mesh = SubResource("LeftWalkSlopeMesh")
+
+[node name="Collision" type="CollisionShape3D" parent="LeftWalkSlope" unique_id=1930835621]
+shape = SubResource("LeftWalkSlopeShape")
+
+[node name="LeftLowerWalk" type="StaticBody3D" parent="." unique_id=1759085974]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.8, -0.07, -139)
+
+[node name="Mesh" type="MeshInstance3D" parent="LeftLowerWalk" unique_id=138607598]
+mesh = SubResource("LeftLowerWalkMesh")
+
+[node name="Collision" type="CollisionShape3D" parent="LeftLowerWalk" unique_id=583261284]
+shape = SubResource("LeftLowerWalkShape")
+
+[node name="RightWalkUpper" type="StaticBody3D" parent="." unique_id=1899377048]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.8, 2.93, -22)
+
+[node name="Mesh" type="MeshInstance3D" parent="RightWalkUpper" unique_id=263862669]
+mesh = SubResource("RightWalkUpperMesh")
+
+[node name="Collision" type="CollisionShape3D" parent="RightWalkUpper" unique_id=2104131684]
+shape = SubResource("RightWalkUpperShape")
+
+[node name="RightWalkSlope" type="StaticBody3D" parent="." unique_id=1440239909]
+transform = Transform3D(1, 0, 0, 0, 0.9828722, 0.18428853, 0, -0.18428853, 0.9828722, 13.8, 1.43428, -67.9539)
+
+[node name="Mesh" type="MeshInstance3D" parent="RightWalkSlope" unique_id=1241226015]
+mesh = SubResource("RightWalkSlopeMesh")
+
+[node name="Collision" type="CollisionShape3D" parent="RightWalkSlope" unique_id=1996669416]
+shape = SubResource("RightWalkSlopeShape")
+
+[node name="RightLowerWalk" type="StaticBody3D" parent="." unique_id=1822404477]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.8, -0.07, -139)
+
+[node name="Mesh" type="MeshInstance3D" parent="RightLowerWalk" unique_id=1098950445]
+mesh = SubResource("RightLowerWalkMesh")
+
+[node name="Collision" type="CollisionShape3D" parent="RightLowerWalk" unique_id=1392813328]
+shape = SubResource("RightLowerWalkShape")
+
+[node name="Paint0_0" type="Node3D" parent="." unique_id=1245488363]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.6, 3.014, 7)
+
+[node name="Mesh" type="MeshInstance3D" parent="Paint0_0" unique_id=1622889289]
+mesh = SubResource("Paint0_0Mesh")
+
+[node name="Paint0_1" type="Node3D" parent="." unique_id=78688151]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.6, 3.014, -6)
+
+[node name="Mesh" type="MeshInstance3D" parent="Paint0_1" unique_id=1451448928]
+mesh = SubResource("Paint0_1Mesh")
+
+[node name="Paint0_2" type="Node3D" parent="." unique_id=709977614]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.6, 3.014, -19)
+
+[node name="Mesh" type="MeshInstance3D" parent="Paint0_2" unique_id=785649004]
+mesh = SubResource("Paint0_2Mesh")
+
+[node name="Paint0_3" type="Node3D" parent="." unique_id=821011193]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.6, 3.014, -32)
+
+[node name="Mesh" type="MeshInstance3D" parent="Paint0_3" unique_id=1174191133]
+mesh = SubResource("Paint0_3Mesh")
+
+[node name="Paint0_4" type="Node3D" parent="." unique_id=287060894]
+transform = Transform3D(1, 0, 0, 0, 0.9828722, 0.18428853, 0, -0.18428853, 0.9828722, -7.6, 1.7015, -67)
+
+[node name="Mesh" type="MeshInstance3D" parent="Paint0_4" unique_id=708769220]
+mesh = SubResource("Paint0_4Mesh")
+
+[node name="Paint8_0" type="Node3D" parent="." unique_id=1372847373]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.014, 7)
+
+[node name="Mesh" type="MeshInstance3D" parent="Paint8_0" unique_id=1751841621]
+mesh = SubResource("Paint8_0Mesh")
+
+[node name="Paint8_1" type="Node3D" parent="." unique_id=1206491353]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.014, -6)
+
+[node name="Mesh" type="MeshInstance3D" parent="Paint8_1" unique_id=1358667909]
+mesh = SubResource("Paint8_1Mesh")
+
+[node name="Paint8_2" type="Node3D" parent="." unique_id=181446499]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.014, -19)
+
+[node name="Mesh" type="MeshInstance3D" parent="Paint8_2" unique_id=929199345]
+mesh = SubResource("Paint8_2Mesh")
+
+[node name="Paint8_3" type="Node3D" parent="." unique_id=1959769241]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.014, -32)
+
+[node name="Mesh" type="MeshInstance3D" parent="Paint8_3" unique_id=1952748785]
+mesh = SubResource("Paint8_3Mesh")
+
+[node name="Paint8_4" type="Node3D" parent="." unique_id=1291884894]
+transform = Transform3D(1, 0, 0, 0, 0.9828722, 0.18428853, 0, -0.18428853, 0.9828722, 0, 1.7015, -67)
+
+[node name="Mesh" type="MeshInstance3D" parent="Paint8_4" unique_id=2116915835]
+mesh = SubResource("Paint8_4Mesh")
+
+[node name="Paint15_0" type="Node3D" parent="." unique_id=1373159469]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.6, 3.014, 7)
+
+[node name="Mesh" type="MeshInstance3D" parent="Paint15_0" unique_id=1206807778]
+mesh = SubResource("Paint15_0Mesh")
+
+[node name="Paint15_1" type="Node3D" parent="." unique_id=100136580]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.6, 3.014, -6)
+
+[node name="Mesh" type="MeshInstance3D" parent="Paint15_1" unique_id=284542274]
+mesh = SubResource("Paint15_1Mesh")
+
+[node name="Paint15_2" type="Node3D" parent="." unique_id=888419997]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.6, 3.014, -19)
+
+[node name="Mesh" type="MeshInstance3D" parent="Paint15_2" unique_id=1349516412]
+mesh = SubResource("Paint15_2Mesh")
+
+[node name="Paint15_3" type="Node3D" parent="." unique_id=353869047]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.6, 3.014, -32)
+
+[node name="Mesh" type="MeshInstance3D" parent="Paint15_3" unique_id=1877160808]
+mesh = SubResource("Paint15_3Mesh")
+
+[node name="Paint15_4" type="Node3D" parent="." unique_id=924927470]
+transform = Transform3D(1, 0, 0, 0, 0.9828722, 0.18428853, 0, -0.18428853, 0.9828722, 7.6, 1.7015, -67)
+
+[node name="Mesh" type="MeshInstance3D" parent="Paint15_4" unique_id=2120334170]
+mesh = SubResource("Paint15_4Mesh")
+
+[node name="ExtendedStripe1_1" type="MeshInstance3D" parent="."]
+position = Vector3(-7.6, 3.014, -45)
+mesh = SubResource("Paint8_3Mesh")
+
+[node name="ExtendedStripe1_2" type="MeshInstance3D" parent="."]
+position = Vector3(-7.6, 3.014, -56)
+mesh = SubResource("Paint8_3Mesh")
+
+[node name="ExtendedStripe2_1" type="MeshInstance3D" parent="."]
+position = Vector3(0, 3.014, -45)
+mesh = SubResource("Paint8_3Mesh")
+
+[node name="ExtendedStripe2_2" type="MeshInstance3D" parent="."]
+position = Vector3(0, 3.014, -56)
+mesh = SubResource("Paint8_3Mesh")
+
+[node name="ExtendedStripe3_1" type="MeshInstance3D" parent="."]
+position = Vector3(7.6, 3.014, -45)
+mesh = SubResource("Paint8_3Mesh")
+
+[node name="ExtendedStripe3_2" type="MeshInstance3D" parent="."]
+position = Vector3(7.6, 3.014, -56)
+mesh = SubResource("Paint8_3Mesh")
+
+[node name="West1" parent="." instance=ExtResource("narrow_house")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26.25, 15.350, 8.822)
+
+[node name="West2" parent="." instance=ExtResource("corner_house")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26.25, 4.970, -24.383)
+
+[node name="West3" parent="." instance=ExtResource("balcony")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26.25, 11.000, -62.759)
+
+[node name="West4" parent="." instance=ExtResource("narrow_house")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26.25, 12.350, -86.186)
+
+[node name="West5" parent="." instance=ExtResource("balcony")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26.25, 11.000, -109.613)
+
+[node name="West6" parent="." instance=ExtResource("corner_house")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26.25, 1.970, -147.989)
+
+[node name="West7" parent="." instance=ExtResource("narrow_house")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26.25, 12.350, -181.195)
+
+[node name="West8" parent="." instance=ExtResource("balcony")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26.25, 11.000, -204.622)
+
+[node name="East1" parent="." instance=ExtResource("corner_house")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 26.25, 4.970, -6.127)
+
+[node name="East2" parent="." instance=ExtResource("balcony")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 26.25, 14.000, -44.503)
+
+[node name="East3" parent="." instance=ExtResource("narrow_house")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 26.25, 12.350, -67.930)
+
+[node name="East4" parent="." instance=ExtResource("balcony")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 26.25, 11.000, -91.357)
+
+[node name="East5" parent="." instance=ExtResource("corner_house")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 26.25, 1.970, -129.733)
+
+[node name="East6" parent="." instance=ExtResource("narrow_house")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 26.25, 12.350, -162.939)
+
+[node name="East7" parent="." instance=ExtResource("balcony")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 26.25, 11.000, -186.366)
+
+[node name="East8" parent="." instance=ExtResource("narrow_house")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 26.25, 12.350, -209.793)
+
+[node name="JumpFence" type="StaticBody3D" parent="." unique_id=786475097]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, -18)
+
+[node name="Collision" type="CollisionShape3D" parent="JumpFence" unique_id=1048478696]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.49, 0)
+shape = SubResource("JumpFenceShape")
+
+[node name="Panel1" type="MeshInstance3D" parent="JumpFence" unique_id=1457003889]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.6667, 0.49, 0)
+mesh = SubResource("JumpFencePanel")
+
+[node name="Panel2" type="MeshInstance3D" parent="JumpFence" unique_id=2017369674]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 0.49, 0)
+mesh = SubResource("JumpFencePanel")
+
+[node name="Panel3" type="MeshInstance3D" parent="JumpFence" unique_id=1616570782]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.33333, 0.49, 0)
+mesh = SubResource("JumpFencePanel")
+
+[node name="Panel4" type="MeshInstance3D" parent="JumpFence" unique_id=1842889299]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.66667, 0.49, 0)
+mesh = SubResource("JumpFencePanel")
+
+[node name="Panel5" type="MeshInstance3D" parent="JumpFence" unique_id=2076574121]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0.49, 0)
+mesh = SubResource("JumpFencePanel")
+
+[node name="Panel6" type="MeshInstance3D" parent="JumpFence" unique_id=1976195657]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.33333, 0.49, 0)
+mesh = SubResource("JumpFencePanel")
+
+[node name="Panel7" type="MeshInstance3D" parent="JumpFence" unique_id=1078356684]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.33333, 0.49, 0)
+mesh = SubResource("JumpFencePanel")
+
+[node name="Panel8" type="MeshInstance3D" parent="JumpFence" unique_id=728599113]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0.49, 0)
+mesh = SubResource("JumpFencePanel")
+
+[node name="Panel9" type="MeshInstance3D" parent="JumpFence" unique_id=450531281]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.66667, 0.49, 0)
+mesh = SubResource("JumpFencePanel")
+
+[node name="Panel10" type="MeshInstance3D" parent="JumpFence" unique_id=1178707029]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.33333, 0.49, 0)
+mesh = SubResource("JumpFencePanel")
+
+[node name="Panel11" type="MeshInstance3D" parent="JumpFence" unique_id=2030904269]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0.49, 0)
+mesh = SubResource("JumpFencePanel")
+
+[node name="Panel12" type="MeshInstance3D" parent="JumpFence" unique_id=78854725]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.6667, 0.49, 0)
+mesh = SubResource("JumpFencePanel")
+
+[node name="DashFence" parent="." unique_id=755998209 instance=ExtResource("dash_fence")]
+position = Vector3(0, 3, -43)
+
+[node name="RemixFence" parent="." instance=ExtResource("dash_fence")]
+position = Vector3(0, 0, -137)
+
+[node name="RemixTakeoff" type="Marker3D" parent="."]
+position = Vector3(2, 0, -134)
+
+[node name="SlideFence" type="StaticBody3D" parent="." unique_id=1893801792]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.49, -76)
+
+[node name="Collision" type="CollisionShape3D" parent="SlideFence" unique_id=296584661]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 24, 0)
+shape = SubResource("SlideFenceShape")
+
+[node name="Panel1_1" type="MeshInstance3D" parent="SlideFence" unique_id=187055628]
+transform = Transform3D(1.0182451, 0, 0, 0, 1, 0, 0, 0, 1, -8, 4, 0)
+mesh = SubResource("SlideFencePanel")
+
+[node name="Panel1_2" type="MeshInstance3D" parent="SlideFence" unique_id=537667262]
+transform = Transform3D(1.0332282, 0, 0, 0, 1, 0, 0, 0, 1, 8, 4, 0)
+mesh = SubResource("SlideFencePanel")
+
+[node name="Panel2_1" type="MeshInstance3D" parent="SlideFence" unique_id=1680748176]
+transform = Transform3D(1.0182451, 0, 0, 0, 1, 0, 0, 0, 1, -8, 11.467066, 0)
+mesh = SubResource("SlideFencePanel")
+
+[node name="Panel2_2" type="MeshInstance3D" parent="SlideFence" unique_id=1205817581]
+transform = Transform3D(1.0332282, 0, 0, 0, 1, 0, 0, 0, 1, 8, 11.467066, 0)
+mesh = SubResource("SlideFencePanel")
+
+[node name="Panel3_1" type="MeshInstance3D" parent="SlideFence" unique_id=1970374167]
+transform = Transform3D(1.0182451, 0, 0, 0, 1, 0, 0, 0, 1, -8, 18.694864, 0)
+mesh = SubResource("SlideFencePanel")
+
+[node name="Panel3_2" type="MeshInstance3D" parent="SlideFence" unique_id=1130130689]
+transform = Transform3D(1.0332282, 0, 0, 0, 1, 0, 0, 0, 1, 8, 18.694864, 0)
+mesh = SubResource("SlideFencePanel")
+
+[node name="Panel4_1" type="MeshInstance3D" parent="SlideFence" unique_id=1008358123]
+transform = Transform3D(1.0182451, 0, 0, 0, 1, 0, 0, 0, 1, -8, 25.798286, 0)
+mesh = SubResource("SlideFencePanel")
+
+[node name="Panel4_2" type="MeshInstance3D" parent="SlideFence" unique_id=2122537676]
+transform = Transform3D(1.0332282, 0, 0, 0, 1, 0, 0, 0, 1, 8, 25.798286, 0)
+mesh = SubResource("SlideFencePanel")
+
+[node name="Panel5_1" type="MeshInstance3D" parent="SlideFence" unique_id=1505034156]
+transform = Transform3D(1.0182451, 0, 0, 0, 1, 0, 0, 0, 1, -8, 33.25462, 0)
+mesh = SubResource("SlideFencePanel")
+
+[node name="Panel5_2" type="MeshInstance3D" parent="SlideFence" unique_id=1678863465]
+transform = Transform3D(1.0332282, 0, 0, 0, 1, 0, 0, 0, 1, 8, 33.25462, 0)
+mesh = SubResource("SlideFencePanel")
+
+[node name="Panel6_1" type="MeshInstance3D" parent="SlideFence" unique_id=216003580]
+transform = Transform3D(1.0182451, 0, 0, 0, 1, 0, 0, 0, 1, -8, 40.10123, 0)
+mesh = SubResource("SlideFencePanel")
+
+[node name="Panel6_2" type="MeshInstance3D" parent="SlideFence" unique_id=1952284367]
+transform = Transform3D(1.0332282, 0, 0, 0, 1, 0, 0, 0, 1, 8, 40.10123, 0)
+mesh = SubResource("SlideFencePanel")
+
+[node name="EntranceArch" parent="." unique_id=537016001 instance=ExtResource("hub_arch")]
+transform = Transform3D(0.873447, 0, 0, 0, 0, 0.873447, 0, -0.8702016, 0, 0, 3, 55.946503)
+
+[node name="TownArch" parent="." unique_id=930694377 instance=ExtResource("hub_arch")]
+transform = Transform3D(-0.8002886, 0, 0, 0, 0, 0.8002886, 0, 0.8002886, 0, 0, 0, -236.51483)
+
+[node name="LandingRing" type="MeshInstance3D" parent="." unique_id=1824147423]
+visible = false
+cast_shadow = 0
+mesh = SubResource("RippleMesh")
+
+[node name="AirLimit" type="StaticBody3D" parent="." unique_id=463777890]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 45.5, -91)
+
+[node name="Collision" type="CollisionShape3D" parent="AirLimit" unique_id=2096682704]
+shape = SubResource("AirLimitShape")
+
+[node name="RearStop" type="StaticBody3D" parent="." unique_id=1435643532]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 24, 12)
+
+[node name="Collision" type="CollisionShape3D" parent="RearStop" unique_id=540596149]
+shape = SubResource("RearStopShape")
+
+[node name="FarStop" type="StaticBody3D" parent="." unique_id=1346780840]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 24, -195)
+
+[node name="Collision" type="CollisionShape3D" parent="FarStop" unique_id=1685934847]
+shape = SubResource("FarStopShape")
+
+[node name="CombatNavigation" type="NavigationRegion3D" parent="." unique_id=1709996712]
+navigation_mesh = SubResource("CombatNav")
+
+[node name="Meeting" type="Marker3D" parent="." unique_id=1131721052]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 3, -4)
+
+[node name="JumpGuide" type="Marker3D" parent="." unique_id=566934208]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 3, -16)
+
+[node name="DashGuide" type="Marker3D" parent="." unique_id=735064700]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 3, -40)
+
+[node name="SlideGuide" type="Marker3D" parent="." unique_id=1416737863]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 3, -59)
+
+[node name="LeapLanding" type="Marker3D" parent="." unique_id=2092698882]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0.9375, -71)
+
+[node name="SlideFoot" type="Marker3D" parent="." unique_id=876811823]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, -76)
+
+[node name="SlideExit" type="Marker3D" parent="." unique_id=1280204060]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, -78)
+
+[node name="FightGuide" type="Marker3D" parent="." unique_id=80863675]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, -93)
+
+[node name="FirstDrop" type="Marker3D" parent="." unique_id=2095705885]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, -95)
+
+[node name="GoonSpawn" type="Marker3D" parent="." unique_id=675329210]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.06, -117)
+
+[node name="RemixGuide" type="Marker3D" parent="." unique_id=1462285641]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, -153)
+
+[node name="SecondDrop" type="Marker3D" parent="." unique_id=1278204626]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, -155)
+
+[node name="Farewell" type="Marker3D" parent="." unique_id=220638532]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, -176)
+
+[node name="TunnelExit" type="Marker3D" parent="." unique_id=1014694239]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -191)
+
+[node name="John" parent="." unique_id=1162457022 instance=ExtResource("john")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11, 3, -5)
+visible = false
+collision_layer = 0
+
+[node name="GuideBubble" parent="." unique_id=527533782 instance=ExtResource("bubble")]
+
+[node name="LandingPuff" type="CPUParticles3D" parent="." unique_id=1041555842]
+emitting = false
+amount = 16
+lifetime = 0.4
+one_shot = true
+explosiveness = 1.0
+mesh = SubResource("DustMesh")
+direction = Vector3(0, 1, 0)
+spread = 76.0
+gravity = Vector3(0, -9, 0)
+initial_velocity_min = 1.5
+initial_velocity_max = 3.4

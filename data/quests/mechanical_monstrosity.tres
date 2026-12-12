@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="QuestData" format=3 uid="uid://djw7u2s0vjhw"]
+
+[ext_resource type="Script" uid="uid://b7r7dnbtv16c6" path="res://scripts/quests/quest_data.gd" id="1_data"]
+[ext_resource type="Script" uid="uid://bxvjtdbc645y0" path="res://scripts/quests/quest_objective.gd" id="2_objective"]
+
+[sub_resource type="Resource" id="Objective_elevator"]
+script = ExtResource("2_objective")
+id = &"elevator"
+text = "Defeat the evil elevator for the last time"
+event = &"defeated:elevator"
+
+[sub_resource type="Resource" id="Objective_return_surface"]
+script = ExtResource("2_objective")
+id = &"return_surface"
+text = "Climb back up to the surface"
+event = &"entered:hub"
+stage = 1
+tracker_title = "Climb back up to the surface"
+
+[sub_resource type="Resource" id="Objective_turn_in"]
+script = ExtResource("2_objective")
+id = &"turn_in"
+text = "Speak to The ZalaNPC"
+event = &"spoken:zala_sewer_clear"
+stage = 2
+
+[resource]
+script = ExtResource("1_data")
+id = &"mechanical_monstrosity"
+title = "Mechanical Monstrosity"
+giver = "The ZalaNPC"
+description = "Face the source of the mechanical whirring."
+objectives = Array[ExtResource("2_objective")]([SubResource("Objective_elevator"), SubResource("Objective_return_surface"), SubResource("Objective_turn_in")])

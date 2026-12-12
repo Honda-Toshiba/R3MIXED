@@ -4,15 +4,17 @@ extends Resource
 ## QuestManager finds every quest in that folder on startup, so nothing else
 ## needs registering. Progress lives in QuestManager, not here.
 
-enum Difficulty { EASY, NORMAL, HARD, DEADLY }
+## New entries are appended so existing .tres difficulty values keep their meaning.
+enum Difficulty { EASY, NORMAL, HARD, DEADLY, MEDIUM }
 
-const DIFFICULTY_NAMES: PackedStringArray = ["EASY", "NORMAL", "HARD", "DEADLY"]
+const DIFFICULTY_NAMES: PackedStringArray = ["EASY", "NORMAL", "HARD", "DEADLY", "MEDIUM"]
 ## Borderlands-style colour language: green easy, white normal, orange hard, red deadly.
 const DIFFICULTY_COLORS: Array[Color] = [
 	Color(0.45, 0.9, 0.3),
 	Color(1.0, 1.0, 1.0),
 	Color(1.0, 0.6, 0.15),
 	Color(1.0, 0.22, 0.2),
+	Color(1.0, 0.85, 0.35),
 ]
 
 ## Used by code and dialogue, e.g. QuestManager.accept("flush_em_out").

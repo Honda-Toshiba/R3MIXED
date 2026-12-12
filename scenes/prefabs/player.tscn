@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://c2a033uyre4kh"]
 
+[ext_resource type="Texture2D" path="res://assets/textures/npcs/the_hand.png" id="hand_body"]
 [ext_resource type="Script" uid="uid://cqsbya6cafsxc" path="res://scripts/player/player_movement.gd" id="1_4flbx"]
 [ext_resource type="Script" uid="uid://uguo75o32igd" path="res://scripts/player/player_manager.gd" id="2_56dyf"]
 [ext_resource type="Texture2D" uid="uid://7upefvigkeqd" path="res://assets/textures/ui/tex_ui_hud_crosshair.png" id="2_n0leu"]
@@ -15,6 +16,7 @@
 [ext_resource type="Texture2D" uid="uid://b8254jvtewgba" path="res://assets/models/player/model_player_arms_0.png" id="12_lagtt"]
 [ext_resource type="Texture2D" uid="uid://c2y45fjy7g4mq" path="res://assets/textures/ui/tex_ui_hud_enemy_health_fg.png" id="12_va4sl"]
 [ext_resource type="PackedScene" path="res://scenes/effects/weapon_swing_smear.tscn" id="14_smear"]
+[ext_resource type="Script" uid="uid://dvc45nhmybr7v" path="res://scripts/effects/combat_effects_warmup.gd" id="warmup_script"]
 [ext_resource type="Script" uid="uid://dygek4ygbkyv" path="res://scripts/player/player_camera_shake.gd" id="15_shake"]
 [ext_resource type="Script" uid="uid://bcgebex4nhdqf" path="res://scripts/ui/player_health_hud.gd" id="16_health"]
 [ext_resource type="PackedScene" path="res://scenes/ui/weapon_slots_hud.tscn" id="17_slots"]
@@ -45,9 +47,6 @@ stream_1/stream = ExtResource("28_fish_hit")
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_scvwv"]
 height = 2.0612183
-
-[sub_resource type="CapsuleMesh" id="CapsuleMesh_jppf3"]
-height = 2.5
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_1jdho"]
 size = Vector3(1.8513794, 0.59277344, 0.7574463)
@@ -2943,19 +2942,16 @@ shape = SubResource("CapsuleShape3D_scvwv")
 [node name="RagdollStep" parent="." unique_id=1219408605 instance=ExtResource("20_step")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.57, 0)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1471940271]
-mesh = SubResource("CapsuleMesh_jppf3")
-
 [node name="Head" type="Node3D" parent="." unique_id=2115667124]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9825059, -0.21638691)
 
 [node name="PlayerCamera" type="Camera3D" parent="Head" unique_id=376009827]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.055699706)
-cull_mask = 1048573
+cull_mask = 1048565
 script = ExtResource("15_shake")
 
 [node name="SwingCamera" type="Camera3D" parent="Head/PlayerCamera" unique_id=2124961863]
-cull_mask = 1048573
+cull_mask = 1048565
 current = true
 
 [node name="player_weapon_htibox" type="Area3D" parent="Head/PlayerCamera" unique_id=423375301]
@@ -3123,6 +3119,16 @@ cull_mask = 2
 script = ExtResource("6_6o77n")
 player_camera = NodePath("../../../../SwingCamera")
 
+[node name="HandBody" type="Sprite3D" parent="Head/PlayerCamera/WeaponCanvas/SubViewportContainer/SubViewport/WeaponCamera"]
+unique_name_in_owner = true
+position = Vector3(0, -0.12, -0.23)
+layers = 8
+cast_shadow = 0
+pixel_size = 0.0042
+billboard = 2
+alpha_cut = 1
+texture = ExtResource("hand_body")
+
 [node name="WeaponSwingSmear" parent="Head/PlayerCamera/WeaponCanvas/SubViewportContainer/SubViewport/WeaponCamera" unique_id=876445341 node_paths=PackedStringArray("weapon_mount") instance=ExtResource("14_smear")]
 weapon_mount = NodePath("../player_arms/Sketchfab_Scene/Sketchfab_model/MyRiggedArms2_fbx/RootNode/Basiccharacter/Object_4/Skeleton3D/BoneAttachment3D/player_weapon")
 
@@ -3281,6 +3287,10 @@ hide_while_talking = [NodePath("../Head/PlayerCamera/HUDCanvas"), NodePath("../H
 
 [node name="RemixWindow" parent="." node_paths=PackedStringArray("player") instance=ExtResource("20_remix")]
 player = NodePath("../player_manager")
+
+[node name="CombatEffectsWarmup" type="Node3D" parent="." unique_id=1289942727 node_paths=PackedStringArray("weapon_trail") groups=["combat_effects_warmup"]]
+script = ExtResource("warmup_script")
+weapon_trail = NodePath("../Head/PlayerCamera/WeaponCanvas/SubViewportContainer/SubViewport/WeaponCamera/WeaponSwingSmear")
 
 [connection signal="timeout" from="dash_cooldown" to="." method="_on_dash_cooldown_timeout"]
 [connection signal="walking" from="." to="AudioManager/Footstep" method="play" binds=[0.29]]

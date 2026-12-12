@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/enemy/factory_egg.gd" id="Flight"]
+[ext_resource type="Mesh" path="res://scenes/prefabs/Enemies/factory_egg_mesh.tres" id="Eggshell"]
+
+[sub_resource type="SphereShape3D" id="EggShape"]
+radius = 0.16
+
+[node name="ThrownEgg" type="CharacterBody3D"]
+collision_layer = 0
+collision_mask = 19
+script = ExtResource("Flight")
+
+[node name="Shell" type="MeshInstance3D" parent="."]
+mesh = ExtResource("Eggshell")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("EggShape")

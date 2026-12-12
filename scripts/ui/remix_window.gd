@@ -1,5 +1,8 @@
 extends CanvasLayer
 
+signal remixed(head: Weapon, tail: Weapon, result: Weapon)
+signal layout_refreshed
+
 const Slot = preload("res://scripts/ui/remix_slot.gd")
 const PartDetails = preload("res://scripts/ui/remix_part_details.gd")
 const ITEM_CARD := preload("res://scenes/prefabs/item_card.tscn")
@@ -24,6 +27,8 @@ const SLOT_RECTS := [Rect2(688, 786, 153, 153), Rect2(883.5, 786, 153, 153),
 @onready var backdrop: CanvasItem = $Backdrop
 
 var is_open := false
+## A level can reserve specific teaching weapons until its recipe is demonstrated.
+var recipe_allowed: Callable
 var working_slots: Array[Weapon] = []
 var slots: Array[Control] = []
 var head_details: ScrollContainer
@@ -284,12 +289,17 @@ func move_weapon(source: int, target: int) -> bool:
 func confirm_remix() -> bool:
 	if not is_open or working_slots[RESULT_SLOT] != null:
 		return false
-	var weapon := Weapon.remix(working_slots[HEAD_SLOT], working_slots[TAIL_SLOT])
+	var head := working_slots[HEAD_SLOT]
+	var tail := working_slots[TAIL_SLOT]
+	if recipe_allowed.is_valid() and not recipe_allowed.call(head, tail):
+		return false
+	var weapon := Weapon.remix(head, tail)
 	if weapon == null:
 		return false
 	working_slots[HEAD_SLOT] = null
 	working_slots[TAIL_SLOT] = null
 	working_slots[RESULT_SLOT] = weapon
+	remixed.emit(head, tail, weapon)
 	_refresh()
 	return true
 
@@ -302,6 +312,7 @@ func _refresh() -> void:
 	head_details.set_part(head_source.head if head_source != null else null, head_source.head_quality if head_source != null else 1.0)
 	tail_details.set_part(tail_source.tail if tail_source != null else null, tail_source.tail_quality if tail_source != null else 1.0)
 	confirm_button.visible = head_source != null and tail_source != null and working_slots[RESULT_SLOT] == null
+	confirm_button.disabled = confirm_button.visible and recipe_allowed.is_valid() and not recipe_allowed.call(head_source, tail_source)
 	confirm_button.self_modulate = CONFIRM_HOVER_COLOR if confirm_button.is_hovered() else Color.WHITE
 	if working_slots[RESULT_SLOT] != null:
 		status.text = "Drag the result to an inventory slot, or close to store it automatically."
@@ -309,6 +320,8 @@ func _refresh() -> void:
 		status.text = "Confirm combines these parts and consumes both source weapons."
 	else:
 		status.text = "Drag a weapon into each top slot to select its head and tail."
+
+	layout_refreshed.emit()
 
 func _exit_tree() -> void:
 	if is_open:

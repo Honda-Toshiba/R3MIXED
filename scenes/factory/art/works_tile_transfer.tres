@@ -1,0 +1,8 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://scenes/factory/art/works_tile.gdshader" id="Tile"]
+
+[resource]
+resource_name = "Old glazed tile"
+shader = ExtResource("Tile")
+shader_parameter/floor_height = 20.0

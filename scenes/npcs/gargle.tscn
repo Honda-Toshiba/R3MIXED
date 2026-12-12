@@ -1,0 +1,41 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/npcs/dialogue_npc.gd" id="Npc"]
+[ext_resource type="Script" path="res://scripts/npcs/face_camera_y.gd" id="Face"]
+[ext_resource type="Texture2D" path="res://assets/textures/npcs/gargle.png" id="Sprite"]
+[ext_resource type="Resource" path="res://dialogues/gargle_quest.dialogue" id="Dialogue"]
+[ext_resource type="PackedScene" path="res://scenes/ui/dialogue_balloon.tscn" id="Balloon"]
+[ext_resource type="PackedScene" path="res://scenes/quests/quest_marker.tscn" id="Marker"]
+[ext_resource type="Resource" path="res://data/quests/golden_oose.tres" id="Quest"]
+
+[sub_resource type="CapsuleShape3D" id="Body"]
+radius = 0.58
+height = 1.98
+
+[node name="Gargle" type="StaticBody3D" node_paths=PackedStringArray("look_target")]
+collision_mask = 0
+script = ExtResource("Npc")
+dialogue_resource = ExtResource("Dialogue")
+look_target = NodePath("Billboard/LookTarget")
+balloon_scene = ExtResource("Balloon")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.99, 0)
+shape = SubResource("Body")
+
+[node name="Billboard" type="Node3D" parent="."]
+script = ExtResource("Face")
+
+[node name="Sprite" type="Sprite3D" parent="Billboard"]
+position = Vector3(0, 0.966, 0)
+pixel_size = 0.0046
+alpha_cut = 1
+texture = ExtResource("Sprite")
+
+[node name="LookTarget" type="Marker3D" parent="Billboard"]
+position = Vector3(-0.18, 1.75, 0)
+
+[node name="TurnInMarker" parent="." instance=ExtResource("Marker")]
+position = Vector3(0, 2.75, 0)
+quest = ExtResource("Quest")
+objective_id = &"turn_in"

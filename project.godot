@@ -28,6 +28,9 @@ SceneTransition="*res://scenes/ui/scene_transition.tscn"
 QuestManager="*res://scripts/autoload/quest_manager.gd"
 PlayerState="*res://scripts/autoload/player_state.gd"
 Music="*res://scripts/autoload/music.gd"
+Playtest="*res://scenes/ui/playtest_menu.tscn"
+RunStats="*res://scripts/autoload/run_stats.gd"
+GameMenu="*res://scenes/ui/game_menu.tscn"
 
 [display]
 
@@ -129,13 +132,14 @@ debug_mute_sfx={
 
 [internationalization]
 
-locale/translations_pot_files=PackedStringArray("res://dialogues/goose_mumbling.dialogue", "res://dialogues/zala_npc_quest.dialogue")
+locale/translations_pot_files=PackedStringArray("res://dialogues/goose_mumbling.dialogue", "res://dialogues/zala_npc_quest.dialogue", "res://dialogues/elevator_intro.dialogue", "res://dialogues/john_aratronics.dialogue", "res://dialogues/gargle_quest.dialogue", "res://dialogues/almighty_oose.dialogue")
 
 [layer_names]
 
 3d_render/layer_1="Ground"
 3d_render/layer_2="Player"
 3d_render/layer_3="Weapon"
+3d_render/layer_4="Player Body"
 3d_physics/layer_1="Ground"
 3d_physics/layer_2="Player"
 3d_physics/layer_3="Weapon"

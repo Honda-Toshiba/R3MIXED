@@ -1,0 +1,133 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/prefabs/environment/sewer_tunnel/straight_10m.tscn" id="straight_10m"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/environment/sewer_tunnel/bend_30deg.tscn" id="bend_30deg"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/environment/sewer_tunnel/arch.tscn" id="arch"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/environment/sewer_tunnel/lamp.tscn" id="lamp"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/environment/sewer_tunnel/valve.tscn" id="valve"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/environment/sewer_tunnel/outfall.tscn" id="outfall"]
+
+[node name="PumpApproachArt" type="Node3D"]
+
+[node name="Architecture" type="Node3D" parent="."]
+
+[node name="Straight1" parent="Architecture" instance=ExtResource("straight_10m")]
+position = Vector3(0, 0, 0)
+
+[node name="Straight2" parent="Architecture" instance=ExtResource("straight_10m")]
+position = Vector3(10, 0, 0)
+
+[node name="Straight3" parent="Architecture" instance=ExtResource("straight_10m")]
+position = Vector3(20, 0, 0)
+
+[node name="Bend1" parent="Architecture" instance=ExtResource("bend_30deg")]
+position = Vector3(30, 0, 0)
+
+[node name="Bend2" parent="Architecture" instance=ExtResource("bend_30deg")]
+position = Vector3(38, 0, 2.1435935)
+rotation_degrees = Vector3(0, -30, 0)
+
+[node name="Bend3" parent="Architecture" instance=ExtResource("bend_30deg")]
+position = Vector3(43.856406, 0, 8)
+rotation_degrees = Vector3(0, -60, 0)
+
+[node name="ArchRings" type="Node3D" parent="."]
+
+[node name="Arch1" parent="ArchRings" instance=ExtResource("arch")]
+position = Vector3(0, 0, 0)
+
+[node name="Arch2" parent="ArchRings" instance=ExtResource("arch")]
+position = Vector3(10, 0, 0)
+
+[node name="Arch3" parent="ArchRings" instance=ExtResource("arch")]
+position = Vector3(20, 0, 0)
+
+[node name="Arch4" parent="ArchRings" instance=ExtResource("arch")]
+position = Vector3(30, 0, 0)
+
+[node name="Arch5" parent="ArchRings" instance=ExtResource("arch")]
+position = Vector3(38, 0, 2.1435935)
+rotation_degrees = Vector3(0, -30, 0)
+
+[node name="Arch6" parent="ArchRings" instance=ExtResource("arch")]
+position = Vector3(43.856406, 0, 8)
+rotation_degrees = Vector3(0, -60, 0)
+
+[node name="Arch7" parent="ArchRings" instance=ExtResource("arch")]
+position = Vector3(46, 0, 16)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="Lamps" type="Node3D" parent="."]
+
+[node name="Lamp1" parent="Lamps" instance=ExtResource("lamp")]
+position = Vector3(3.5, 3.2, -5.81)
+
+[node name="Lamp2" parent="Lamps" instance=ExtResource("lamp")]
+position = Vector3(13, 3.2, 5.81)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="Lamp3" parent="Lamps" instance=ExtResource("lamp")]
+position = Vector3(23.2, 3.2, -5.81)
+
+[node name="Lamp4" parent="Lamps" instance=ExtResource("lamp")]
+position = Vector3(33.797298, 3.2, -5.4768858)
+rotation_degrees = Vector3(0, -10.026761, 0)
+
+[node name="Lamp5" parent="Lamps" instance=ExtResource("lamp")]
+position = Vector3(37.175467, 3.2, 8.7647547)
+rotation_degrees = Vector3(0, 135.23767, 0)
+
+[node name="Lamp6" parent="Lamps" instance=ExtResource("lamp")]
+position = Vector3(51.187231, 3.2, 10.825317)
+rotation_degrees = Vector3(0, -76.275006, 0)
+
+[node name="Fittings" type="Node3D" parent="."]
+
+[node name="Valve1" parent="Fittings" instance=ExtResource("valve")]
+position = Vector3(8, 1.71, -5.23)
+
+[node name="Valve2" parent="Fittings" instance=ExtResource("valve")]
+position = Vector3(41.322016, 1.71, -1.9589771)
+rotation_degrees = Vector3(0, -32.228876, 0)
+
+[node name="GratedOutfall" parent="Fittings" instance=ExtResource("outfall")]
+position = Vector3(16.9, 1.45, 5.64)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="Connections" type="Node3D" parent="."]
+
+[node name="Entrance" type="Marker3D" parent="Connections"]
+position = Vector3(0, 0, 0)
+rotation_degrees = Vector3(0, 0, 0)
+
+[node name="BendStart" type="Marker3D" parent="Connections"]
+position = Vector3(30, 0, 0)
+rotation_degrees = Vector3(0, 0, 0)
+
+[node name="Exit" type="Marker3D" parent="Connections"]
+position = Vector3(46, 0, 16)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="StraightReflection" type="ReflectionProbe" parent="."]
+position = Vector3(15, 4.4, 0)
+size = Vector3(34, 12, 15)
+cull_mask = 1024
+interior = true
+box_projection = true
+intensity = 0.8
+update_mode = 0
+ambient_mode = 2
+ambient_color = Color(0.35, 0.49, 0.57, 1)
+ambient_color_energy = 0.48
+
+[node name="BendReflection" type="ReflectionProbe" parent="."]
+position = Vector3(40, 4.4, 8.6)
+size = Vector3(26, 12, 25)
+cull_mask = 1024
+interior = true
+box_projection = true
+intensity = 0.8
+update_mode = 0
+ambient_mode = 2
+ambient_color = Color(0.35, 0.49, 0.57, 1)
+ambient_color_energy = 0.48

@@ -1,0 +1,68 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" uid="uid://py3q6fbrkood" path="res://assets/models/layer1_1/meshes/builtin_quad.obj" id="10_arraymesh"]
+[ext_resource type="ArrayMesh" uid="uid://drpl7kbmydd7p" path="res://assets/models/layer1_1/meshes/builtin_cube.obj" id="13_arraymesh"]
+[ext_resource type="Material" uid="uid://c1kdy6fwem0a6" path="res://assets/materials/layer1_1/mat_wood_planks.tres" id="22_material"]
+[ext_resource type="Material" uid="uid://cpdec0ogpecu1" path="res://assets/materials/layer1_1/mercifulbar.tres" id="23_material"]
+[ext_resource type="Material" uid="uid://bebaa377nh6f1" path="res://assets/materials/layer1_1/window.tres" id="24_material"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_42"]
+size = Vector3(20.95005, 37.706, 48.25441)
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_43"]
+data = PackedVector3Array(10.52792, -5.259479, 26.39517, 10.52792, -5.259479, 5.64577, 10.52792, 6.918541, 5.64577, 10.52792, 6.918541, 5.64577, 10.52792, 6.918541, 26.39517, 10.52792, -5.259479, 26.39517)
+backface_collision = true
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_44"]
+data = PackedVector3Array(10.52792, -5.549032, -6.116991, 10.52792, -7.360758, -26.64643, 10.52792, 4.719497, -29.39826, 10.52792, 4.719497, -29.39826, 10.52792, 6.531222, -8.868813, 10.52792, -5.549032, -6.116991)
+backface_collision = true
+
+[sub_resource type="BoxMesh" id="UpperWall"]
+size = Vector3(20.95005, 48, 48.25441)
+material = ExtResource("22_material")
+
+[sub_resource type="BoxShape3D" id="UpperCollision"]
+size = Vector3(20.95005, 48, 48.25441)
+
+[node name="bar" type="StaticBody3D"]
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+transform = Transform3D(20.95005, 0, 0, 0, 37.706, 0, 0, 0, 48.25441, 0, 0, 0)
+mesh = ExtResource("13_arraymesh")
+surface_material_override/0 = ExtResource("22_material")
+
+[node name="bar sign" type="Node3D" parent="."]
+transform = Transform3D(-1.039506e-07, 2.220446e-16, 1, 0, 1, 0, -1, -1.149207e-23, -1.039506e-07, 10.905, 7.163999, 0.255)
+
+[node name="Mesh" type="MeshInstance3D" parent="bar sign"]
+transform = Transform3D(32.85, 2.369678e-22, 1.714603e-06, 0, 20.44659, 0, 1.714603e-06, -4.540055e-15, 10.04895, 0, 0, 0)
+mesh = ExtResource("10_arraymesh")
+surface_material_override/0 = ExtResource("23_material")
+
+[node name="Quad (2)" type="MeshInstance3D" parent="bar sign"]
+transform = Transform3D(20.7494, 1.411384e-22, 1.537081e-06, 0, 12.17802, 0, 1.083013e-06, -2.704064e-15, 9.008524, -15.76547, -6.334468, -0.3770781)
+mesh = ExtResource("10_arraymesh")
+surface_material_override/0 = ExtResource("24_material")
+
+[node name="Quad (3)" type="MeshInstance3D" parent="bar sign"]
+transform = Transform3D(20.52944, 2.751823, 3.334333e-06, -1.811726, 12.08025, 3.31808e-07, 7.043823e-07, -1.521861e-08, 9.008522, 18.01262, -7.578767, -0.3770746)
+mesh = ExtResource("10_arraymesh")
+surface_material_override/0 = ExtResource("24_material")
+
+[node name="Building Collision" type="CollisionShape3D" parent="."]
+shape = SubResource("BoxShape3D_42")
+
+[node name="Quad (2) Collision" type="CollisionShape3D" parent="."]
+shape = SubResource("ConcavePolygonShape3D_43")
+
+[node name="Quad (3) Collision" type="CollisionShape3D" parent="."]
+shape = SubResource("ConcavePolygonShape3D_44")
+
+[node name="UpperWall" type="MeshInstance3D" parent="."]
+position = Vector3(0,42.853,0)
+mesh = SubResource("UpperWall")
+
+[node name="UpperCollision" type="CollisionShape3D" parent="."]
+position = Vector3(0,42.853,0)
+shape = SubResource("UpperCollision")

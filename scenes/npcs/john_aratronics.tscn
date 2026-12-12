@@ -1,0 +1,36 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/npcs/dialogue_npc.gd" id="1_npc"]
+[ext_resource type="Script" path="res://scripts/npcs/face_camera_y.gd" id="2_face"]
+[ext_resource type="Texture2D" uid="uid://blmmv7chrl57d" path="res://assets/textures/npcs/john_aratronics.png" id="3_tex"]
+[ext_resource type="Resource" uid="uid://cgeydc6axhfiy" path="res://dialogues/john_aratronics.dialogue" id="4_dlg"]
+[ext_resource type="PackedScene" path="res://scenes/ui/dialogue_balloon.tscn" id="5_balloon"]
+
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_zala"]
+radius = 0.74
+height = 2.27
+
+[node name="John Aratron" type="StaticBody3D" node_paths=PackedStringArray("look_target")]
+collision_mask = 0
+script = ExtResource("1_npc")
+start_cue = "bench"
+dialogue_resource = ExtResource("4_dlg")
+look_target = NodePath("Billboard/LookTarget")
+balloon_scene = ExtResource("5_balloon")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0, 0)
+shape = SubResource("CapsuleShape3D_zala")
+
+[node name="Billboard" type="Node3D" parent="."]
+script = ExtResource("2_face")
+
+[node name="Sprite" type="Sprite3D" parent="Billboard"]
+transform = Transform3D(0.96485, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.99, 0)
+pixel_size = 0.0045576
+alpha_cut = 1
+texture = ExtResource("3_tex")
+
+[node name="LookTarget" type="Node3D" parent="Billboard"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.78, 0)

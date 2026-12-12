@@ -14,6 +14,8 @@ const TAKEOFF_TOLERANCE := 0.008
 @export_range(0.5, 10.0) var link_spacing := 3.0
 @export_range(0.1, 10.0) var min_drop := 0.75
 @export_range(0.1, 50.0) var max_drop := 25.0
+## Maximum ascent on authored links. Zero keeps the default downhill-only behavior.
+@export_range(0.0, 5.0, 0.05) var max_rise := 0.0
 @export_range(0.1, 15.0) var jump_speed := 3.5
 @export_range(0.1, 20.0) var max_horizontal_speed := 5.0
 @export_range(0.0, 0.9) var safety_margin := 0.1
@@ -293,7 +295,8 @@ func launch_velocity(collider: CollisionShape3D, start: Vector3, end: Vector3, g
 	if not start.is_finite() or not end.is_finite() or not is_finite(gravity) or not is_finite(delta):
 		return Vector3.INF
 	var drop := start.y - end.y
-	if gravity <= 0 or delta <= 0 or drop < min_drop or drop > max_drop or not collider.shape is CapsuleShape3D:
+	var allowed_rise := max_rise > 0.0 and drop < 0.0 and -drop <= max_rise
+	if gravity <= 0 or delta <= 0 or (drop < min_drop and not allowed_rise) or drop > max_drop or not collider.shape is CapsuleShape3D:
 		return Vector3.INF
 	var direction := (end - start).slide(UP)
 	if direction.is_zero_approx():
@@ -319,7 +322,10 @@ func launch_velocity(collider: CollisionShape3D, start: Vector3, end: Vector3, g
 		if actual_y < center.y - FLOOR_TOLERANCE:
 			return Vector3.INF
 		center.y = maxf(center.y, actual_y)
-	if center.y <= finish.y:
+	var supported_drop := center.y - finish.y
+	var vertical_speed := jump_speed - 0.5 * gravity * delta
+	if supported_drop <= 0.0 and (not allowed_rise or vertical_speed <= 0.0
+			or -supported_drop > max_rise or vertical_speed * vertical_speed + 2.0 * gravity * supported_drop <= 0.0):
 		return Vector3.INF
 	var duration := flight_time(center.y - finish.y, gravity, delta)
 	var horizontal := direction / duration

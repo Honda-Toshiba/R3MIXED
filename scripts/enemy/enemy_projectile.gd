@@ -22,11 +22,15 @@ func launch(origin: Vector3, aim: Vector3, travel: float, metres_per_second: flo
 	look_at(origin + direction, Vector3.RIGHT if absf(direction.y) > 0.99 else Vector3.UP)
 
 
+func travel_motion(step: float) -> Vector3:
+	return direction * step
+
+
 func _physics_process(delta: float) -> void:
 	if is_queued_for_deletion():
 		return
 	var step := minf(remaining_range, speed * delta)
-	var collision := move_and_collide(direction * step, false, 0.001, true)
+	var collision := move_and_collide(travel_motion(step), false, 0.001, true)
 	if collision:
 		var body := collision.get_collider() as CharacterBody3D
 		if body and body.is_in_group(&"player"):

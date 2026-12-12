@@ -1,0 +1,83 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://scenes/factory/art/bottle_enamel.tres" id="Enamel"]
+
+[ext_resource type="Material" path="res://scenes/factory/art/brass_trim.tres" id="Brass"]
+
+[ext_resource type="Texture2D" path="res://scenes/factory/art/caddy_label.svg" id="Label"]
+
+[sub_resource type="StandardMaterial3D" id="Ink"]
+albedo_texture = ExtResource("Label")
+texture_filter = 5
+roughness = 0.84
+
+[sub_resource type="QuadMesh" id="Paper"]
+material = SubResource("Ink")
+size = Vector2(0.624, 0.49)
+
+[sub_resource type="TorusMesh" id="Pull"]
+material = ExtResource("Brass")
+inner_radius = 0.053
+outer_radius = 0.072
+rings = 28
+ring_segments = 8
+
+[node name="TeaCaddy" type="Node3D"]
+
+[node name="RolledFoot" type="CSGPolygon3D" parent="."]
+position = Vector3(0, -0.4, 0)
+rotation = Vector3(1.5707963, 0, 0)
+polygon = PackedVector2Array(0.4225, 0.2415, 0.41671, 0.27058, 0.40024, 0.29524, 0.37558, 0.31171, 0.3465, 0.3175, -0.3465, 0.3175, -0.37558, 0.31171, -0.40024, 0.29524, -0.41671, 0.27058, -0.4225, 0.2415, -0.4225, -0.2415, -0.41671, -0.27058, -0.40024, -0.29524, -0.37558, -0.31171, -0.3465, -0.3175, 0.3465, -0.3175, 0.37558, -0.31171, 0.40024, -0.29524, 0.41671, -0.27058, 0.4225, -0.2415)
+depth = 0.035
+material = ExtResource("Brass")
+
+[node name="PaintedTin" type="CSGPolygon3D" parent="."]
+position = Vector3(0, -0.365, 0)
+rotation = Vector3(1.5707963, 0, 0)
+polygon = PackedVector2Array(0.411, 0.235, 0.4056, 0.26217, 0.3902, 0.2852, 0.36717, 0.3006, 0.34, 0.306, -0.34, 0.306, -0.36717, 0.3006, -0.3902, 0.2852, -0.4056, 0.26217, -0.411, 0.235, -0.411, -0.235, -0.4056, -0.26217, -0.3902, -0.2852, -0.36717, -0.3006, -0.34, -0.306, 0.34, -0.306, 0.36717, -0.3006, 0.3902, -0.2852, 0.4056, -0.26217, 0.411, -0.235)
+depth = 0.631
+material = ExtResource("Enamel")
+
+[node name="Collar" type="CSGPolygon3D" parent="."]
+position = Vector3(0, 0.245, 0)
+rotation = Vector3(1.5707963, 0, 0)
+polygon = PackedVector2Array(0.415, 0.236, 0.40937, 0.26432, 0.39333, 0.28833, 0.36932, 0.30437, 0.341, 0.31, -0.341, 0.31, -0.36932, 0.30437, -0.39333, 0.28833, -0.40937, 0.26432, -0.415, 0.236, -0.415, -0.236, -0.40937, -0.26432, -0.39333, -0.28833, -0.36932, -0.30437, -0.341, -0.31, 0.341, -0.31, 0.36932, -0.30437, 0.39333, -0.28833, 0.40937, -0.26432, 0.415, -0.236)
+depth = 0.035
+material = ExtResource("Brass")
+
+[node name="Shoulder" type="CSGPolygon3D" parent="."]
+position = Vector3(0, 0.275, 0)
+rotation = Vector3(1.5707963, 0, 0)
+polygon = PackedVector2Array(0.3925, 0.2135, 0.38694, 0.24144, 0.37112, 0.26512, 0.34744, 0.28094, 0.3195, 0.2865, -0.3195, 0.2865, -0.34744, 0.28094, -0.37112, 0.26512, -0.38694, 0.24144, -0.3925, 0.2135, -0.3925, -0.2135, -0.38694, -0.24144, -0.37112, -0.26512, -0.34744, -0.28094, -0.3195, -0.2865, 0.3195, -0.2865, 0.34744, -0.28094, 0.37112, -0.26512, 0.38694, -0.24144, 0.3925, -0.2135)
+depth = 0.032
+material = ExtResource("Enamel")
+
+[node name="LidLip" type="CSGPolygon3D" parent="."]
+position = Vector3(0, 0.306, 0)
+rotation = Vector3(1.5707963, 0, 0)
+polygon = PackedVector2Array(0.4015, 0.22, 0.39571, 0.24908, 0.37924, 0.27374, 0.35458, 0.29021, 0.3255, 0.296, -0.3255, 0.296, -0.35458, 0.29021, -0.37924, 0.27374, -0.39571, 0.24908, -0.4015, 0.22, -0.4015, -0.22, -0.39571, -0.24908, -0.37924, -0.27374, -0.35458, -0.29021, -0.3255, -0.296, 0.3255, -0.296, 0.35458, -0.29021, 0.37924, -0.27374, 0.39571, -0.24908, 0.4015, -0.22)
+depth = 0.025
+material = ExtResource("Brass")
+
+[node name="Lid" type="CSGPolygon3D" parent="."]
+position = Vector3(0, 0.329, 0)
+rotation = Vector3(1.5707963, 0, 0)
+polygon = PackedVector2Array(0.3925, 0.214, 0.38694, 0.24194, 0.37112, 0.26562, 0.34744, 0.28144, 0.3195, 0.287, -0.3195, 0.287, -0.34744, 0.28144, -0.37112, 0.26562, -0.38694, 0.24194, -0.3925, 0.214, -0.3925, -0.214, -0.38694, -0.24194, -0.37112, -0.26562, -0.34744, -0.28144, -0.3195, -0.287, 0.3195, -0.287, 0.34744, -0.28144, 0.37112, -0.26562, 0.38694, -0.24194, 0.3925, -0.214)
+depth = 0.036
+material = ExtResource("Enamel")
+
+[node name="PullMount" type="CSGPolygon3D" parent="."]
+position = Vector3(0, 0.363, 0)
+rotation = Vector3(1.5707963, 0, 0)
+polygon = PackedVector2Array(0.07, 0.015, 0.06772, 0.02648, 0.06121, 0.03621, 0.05148, 0.04272, 0.04, 0.045, -0.04, 0.045, -0.05148, 0.04272, -0.06121, 0.03621, -0.06772, 0.02648, -0.07, 0.015, -0.07, -0.015, -0.06772, -0.02648, -0.06121, -0.03621, -0.05148, -0.04272, -0.04, -0.045, 0.04, -0.045, 0.05148, -0.04272, 0.06121, -0.03621, 0.06772, -0.02648, 0.07, -0.015)
+depth = 0.018
+material = ExtResource("Brass")
+
+[node name="PullRing" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.409, 0)
+rotation = Vector3(1.5707963, 0, 0)
+mesh = SubResource("Pull")
+
+[node name="IllustratedLabel" type="MeshInstance3D" parent="."]
+position = Vector3(0, -0.048, 0.308)
+mesh = SubResource("Paper")

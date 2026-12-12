@@ -1,0 +1,33 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" uid="uid://dgktkwbiw8sx5" path="res://assets/models/layer1_1/meshes/builtin_cylinder.obj" id="19_arraymesh"]
+[ext_resource type="Material" uid="uid://cgqdbevhg06ip" path="res://assets/materials/layer1_1/mat_stone_bricks.tres" id="4_material"]
+[ext_resource type="Material" uid="uid://bk74a300ebpgx" path="res://assets/materials/layer1_1/mat_tunnel.tres" id="51_material"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_179"]
+size = Vector3(46.13207, 92.2641, 46.13208)
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_180"]
+radius = 14.53159
+height = 58.12636
+
+[node name="hub_arch" type="StaticBody3D"]
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+transform = Transform3D(46.13204, 0, 0, 0, 46.13203, -5.499366e-06, 0, -5.499366e-06, 46.13203, 0, 0, 0)
+mesh = ExtResource("19_arraymesh")
+surface_material_override/0 = ExtResource("4_material")
+
+[node name="Cylinder" type="MeshInstance3D" parent="."]
+transform = Transform3D(29.06318, 0, 0, 0, 29.06318, -3.4646e-06, 0, -3.4646e-06, 29.06318, 0, 17.85309, -2.13e-06)
+mesh = ExtResource("19_arraymesh")
+surface_material_override/0 = ExtResource("51_material")
+
+[node name="Tunnel (1) Collision" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, -1.192093e-07, 0, -1.192093e-07, 1, 2.749685e-06, -1.485034e-12, 4.124526e-06)
+shape = SubResource("BoxShape3D_179")
+
+[node name="Cylinder Collision" type="CollisionShape3D" parent="."]
+transform = Transform3D(0, 0, 1, -1.192093e-07, 1, 0, -1, -1.192093e-07, 0, 1.732301e-06, 17.85309, 4.684509e-07)
+shape = SubResource("CapsuleShape3D_180")

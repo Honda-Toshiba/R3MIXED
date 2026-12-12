@@ -1,0 +1,6 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[resource]
+resource_name = "Grip"
+albedo_color = Color(0.32, 0.73, 0.69, 1)
+roughness = 0.92

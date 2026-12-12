@@ -21,4 +21,7 @@ extends Resource
 ## objective in the earlier stages is done. Same stage = shown together.
 @export_range(0, 20, 1) var stage: int = 0
 ## Optional objectives never block the next stage or the quest's completion.
+## Replaces the quest heading from this stage onward.
+@export var tracker_title: String
+@export var always_visible := false
 @export var optional: bool = false

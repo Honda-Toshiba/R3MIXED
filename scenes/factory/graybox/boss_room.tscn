@@ -1,0 +1,97 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://scenes/factory/art/works_ceiling.tres" id="roof"]
+[ext_resource type="Material" path="res://scenes/factory/art/works_tile_transfer.tres" id="shell"]
+
+[ext_resource type="PackedScene" path="res://scenes/factory/art/transfer_hall_art.tscn" id="RoomArt"]
+
+[ext_resource type="Material" path="res://scenes/factory/art/works_floor.tres" id="FloorFinish"]
+
+[ext_resource type="PackedScene" path="res://scenes/factory/art/window_daylight.tscn" id="WindowDaylight"]
+
+[node name="BossRoom" type="Node3D"]
+
+[node name="Structure" type="Node3D" parent="."]
+
+[node name="ArenaFloor" type="CSGBox3D" parent="Structure" groups=["factory_encounter_floor"]]
+position = Vector3(12, 19.75, 14)
+size = Vector3(32, 0.5, 36)
+material = ExtResource("FloorFinish")
+use_collision = true
+
+[node name="Ceiling" type="CSGBox3D" parent="Structure"]
+position = Vector3(12, 32.225, 14)
+size = Vector3(32, 0.45, 36)
+material = ExtResource("roof")
+use_collision = true
+
+[node name="NorthEnd" type="CSGBox3D" parent="Structure"]
+position = Vector3(12, 26, -4)
+size = Vector3(32, 12, 0.3)
+material = ExtResource("shell")
+use_collision = true
+
+[node name="SouthEnd" type="CSGBox3D" parent="Structure"]
+position = Vector3(12, 26, 32)
+size = Vector3(32, 12, 0.3)
+material = ExtResource("shell")
+use_collision = true
+
+[node name="EastNorthReturn" type="CSGBox3D" parent="Structure"]
+position = Vector3(28, 26, -2)
+size = Vector3(0.3, 12, 4)
+material = ExtResource("shell")
+use_collision = true
+
+[node name="EastAbovePackingEnd" type="CSGBox3D" parent="Structure"]
+position = Vector3(28, 30, 16)
+size = Vector3(0.3, 4, 32)
+material = ExtResource("shell")
+use_collision = true
+
+[node name="DispatchWallPier1" type="CSGBox3D" parent="Structure"]
+position = Vector3(-4, 26, 4.05)
+size = Vector3(0.3, 12, 16.1)
+material = ExtResource("shell")
+use_collision = true
+
+[node name="DispatchWallLintel1" type="CSGBox3D" parent="Structure"]
+position = Vector3(-4, 28.4, 15.15)
+size = Vector3(0.3, 7.2, 6.1)
+material = ExtResource("shell")
+use_collision = true
+
+[node name="DispatchWallEnd" type="CSGBox3D" parent="Structure"]
+position = Vector3(-4, 26, 25.1)
+size = Vector3(0.3, 12, 13.8)
+material = ExtResource("shell")
+use_collision = true
+
+[node name="Wayfinding" type="Node3D" parent="."]
+
+[node name="DispatchLabel" type="Label3D" parent="Wayfinding"]
+position = Vector3(-3.79, 25.5, 15.2)
+rotation = Vector3(0, 1.5708, 0)
+text = "OLD TEA DISPATCH"
+font_size = 62
+outline_size = 8
+pixel_size = 0.014
+modulate = Color(1, 0.90, 0.66, 1)
+
+[node name="Worklights" type="Node3D" parent="."]
+
+[node name="Arena" type="OmniLight3D" parent="Worklights"]
+position = Vector3(12, 29, 14)
+omni_range = 32
+light_energy = 1
+light_color = Color(1, 0.95, 0.84, 1)
+
+[node name="RoomArt" parent="." instance=ExtResource("RoomArt")]
+
+[node name="WindowKey1" parent="Worklights" instance=ExtResource("WindowDaylight")]
+position = Vector3(0, 28.85, -3.39)
+rotation = Vector3(-0.58, -2.89, 0)
+
+[node name="WindowKey2" parent="Worklights" instance=ExtResource("WindowDaylight")]
+position = Vector3(16, 28.85, -3.39)
+rotation = Vector3(-0.58, -2.89, 0)

@@ -1,6 +1,6 @@
 class_name QuestStartMenu
 extends CanvasLayer
-## Quest briefing shown at a quest's starting point (e.g. ZalaNPC's manhole): title,
+## Quest briefing shown at a quest's starting point (e.g. The ZalaNPC's manhole): title,
 ## who gave it, difficulty, description and objectives, with START and BACK.
 ## START loads the quest's level (QuestData.level_scene) through SceneTransition;
 ## BACK, Esc or right click closes it. Frees itself when closed, so the opener
@@ -100,7 +100,7 @@ func _on_start() -> void:
 func _fill() -> void:
 	if quest == null:
 		return
-	_title.text = quest.title.to_upper()
+	_title.text = QuestManager.display_title(quest).to_upper()
 	_giver.text = quest.giver if not quest.giver.is_empty() else "-"
 	_difficulty.text = quest.get_difficulty_name()
 	_difficulty.add_theme_color_override(&"font_color", quest.get_difficulty_color())
@@ -109,7 +109,7 @@ func _fill() -> void:
 	var style := _panel.get_theme_stylebox(&"panel")
 	var text_width := _panel.custom_minimum_size.x - style.get_margin(SIDE_LEFT) - style.get_margin(SIDE_RIGHT)
 	_description.custom_minimum_size.x = text_width
-	for objective in quest.objectives:
+	for objective in QuestManager.get_shown_objectives(quest):
 		var row := QuestObjectiveRow.new()
 		_objectives.add_child(row)
 		row.setup(quest, objective, objective_font, objective_font_size, text_width)

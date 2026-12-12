@@ -34,6 +34,9 @@ func attack(swing_direction: float = 1.0) -> void:
 	var damaged_enemies: Array[Enemy] = []
 
 	for body in hitbox.get_overlapping_bodies():
+		if body.has_method(&"hit_wreck"):
+			body.hit_wreck(camera.global_position, -camera.global_basis.z, swing_direction)
+			continue
 		var enemy := find_enemy(body)
 
 		if enemy == null or enemy.is_dead or enemy in damaged_enemies:
@@ -69,14 +72,16 @@ func damage_enemy(enemy: Enemy, value: int) -> void:
 	if enemy.health <= 0 or enemy.is_queued_for_deletion():
 		return
 	var critical := value > 0 and player.roll_crit()
-	var damage := value
+	var damage := value * Playtest.damage_multiplier
 	if critical:
-		damage = roundi(value * player.get_crit_damage_multiplier())
+		damage = roundi(damage * player.get_crit_damage_multiplier())
 	if damage > 0:
 		enemy.alert_to_player(player.get_parent() as CharacterBody3D)
 		_spawn_blood_splatter(enemy)
-		damage_dealt.emit(damage, critical)
+		damage_dealt.emit(enemy.incoming_damage(damage), critical)
+	var previous_hp := enemy.health
 	enemy.take_damage(damage)
+	RunStats.record_strike(previous_hp - maxi(enemy.health, 0), enemy.is_dead)
 
 func _spawn_blood_splatter(enemy: Enemy) -> void:
 	var hit_position := enemy.global_position
@@ -131,7 +136,7 @@ func _physics_process(_delta: float) -> void:
 		return
 	var enemy := find_enemy(hit.collider)
 
-	if enemy == null:
+	if enemy == null or enemy.is_in_group(&"boss"):
 		return
 
 	enemy_card.show_card(enemy)

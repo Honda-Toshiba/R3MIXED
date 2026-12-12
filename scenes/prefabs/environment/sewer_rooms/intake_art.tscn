@@ -1,0 +1,229 @@
+[gd_scene format=4]
+
+[ext_resource type="PackedScene" path="res://scenes/prefabs/environment/sewer_atmosphere/channel_drip.tscn" id="fx_channel_drip"]
+[ext_resource type="Texture2D" path="res://assets/environment/sewer_atmosphere/decals/lime_trails.png" id="fx_lime_trails"]
+[ext_resource type="Texture2D" path="res://assets/environment/sewer_atmosphere/decals/oxide_trails.png" id="fx_oxide_trails"]
+[ext_resource type="Texture2D" path="res://assets/environment/sewer_atmosphere/decals/tide_deposit.png" id="fx_tide_deposit"]
+
+[ext_resource type="PackedScene" path="res://scenes/prefabs/environment/sewer_rooms/ribbed_vault.tscn" id="vault"]
+
+[ext_resource type="PackedScene" path="res://scenes/prefabs/environment/sewer_tunnel/arch.tscn" id="arch"]
+
+[ext_resource type="Material" path="res://assets/environment/pump_hall/paving.tres" id="paving"]
+
+[ext_resource type="PackedScene" path="res://scenes/prefabs/environment/sewer_rooms/arched_screen.tscn" id="screen"]
+
+[ext_resource type="Material" path="res://assets/environment/sewer_tunnel/materials/cast_iron.tres" id="iron"]
+
+[ext_resource type="PackedScene" path="res://scenes/prefabs/environment/sewer_tunnel/lamp.tscn" id="lamp"]
+
+[sub_resource type="BoxMesh" id="Block"]
+size = Vector3(1, 1, 1)
+
+[sub_resource type="CylinderMesh" id="Drum"]
+top_radius = 1.0
+bottom_radius = 1.0
+height = 1.0
+radial_segments = 64
+rings = 0
+
+[node name="IntakeArt" type="Node3D"]
+
+[node name="Vault" parent="." instance=ExtResource("vault")]
+rotation_degrees = Vector3(0, 90, 0)
+scale = Vector3(0.66666667, 0.84806202, 1)
+
+[node name="WestPortal" parent="." instance=ExtResource("arch")]
+position = Vector3(-14.86, 0, 0)
+
+[node name="NorthWalk" type="MeshInstance3D" parent="."]
+position = Vector3(0, -0.24, -6.51)
+scale = Vector3(30, 0.48, 10.98)
+mesh = SubResource("Block")
+material_override = ExtResource("paving")
+
+[node name="SouthWalk" type="MeshInstance3D" parent="."]
+position = Vector3(0, -0.24, 6.51)
+scale = Vector3(30, 0.48, 10.98)
+mesh = SubResource("Block")
+material_override = ExtResource("paving")
+
+[node name="ChannelBed" type="MeshInstance3D" parent="."]
+position = Vector3(0, -0.3, 0)
+scale = Vector3(30, 0.24, 2.04)
+mesh = SubResource("Block")
+material_override = ExtResource("paving")
+
+[node name="IntakeScreen1" parent="." instance=ExtResource("screen")]
+position = Vector3(-7.4, 0.15, 11.98)
+rotation_degrees = Vector3(0, 180, 0)
+scale = Vector3(1.58, 1.54, 1)
+
+[node name="IntakeScreen2" parent="." instance=ExtResource("screen")]
+position = Vector3(0, 0.15, 11.98)
+rotation_degrees = Vector3(0, 180, 0)
+scale = Vector3(1.58, 1.54, 1)
+
+[node name="IntakeScreen3" parent="." instance=ExtResource("screen")]
+position = Vector3(7.4, 0.15, 11.98)
+rotation_degrees = Vector3(0, 180, 0)
+scale = Vector3(1.58, 1.54, 1)
+
+[node name="ScreenWashHeader" type="MeshInstance3D" parent="."]
+position = Vector3(0, 6.1, 11.72)
+rotation_degrees = Vector3(0, 0, 90)
+scale = Vector3(0.22, 22.6, 0.22)
+mesh = SubResource("Drum")
+material_override = ExtResource("iron")
+
+[node name="ScreenWashHeaderFlange1" type="MeshInstance3D" parent="."]
+position = Vector3(-9.4166667, 6.1, 11.72)
+rotation_degrees = Vector3(0, 0, 90)
+scale = Vector3(0.285, 0.13, 0.285)
+mesh = SubResource("Drum")
+material_override = ExtResource("iron")
+
+[node name="ScreenWashHeaderFlange2" type="MeshInstance3D" parent="."]
+position = Vector3(-5.65, 6.1, 11.72)
+rotation_degrees = Vector3(0, 0, 90)
+scale = Vector3(0.285, 0.13, 0.285)
+mesh = SubResource("Drum")
+material_override = ExtResource("iron")
+
+[node name="ScreenWashHeaderFlange3" type="MeshInstance3D" parent="."]
+position = Vector3(-1.8833333, 6.1, 11.72)
+rotation_degrees = Vector3(0, 0, 90)
+scale = Vector3(0.285, 0.13, 0.285)
+mesh = SubResource("Drum")
+material_override = ExtResource("iron")
+
+[node name="ScreenWashHeaderFlange4" type="MeshInstance3D" parent="."]
+position = Vector3(1.8833333, 6.1, 11.72)
+rotation_degrees = Vector3(0, 0, 90)
+scale = Vector3(0.285, 0.13, 0.285)
+mesh = SubResource("Drum")
+material_override = ExtResource("iron")
+
+[node name="ScreenWashHeaderFlange5" type="MeshInstance3D" parent="."]
+position = Vector3(5.65, 6.1, 11.72)
+rotation_degrees = Vector3(0, 0, 90)
+scale = Vector3(0.285, 0.13, 0.285)
+mesh = SubResource("Drum")
+material_override = ExtResource("iron")
+
+[node name="ScreenWashHeaderFlange6" type="MeshInstance3D" parent="."]
+position = Vector3(9.4166667, 6.1, 11.72)
+rotation_degrees = Vector3(0, 0, 90)
+scale = Vector3(0.285, 0.13, 0.285)
+mesh = SubResource("Drum")
+material_override = ExtResource("iron")
+
+[node name="IntakePierFoot" type="MeshInstance3D" parent="."]
+position = Vector3(-4, 0.15, 4)
+scale = Vector3(2.56, 0.3, 2.56)
+mesh = SubResource("Block")
+material_override = ExtResource("paving")
+
+[node name="IntakePierBelt" type="MeshInstance3D" parent="."]
+position = Vector3(-4, 1.85, 4)
+scale = Vector3(2.565, 0.15, 2.565)
+mesh = SubResource("Block")
+material_override = ExtResource("paving")
+
+[node name="IntakePierCapital" type="MeshInstance3D" parent="."]
+position = Vector3(-4, 7.18, 4)
+scale = Vector3(2.65, 0.39, 2.65)
+mesh = SubResource("Block")
+material_override = ExtResource("paving")
+
+[node name="Lamp1" parent="." instance=ExtResource("lamp")]
+position = Vector3(-11.6, 3.5, 11.94)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="Lamp2" parent="." instance=ExtResource("lamp")]
+position = Vector3(-3.7, 3.9, 11.94)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="Lamp3" parent="." instance=ExtResource("lamp")]
+position = Vector3(3.7, 3.9, 11.94)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="Lamp4" parent="." instance=ExtResource("lamp")]
+position = Vector3(11.5, 3.5, 11.94)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="Lamp5" parent="." instance=ExtResource("lamp")]
+position = Vector3(6, 4.6, -11.94)
+
+[node name="Lamp6" parent="." instance=ExtResource("lamp")]
+position = Vector3(-8, 3.5, -11.94)
+
+[node name="Lamp7" parent="." instance=ExtResource("lamp")]
+position = Vector3(-4, 3.15, 2.72)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="ChannelBounce" type="OmniLight3D" parent="."]
+position = Vector3(0, 6, 1.8)
+light_color = Color(0.48,0.71,0.64,1)
+light_energy = 1.45
+omni_range = 15
+omni_attenuation = 1.26
+distance_fade_enabled = true
+distance_fade_begin = 48.0
+distance_fade_length = 10.0
+
+[node name="RackBounce" type="OmniLight3D" parent="."]
+position = Vector3(4, 6.5, 7.6)
+light_color = Color(0.96,0.76,0.56,1)
+light_energy = 1.55
+omni_range = 15
+omni_attenuation = 1.26
+distance_fade_enabled = true
+distance_fade_begin = 48.0
+distance_fade_length = 10.0
+
+[node name="Atmosphere" type="Node3D" parent="."]
+
+[node name="ChannelLeak" parent="Atmosphere" instance=ExtResource("fx_channel_drip")]
+position = Vector3(3.25, -0.034, 0)
+fall_height = 10.805
+first_drop_delay = 0.8
+
+[node name="EastRackSeep" type="Decal" parent="Atmosphere"]
+transform = Transform3D(-1, 0, 0, 0, 0, -1, 0, -1, 0, 9.7, 1.65, 11.96)
+size = Vector3(2.7, 0.36, 3.2)
+texture_albedo = ExtResource("fx_oxide_trails")
+modulate = Color(1,1,1,0.89)
+cull_mask = 524288
+normal_fade = 0.42
+upper_fade = 0.28
+lower_fade = 0.28
+distance_fade_enabled = true
+distance_fade_begin = 24
+distance_fade_length = 9
+
+[node name="MineralCurtain" type="Decal" parent="Atmosphere"]
+transform = Transform3D(-1, 0, 0, 0, 0, -1, 0, -1, 0, -10.45, 2.85, 11.95)
+size = Vector3(3, 0.42, 4.7)
+texture_albedo = ExtResource("fx_lime_trails")
+modulate = Color(1,1,1,0.89)
+cull_mask = 524288
+normal_fade = 0.42
+upper_fade = 0.28
+lower_fade = 0.28
+distance_fade_enabled = true
+distance_fade_begin = 24
+distance_fade_length = 9
+
+[node name="NorthWaterline" type="Decal" parent="Atmosphere"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, -6.4, 1.17, -11.96)
+size = Vector3(9, 0.36, 1.15)
+texture_albedo = ExtResource("fx_tide_deposit")
+modulate = Color(1,1,1,0.89)
+cull_mask = 524288
+normal_fade = 0.42
+upper_fade = 0.28
+lower_fade = 0.28
+distance_fade_enabled = true
+distance_fade_begin = 24
+distance_fade_length = 9

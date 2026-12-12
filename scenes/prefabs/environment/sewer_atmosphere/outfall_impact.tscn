@@ -1,0 +1,36 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/prefabs/environment/sewer_atmosphere/splash.tscn" id="fx_splash"]
+
+[ext_resource type="PackedScene" path="res://scenes/prefabs/environment/sewer_atmosphere/surface_wake.tscn" id="fx_surface_wake"]
+
+[ext_resource type="AudioStream" path="res://assets/environment/sewer_atmosphere/audio/grate_runoff.ogg" id="fx_grate_runoff"]
+
+[node name="OutfallImpact" type="Node3D"]
+
+[node name="LipSpray" parent="." instance=ExtResource("fx_splash")]
+position = Vector3(0, -1.423, 0.78)
+emitting = true
+one_shot = false
+explosiveness = 0.0
+amount = 16
+preprocess = 0.45
+
+[node name="LipFroth" parent="." instance=ExtResource("fx_surface_wake")]
+position = Vector3(0, -1.422, 0.78)
+scale = Vector3(0.26, 1, 0.32)
+
+[node name="ChannelWake" parent="." instance=ExtResource("fx_surface_wake")]
+position = Vector3(0, -1.477, 4.99)
+scale = Vector3(0.48, 1, 0.68)
+
+[node name="RunningWater" type="AudioStreamPlayer3D" parent="."]
+position = Vector3(0, -0.91, 0.6)
+stream = ExtResource("fx_grate_runoff")
+volume_db = -6
+unit_size = 3.6
+max_db = -4
+max_distance = 16
+attenuation_filter_cutoff_hz = 6300
+autoplay = true
+bus = &"SFX"

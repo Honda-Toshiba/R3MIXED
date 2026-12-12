@@ -148,6 +148,7 @@ func _banner_for_objective(quest: QuestData) -> void:
 
 func _on_stage_revealed(quest: QuestData) -> void:
 	if quest == _shown_quest:
+		_title.text = QuestManager.display_title(quest).to_upper()
 		_add_missing_rows(true)
 
 
@@ -201,7 +202,7 @@ func _build_tracker(quest: QuestData) -> void:
 	_tracker.visible = quest != null
 	if quest == null:
 		return
-	_title.text = quest.title.to_upper()
+	_title.text = QuestManager.display_title(quest).to_upper()
 	_add_missing_rows(false)
 	_update_cycle_hint()
 	_tracker.reset_size()
@@ -248,7 +249,7 @@ func _slide_distance() -> float:
 # --- Banners ------------------------------------------------------------------
 
 func _queue_banner(kind: StringName, header: String, quest: QuestData) -> void:
-	var entry := {kind = kind, header = header, title = quest.title.to_upper()}
+	var entry := {kind = kind, header = header, title = QuestManager.display_title(quest).to_upper()}
 	if not _banners.is_empty() and _banners.back() == entry:
 		return
 	_banners.append(entry)

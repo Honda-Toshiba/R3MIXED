@@ -1,0 +1,8 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://scenes/factory/art/pressed_panels.gdshader" id="Panels"]
+
+[resource]
+shader = ExtResource("Panels")
+shader_parameter/paint = Color(0.72, 0.77, 0.69, 1)
+shader_parameter/panel_size = Vector2(1.2, 7.2)

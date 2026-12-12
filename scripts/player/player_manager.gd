@@ -52,7 +52,7 @@ func take_melee_damage(amount: int) -> void:
 
 
 func take_enemy_damage(amount: int) -> void:
-	if amount <= 0 or health <= 0 or not is_zero_approx(_enemy_hit_left):
+	if not can_process() or Playtest.infinite_health or amount <= 0 or health <= 0 or not is_zero_approx(_enemy_hit_left):
 		return
 	_enemy_hit_left = melee_spacing
 	health -= amount
@@ -83,9 +83,11 @@ func remove_guaranteed_crit_source(ability: PartAbility) -> void:
 
 # Weapons and Inventory
 func pickup_weapon(w: Weapon, model: Node3D) -> void:
-	if inventory.weapons[current_slot] != null:
+	if get_current_weapon() != null:
+		if inventory.add_weapon(w, model) != null:
+			return
 		drop_weapon(current_slot)
-	
+
 	inventory.set_weapon(current_slot, w, model)
 	switch_slot(current_slot)
 	

@@ -1,0 +1,724 @@
+[gd_scene format=4]
+
+[ext_resource type="Material" path="res://assets/environment/sewer_tunnel/materials/outfall_flow.tres" id="fx_fall"]
+[ext_resource type="Texture2D" path="res://assets/environment/sewer_atmosphere/decals/oxide_trails.png" id="fx_oxide_trails"]
+[ext_resource type="AudioStream" path="res://assets/environment/sewer_atmosphere/audio/pump_motor.ogg" id="fx_pump_motor"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/environment/sewer_atmosphere/surface_wake.tscn" id="fx_surface_wake"]
+[ext_resource type="Texture2D" path="res://assets/environment/sewer_atmosphere/decals/tide_deposit.png" id="fx_tide_deposit"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/environment/sewer_rooms/ribbed_vault.tscn" id="vault"]
+[ext_resource type="Material" path="res://assets/environment/pump_hall/wall.tres" id="wall"]
+[ext_resource type="Material" path="res://assets/environment/pump_hall/paving.tres" id="paving"]
+[ext_resource type="Material" path="res://assets/environment/sewer_tunnel/materials/cast_iron.tres" id="iron"]
+[ext_resource type="Material" path="res://assets/environment/sewer_tunnel/materials/channel_water.tres" id="water"]
+[ext_resource type="Material" path="res://assets/environment/sewer_tunnel/materials/lamp_glass.tres" id="glass"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/environment/sewer_tunnel/lamp.tscn" id="lamp"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/environment/sewer_tunnel/valve.tscn" id="valve"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/environment/sewer_tunnel/arch.tscn" id="arch"]
+
+[sub_resource type="BoxMesh" id="Block"]
+size = Vector3(1, 1, 1)
+
+[sub_resource type="CylinderMesh" id="Drum"]
+top_radius = 1.0
+bottom_radius = 1.0
+height = 1.0
+radial_segments = 48
+rings = 0
+
+[sub_resource type="CylinderMesh" id="Bolt"]
+top_radius = 1.0
+bottom_radius = 1.0
+height = 1.0
+radial_segments = 6
+rings = 0
+
+[sub_resource type="TorusMesh" id="Bead"]
+inner_radius = 0.90
+outer_radius = 1.0
+rings = 48
+ring_segments = 8
+
+[sub_resource type="StandardMaterial3D" id="Paint"]
+albedo_color = Color(0.245, 0.345, 0.30, 1)
+metallic = 0.54
+roughness = 0.46
+
+[sub_resource type="StandardMaterial3D" id="Bronze"]
+albedo_color = Color(0.48, 0.33, 0.17, 1)
+metallic = 0.68
+roughness = 0.48
+
+[sub_resource type="PlaneMesh" id="BasinSurface"]
+size = Vector2(6, 6)
+subdivide_width = 10
+subdivide_depth = 10
+
+[sub_resource type="MultiMesh" id="GrateFrame"]
+transform_format = 1
+mesh = SubResource("Block")
+instance_count = 6
+buffer = PackedFloat32Array(6.1, 0, 0, -2, 0, 0.13, 0, -0.045, 0, 0, 0.15, -5, 6.1, 0, 0, -2, 0, 0.13, 0, -0.045, 0, 0, 0.15, 1, 0.15, 0, 0, -5, 0, 0.13, 0, -0.045, 0, 0, 6.1, -2, 0.15, 0, 0, 1, 0, 0.13, 0, -0.045, 0, 0, 6.1, -2, 0.15, 0, 0, -2, 0, 0.17, 0, -0.08, 0, 0, 6, -2, 6, 0, 0, -2, 0, 0.17, 0, -0.08, 0, 0, 0.15, -2)
+
+[sub_resource type="MultiMesh" id="BearingBars"]
+transform_format = 1
+mesh = SubResource("Block")
+instance_count = 40
+buffer = PackedFloat32Array(0.052, 0, 0, -4.8, 0, 0.082, 0, -0.024, 0, 0, 5.94, -2, 0.052, 0, 0, -4.6, 0, 0.082, 0, -0.024, 0, 0, 5.94, -2, 0.052, 0, 0, -4.4, 0, 0.082, 0, -0.024, 0, 0, 5.94, -2, 0.052, 0, 0, -4.2, 0, 0.082, 0, -0.024, 0, 0, 5.94, -2, 0.052, 0, 0, -4, 0, 0.082, 0, -0.024, 0, 0, 5.94, -2, 0.052, 0, 0, -3.8, 0, 0.082, 0, -0.024, 0, 0, 5.94, -2, 0.052, 0, 0, -3.6, 0, 0.082, 0, -0.024, 0, 0, 5.94, -2, 0.052, 0, 0, -3.4, 0, 0.082, 0, -0.024, 0, 0, 5.94, -2, 0.052, 0, 0, -3.2, 0, 0.082, 0, -0.024, 0, 0, 5.94, -2, 0.052, 0, 0, -3, 0, 0.082, 0, -0.024, 0, 0, 5.94, -2, 0.052, 0, 0, -2.8, 0, 0.082, 0, -0.024, 0, 0, 5.94, -2, 0.052, 0, 0, -2.6, 0, 0.082, 0, -0.024, 0, 0, 5.94, -2, 0.052, 0, 0, -2.4, 0, 0.082, 0, -0.024, 0, 0, 5.94, -2, 0.052, 0, 0, -2.2, 0, 0.082, 0, -0.024, 0, 0, 5.94, -2, 0.052, 0, 0, -2, 0, 0.082, 0, -0.024, 0, 0, 5.94, -2, 0.052, 0, 0, -1.8, 0, 0.082, 0, -0.024, 0, 0, 5.94, -2, 0.052, 0, 0, -1.6, 0, 0.082, 0, -0.024, 0, 0, 5.94, -2, 0.052, 0, 0, -1.4, 0, 0.082, 0, -0.024, 0, 0, 5.94, -2, 0.052, 0, 0, -1.2, 0, 0.082, 0, -0.024, 0, 0, 5.94, -2, 0.052, 0, 0, -1, 0, 0.082, 0, -0.024, 0, 0, 5.94, -2, 0.052, 0, 0, -0.8, 0, 0.082, 0, -0.024, 0, 0, 5.94, -2, 0.052, 0, 0, -0.6, 0, 0.082, 0, -0.024, 0, 0, 5.94, -2, 0.052, 0, 0, -0.4, 0, 0.082, 0, -0.024, 0, 0, 5.94, -2, 0.052, 0, 0, -0.2, 0, 0.082, 0, -0.024, 0, 0, 5.94, -2, 0.052, 0, 0, 0, 0, 0.082, 0, -0.024, 0, 0, 5.94, -2, 0.052, 0, 0, 0.2, 0, 0.082, 0, -0.024, 0, 0, 5.94, -2, 0.052, 0, 0, 0.4, 0, 0.082, 0, -0.024, 0, 0, 5.94, -2, 0.052, 0, 0, 0.6, 0, 0.082, 0, -0.024, 0, 0, 5.94, -2, 0.052, 0, 0, 0.8, 0, 0.082, 0, -0.024, 0, 0, 5.94, -2, 5.94, 0, 0, -2, 0, 0.055, 0, -0.08, 0, 0, 0.05, -4.5, 5.94, 0, 0, -2, 0, 0.055, 0, -0.08, 0, 0, 0.05, -4, 5.94, 0, 0, -2, 0, 0.055, 0, -0.08, 0, 0, 0.05, -3.5, 5.94, 0, 0, -2, 0, 0.055, 0, -0.08, 0, 0, 0.05, -3, 5.94, 0, 0, -2, 0, 0.055, 0, -0.08, 0, 0, 0.05, -2.5, 5.94, 0, 0, -2, 0, 0.055, 0, -0.08, 0, 0, 0.05, -2, 5.94, 0, 0, -2, 0, 0.055, 0, -0.08, 0, 0, 0.05, -1.5, 5.94, 0, 0, -2, 0, 0.055, 0, -0.08, 0, 0, 0.05, -1, 5.94, 0, 0, -2, 0, 0.055, 0, -0.08, 0, 0, 0.05, -0.5, 5.94, 0, 0, -2, 0, 0.055, 0, -0.08, 0, 0, 0.05, 0, 5.94, 0, 0, -2, 0, 0.055, 0, -0.08, 0, 0, 0.05, 0.5)
+
+[sub_resource type="QuadMesh" id="LipSheet"]
+material = ExtResource("fx_fall")
+size = Vector2(1.96,0.115)
+
+[node name="PumpHallArt" type="Node3D"]
+
+[node name="Vaulting" parent="." instance=ExtResource("vault")]
+
+[node name="Drain" type="Node3D" parent="."]
+
+[node name="Masonry" type="Node3D" parent="."]
+
+[node name="Machinery" type="Node3D" parent="."]
+
+[node name="Lighting" type="Node3D" parent="."]
+
+[node name="NorthPortal" parent="Masonry" instance=ExtResource("arch")]
+position = Vector3(0, 0, -14.83)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="WestPortal" parent="Masonry" instance=ExtResource("arch")]
+position = Vector3(-17.83, 0, 0)
+
+[node name="NorthLeft" type="MeshInstance3D" parent="Drain"]
+layers = 524289
+mesh = SubResource("Block")
+material_override = ExtResource("paving")
+position = Vector3(-9.5, -0.24, -10)
+scale = Vector3(17, 0.48, 10)
+
+[node name="NorthRight" type="MeshInstance3D" parent="Drain"]
+mesh = SubResource("Block")
+material_override = ExtResource("paving")
+position = Vector3(9.5, -0.24, -10)
+scale = Vector3(17, 0.48, 10)
+
+[node name="InletBed" type="MeshInstance3D" parent="Drain"]
+mesh = SubResource("Block")
+material_override = ExtResource("paving")
+position = Vector3(0, -0.36, -10)
+scale = Vector3(2, 0.36, 10)
+
+[node name="SouthPaving" type="MeshInstance3D" parent="Drain"]
+mesh = SubResource("Block")
+material_override = ExtResource("paving")
+position = Vector3(0, -0.24, 8)
+scale = Vector3(36, 0.48, 14)
+
+[node name="WestWalk" type="MeshInstance3D" parent="Drain"]
+mesh = SubResource("Block")
+material_override = ExtResource("paving")
+position = Vector3(-11.5, -0.24, -3)
+scale = Vector3(13, 0.48, 4)
+
+[node name="OutletBed" type="MeshInstance3D" parent="Drain"]
+mesh = SubResource("Block")
+material_override = ExtResource("paving")
+position = Vector3(-11.5, -0.36, 0)
+scale = Vector3(13, 0.36, 2)
+
+[node name="EastPaving" type="MeshInstance3D" parent="Drain"]
+mesh = SubResource("Block")
+material_override = ExtResource("paving")
+position = Vector3(9.5, -0.24, -2)
+scale = Vector3(17, 0.48, 6)
+
+[node name="SumpBottom" type="MeshInstance3D" parent="Drain"]
+mesh = SubResource("Block")
+material_override = ExtResource("paving")
+position = Vector3(-2, -0.55, -2)
+scale = Vector3(6, 0.1, 6)
+
+[node name="SumpWater" type="MeshInstance3D" parent="Drain"]
+mesh = SubResource("BasinSurface")
+material_override = ExtResource("water")
+position = Vector3(-2, -0.105, -2)
+cast_shadow = 0
+
+[node name="GrateFrame" type="MultiMeshInstance3D" parent="Drain"]
+multimesh = SubResource("GrateFrame")
+material_override = ExtResource("iron")
+
+[node name="BearingBars" type="MultiMeshInstance3D" parent="Drain"]
+multimesh = SubResource("BearingBars")
+material_override = ExtResource("iron")
+
+[node name="WestFoot" type="MeshInstance3D" parent="Masonry"]
+mesh = SubResource("Block")
+material_override = ExtResource("paving")
+position = Vector3(-8, 0.18, -7)
+scale = Vector3(3.07, 0.36, 3.07)
+
+[node name="WestSkirt" type="MeshInstance3D" parent="Masonry"]
+mesh = SubResource("Block")
+material_override = ExtResource("wall")
+position = Vector3(-8, 1.1, -7)
+scale = Vector3(3.025, 1.55, 3.025)
+
+[node name="WestBelt" type="MeshInstance3D" parent="Masonry"]
+mesh = SubResource("Block")
+material_override = ExtResource("paving")
+position = Vector3(-8, 1.97, -7)
+scale = Vector3(3.09, 0.17, 3.09)
+
+[node name="WestAbacus" type="MeshInstance3D" parent="Masonry"]
+mesh = SubResource("Block")
+material_override = ExtResource("paving")
+position = Vector3(-8, 8, -7)
+scale = Vector3(3.22, 0.34, 3.22)
+
+[node name="WestCapital" type="MeshInstance3D" parent="Masonry"]
+mesh = SubResource("Block")
+material_override = ExtResource("paving")
+position = Vector3(-8, 8.37, -7)
+scale = Vector3(3.12, 0.4, 3.12)
+
+[node name="EastFoot" type="MeshInstance3D" parent="Masonry"]
+mesh = SubResource("Block")
+material_override = ExtResource("paving")
+position = Vector3(4, 0.18, 3)
+scale = Vector3(3.07, 0.36, 3.07)
+
+[node name="EastSkirt" type="MeshInstance3D" parent="Masonry"]
+mesh = SubResource("Block")
+material_override = ExtResource("wall")
+position = Vector3(4, 1.1, 3)
+scale = Vector3(3.025, 1.55, 3.025)
+
+[node name="EastBelt" type="MeshInstance3D" parent="Masonry"]
+mesh = SubResource("Block")
+material_override = ExtResource("paving")
+position = Vector3(4, 1.97, 3)
+scale = Vector3(3.09, 0.17, 3.09)
+
+[node name="EastAbacus" type="MeshInstance3D" parent="Masonry"]
+mesh = SubResource("Block")
+material_override = ExtResource("paving")
+position = Vector3(4, 8, 3)
+scale = Vector3(3.22, 0.34, 3.22)
+
+[node name="EastCapital" type="MeshInstance3D" parent="Masonry"]
+mesh = SubResource("Block")
+material_override = ExtResource("paving")
+position = Vector3(4, 8.37, 3)
+scale = Vector3(3.12, 0.4, 3.12)
+
+[node name="Pump01" type="Node3D" parent="Machinery"]
+position = Vector3(3.8, 0, 14.97)
+
+[node name="Housing" type="MeshInstance3D" parent="Machinery/Pump01"]
+mesh = SubResource("Drum")
+material_override = ExtResource("iron")
+position = Vector3(0, 3.6, -0.2)
+scale = Vector3(1.62, 0.46, 1.62)
+rotation_degrees = Vector3(-90, 0, 0)
+
+[node name="Casing" type="MeshInstance3D" parent="Machinery/Pump01"]
+mesh = SubResource("Drum")
+material_override = SubResource("Paint")
+position = Vector3(0, 3.6, -0.47)
+scale = Vector3(1.4, 0.28, 1.4)
+rotation_degrees = Vector3(-90, 0, 0)
+
+[node name="InspectionCover" type="MeshInstance3D" parent="Machinery/Pump01"]
+mesh = SubResource("Drum")
+material_override = SubResource("Paint")
+position = Vector3(0, 3.6, -0.65)
+scale = Vector3(1.04, 0.15, 1.04)
+rotation_degrees = Vector3(-90, 0, 0)
+
+[node name="Bearing" type="MeshInstance3D" parent="Machinery/Pump01"]
+mesh = SubResource("Drum")
+material_override = SubResource("Bronze")
+position = Vector3(0, 3.6, -0.76)
+scale = Vector3(0.4, 0.16, 0.4)
+rotation_degrees = Vector3(-90, 0, 0)
+
+[node name="CoverBead" type="MeshInstance3D" parent="Machinery/Pump01"]
+mesh = SubResource("Bead")
+material_override = SubResource("Bronze")
+position = Vector3(0, 3.6, -0.72)
+scale = Vector3(1.08, 0.65, 1.08)
+rotation_degrees = Vector3(-90, 0, 0)
+
+[node name="Stud00" type="MeshInstance3D" parent="Machinery/Pump01"]
+mesh = SubResource("Bolt")
+material_override = ExtResource("iron")
+position = Vector3(1.3, 3.6, -0.64)
+scale = Vector3(0.08, 0.085, 0.08)
+rotation_degrees = Vector3(-90, 0, 0)
+
+[node name="Stud01" type="MeshInstance3D" parent="Machinery/Pump01"]
+mesh = SubResource("Bolt")
+material_override = ExtResource("iron")
+position = Vector3(1.12583, 4.25, -0.64)
+scale = Vector3(0.08, 0.085, 0.08)
+rotation_degrees = Vector3(-90, 0, 0)
+
+[node name="Stud02" type="MeshInstance3D" parent="Machinery/Pump01"]
+mesh = SubResource("Bolt")
+material_override = ExtResource("iron")
+position = Vector3(0.65, 4.72583, -0.64)
+scale = Vector3(0.08, 0.085, 0.08)
+rotation_degrees = Vector3(-90, 0, 0)
+
+[node name="Stud03" type="MeshInstance3D" parent="Machinery/Pump01"]
+mesh = SubResource("Bolt")
+material_override = ExtResource("iron")
+position = Vector3(7.9602e-17, 4.9, -0.64)
+scale = Vector3(0.08, 0.085, 0.08)
+rotation_degrees = Vector3(-90, 0, 0)
+
+[node name="Stud04" type="MeshInstance3D" parent="Machinery/Pump01"]
+mesh = SubResource("Bolt")
+material_override = ExtResource("iron")
+position = Vector3(-0.65, 4.72583, -0.64)
+scale = Vector3(0.08, 0.085, 0.08)
+rotation_degrees = Vector3(-90, 0, 0)
+
+[node name="Stud05" type="MeshInstance3D" parent="Machinery/Pump01"]
+mesh = SubResource("Bolt")
+material_override = ExtResource("iron")
+position = Vector3(-1.12583, 4.25, -0.64)
+scale = Vector3(0.08, 0.085, 0.08)
+rotation_degrees = Vector3(-90, 0, 0)
+
+[node name="Stud06" type="MeshInstance3D" parent="Machinery/Pump01"]
+mesh = SubResource("Bolt")
+material_override = ExtResource("iron")
+position = Vector3(-1.3, 3.6, -0.64)
+scale = Vector3(0.08, 0.085, 0.08)
+rotation_degrees = Vector3(-90, 0, 0)
+
+[node name="Stud07" type="MeshInstance3D" parent="Machinery/Pump01"]
+mesh = SubResource("Bolt")
+material_override = ExtResource("iron")
+position = Vector3(-1.12583, 2.95, -0.64)
+scale = Vector3(0.08, 0.085, 0.08)
+rotation_degrees = Vector3(-90, 0, 0)
+
+[node name="Stud08" type="MeshInstance3D" parent="Machinery/Pump01"]
+mesh = SubResource("Bolt")
+material_override = ExtResource("iron")
+position = Vector3(-0.65, 2.47417, -0.64)
+scale = Vector3(0.08, 0.085, 0.08)
+rotation_degrees = Vector3(-90, 0, 0)
+
+[node name="Stud09" type="MeshInstance3D" parent="Machinery/Pump01"]
+mesh = SubResource("Bolt")
+material_override = ExtResource("iron")
+position = Vector3(-2.38806e-16, 2.3, -0.64)
+scale = Vector3(0.08, 0.085, 0.08)
+rotation_degrees = Vector3(-90, 0, 0)
+
+[node name="Stud10" type="MeshInstance3D" parent="Machinery/Pump01"]
+mesh = SubResource("Bolt")
+material_override = ExtResource("iron")
+position = Vector3(0.65, 2.47417, -0.64)
+scale = Vector3(0.08, 0.085, 0.08)
+rotation_degrees = Vector3(-90, 0, 0)
+
+[node name="Stud11" type="MeshInstance3D" parent="Machinery/Pump01"]
+mesh = SubResource("Bolt")
+material_override = ExtResource("iron")
+position = Vector3(1.12583, 2.95, -0.64)
+scale = Vector3(0.08, 0.085, 0.08)
+rotation_degrees = Vector3(-90, 0, 0)
+
+[node name="DeliveryRiser" type="MeshInstance3D" parent="Machinery/Pump01"]
+mesh = SubResource("Drum")
+material_override = SubResource("Paint")
+position = Vector3(0, 6.91, -0.22)
+scale = Vector3(0.36, 3.95, 0.36)
+
+[node name="PipeFlange1" type="MeshInstance3D" parent="Machinery/Pump01"]
+mesh = SubResource("Drum")
+material_override = ExtResource("iron")
+position = Vector3(0, 5.35, -0.22)
+scale = Vector3(0.48, 0.13, 0.48)
+
+[node name="PipeFlange2" type="MeshInstance3D" parent="Machinery/Pump01"]
+mesh = SubResource("Drum")
+material_override = ExtResource("iron")
+position = Vector3(0, 6.7, -0.22)
+scale = Vector3(0.48, 0.13, 0.48)
+
+[node name="PipeFlange3" type="MeshInstance3D" parent="Machinery/Pump01"]
+mesh = SubResource("Drum")
+material_override = ExtResource("iron")
+position = Vector3(0, 8.55, -0.22)
+scale = Vector3(0.48, 0.13, 0.48)
+
+[node name="Handwheel" parent="Machinery/Pump01" instance=ExtResource("valve")]
+position = Vector3(0, 3.6, -0.95)
+rotation_degrees = Vector3(0, 180, 0)
+scale = Vector3(1.69, 1.69, 1.69)
+
+[node name="Pump02" type="Node3D" parent="Machinery"]
+position = Vector3(10.8, 0, 14.97)
+
+[node name="Housing" type="MeshInstance3D" parent="Machinery/Pump02"]
+mesh = SubResource("Drum")
+material_override = ExtResource("iron")
+position = Vector3(0, 3.6, -0.2)
+scale = Vector3(1.62, 0.46, 1.62)
+rotation_degrees = Vector3(-90, 0, 0)
+
+[node name="Casing" type="MeshInstance3D" parent="Machinery/Pump02"]
+mesh = SubResource("Drum")
+material_override = SubResource("Paint")
+position = Vector3(0, 3.6, -0.47)
+scale = Vector3(1.4, 0.28, 1.4)
+rotation_degrees = Vector3(-90, 0, 0)
+
+[node name="InspectionCover" type="MeshInstance3D" parent="Machinery/Pump02"]
+mesh = SubResource("Drum")
+material_override = SubResource("Paint")
+position = Vector3(0, 3.6, -0.65)
+scale = Vector3(1.04, 0.15, 1.04)
+rotation_degrees = Vector3(-90, 0, 0)
+
+[node name="Bearing" type="MeshInstance3D" parent="Machinery/Pump02"]
+mesh = SubResource("Drum")
+material_override = SubResource("Bronze")
+position = Vector3(0, 3.6, -0.76)
+scale = Vector3(0.4, 0.16, 0.4)
+rotation_degrees = Vector3(-90, 0, 0)
+
+[node name="CoverBead" type="MeshInstance3D" parent="Machinery/Pump02"]
+mesh = SubResource("Bead")
+material_override = SubResource("Bronze")
+position = Vector3(0, 3.6, -0.72)
+scale = Vector3(1.08, 0.65, 1.08)
+rotation_degrees = Vector3(-90, 0, 0)
+
+[node name="Stud00" type="MeshInstance3D" parent="Machinery/Pump02"]
+mesh = SubResource("Bolt")
+material_override = ExtResource("iron")
+position = Vector3(1.3, 3.6, -0.64)
+scale = Vector3(0.08, 0.085, 0.08)
+rotation_degrees = Vector3(-90, 0, 0)
+
+[node name="Stud01" type="MeshInstance3D" parent="Machinery/Pump02"]
+mesh = SubResource("Bolt")
+material_override = ExtResource("iron")
+position = Vector3(1.12583, 4.25, -0.64)
+scale = Vector3(0.08, 0.085, 0.08)
+rotation_degrees = Vector3(-90, 0, 0)
+
+[node name="Stud02" type="MeshInstance3D" parent="Machinery/Pump02"]
+mesh = SubResource("Bolt")
+material_override = ExtResource("iron")
+position = Vector3(0.65, 4.72583, -0.64)
+scale = Vector3(0.08, 0.085, 0.08)
+rotation_degrees = Vector3(-90, 0, 0)
+
+[node name="Stud03" type="MeshInstance3D" parent="Machinery/Pump02"]
+mesh = SubResource("Bolt")
+material_override = ExtResource("iron")
+position = Vector3(7.9602e-17, 4.9, -0.64)
+scale = Vector3(0.08, 0.085, 0.08)
+rotation_degrees = Vector3(-90, 0, 0)
+
+[node name="Stud04" type="MeshInstance3D" parent="Machinery/Pump02"]
+mesh = SubResource("Bolt")
+material_override = ExtResource("iron")
+position = Vector3(-0.65, 4.72583, -0.64)
+scale = Vector3(0.08, 0.085, 0.08)
+rotation_degrees = Vector3(-90, 0, 0)
+
+[node name="Stud05" type="MeshInstance3D" parent="Machinery/Pump02"]
+mesh = SubResource("Bolt")
+material_override = ExtResource("iron")
+position = Vector3(-1.12583, 4.25, -0.64)
+scale = Vector3(0.08, 0.085, 0.08)
+rotation_degrees = Vector3(-90, 0, 0)
+
+[node name="Stud06" type="MeshInstance3D" parent="Machinery/Pump02"]
+mesh = SubResource("Bolt")
+material_override = ExtResource("iron")
+position = Vector3(-1.3, 3.6, -0.64)
+scale = Vector3(0.08, 0.085, 0.08)
+rotation_degrees = Vector3(-90, 0, 0)
+
+[node name="Stud07" type="MeshInstance3D" parent="Machinery/Pump02"]
+mesh = SubResource("Bolt")
+material_override = ExtResource("iron")
+position = Vector3(-1.12583, 2.95, -0.64)
+scale = Vector3(0.08, 0.085, 0.08)
+rotation_degrees = Vector3(-90, 0, 0)
+
+[node name="Stud08" type="MeshInstance3D" parent="Machinery/Pump02"]
+mesh = SubResource("Bolt")
+material_override = ExtResource("iron")
+position = Vector3(-0.65, 2.47417, -0.64)
+scale = Vector3(0.08, 0.085, 0.08)
+rotation_degrees = Vector3(-90, 0, 0)
+
+[node name="Stud09" type="MeshInstance3D" parent="Machinery/Pump02"]
+mesh = SubResource("Bolt")
+material_override = ExtResource("iron")
+position = Vector3(-2.38806e-16, 2.3, -0.64)
+scale = Vector3(0.08, 0.085, 0.08)
+rotation_degrees = Vector3(-90, 0, 0)
+
+[node name="Stud10" type="MeshInstance3D" parent="Machinery/Pump02"]
+mesh = SubResource("Bolt")
+material_override = ExtResource("iron")
+position = Vector3(0.65, 2.47417, -0.64)
+scale = Vector3(0.08, 0.085, 0.08)
+rotation_degrees = Vector3(-90, 0, 0)
+
+[node name="Stud11" type="MeshInstance3D" parent="Machinery/Pump02"]
+mesh = SubResource("Bolt")
+material_override = ExtResource("iron")
+position = Vector3(1.12583, 2.95, -0.64)
+scale = Vector3(0.08, 0.085, 0.08)
+rotation_degrees = Vector3(-90, 0, 0)
+
+[node name="DeliveryRiser" type="MeshInstance3D" parent="Machinery/Pump02"]
+mesh = SubResource("Drum")
+material_override = SubResource("Paint")
+position = Vector3(0, 6.91, -0.22)
+scale = Vector3(0.36, 3.95, 0.36)
+
+[node name="PipeFlange1" type="MeshInstance3D" parent="Machinery/Pump02"]
+mesh = SubResource("Drum")
+material_override = ExtResource("iron")
+position = Vector3(0, 5.35, -0.22)
+scale = Vector3(0.48, 0.13, 0.48)
+
+[node name="PipeFlange2" type="MeshInstance3D" parent="Machinery/Pump02"]
+mesh = SubResource("Drum")
+material_override = ExtResource("iron")
+position = Vector3(0, 6.7, -0.22)
+scale = Vector3(0.48, 0.13, 0.48)
+
+[node name="PipeFlange3" type="MeshInstance3D" parent="Machinery/Pump02"]
+mesh = SubResource("Drum")
+material_override = ExtResource("iron")
+position = Vector3(0, 8.55, -0.22)
+scale = Vector3(0.48, 0.13, 0.48)
+
+[node name="Handwheel" parent="Machinery/Pump02" instance=ExtResource("valve")]
+position = Vector3(0, 3.6, -0.95)
+rotation_degrees = Vector3(0, 180, 0)
+scale = Vector3(1.69, 1.69, 1.69)
+
+[node name="DeliveryHeader" type="MeshInstance3D" parent="Machinery"]
+mesh = SubResource("Drum")
+material_override = SubResource("Paint")
+position = Vector3(7.3, 8.9, 14.63)
+scale = Vector3(0.43, 13, 0.43)
+rotation_degrees = Vector3(0, 0, 90)
+
+[node name="HeaderJoint1" type="MeshInstance3D" parent="Machinery"]
+mesh = SubResource("Drum")
+material_override = ExtResource("iron")
+position = Vector3(1.1, 8.9, 14.63)
+scale = Vector3(0.52, 0.14, 0.52)
+rotation_degrees = Vector3(0, 0, 90)
+
+[node name="HeaderJoint2" type="MeshInstance3D" parent="Machinery"]
+mesh = SubResource("Drum")
+material_override = ExtResource("iron")
+position = Vector3(3.1, 8.9, 14.63)
+scale = Vector3(0.52, 0.14, 0.52)
+rotation_degrees = Vector3(0, 0, 90)
+
+[node name="HeaderJoint3" type="MeshInstance3D" parent="Machinery"]
+mesh = SubResource("Drum")
+material_override = ExtResource("iron")
+position = Vector3(5.2, 8.9, 14.63)
+scale = Vector3(0.52, 0.14, 0.52)
+rotation_degrees = Vector3(0, 0, 90)
+
+[node name="HeaderJoint4" type="MeshInstance3D" parent="Machinery"]
+mesh = SubResource("Drum")
+material_override = ExtResource("iron")
+position = Vector3(9.3, 8.9, 14.63)
+scale = Vector3(0.52, 0.14, 0.52)
+rotation_degrees = Vector3(0, 0, 90)
+
+[node name="HeaderJoint5" type="MeshInstance3D" parent="Machinery"]
+mesh = SubResource("Drum")
+material_override = ExtResource("iron")
+position = Vector3(11.55, 8.9, 14.63)
+scale = Vector3(0.52, 0.14, 0.52)
+rotation_degrees = Vector3(0, 0, 90)
+
+[node name="HeaderJoint6" type="MeshInstance3D" parent="Machinery"]
+mesh = SubResource("Drum")
+material_override = ExtResource("iron")
+position = Vector3(13.55, 8.9, 14.63)
+scale = Vector3(0.52, 0.14, 0.52)
+rotation_degrees = Vector3(0, 0, 90)
+
+[node name="CagedLamp1" parent="Lighting" instance=ExtResource("lamp")]
+position = Vector3(-8, 3.8, -8.52)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="CagedLamp2" parent="Lighting" instance=ExtResource("lamp")]
+position = Vector3(4, 4, 1.48)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="CagedLamp3" parent="Lighting" instance=ExtResource("lamp")]
+position = Vector3(4, 4.1, 4.52)
+
+[node name="CagedLamp4" parent="Lighting" instance=ExtResource("lamp")]
+position = Vector3(-8, 3.8, -5.48)
+
+[node name="CagedLamp5" parent="Lighting" instance=ExtResource("lamp")]
+position = Vector3(-12, 4.5, 14.92)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="CagedLamp6" parent="Lighting" instance=ExtResource("lamp")]
+position = Vector3(17.92, 5.1, -5)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="CagedLamp7" parent="Lighting" instance=ExtResource("lamp")]
+position = Vector3(-12, 4.1, -14.92)
+
+[node name="CagedLamp8" parent="Lighting" instance=ExtResource("lamp")]
+position = Vector3(7.3, 5.9, 14.92)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="CoolInlet" type="OmniLight3D" parent="Lighting"]
+position = Vector3(0, 7.8, -11)
+light_color = Color(0.56,0.73,0.80,1)
+light_energy = 1.65
+omni_range = 17
+omni_attenuation = 1.28
+
+[node name="VaultBounce" type="OmniLight3D" parent="Lighting"]
+position = Vector3(-4, 8, 3)
+light_color = Color(0.95,0.72,0.46,1)
+light_energy = 1.85
+omni_range = 18
+omni_attenuation = 1.28
+
+[node name="PumpBounce" type="OmniLight3D" parent="Lighting"]
+position = Vector3(11, 7, 9.5)
+light_color = Color(0.69,0.81,0.77,1)
+light_energy = 1.55
+omni_range = 15
+omni_attenuation = 1.28
+
+[node name="SuctionLeg" type="MeshInstance3D" parent="Machinery/Pump01"]
+mesh = SubResource("Drum")
+material_override = ExtResource("iron")
+position = Vector3(0, 1.12, -0.15)
+scale = Vector3(0.29, 2.24, 0.29)
+
+[node name="SuctionFlange" type="MeshInstance3D" parent="Machinery/Pump01"]
+mesh = SubResource("Drum")
+material_override = ExtResource("iron")
+position = Vector3(0, 1.29, -0.15)
+scale = Vector3(0.39, 0.12, 0.39)
+
+[node name="FloorSocket" type="MeshInstance3D" parent="Machinery/Pump01"]
+mesh = SubResource("Drum")
+material_override = ExtResource("iron")
+position = Vector3(0, 0.1, -0.15)
+scale = Vector3(0.44, 0.18, 0.44)
+
+[node name="SuctionLeg" type="MeshInstance3D" parent="Machinery/Pump02"]
+mesh = SubResource("Drum")
+material_override = ExtResource("iron")
+position = Vector3(0, 1.12, -0.15)
+scale = Vector3(0.29, 2.24, 0.29)
+
+[node name="SuctionFlange" type="MeshInstance3D" parent="Machinery/Pump02"]
+mesh = SubResource("Drum")
+material_override = ExtResource("iron")
+position = Vector3(0, 1.29, -0.15)
+scale = Vector3(0.39, 0.12, 0.39)
+
+[node name="FloorSocket" type="MeshInstance3D" parent="Machinery/Pump02"]
+mesh = SubResource("Drum")
+material_override = ExtResource("iron")
+position = Vector3(0, 0.1, -0.15)
+scale = Vector3(0.44, 0.18, 0.44)
+
+[node name="Atmosphere" type="Node3D" parent="."]
+
+[node name="InletSpill" type="MeshInstance3D" parent="Atmosphere"]
+position = Vector3(0, -0.05, -4.995)
+cast_shadow = 0
+visibility_range_end = 32
+mesh = SubResource("LipSheet")
+
+[node name="SumpFoam" parent="Atmosphere" instance=ExtResource("fx_surface_wake")]
+position = Vector3(-0.01, -0.092, -4.64)
+scale = Vector3(1.85, 1, 0.56)
+
+[node name="PumpMotor" type="AudioStreamPlayer3D" parent="Atmosphere"]
+position = Vector3(7.3, 3.4, 14.4)
+stream = ExtResource("fx_pump_motor")
+volume_db = -6.5
+unit_size = 5.0
+max_db = -4.5
+max_distance = 24
+attenuation_filter_cutoff_hz = 6300
+autoplay = true
+bus = &"SFX"
+
+[node name="PumpOneOxide" type="Decal" parent="Atmosphere"]
+transform = Transform3D(-1, 0, 0, 0, 0, -1, 0, -1, 0, 4.58, 1.50, 14.96)
+size = Vector3(2.75, 0.55, 2.9)
+texture_albedo = ExtResource("fx_oxide_trails")
+modulate = Color(1,1,1,0.89)
+cull_mask = 524288
+normal_fade = 0.42
+upper_fade = 0.28
+lower_fade = 0.28
+distance_fade_enabled = true
+distance_fade_begin = 24
+distance_fade_length = 9
+
+[node name="PumpTwoOxide" type="Decal" parent="Atmosphere"]
+transform = Transform3D(-1, 0, 0, 0, 0, -1, 0, -1, 0, 9.96, 1.40, 14.96)
+size = Vector3(2.25, 0.55, 2.56)
+texture_albedo = ExtResource("fx_oxide_trails")
+modulate = Color(1,1,1,0.89)
+cull_mask = 524288
+normal_fade = 0.42
+upper_fade = 0.28
+lower_fade = 0.28
+distance_fade_enabled = true
+distance_fade_begin = 24
+distance_fade_length = 9
+
+[node name="OldFloodHeight" type="Decal" parent="Atmosphere"]
+transform = Transform3D(-1, 0, 0, 0, 0, -1, 0, -1, 0, -9, 0.95, 14.95)
+size = Vector3(8, 0.39, 1.18)
+texture_albedo = ExtResource("fx_tide_deposit")
+modulate = Color(1,1,1,0.89)
+cull_mask = 524288
+normal_fade = 0.42
+upper_fade = 0.28
+lower_fade = 0.28
+distance_fade_enabled = true
+distance_fade_begin = 24
+distance_fade_length = 9
+
+[node name="InletSilt" type="Decal" parent="Atmosphere"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.66, 0.018, -7.24)
+size = Vector3(1.2, 0.16, 3.6)
+texture_albedo = ExtResource("fx_tide_deposit")
+modulate = Color(1,1,1,0.89)
+cull_mask = 524288
+normal_fade = 0.42
+upper_fade = 0.28
+lower_fade = 0.28
+distance_fade_enabled = true
+distance_fade_begin = 24
+distance_fade_length = 9

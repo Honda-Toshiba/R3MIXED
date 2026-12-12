@@ -3,35 +3,76 @@
 [ext_resource type="Script" uid="uid://b7r7dnbtv16c6" path="res://scripts/quests/quest_data.gd" id="1_data"]
 [ext_resource type="Script" uid="uid://bxvjtdbc645y0" path="res://scripts/quests/quest_objective.gd" id="2_objective"]
 
+[sub_resource type="Resource" id="Whirring"]
+script = ExtResource("2_objective")
+id = &"whirring"
+text = "Investigate the source of the mechanical whirring"
+stage = 8
+always_visible = true
+
 [sub_resource type="Resource" id="Objective_reach_manhole"]
 script = ExtResource("2_objective")
 id = &"reach_manhole"
 text = "Go to the manhole at the end of the road"
 event = &"entered:sewers"
 
-[sub_resource type="Resource" id="Objective_kill_zombies"]
+[sub_resource type="Resource" id="Objective_Entrance"]
 script = ExtResource("2_objective")
-id = &"kill_zombies"
-text = "Get rid of the zombies in the sewers"
-count = 10
-event = &"killed:enemytype_zombie_goon"
+id = &"Entrance"
+text = "Clear the entrance tunnel"
+event = &"cleared:Entrance"
 stage = 1
 
-[sub_resource type="Resource" id="Objective_find_noise"]
+[sub_resource type="Resource" id="Objective_Intake"]
 script = ExtResource("2_objective")
-id = &"find_noise"
-text = "Find the source of the mechanical noise"
-event = &"found:sewer_noise"
-stage = 1
+id = &"Intake"
+text = "Clear the intake chamber"
+event = &"cleared:Intake"
+stage = 2
+
+[sub_resource type="Resource" id="Objective_PumpApproach"]
+script = ExtResource("2_objective")
+id = &"PumpApproach"
+text = "Clear the pump approach"
+event = &"cleared:PumpApproach"
+stage = 3
+
+[sub_resource type="Resource" id="Objective_PumpHall"]
+script = ExtResource("2_objective")
+id = &"PumpHall"
+text = "Clear the Pump Hall"
+event = &"cleared:PumpHall"
+stage = 4
+
+[sub_resource type="Resource" id="Objective_OverflowApproach"]
+script = ExtResource("2_objective")
+id = &"OverflowApproach"
+text = "Clear the overflow passage"
+event = &"cleared:OverflowApproach"
+stage = 5
+
+[sub_resource type="Resource" id="Objective_Overflow"]
+script = ExtResource("2_objective")
+id = &"Overflow"
+text = "Clear the overflow chamber"
+event = &"cleared:Overflow"
+stage = 6
+
+[sub_resource type="Resource" id="Objective_CisternApproach"]
+script = ExtResource("2_objective")
+id = &"CisternApproach"
+text = "Clear the cistern approach"
+event = &"cleared:CisternApproach"
+stage = 7
 
 [resource]
 script = ExtResource("1_data")
 id = &"flush_em_out"
 title = "Flush 'Em Out"
-giver = "ZalaNPC"
+giver = "The ZalaNPC"
 difficulty = 0
-description = "ZalaNPC is furious. Zombies have been flooding the sewers for weeks, and he can't even use the bathroom in peace. Weird mechanical noises keep coming out of the manhole at the end of the road, too.
+description = "The ZalaNPC is furious. Zombies have been flooding the sewers for weeks, and he can't even use the bathroom in peace. Weird mechanical noises keep coming out of the manhole at the end of the road, too.
 
 Go down there and get rid of the zombies. Be careful of that noise, though. Something about it feels fishy."
-objectives = Array[ExtResource("2_objective")]([SubResource("Objective_reach_manhole"), SubResource("Objective_kill_zombies"), SubResource("Objective_find_noise")])
+objectives = Array[ExtResource("2_objective")]([SubResource("Whirring"), SubResource("Objective_reach_manhole"), SubResource("Objective_Entrance"), SubResource("Objective_Intake"), SubResource("Objective_PumpApproach"), SubResource("Objective_PumpHall"), SubResource("Objective_OverflowApproach"), SubResource("Objective_Overflow"), SubResource("Objective_CisternApproach")])
 level_scene = "res://scenes/game-scenes/sewers.tscn"

@@ -42,7 +42,7 @@ signal _chosen(response: DialogueResponse)
 ## Speakers (as written before the colon in the .dialogue file) who shout every
 ## line: their text shakes the whole time it's on screen, and the dialogue box
 ## jolts when each of their lines starts.
-@export var shouting_speakers: PackedStringArray = ["ZalaNPC"]
+@export var shouting_speakers: PackedStringArray = ["The ZalaNPC"]
 ## How often shouted letters jump to a new spot (RichTextLabel [shake] rate).
 @export var shout_shake_rate: float = 25.0
 ## How far shouted letters shake at full font size ([shake] level; 10 = 1 box
@@ -226,6 +226,12 @@ func _say(line: DialogueLine) -> void:
 
 
 func _set_speaker(character: String, animate: bool) -> void:
+	# Fit inside the narrowest part of the angled nameplate.
+	var font := name_label.get_theme_font(&"font")
+	var name_size := 21
+	while name_size > 1 and font.get_string_size(character, HORIZONTAL_ALIGNMENT_LEFT, -1, name_size).x > name_label.size.x - 4.0:
+		name_size -= 1
+	name_label.add_theme_font_size_override(&"font_size", name_size)
 	name_label.text = character
 	name_label.visible = not character.is_empty()
 	var texture: Texture2D = speaker_portraits.get(character)

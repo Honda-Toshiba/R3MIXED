@@ -576,7 +576,6 @@ func claim_drop() -> void:
 			return
 		pending_drop = other
 		diverted = true
-		nav_agent.target_position = other.get_global_start_position()
 	var distance := (pending_drop.get_global_start_position() - global_position).slide(Vector3.UP).length()
 	approach_left = WAIT_LIMIT + distance / maxf(get_movement_speed(), 0.1)
 	state = MovementState.APPROACHING_JUMP
@@ -659,6 +658,9 @@ func approach_drop(delta: float) -> Vector3:
 		if diverted and direction.length() <= nav_agent.target_desired_distance + 0.25:
 			diverted = false
 			nav_agent.target_position = goal
+		elif diverted and not nav_agent.target_position.is_equal_approx(entry):
+			# Retarget after link_reached returns; the engine is still reading its path during the signal.
+			nav_agent.target_position = entry
 		var next_point := nav_agent.get_next_path_position()
 		if diverted and not nav_agent.is_navigation_finished():
 			direction = (next_point - global_position).slide(Vector3.UP)

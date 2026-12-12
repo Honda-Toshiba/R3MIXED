@@ -1,0 +1,114 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/prefabs/environment/sewer_atmosphere/channel_drip.gd" id="fx_drip_code"]
+
+[ext_resource type="AudioStream" path="res://assets/environment/sewer_atmosphere/audio/drip_plip.ogg" id="fx_drip_plip"]
+
+[ext_resource type="Shader" path="res://assets/environment/sewer_atmosphere/materials/surface_wake.gdshader" id="fx_foam"]
+
+[ext_resource type="PackedScene" path="res://scenes/prefabs/environment/sewer_atmosphere/splash.tscn" id="fx_splash"]
+
+[ext_resource type="Material" path="res://assets/environment/sewer_tunnel/materials/cast_iron.tres" id="fx_iron"]
+
+[sub_resource type="StandardMaterial3D" id="WaterBead"]
+shading_mode = 0
+transparency = 1
+albedo_color = Color(0.69, 0.84, 0.81, 0.87)
+
+[sub_resource type="SphereMesh" id="FallingBead"]
+radius = 0.034
+height = 0.17
+radial_segments = 6
+rings = 2
+material = SubResource("WaterBead")
+
+[sub_resource type="ParticleProcessMaterial" id="Fall"]
+direction = Vector3(0, -1, 0)
+gravity = Vector3(0, -9.8, 0)
+
+[sub_resource type="ParticleProcessMaterial" id="Still"]
+gravity = Vector3(0, 0, 0)
+
+[sub_resource type="ShaderMaterial" id="Rings"]
+render_priority = 3
+shader = ExtResource("fx_foam")
+shader_parameter/single_impact = true
+
+[sub_resource type="PlaneMesh" id="RingMesh"]
+material = SubResource("Rings")
+size = Vector2(0.76, 0.76)
+
+[sub_resource type="CylinderMesh" id="Stub"]
+top_radius = 0.092
+bottom_radius = 0.076
+height = 0.2
+radial_segments = 16
+rings = 0
+material = ExtResource("fx_iron")
+
+[sub_resource type="CylinderMesh" id="Flange"]
+top_radius = 0.16
+bottom_radius = 0.16
+height = 0.065
+radial_segments = 16
+rings = 0
+material = ExtResource("fx_iron")
+
+[node name="ChannelDrip" type="Node3D"]
+script = ExtResource("fx_drip_code")
+
+[node name="Nozzle" type="Node3D" parent="."]
+
+[node name="Spout" type="MeshInstance3D" parent="Nozzle"]
+position = Vector3(0, 0.1, 0)
+mesh = SubResource("Stub")
+
+[node name="Flange" type="MeshInstance3D" parent="Nozzle"]
+position = Vector3(0, 0.17, 0)
+mesh = SubResource("Flange")
+
+[node name="Drop" type="GPUParticles3D" parent="."]
+amount = 1
+one_shot = true
+explosiveness = 1.0
+emitting = false
+cast_shadow = 0
+local_coords = true
+fixed_fps = 60
+process_material = SubResource("Fall")
+draw_pass_1 = SubResource("FallingBead")
+
+[node name="Splash" parent="." instance=ExtResource("fx_splash")]
+position = Vector3(0, 0, 0)
+
+[node name="Rings" type="GPUParticles3D" parent="."]
+amount = 1
+lifetime = 0.86
+one_shot = true
+explosiveness = 1.0
+emitting = false
+cast_shadow = 0
+local_coords = true
+fixed_fps = 30
+visibility_aabb = AABB(-0.5,-0.06,-0.5,1,0.12,1)
+process_material = SubResource("Still")
+draw_pass_1 = SubResource("RingMesh")
+
+[node name="Plip" type="AudioStreamPlayer3D" parent="."]
+position = Vector3(0, 0.08, 0)
+stream = ExtResource("fx_drip_plip")
+volume_db = -9
+unit_size = 3.2
+max_db = -7
+max_distance = 14
+attenuation_filter_cutoff_hz = 6300
+autoplay = false
+bus = &"SFX"
+
+[node name="ReleaseTimer" type="Timer" parent="."]
+one_shot = true
+process_callback = 0
+
+[node name="ImpactTimer" type="Timer" parent="."]
+one_shot = true
+process_callback = 0

@@ -1,0 +1,17 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/environment/sewer_tunnel/materials/masonry.gdshader" id="shader"]
+[ext_resource type="Texture2D" path="res://assets/environment/sewer_tunnel/textures/flagstone_color.png" id="stone_color"]
+[ext_resource type="Texture2D" path="res://assets/environment/sewer_tunnel/textures/flagstone_surface.png" id="stone_surface"]
+[ext_resource type="Texture2D" path="res://assets/textures/layer1_1/stone_tile.jpg" id="fine_grain"]
+[ext_resource type="Texture2D" path="res://assets/environment/sewer_tunnel/textures/weather.png" id="weather_mask"]
+
+[resource]
+shader = ExtResource("shader")
+shader_parameter/stone_color = ExtResource("stone_color")
+shader_parameter/stone_surface = ExtResource("stone_surface")
+shader_parameter/fine_grain = ExtResource("fine_grain")
+shader_parameter/weather_mask = ExtResource("weather_mask")
+shader_parameter/relief = 0.58
+shader_parameter/wetness = 0.73
+shader_parameter/moss_amount = 0.55

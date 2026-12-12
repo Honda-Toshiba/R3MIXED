@@ -1,0 +1,33 @@
+~ start
+if QuestManager.is_completed("golden_oose")
+	Gargle: Nothing like a solid cup of tea in the morning!
+	=> END
+if QuestManager.is_objective_done("golden_oose", "return_to_town")
+	Gargle: Oh my, I am forever in your debt good sir, you have easily saved my morning routine!
+	do QuestManager.report_event("spoken:gargle_tea")
+	=> END
+if QuestManager.is_active("golden_oose")
+	Gargle: So... Have you found any tea?
+	=> END
+if QuestManager.has_flag("gargle_met")
+	=> offer
+
+Gargle: Goodness, this is quite confounding...
+The Hand: What's wrong? You seem pretty down
+Gargle: Well, it's just that the only tea making factory in town recently shut down.
+Gargle: They were bought out by Golden Oose Inc. and siezed all tea production
+Gargle: This is quite the conundrum you see, I get very cranky without my morning tea...
+The Hand: Maybe they still have some tea stored in there? I can go check!
+Gargle: Well dear, that would be very nice of you!
+Gargle: Just be careful, I hear the chickens aren't kind to outsiders...
+The Hand: What's that supposed to mean?
+Gargle: ...You'll see...
+do QuestManager.set_flag("gargle_met")
+=> offer
+
+~ offer
+Find tea for Gargle. Accept this quest?
+- Yes
+	do QuestManager.accept("golden_oose")
+- No
+=> END

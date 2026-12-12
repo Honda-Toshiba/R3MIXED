@@ -88,6 +88,10 @@
 [ext_resource type="PackedScene" path="res://scenes/npcs/zala_npc.tscn" id="89_yh4ti"]
 [ext_resource type="PackedScene" path="res://scenes/npcs/goose_npc.tscn" id="90_s6bs5"]
 [ext_resource type="PackedScene" path="res://scenes/interactables/manhole_quest_start.tscn" id="96_r1k02"]
+[ext_resource type="PackedScene" path="res://scenes/quests/quest_marker.tscn" id="factory_marker"]
+[ext_resource type="Resource" uid="uid://dlqaqan1usymk" path="res://data/quests/golden_oose.tres" id="factory_quest"]
+[ext_resource type="Script" uid="uid://bl0ml04a5cw5n" path="res://scripts/quests/quest_start_point.gd" id="factory_start"]
+[ext_resource type="PackedScene" path="res://scenes/npcs/gargle.tscn" id="gargle"]
 [ext_resource type="Material" uid="uid://bjbg6qxx677bu" path="res://assets/materials/layer1_1/lake_bed.tres" id="lake_bed_mat"]
 [ext_resource type="ArrayMesh" uid="uid://b7tjpxktfla2o" path="res://assets/models/layer1_1/meshes/lake_bed.obj" id="lake_bed_mesh"]
 [ext_resource type="Material" uid="uid://csmbpq2vi5xf1" path="res://assets/water/cool_water/EA_Water_Tropical.tres" id="lake_water_mat"]
@@ -108,6 +112,7 @@
 [ext_resource type="AudioStream" uid="uid://ddp3rib3cya0c" path="res://assets/Audio/radio/radio_track_12.ogg" id="radio_track_12"]
 [ext_resource type="AudioStream" uid="uid://cxbrwb7dn0jq4" path="res://assets/Audio/radio/radio_track_13.ogg" id="radio_track_13"]
 [ext_resource type="AudioStream" uid="uid://3kdgwex3bn3" path="res://assets/Audio/radio/radio_track_14.ogg" id="radio_track_14"]
+[ext_resource type="PackedScene" path="res://scenes/npcs/john_aratronics.tscn" id="tutorial_john"]
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_1"]
 panorama = ExtResource("1_texture2d")
@@ -750,6 +755,9 @@ size = Vector3(1.495362, 2.325742, 10.56674)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_176"]
 size = Vector3(0.7875209, 1.224834, 5.564895)
+
+[sub_resource type="BoxShape3D" id="FactoryDoorShape"]
+size = Vector3(1.75, 3.8, 0.16)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_177"]
 size = Vector3(46.13203, 92.26409, 46.13205)
@@ -6165,8 +6173,22 @@ transform = Transform3D(27.45068, -116.1199, 57.95677, 102.9076, 55.57004, 62.59
 mesh = ExtResource("47_arraymesh")
 surface_material_override/0 = ExtResource("48_material")
 
-[node name="Door (3)" type="Node3D" parent="NavigationRegion3D/Map" unique_id=1907891313]
+[node name="Door (3)" type="StaticBody3D" parent="NavigationRegion3D/Map" unique_id=1907891313]
 transform = Transform3D(-1.7881396e-07, 0, 1.5, 0, 1.5, 0, -1.5, 0, -1.7881396e-07, -46.46435, -0.80000997, 110.7176)
+collision_mask = 0
+script = ExtResource("factory_start")
+quest = ExtResource("factory_quest")
+closes_after = &"return_to_town"
+
+[node name="UseShape" type="CollisionShape3D" parent="NavigationRegion3D/Map/Door (3)" unique_id=950371985]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.043, 2.03, -0.04)
+shape = SubResource("FactoryDoorShape")
+
+[node name="EntranceMarker" parent="NavigationRegion3D/Map/Door (3)" unique_id=162598365 instance=ExtResource("factory_marker")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.04, 3.86, -0.55)
+quest = ExtResource("factory_quest")
+objective_id = &"factory_door"
+arrow_scale = 0.95
 
 [node name="Cylinder" type="MeshInstance3D" parent="NavigationRegion3D/Map/Door (3)" unique_id=1284309866]
 transform = Transform3D(-3.975495, -3.475488e-07, 1.92168e-07, 3.475487e-07, -3.975494, -9.608401e-08, 6.00283e-07, -3.001415e-07, 1.272671, -0.57081, 2.141881, 0.1325871)
@@ -6326,7 +6348,7 @@ mesh = ExtResource("54_arraymesh")
 surface_material_override/0 = ExtResource("15_material")
 
 [node name="lamp (1)" type="StaticBody3D" parent="NavigationRegion3D/Map" unique_id=1210927211]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -80.32499, -0.36001, 50.115)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -80.32499, -0.4811276, 50.115)
 collision_mask = 0
 
 [node name="Cube" type="MeshInstance3D" parent="NavigationRegion3D/Map/lamp (1)" unique_id=1685284368]
@@ -6662,8 +6684,14 @@ shape = SubResource("BoxShape3D_user_StaticBody3D3")
 
 [node name="NPCs" type="Node3D" parent="." unique_id=1832133232]
 
-[node name="ZalaNPC" parent="NPCs" unique_id=375100907 instance=ExtResource("89_yh4ti")]
+[node name="Gargle" parent="NPCs" unique_id=1787346216 instance=ExtResource("gargle")]
+transform = Transform3D(0.29064646, 0, -1.6260475, 0, 1.651819, 0, 1.6260475, 0, 0.29064646, -20.6304, -0.669885, 16.970936)
+
+[node name="The ZalaNPC" parent="NPCs" unique_id=375100907 instance=ExtResource("89_yh4ti")]
 transform = Transform3D(1.682859, 0, 0, 0, 1.682859, 0, 0, 0, 1.682859, -15.309, -0.06, 54.077)
+
+[node name="John Aratron" parent="NPCs" unique_id=1986751475 instance=ExtResource("tutorial_john")]
+transform = Transform3D(1.4881415, 0, 0, 0, 1.4881415, 0, 0, 0, 1.4881415, -12.25, 0.03, 50.76)
 
 [node name="Goose" parent="NPCs" unique_id=720973695 instance=ExtResource("90_s6bs5")]
 transform = Transform3D(-0.3912972, 0, -1.972806, 0, 2.011235, 0, 1.972806, 0, -0.3912972, -44.559868, -0.47719717, 57.18792)

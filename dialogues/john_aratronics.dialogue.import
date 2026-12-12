@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://cgeydc6axhfiy"
+path="res://.godot/imported/john_aratronics.dialogue-88ed7b008b5af7128a6af9cd939ec7ef.tres"
+
+[deps]
+
+source_file="res://dialogues/john_aratronics.dialogue"
+dest_files=["res://.godot/imported/john_aratronics.dialogue-88ed7b008b5af7128a6af9cd939ec7ef.tres"]
+
+[params]
+
+defaults=true

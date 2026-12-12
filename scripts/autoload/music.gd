@@ -70,9 +70,9 @@ func _ready() -> void:
 
 ## Plays [param stream], crossfading from whatever is playing now. Asking for
 ## the track that is already playing (or was just faded out) picks it back up
-## where it was instead of restarting it. Pass null to fade the music out.
+## where it was unless restart is true. Pass null to fade the music out.
 func play(stream: AudioStream, volume_db: float = 0.0, duck_under_sounds: bool = false,
-		fade_in: float = default_fade_in) -> void:
+		fade_in: float = default_fade_in, restart: bool = false) -> void:
 	_duck_enabled = duck_under_sounds
 	var next: AudioStreamPlayer = null
 	if stream:
@@ -93,6 +93,8 @@ func play(stream: AudioStream, volume_db: float = 0.0, duck_under_sounds: bool =
 		_set_gain(0.0, next)
 		next.play()
 		_current = next
+	elif restart:
+		next.play(0.0)
 	_base_db[next] = volume_db
 	next.stream_paused = false
 	_fade(next, 1.0, fade_in)

@@ -1,0 +1,237 @@
+[gd_scene format=3]
+
+[ext_resource type="FontFile" path="res://assets/fonts/font_cute.ttf" id="enemy_name_font"]
+
+[ext_resource type="FontFile" path="res://assets/fonts/font_denk_one.ttf" id="body"]
+
+[ext_resource type="Texture2D" path="res://assets/textures/ui/tex_ui_hud_enemy_health_bg.png" id="enemy_track"]
+
+[ext_resource type="Texture2D" path="res://assets/textures/ui/tex_ui_hud_enemy_health_fg.png" id="enemy_fill"]
+
+[ext_resource type="Script" path="res://scenes/factory/oose/encounter.gd" id="Encounter"]
+
+[ext_resource type="Script" path="res://scenes/factory/oose/boss.gd" id="Boss"]
+
+[ext_resource type="PackedScene" path="res://scenes/factory/oose/model.tscn" id="Model"]
+
+[ext_resource type="PackedScene" path="res://scenes/factory/oose/egg.tscn" id="Egg"]
+
+[ext_resource type="PackedScene" path="res://scenes/factory/oose/feathers.tscn" id="Plume"]
+
+[ext_resource type="Shader" path="res://scenes/factory/oose/charge_lane.gdshader" id="Lane"]
+
+[ext_resource type="Script" path="res://scenes/factory/oose/warmup.gd" id="Warm"]
+
+[ext_resource type="PackedScene" path="res://scenes/prefabs/sewer_finale/shockwave.tscn" id="Wave"]
+
+[ext_resource type="AudioStream" path="res://audio/player_heavy_landing.wav" id="Thump"]
+
+[ext_resource type="Script" path="res://scripts/enemy/enemy_data.gd" id="Stats"]
+
+[sub_resource type="AtlasTexture" id="Track"]
+atlas = ExtResource("enemy_track")
+region = Rect2(180, 474, 1559, 223)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Fill"]
+atlas = ExtResource("enemy_fill")
+region = Rect2(0, 0, 1501, 165)
+margin = Rect2(29, 23, 58, 58)
+
+[sub_resource type="Resource" id="OoseStats"]
+script = ExtResource("Stats")
+id = &"almighty_oose"
+name = "The Almighty Golden Oose"
+max_health = 1200
+
+[sub_resource type="BoxShape3D" id="Arena"]
+size = Vector3(28, 11, 33)
+
+[sub_resource type="CapsuleShape3D" id="Hit"]
+radius = 1.65
+height = 4.65
+
+[sub_resource type="ShaderMaterial" id="Stripe"]
+shader = ExtResource("Lane")
+
+[sub_resource type="PlaneMesh" id="LaneMesh"]
+material = SubResource("Stripe")
+size = Vector2(1, 1)
+
+[node name="OoseEncounter" type="Node3D"]
+script = ExtResource("Encounter")
+
+[node name="Threshold" type="Area3D" parent="."]
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="Bounds" type="CollisionShape3D" parent="Threshold"]
+position = Vector3(0, 5.5, 0)
+shape = SubResource("Arena")
+
+[node name="EntryStand" type="Marker3D" parent="."]
+position = Vector3(10.5, 0.86, -2.3)
+rotation = Vector3(0, 1.79, 0)
+
+[node name="RevealCamera" type="Camera3D" parent="."]
+position = Vector3(8.8, 2.25, 5.5)
+cull_mask = 1048573
+fov = 60
+
+[node name="Whirlwind" parent="." instance=ExtResource("Plume")]
+scale = Vector3(4.2, 4.2, 4.2)
+duration = 2.7
+
+[node name="Oose" type="CharacterBody3D" parent="." groups=["boss"]]
+visible = false
+collision_layer = 0
+collision_mask = 0
+script = ExtResource("Boss")
+data = SubResource("OoseStats")
+
+[node name="DetectionArea" type="Area3D" parent="Oose"]
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Oose"]
+position = Vector3(0, 2.38, 0)
+shape = SubResource("Hit")
+
+[node name="Pose" type="Node3D" parent="Oose"]
+
+[node name="Model" parent="Oose/Pose" instance=ExtResource("Model")]
+position = Vector3(0, 1.15, -1.98)
+rotation = Vector3(0, 3.141593, 0)
+scale = Vector3(1.5, 1.5, 1.5)
+
+[node name="Shockwave" parent="Oose" instance=ExtResource("Wave")]
+reach = 25.0
+speed = 10.0
+damage = 8
+start_radius = 0.65
+
+[node name="Thump" type="AudioStreamPlayer3D" parent="Oose"]
+stream = ExtResource("Thump")
+pitch_scale = 0.7
+bus = &"SFX"
+
+[node name="ChargeLane" type="MeshInstance3D" parent="."]
+visible = false
+mesh = SubResource("LaneMesh")
+cast_shadow = 0
+
+[node name="Eggs" type="Node3D" parent="."]
+
+[node name="Egg1" parent="Eggs" instance=ExtResource("Egg")]
+
+[node name="Egg2" parent="Eggs" instance=ExtResource("Egg")]
+
+[node name="Egg3" parent="Eggs" instance=ExtResource("Egg")]
+
+[node name="Egg4" parent="Eggs" instance=ExtResource("Egg")]
+
+[node name="Egg5" parent="Eggs" instance=ExtResource("Egg")]
+
+[node name="Egg6" parent="Eggs" instance=ExtResource("Egg")]
+
+[node name="Chickens" type="Node3D" parent="."]
+
+[node name="Perches" type="Node3D" parent="."]
+
+[node name="Nest1" parent="Perches" instance=ExtResource("Plume")]
+position = Vector3(-9, 0.06, -9)
+scale = Vector3(1.2, 1.2, 1.2)
+duration = 0.78
+
+[node name="Nest2" parent="Perches" instance=ExtResource("Plume")]
+position = Vector3(9, 0.06, -9)
+scale = Vector3(1.2, 1.2, 1.2)
+duration = 0.78
+
+[node name="Nest3" parent="Perches" instance=ExtResource("Plume")]
+position = Vector3(9, 0.06, 9)
+scale = Vector3(1.2, 1.2, 1.2)
+duration = 0.78
+
+[node name="Nest4" parent="Perches" instance=ExtResource("Plume")]
+position = Vector3(-9, 0.06, 9)
+scale = Vector3(1.2, 1.2, 1.2)
+duration = 0.78
+
+[node name="Nest5" parent="Perches" instance=ExtResource("Plume")]
+position = Vector3(0, 0.06, 12)
+scale = Vector3(1.2, 1.2, 1.2)
+duration = 0.78
+
+[node name="Nest6" parent="Perches" instance=ExtResource("Plume")]
+position = Vector3(0, 0.06, -12)
+scale = Vector3(1.2, 1.2, 1.2)
+duration = 0.78
+
+[node name="BossHUD" type="CanvasLayer" parent="."]
+layer = 3
+visible = false
+
+[node name="Panel" type="Control" parent="BossHUD"]
+anchor_left = 0.5
+anchor_right = 0.5
+mouse_filter = 2
+
+[node name="Rows" type="Control" parent="BossHUD/Panel"]
+offset_left = -335.0
+offset_top = 9.0
+offset_right = 335.0
+offset_bottom = 94.0
+mouse_filter = 2
+
+[node name="Health" type="TextureProgressBar" parent="BossHUD/Panel/Rows"]
+anchor_right = 1.0
+offset_top = 34.0
+offset_bottom = 82.0
+mouse_filter = 2
+nine_patch_stretch = true
+texture_under = SubResource("Track")
+texture_progress = SubResource("Fill")
+
+[node name="Name" type="Label" parent="BossHUD/Panel/Rows"]
+anchor_right = 0.68
+offset_left = 9.0
+offset_bottom = 43.0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("enemy_name_font")
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 31
+text = "The Almighty Golden Oose"
+
+[node name="Status" type="Label" parent="BossHUD/Panel/Rows"]
+anchor_left = 0.68
+anchor_right = 1.0
+offset_top = 8.0
+offset_right = -9.0
+offset_bottom = 42.0
+horizontal_alignment = 2
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("body")
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 22
+
+[node name="Warmup" type="Node3D" parent="." groups=["combat_effects_warmup"]]
+visible = false
+script = ExtResource("Warm")
+
+[node name="Feathers" parent="Warmup" instance=ExtResource("Plume")]
+
+[node name="Gold" parent="Warmup" instance=ExtResource("Model")]
+scale = Vector3(0.3, 0.3, 0.3)
+
+[node name="Stripe" type="MeshInstance3D" parent="Warmup"]
+rotation = Vector3(1.5, 0, 0)
+mesh = SubResource("LaneMesh")
+
+[node name="Rain" parent="Warmup" instance=ExtResource("Egg")]
+scale = Vector3(0.35, 0.35, 0.35)
+
+[node name="Ring" parent="Warmup" instance=ExtResource("Wave")]

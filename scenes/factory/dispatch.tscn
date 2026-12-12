@@ -1,0 +1,70 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/factory/tea_carton.gd" id="Tea"]
+[ext_resource type="Script" path="res://scenes/factory/dispatch_exit.gd" id="Exit"]
+[ext_resource type="PackedScene" path="res://scenes/quests/quest_marker.tscn" id="Marker"]
+[ext_resource type="Resource" path="res://data/quests/golden_oose.tres" id="Quest"]
+
+[ext_resource type="PackedScene" path="res://scenes/factory/art/town_door.tscn" id="TownDoor"]
+[ext_resource type="PackedScene" path="res://scenes/factory/art/tea_caddy.tscn" id="Caddy"]
+[ext_resource type="Material" path="res://scenes/factory/art/bottle_enamel.tres" id="Enamel"]
+[ext_resource type="Material" path="res://scenes/factory/art/brass_trim.tres" id="Brass"]
+
+[sub_resource type="BoxMesh" id="SignRim"]
+material = ExtResource("Brass")
+size = Vector3(0.08, 0.40, 1.39)
+
+[sub_resource type="BoxMesh" id="SignFace"]
+material = ExtResource("Enamel")
+size = Vector3(0.05, 0.335, 1.32)
+
+[sub_resource type="BoxShape3D" id="BoxShape"]
+size = Vector3(0.64, 0.88, 0.85)
+[sub_resource type="BoxShape3D" id="DoorShape"]
+size = Vector3(0.22, 3.12, 1.44)
+
+[node name="Dispatch" type="Node3D"]
+[node name="TeaCarton" type="StaticBody3D" parent="."]
+position = Vector3(0, 0.4, 0)
+collision_mask = 0
+script = ExtResource("Tea")
+[node name="Caddy" parent="TeaCarton" instance=ExtResource("Caddy")]
+rotation = Vector3(0, 1.5707963, 0)
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TeaCarton"]
+position = Vector3(0, 0.04, 0)
+shape = SubResource("BoxShape")
+[node name="TeaMarker" parent="." instance=ExtResource("Marker")]
+position = Vector3(0, 1.6, 0)
+arrow_scale = 0.65
+quest = ExtResource("Quest")
+objective_id = &"tea"
+[node name="HubExit" type="StaticBody3D" parent="."]
+position = Vector3(-2.85, 1.5, 1.4)
+collision_mask = 0
+script = ExtResource("Exit")
+[node name="Door" parent="HubExit" instance=ExtResource("TownDoor")]
+position = Vector3(0.045, -1.5, 0.034)
+rotation = Vector3(0, 1.5707963, 0)
+scale = Vector3(0.78, 0.78, 0.78)
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HubExit"]
+position = Vector3(0.105, 0.06, 0)
+shape = SubResource("DoorShape")
+[node name="PlateRim" type="MeshInstance3D" parent="HubExit"]
+position = Vector3(0.045, 1.99, 0)
+mesh = SubResource("SignRim")
+[node name="PlateFace" type="MeshInstance3D" parent="HubExit"]
+position = Vector3(0.101, 1.99, 0)
+mesh = SubResource("SignFace")
+[node name="ExitSign" type="Label3D" parent="HubExit"]
+position = Vector3(0.131, 1.99, 0)
+rotation = Vector3(0, 1.5708, 0)
+text = "TO TOWN"
+font_size = 54
+pixel_size = 0.0036
+outline_size = 0
+modulate = Color(1, 0.93, 0.73, 1)
+[node name="ExitMarker" parent="HubExit" instance=ExtResource("Marker")]
+position = Vector3(0.20, 2.30, 0)
+arrow_scale = 0.75
+quest = ExtResource("Quest")
+objective_id = &"return_to_town"

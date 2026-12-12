@@ -19,7 +19,7 @@ enum Status { NOT_STARTED, ACTIVE, COMPLETED }
 const QUEST_FOLDER := "res://data/quests/"
 
 signal quest_accepted(quest: QuestData)
-## An objective's count went up (also fires on the step that completes it).
+## An objective's count changed (also fires on completion or when an attempt restarts).
 signal objective_progressed(quest: QuestData, objective: QuestObjective)
 signal objective_completed(quest: QuestData, objective: QuestObjective)
 ## The next stage of objectives became visible.
@@ -130,11 +130,19 @@ func get_current_stage(quest: QuestData) -> int:
 ## Objectives the player can currently see, in the quest's order.
 func get_shown_objectives(quest: QuestData) -> Array[QuestObjective]:
 	var shown: Array[QuestObjective] = []
-	var stage := get_current_stage(quest) if is_active(quest.id) else 1 << 30
+	var stage := get_current_stage(quest)
 	for objective in quest.objectives:
-		if objective.stage <= stage:
+		if objective.always_visible or objective.stage <= stage:
 			shown.append(objective)
 	return shown
+
+
+func display_title(quest: QuestData) -> String:
+	var title := quest.title
+	for objective in get_shown_objectives(quest):
+		if not objective.tracker_title.is_empty():
+			title = objective.tracker_title
+	return title
 
 
 ## Moves every shown, unfinished objective that listens for this event.
@@ -155,6 +163,18 @@ func advance(id: StringName, objective_id: StringName, amount: int = 1) -> void:
 	var objective := _find_active_objective(id, objective_id)
 	if objective != null and objective in get_shown_objectives(_quests[id]):
 		_add_progress(_quests[id], objective, amount)
+
+
+## Clears progress on a shown, unfinished objective when the player retries it.
+func restart_objective(id: StringName, objective_id: StringName) -> void:
+	var objective := _find_active_objective(id, objective_id)
+	if objective == null:
+		return
+	var quest := _quests[id]
+	var progress := get_progress(id, objective_id)
+	if progress > 0 and progress < objective.count and objective in get_shown_objectives(quest):
+		_progress[id][objective_id] = 0
+		objective_progressed.emit(quest, objective)
 
 
 ## Finishes one objective from code, even one that isn't shown yet.

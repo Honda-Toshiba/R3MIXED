@@ -1,0 +1,38 @@
+[gd_scene format=3]
+
+[sub_resource type="Gradient" id="Falloff"]
+colors = PackedColorArray(1,1,1,0.52, 1,1,1,0)
+[sub_resource type="GradientTexture2D" id="Puff"]
+gradient = SubResource("Falloff")
+fill = 1
+fill_from = Vector2(0.5,0.5)
+fill_to = Vector2(0.99,0.5)
+[sub_resource type="StandardMaterial3D" id="Dust"]
+transparency = 1
+billboard_mode = 1
+vertex_color_use_as_albedo = true
+albedo_texture = SubResource("Puff")
+[sub_resource type="QuadMesh" id="Billboard"]
+size = Vector2(1.9,1.45)
+material = SubResource("Dust")
+[sub_resource type="Gradient" id="Fade"]
+colors = PackedColorArray(0.59,0.49,0.35,0.95, 0.43,0.38,0.3,0)
+[node name="SlamDust" type="CPUParticles3D"]
+one_shot = true
+amount = 52
+lifetime = 1.25
+explosiveness = 0.96
+emission_shape = 2
+emission_sphere_radius = 1.65
+direction = Vector3(0,1,0)
+spread = 84.0
+gravity = Vector3(0,-1.2,0)
+initial_velocity_min = 2.5
+initial_velocity_max = 5.4
+damping_min = 1.2
+damping_max = 2.0
+color_ramp = SubResource("Fade")
+mesh = SubResource("Billboard")
+cast_shadow = 0
+
+[connection signal="finished" from="." to="." method="queue_free"]

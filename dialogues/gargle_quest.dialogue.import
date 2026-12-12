@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://dxce2wslh5jto"
+path="res://.godot/imported/gargle_quest.dialogue-84d88ae36e9ba7f65131a35064b29cdd.tres"
+
+[deps]
+
+source_file="res://dialogues/gargle_quest.dialogue"
+dest_files=["res://.godot/imported/gargle_quest.dialogue-84d88ae36e9ba7f65131a35064b29cdd.tres"]
+
+[params]
+
+defaults=true

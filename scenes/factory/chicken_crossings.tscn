@@ -1,0 +1,275 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/environment/ledge_link_generator.gd" id="Generator"]
+[ext_resource type="Script" path="res://scripts/environment/enemy_jump_link.gd" id="Link"]
+[ext_resource type="Shape3D" path="res://data/enemies/factory_chicken_body.tres" id="Capsule"]
+
+[node name="ChickenCrossings" type="Node3D" node_paths=PackedStringArray("walker_shape")]
+script = ExtResource("Generator")
+walker_shape = NodePath("ReferenceBody/CollisionShape3D")
+min_drop = 0.05
+max_drop = 3.0
+max_rise = 1.65
+jump_speed = 7.6
+max_horizontal_speed = 7.8
+
+[node name="ReferenceBody" type="CharacterBody3D" parent="."]
+collision_layer = 0
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ReferenceBody"]
+position = Vector3(0, 0.5, 0)
+shape = ExtResource("Capsule")
+disabled = true
+
+[node name="PalletUp" type="NavigationLink3D" parent="." groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(-74.9, 0.22, 12.35)
+end_position = Vector3(-72.1, 0.87, 12.35)
+script = ExtResource("Link")
+
+[node name="PalletDown" type="NavigationLink3D" parent="." groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(-72.1, 0.87, 12.35)
+end_position = Vector3(-74.9, 0.22, 12.35)
+script = ExtResource("Link")
+
+[node name="FeedCrateUp" type="NavigationLink3D" parent="." groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(-69.4, 0.87, 12.5)
+end_position = Vector3(-65.2, 1.37, 12.5)
+script = ExtResource("Link")
+
+[node name="FeedCrateDown" type="NavigationLink3D" parent="." groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(-65.2, 1.37, 12.5)
+end_position = Vector3(-69.4, 0.87, 12.5)
+script = ExtResource("Link")
+
+[node name="ShutterUp" type="NavigationLink3D" parent="." groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(-62.9, 1.37, 12.55)
+end_position = Vector3(-60.6, 1.77, 12.55)
+script = ExtResource("Link")
+
+[node name="ShutterDown" type="NavigationLink3D" parent="." groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(-60.6, 1.77, 12.55)
+end_position = Vector3(-62.9, 1.37, 12.55)
+script = ExtResource("Link")
+
+[node name="SortingDoorUp" type="NavigationLink3D" parent="." groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(-57.6, 1.77, 12.6)
+end_position = Vector3(-52.5, 2.22, 12.6)
+script = ExtResource("Link")
+
+[node name="SortingDoorDown" type="NavigationLink3D" parent="." groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(-52.5, 2.22, 12.6)
+end_position = Vector3(-57.6, 1.77, 12.6)
+script = ExtResource("Link")
+
+[node name="ScaleUp" type="NavigationLink3D" parent="." groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(-48, 2.22, 13.2)
+end_position = Vector3(-44.5, 3.22, 13.2)
+script = ExtResource("Link")
+
+[node name="ScaleDown" type="NavigationLink3D" parent="." groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(-44.5, 3.22, 13.2)
+end_position = Vector3(-48, 2.22, 13.2)
+script = ExtResource("Link")
+
+[node name="HopperUp" type="NavigationLink3D" parent="." groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(-43.8, 3.22, 11.1)
+end_position = Vector3(-44.8, 4.32, 8.2)
+script = ExtResource("Link")
+
+[node name="HopperDown" type="NavigationLink3D" parent="." groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(-44.8, 4.32, 8.2)
+end_position = Vector3(-43.8, 3.22, 11.1)
+script = ExtResource("Link")
+
+[node name="BrokenBeltUp" type="NavigationLink3D" parent="." groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(-46.1, 4.32, 7.1)
+end_position = Vector3(-46, 5.72, 4.45)
+script = ExtResource("Link")
+
+[node name="BrokenBeltDown" type="NavigationLink3D" parent="." groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(-46, 5.72, 4.45)
+end_position = Vector3(-46.1, 4.32, 7.1)
+script = ExtResource("Link")
+
+[node name="LowerScaleUp" type="NavigationLink3D" parent="." groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(-17.5, 6.22, 3.25)
+end_position = Vector3(-12.8, 7.62, 3.25)
+script = ExtResource("Link")
+
+[node name="LowerScaleDown" type="NavigationLink3D" parent="." groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(-12.8, 7.62, 3.25)
+end_position = Vector3(-17.5, 6.22, 3.25)
+script = ExtResource("Link")
+
+[node name="MashBeltUp" type="NavigationLink3D" parent="." groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(-9.15, 7.62, 3.35)
+end_position = Vector3(-5.1, 8.97, 3.35)
+script = ExtResource("Link")
+
+[node name="MashBeltDown" type="NavigationLink3D" parent="." groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(-5.1, 8.97, 3.35)
+end_position = Vector3(-9.15, 7.62, 3.35)
+script = ExtResource("Link")
+
+[node name="VatCrossingUp" type="NavigationLink3D" parent="." groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(-0.25, 8.97, 4.1)
+end_position = Vector3(4.05, 10.37, 4.1)
+script = ExtResource("Link")
+
+[node name="VatCrossingDown" type="NavigationLink3D" parent="." groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(4.05, 10.37, 4.1)
+end_position = Vector3(-0.25, 8.97, 4.1)
+script = ExtResource("Link")
+
+[node name="CrossoverUp" type="NavigationLink3D" parent="." groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(8.6, 10.37, 2.35)
+end_position = Vector3(8.6, 11.77, -1.65)
+script = ExtResource("Link")
+
+[node name="CrossoverDown" type="NavigationLink3D" parent="." groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(8.6, 11.77, -1.65)
+end_position = Vector3(8.6, 10.37, 2.35)
+script = ExtResource("Link")
+
+[node name="UpperTurnUp" type="NavigationLink3D" parent="." groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(8.9, 11.77, -4.1)
+end_position = Vector3(8.9, 13.17, -8.25)
+script = ExtResource("Link")
+
+[node name="UpperTurnDown" type="NavigationLink3D" parent="." groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(8.9, 13.17, -8.25)
+end_position = Vector3(8.9, 11.77, -4.1)
+script = ExtResource("Link")
+
+[node name="ReturnUp" type="NavigationLink3D" parent="." groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(6.25, 13.17, -9.6)
+end_position = Vector3(2.15, 14.57, -9.6)
+script = ExtResource("Link")
+
+[node name="ReturnDown" type="NavigationLink3D" parent="." groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(2.15, 14.57, -9.6)
+end_position = Vector3(6.25, 13.17, -9.6)
+script = ExtResource("Link")
+
+[node name="ControlsUp" type="NavigationLink3D" parent="." groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(-1.9, 14.57, -9.55)
+end_position = Vector3(-5.95, 15.87, -9.55)
+script = ExtResource("Link")
+
+[node name="ControlsDown" type="NavigationLink3D" parent="." groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(-5.95, 15.87, -9.55)
+end_position = Vector3(-1.9, 14.57, -9.55)
+script = ExtResource("Link")
+
+[node name="KickoffUp" type="NavigationLink3D" parent="." groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(-10.1, 15.87, -9.4)
+end_position = Vector3(-14.2, 15.97, -9.4)
+script = ExtResource("Link")
+
+[node name="KickoffDown" type="NavigationLink3D" parent="." groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(-14.2, 15.97, -9.4)
+end_position = Vector3(-10.1, 15.87, -9.4)
+script = ExtResource("Link")
+
+[node name="BoxScaleUp" type="NavigationLink3D" parent="." groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(-36.4, 18.22, -9.4)
+end_position = Vector3(-40.05, 19.62, -9.4)
+script = ExtResource("Link")
+
+[node name="BoxScaleDown" type="NavigationLink3D" parent="." groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(-40.05, 19.62, -9.4)
+end_position = Vector3(-36.4, 18.22, -9.4)
+script = ExtResource("Link")
+
+[node name="SealerUp" type="NavigationLink3D" parent="." groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(-41.3, 19.62, -11.8)
+end_position = Vector3(-41.3, 20.82, -15.45)
+script = ExtResource("Link")
+
+[node name="SealerDown" type="NavigationLink3D" parent="." groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(-41.3, 20.82, -15.45)
+end_position = Vector3(-41.3, 19.62, -11.8)
+script = ExtResource("Link")
+
+[node name="ChuteUp" type="NavigationLink3D" parent="." groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(-41.5, 20.82, -16.95)
+end_position = Vector3(-41.5, 22.22, -19.85)
+script = ExtResource("Link")
+
+[node name="ChuteDown" type="NavigationLink3D" parent="." groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(-41.5, 22.22, -19.85)
+end_position = Vector3(-41.5, 20.82, -16.95)
+script = ExtResource("Link")
