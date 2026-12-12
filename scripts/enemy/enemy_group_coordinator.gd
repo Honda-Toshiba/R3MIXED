@@ -44,6 +44,7 @@ class Route:
 var recruiting: Array[Squad] = []
 var alerted: Array[Squad] = []
 var membership: Dictionary[Enemy, Squad] = {}
+var independent_pursuers: Dictionary[Enemy, bool] = {}
 var routes: Dictionary[Enemy, Route] = {}
 # The detection areas supply this small set even when a supporting walker is asleep.
 var nearby: Dictionary[Enemy, bool] = {}
@@ -79,6 +80,13 @@ func detect(enemy: Enemy, body: CharacterBody3D, from_hit := false) -> void:
 
 func observe(enemy: Enemy, point: Vector3, in_range: bool) -> void:
 	enemy.last_seen_position = point
+	if enemy.data.chase_independently:
+		independent_pursuers[enemy] = true
+		if in_range:
+			enemy.set_encounter_role(Enemy.Role.ATTACK, player)
+		else:
+			begin_search(enemy)
+		return
 	var squad := membership.get(enemy) as Squad
 	if not squad:
 		squad = recruit(enemy)
@@ -118,10 +126,14 @@ func recruit(enemy: Enemy) -> Squad:
 	return squad
 
 
+func is_pursuing(enemy: Enemy) -> bool:
+	return membership.has(enemy) or independent_pursuers.has(enemy)
+
+
 func left_range(enemy: Enemy, body: Node3D) -> void:
 	if body == player:
 		nearby.erase(enemy)
-		if membership.has(enemy) and enemy.encounter_role != Enemy.Role.SEARCH:
+		if is_pursuing(enemy) and enemy.encounter_role != Enemy.Role.SEARCH:
 			begin_search(enemy)
 
 
@@ -134,7 +146,7 @@ func begin_search(enemy: Enemy) -> void:
 
 
 func finish_search(enemy: Variant) -> void:
-	if not is_instance_valid(enemy) or not membership.has(enemy) or enemy.encounter_role != Enemy.Role.SEARCH:
+	if not is_instance_valid(enemy) or not is_pursuing(enemy) or enemy.encounter_role != Enemy.Role.SEARCH:
 		return
 	# Re-entry and arrival can occur on the same physics tick.
 	if is_instance_valid(player) and enemy.detects_position(player.global_position):
@@ -144,12 +156,14 @@ func finish_search(enemy: Variant) -> void:
 
 
 func forget(enemy: Enemy) -> void:
+	independent_pursuers.erase(enemy)
 	leave_squad(enemy)
 	enemy.set_encounter_role(Enemy.Role.DORMANT, null)
 
 
 func remove(enemy: Enemy) -> void:
 	nearby.erase(enemy)
+	independent_pursuers.erase(enemy)
 	leave_squad(enemy)
 
 
@@ -182,9 +196,10 @@ func leave_squad(enemy: Enemy) -> void:
 func _player_left() -> void:
 	player = null
 	turns.clear()
-	for enemy in membership:
+	for enemy in membership.keys() + independent_pursuers.keys():
 		enemy.set_encounter_role(Enemy.Role.DORMANT, null)
 	membership.clear()
+	independent_pursuers.clear()
 	nearby.clear()
 	routes.clear()
 	recruiting.clear()
@@ -193,7 +208,7 @@ func _player_left() -> void:
 
 func _physics_process(delta: float) -> void:
 	simulation_time += delta
-	if not is_instance_valid(player) or (nearby.is_empty() and membership.is_empty()):
+	if not is_instance_valid(player) or (nearby.is_empty() and membership.is_empty() and independent_pursuers.is_empty()):
 		set_physics_process(false)
 		return
 	var point := player.global_position
@@ -204,7 +219,7 @@ func _physics_process(delta: float) -> void:
 			else:
 				enemy.last_seen_position = point
 		else:
-			if membership.has(enemy) and enemy.encounter_role != Enemy.Role.SEARCH:
+			if is_pursuing(enemy) and enemy.encounter_role != Enemy.Role.SEARCH:
 				begin_search(enemy)
 			# Also retire spawn-time observations that left before the first area sync.
 			if not enemy.detector.overlaps_body(player):

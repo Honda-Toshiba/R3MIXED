@@ -12,6 +12,8 @@ extends Resource
 
 @export_group("Awareness")
 @export_range(0.5, 100.0, 0.5, "or_greater", "suffix:m") var detection_range := 14.0
+## Pursue the player on detection while squads take their attack turns.
+@export var chase_independently := false
 @export_range(1, 32, 1, "or_greater") var preferred_group_size := 1
 ## Preferred distance along the approach path while another squad of this type attacks.
 @export_range(0.0, 100.0, 0.25, "or_greater", "suffix:m") var waiting_distance := 7.0

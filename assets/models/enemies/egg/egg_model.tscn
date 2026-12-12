@@ -1,0 +1,28 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" uid="uid://y0s050uydpgt" path="res://assets/models/enemies/Egg by Poly by Google - 1d6ZyxLFuIi.glb" id="1_egg"]
+[ext_resource type="ArrayMesh" path="res://assets/models/enemies/egg/chicken_foot.obj" id="2_foot"]
+
+[node name="EggModel" type="Node3D"]
+
+[node name="Shell" type="Node3D" parent="."]
+position = Vector3(0, 0.985, 0)
+
+[node name="EggAsset" parent="Shell" instance=ExtResource("1_egg")]
+scale = Vector3(1.7, 1.7, 1.7)
+
+[node name="LeftLeg" type="Node3D" parent="."]
+position = Vector3(-0.215, 0.575, 0.045)
+rotation = Vector3(0, 0.09, 0)
+
+[node name="Foot" type="MeshInstance3D" parent="LeftLeg"]
+transform = Transform3D(-0.155, 0, 0, 0, 0.155, 0, 0, 0, -0.155, -0.02201, -0.520645, -0.084785)
+mesh = ExtResource("2_foot")
+
+[node name="RightLeg" type="Node3D" parent="."]
+position = Vector3(0.215, 0.575, 0.045)
+rotation = Vector3(0, -0.09, 0)
+
+[node name="Foot" type="MeshInstance3D" parent="RightLeg"]
+transform = Transform3D(0.155, 0, 0, 0, 0.155, 0, 0, 0, -0.155, 0.02201, -0.520645, -0.084785)
+mesh = ExtResource("2_foot")
