@@ -163,6 +163,37 @@ func _on_quest_completed(quest: QuestData) -> void:
 			_save_records()
 
 
+## Start a fresh Hub session. Only remove files owned by level progression.
+func delete_playtest_save() -> Error:
+	if not OS.is_debug_build():
+		return ERR_UNAVAILABLE
+	if _returning or SceneTransition.is_busy():
+		return ERR_BUSY
+	for path: String in [RECORD_FILE + ".tmp", RECORD_FILE]:
+		if DirAccess.dir_exists_absolute(path):
+			return ERR_FILE_CANT_WRITE
+		if FileAccess.file_exists(path):
+			var error := DirAccess.remove_absolute(path)
+			if error != OK:
+				return error
+	# scene_leaving captures the outgoing inventory. Clear it after the swap
+	# commits, before the incoming Hub reads quest flags or restores the player.
+	SceneTransition.scene_committed.connect(_clear_progress, CONNECT_ONE_SHOT)
+	if await SceneTransition.change_scene(HUB):
+		return OK
+	SceneTransition.scene_committed.disconnect(_clear_progress)
+	if not _records.get_sections().is_empty():
+		_save_records()
+	return ERR_CANT_OPEN
+
+
+func _clear_progress(_path: String) -> void:
+	_records.clear()
+	_reset_attempt()
+	QuestManager.clear_session()
+	PlayerState.clear_session()
+
+
 func _save_records() -> void:
 	var error := _records.save(RECORD_FILE + ".tmp")
 	if error == OK:

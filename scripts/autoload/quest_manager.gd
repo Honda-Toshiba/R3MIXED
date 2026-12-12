@@ -43,6 +43,17 @@ var _campaign: Dictionary
 var _skip_entry_event := false
 
 
+func clear_session() -> void:
+	_status.clear()
+	_progress.clear()
+	_active.clear()
+	_tracked = &""
+	_flags.clear()
+	_campaign.clear()
+	replay_path = ""
+	_skip_entry_event = false
+
+
 func begin_replay(path: String) -> void:
 	assert(replay_path.is_empty())
 	_campaign = {"status": _status, "progress": _progress, "active": _active,

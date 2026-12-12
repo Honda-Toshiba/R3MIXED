@@ -28,6 +28,18 @@ func _ready() -> void:
 	get_tree().scene_changed.connect(_on_scene_changed)
 
 
+func clear_session() -> void:
+	_has_snapshot = false
+	_weapons = []
+	_slot = 0
+	_health = 0
+	_entry_scene = ""
+	_entry_weapons = []
+	_entry_slot = 0
+	_entry_health = 0
+	_before_tutorial.clear()
+
+
 ## Remembers the current level's player. Called automatically by level changes
 ## through SceneTransition; call it yourself before any other kind of swap.
 func capture() -> void:

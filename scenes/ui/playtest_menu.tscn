@@ -34,6 +34,7 @@ theme_override_constants/margin_left = 22
 theme_override_constants/margin_right = 22
 
 [node name="Rows" type="VBoxContainer" parent="Shade/Center/Panel/Margins"]
+unique_name_in_owner = true
 theme_override_constants/separation = 9
 
 [node name="Heading" type="Label" parent="Shade/Center/Panel/Margins/Rows"]
@@ -66,6 +67,10 @@ text = "Drop weapon from nearest enemy"
 unique_name_in_owner = true
 text = "Kill enemies in this room"
 
+[node name="DeleteSave" type="Button" parent="Shade/Center/Panel/Margins/Rows"]
+unique_name_in_owner = true
+text = "Delete save…"
+
 [node name="Resume" type="Button" parent="Shade/Center/Panel/Margins/Rows"]
 unique_name_in_owner = true
 text = "Resume   [F3]"
@@ -73,3 +78,26 @@ text = "Resume   [F3]"
 [node name="Feedback" type="Label" parent="Shade/Center/Panel/Margins/Rows"]
 unique_name_in_owner = true
 horizontal_alignment = 1
+
+[node name="DeletePage" type="VBoxContainer" parent="Shade/Center/Panel/Margins"]
+unique_name_in_owner = true
+visible = false
+theme_override_constants/separation = 9
+
+[node name="Heading" type="Label" parent="Shade/Center/Panel/Margins/DeletePage"]
+theme_override_fonts/font = ExtResource("title")
+theme_override_font_sizes/font_size = 30
+text = "Delete save?"
+
+[node name="Explanation" type="Label" parent="Shade/Center/Panel/Margins/DeletePage"]
+custom_minimum_size = Vector2(320, 0)
+autowrap_mode = 3
+text = "Erase quests, replay unlocks, run records and your inventory? You’ll return to a fresh Hub with your audio and video settings."
+
+[node name="CancelDelete" type="Button" parent="Shade/Center/Panel/Margins/DeletePage"]
+unique_name_in_owner = true
+text = "Cancel"
+
+[node name="ConfirmDelete" type="Button" parent="Shade/Center/Panel/Margins/DeletePage"]
+unique_name_in_owner = true
+text = "Delete save and return to Hub"
