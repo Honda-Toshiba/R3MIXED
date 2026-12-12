@@ -15,7 +15,6 @@ id = &"return_surface"
 text = "Climb back up to the surface"
 event = &"entered:hub"
 stage = 1
-tracker_title = "Climb back up to the surface"
 
 [sub_resource type="Resource" id="Objective_turn_in"]
 script = ExtResource("2_objective")
