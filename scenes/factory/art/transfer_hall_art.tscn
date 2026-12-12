@@ -1,0 +1,205 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/factory/art/works_window.tscn" id="works_window"]
+
+[ext_resource type="Material" path="res://scenes/factory/art/bottle_enamel.tres" id="Green"]
+
+[ext_resource type="Material" path="res://scenes/factory/art/brass_trim.tres" id="Brass"]
+
+[ext_resource type="Material" path="res://scenes/factory/art/oxblood.tres" id="Rust"]
+
+[ext_resource type="PackedScene" path="res://scenes/factory/art/lattice_girder.tscn" id="lattice_girder"]
+
+[ext_resource type="Material" path="res://scenes/factory/art/mint_edge.tres" id="Mint"]
+
+[sub_resource type="BoxMesh" id="BoxGreen"]
+material = ExtResource("Green")
+size = Vector3(1, 1, 1)
+
+[sub_resource type="BoxMesh" id="BoxBrass"]
+material = ExtResource("Brass")
+size = Vector3(1, 1, 1)
+
+[sub_resource type="BoxMesh" id="BoxRust"]
+material = ExtResource("Rust")
+size = Vector3(1, 1, 1)
+
+[sub_resource type="CylinderMesh" id="DrumBrass"]
+material = ExtResource("Brass")
+top_radius = 0.5
+bottom_radius = 0.5
+height = 1.0
+radial_segments = 32
+rings = 0
+
+[sub_resource type="MultiMesh" id="GreenBatch"]
+transform_format = 1
+instance_count = 8
+mesh = SubResource("BoxGreen")
+buffer = PackedFloat32Array(0.23, -0, 0, 0.1, 0, 12, 0, 26, 0, 0, 0.18, -3.77, 0.23, -0, 0, 0.1, 0, 12, 0, 26, 0, 0, 0.18, 31.77, 0.23, -0, 0, 8, 0, 12, 0, 26, 0, 0, 0.18, -3.77, 0.23, -0, 0, 8, 0, 12, 0, 26, 0, 0, 0.18, 31.77, 0.23, -0, 0, 16, 0, 12, 0, 26, 0, 0, 0.18, -3.77, 0.23, -0, 0, 16, 0, 12, 0, 26, 0, 0, 0.18, 31.77, 0.23, -0, 0, 23.9, 0, 12, 0, 26, 0, 0, 0.18, -3.77, 0.23, -0, 0, 23.9, 0, 12, 0, 26, 0, 0, 0.18, 31.77)
+
+[sub_resource type="BoxMesh" id="BoxMint"]
+material = ExtResource("Mint")
+size = Vector3(1, 1, 1)
+
+[sub_resource type="MultiMesh" id="MintBatch"]
+transform_format = 1
+instance_count = 16
+mesh = SubResource("BoxMint")
+buffer = PackedFloat32Array(0.31, -0, 0, 0.1, 0, 0.16, 0, 22.18, 0, 0, 0.23, -3.77, 0.31, -0, 0, 0.1, 0, 0.16, 0, 29.4, 0, 0, 0.23, -3.77, 0.31, -0, 0, 0.1, 0, 0.16, 0, 22.18, 0, 0, 0.23, 31.77, 0.31, -0, 0, 0.1, 0, 0.16, 0, 29.4, 0, 0, 0.23, 31.77, 0.31, -0, 0, 8, 0, 0.16, 0, 22.18, 0, 0, 0.23, -3.77, 0.31, -0, 0, 8, 0, 0.16, 0, 29.4, 0, 0, 0.23, -3.77, 0.31, -0, 0, 8, 0, 0.16, 0, 22.18, 0, 0, 0.23, 31.77, 0.31, -0, 0, 8, 0, 0.16, 0, 29.4, 0, 0, 0.23, 31.77, 0.31, -0, 0, 16, 0, 0.16, 0, 22.18, 0, 0, 0.23, -3.77, 0.31, -0, 0, 16, 0, 0.16, 0, 29.4, 0, 0, 0.23, -3.77, 0.31, -0, 0, 16, 0, 0.16, 0, 22.18, 0, 0, 0.23, 31.77, 0.31, -0, 0, 16, 0, 0.16, 0, 29.4, 0, 0, 0.23, 31.77, 0.31, -0, 0, 23.9, 0, 0.16, 0, 22.18, 0, 0, 0.23, -3.77, 0.31, -0, 0, 23.9, 0, 0.16, 0, 29.4, 0, 0, 0.23, -3.77, 0.31, -0, 0, 23.9, 0, 0.16, 0, 22.18, 0, 0, 0.23, 31.77, 0.31, -0, 0, 23.9, 0, 0.16, 0, 29.4, 0, 0, 0.23, 31.77)
+
+[node name="ArenaArt" type="Node3D"]
+
+[node name="NorthLight1" instance=ExtResource("works_window") parent="."]
+position = Vector3(0, 28.85, -3.74)
+scale = Vector3(1, 1, 1)
+
+[node name="SouthLight1" instance=ExtResource("works_window") parent="."]
+position = Vector3(0, 28.85, 31.74)
+rotation = Vector3(0, 3.1416, 0)
+scale = Vector3(1, 1, 1)
+
+[node name="NorthLight2" instance=ExtResource("works_window") parent="."]
+position = Vector3(8, 28.85, -3.74)
+scale = Vector3(1, 1, 1)
+
+[node name="SouthLight2" instance=ExtResource("works_window") parent="."]
+position = Vector3(8, 28.85, 31.74)
+rotation = Vector3(0, 3.1416, 0)
+scale = Vector3(1, 1, 1)
+
+[node name="NorthLight3" instance=ExtResource("works_window") parent="."]
+position = Vector3(16, 28.85, -3.74)
+scale = Vector3(1, 1, 1)
+
+[node name="SouthLight3" instance=ExtResource("works_window") parent="."]
+position = Vector3(16, 28.85, 31.74)
+rotation = Vector3(0, 3.1416, 0)
+scale = Vector3(1, 1, 1)
+
+[node name="NorthLight4" instance=ExtResource("works_window") parent="."]
+position = Vector3(24, 28.85, -3.74)
+scale = Vector3(1, 1, 1)
+
+[node name="SouthLight4" instance=ExtResource("works_window") parent="."]
+position = Vector3(24, 28.85, 31.74)
+rotation = Vector3(0, 3.1416, 0)
+scale = Vector3(1, 1, 1)
+
+[node name="CraneRail" type="MeshInstance3D" parent="."]
+position = Vector3(12, 30.8, -3.46)
+scale = Vector3(31.6, 0.48, 0.52)
+mesh = SubResource("BoxGreen")
+
+[node name="CraneFlange" type="MeshInstance3D" parent="."]
+position = Vector3(12, 30.53, -3.46)
+scale = Vector3(31.6, 0.1, 0.66)
+mesh = SubResource("BoxBrass")
+
+[node name="ParkedCarriage" type="MeshInstance3D" parent="."]
+position = Vector3(1.5, 30.12, -3.42)
+scale = Vector3(3.2, 0.64, 0.75)
+mesh = SubResource("BoxRust")
+
+[node name="WinchDrum" type="MeshInstance3D" parent="."]
+position = Vector3(1.5, 29.46, -3.42)
+rotation = Vector3(0, 0, 1.5708)
+scale = Vector3(0.78, 2.22, 0.78)
+mesh = SubResource("DrumBrass")
+
+[node name="EndLight1" instance=ExtResource("works_window") parent="."]
+position = Vector3(-3.74, 28.4, 3)
+rotation = Vector3(0, 1.5708, 0)
+scale = Vector3(1, 1, 1)
+
+[node name="EndLight2" instance=ExtResource("works_window") parent="."]
+position = Vector3(-3.74, 28.4, 25)
+rotation = Vector3(0, 1.5708, 0)
+scale = Vector3(1, 1, 1)
+
+[node name="HallID" type="Node3D" parent="."]
+position = Vector3(12, 25, -3.76)
+
+[node name="Rim" type="MeshInstance3D" parent="HallID"]
+position = Vector3(0, 0, 0)
+scale = Vector3(12, 1.65, 0.065)
+mesh = SubResource("BoxBrass")
+
+[node name="Face" type="MeshInstance3D" parent="HallID"]
+position = Vector3(0, 0, 0.045)
+scale = Vector3(11.9, 1.55, 0.045)
+mesh = SubResource("BoxGreen")
+
+[node name="Lettering" type="Label3D" parent="HallID"]
+position = Vector3(0, 0, 0.077)
+text = "TRANSFER HALL"
+font_size = 64
+pixel_size = 0.0165
+outline_size = 0
+modulate = Color(1, 0.92, 0.72, 1)
+
+[node name="NorthFloorStripe1" type="MeshInstance3D" parent="."]
+position = Vector3(-0.8, 20.011, 1)
+scale = Vector3(0.12, 0.012, 6.3)
+mesh = SubResource("BoxBrass")
+
+[node name="SouthFloorStripe1" type="MeshInstance3D" parent="."]
+position = Vector3(-0.8, 20.011, 27)
+scale = Vector3(0.12, 0.012, 6.3)
+mesh = SubResource("BoxBrass")
+
+[node name="CornerReturn11" type="MeshInstance3D" parent="."]
+position = Vector3(0.82, 20.011, -2.12)
+scale = Vector3(3.24, 0.012, 0.12)
+mesh = SubResource("BoxBrass")
+
+[node name="CornerReturn12" type="MeshInstance3D" parent="."]
+position = Vector3(0.82, 20.011, 30.12)
+scale = Vector3(3.24, 0.012, 0.12)
+mesh = SubResource("BoxBrass")
+
+[node name="NorthFloorStripe2" type="MeshInstance3D" parent="."]
+position = Vector3(24.8, 20.011, 1)
+scale = Vector3(0.12, 0.012, 6.3)
+mesh = SubResource("BoxBrass")
+
+[node name="SouthFloorStripe2" type="MeshInstance3D" parent="."]
+position = Vector3(24.8, 20.011, 27)
+scale = Vector3(0.12, 0.012, 6.3)
+mesh = SubResource("BoxBrass")
+
+[node name="CornerReturn21" type="MeshInstance3D" parent="."]
+position = Vector3(23.18, 20.011, -2.12)
+scale = Vector3(3.24, 0.012, 0.12)
+mesh = SubResource("BoxBrass")
+
+[node name="CornerReturn22" type="MeshInstance3D" parent="."]
+position = Vector3(23.18, 20.011, 30.12)
+scale = Vector3(3.24, 0.012, 0.12)
+mesh = SubResource("BoxBrass")
+
+[node name="LatticeGirder1" instance=ExtResource("lattice_girder") parent="."]
+position = Vector3(0.1, 31.28, 14)
+rotation = Vector3(0, 1.5708, 0)
+scale = Vector3(1.4875, 1, 1)
+
+[node name="LatticeGirder2" instance=ExtResource("lattice_girder") parent="."]
+position = Vector3(8, 31.28, 14)
+rotation = Vector3(0, 1.5708, 0)
+scale = Vector3(1.4875, 1, 1)
+
+[node name="LatticeGirder3" instance=ExtResource("lattice_girder") parent="."]
+position = Vector3(16, 31.28, 14)
+rotation = Vector3(0, 1.5708, 0)
+scale = Vector3(1.4875, 1, 1)
+
+[node name="LatticeGirder4" instance=ExtResource("lattice_girder") parent="."]
+position = Vector3(23.9, 31.28, 14)
+rotation = Vector3(0, 1.5708, 0)
+scale = Vector3(1.4875, 1, 1)
+
+[node name="GreenFittings" type="MultiMeshInstance3D" parent="."]
+multimesh = SubResource("GreenBatch")
+
+[node name="MintFittings" type="MultiMeshInstance3D" parent="."]
+multimesh = SubResource("MintBatch")

@@ -1,0 +1,60 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://scenes/factory/art/works_ceiling.tres" id="roof"]
+[ext_resource type="Material" path="res://scenes/factory/art/works_tile_transfer.tres" id="shell"]
+
+[ext_resource type="PackedScene" path="res://scenes/factory/art/dispatch_art.tscn" id="RoomArt"]
+
+[ext_resource type="Material" path="res://scenes/factory/art/works_floor.tres" id="FloorFinish"]
+
+[ext_resource type="PackedScene" path="res://scenes/factory/art/window_daylight.tscn" id="WindowDaylight"]
+
+[node name="DispatchBay" type="Node3D"]
+
+[node name="Structure" type="Node3D" parent="."]
+
+[node name="Floor" type="CSGBox3D" parent="Structure" groups=["factory_encounter_floor"]]
+position = Vector3(-3, 19.75, 15.05)
+size = Vector3(6, 0.5, 9.1)
+material = ExtResource("FloorFinish")
+use_collision = true
+
+[node name="Ceiling" type="CSGBox3D" parent="Structure"]
+position = Vector3(-3, 25.2, 15.05)
+size = Vector3(6, 0.4, 9.1)
+material = ExtResource("roof")
+use_collision = true
+
+[node name="BackEnd" type="CSGBox3D" parent="Structure"]
+position = Vector3(-6, 22.5, 15.05)
+size = Vector3(0.3, 5, 9.1)
+material = ExtResource("shell")
+use_collision = true
+
+[node name="NorthEnd" type="CSGBox3D" parent="Structure"]
+position = Vector3(-3, 22.5, 10.5)
+size = Vector3(6, 5, 0.3)
+material = ExtResource("shell")
+use_collision = true
+
+[node name="SouthEnd" type="CSGBox3D" parent="Structure"]
+position = Vector3(-3, 22.5, 19.6)
+size = Vector3(6, 5, 0.3)
+material = ExtResource("shell")
+use_collision = true
+
+[node name="Worklights" type="Node3D" parent="."]
+
+[node name="Counter" type="OmniLight3D" parent="Worklights"]
+position = Vector3(-2.6, 24, 15.2)
+omni_range = 11
+light_energy = 0.9
+light_color = Color(1, 0.95, 0.84, 1)
+
+[node name="RoomArt" parent="." instance=ExtResource("RoomArt")]
+
+[node name="WindowKey1" parent="Worklights" instance=ExtResource("WindowDaylight")]
+position = Vector3(-3.1, 22.55, 19.04)
+rotation = Vector3(-0.38, 0.25, 0)
+spot_range = 10.0
+light_energy = 1.75

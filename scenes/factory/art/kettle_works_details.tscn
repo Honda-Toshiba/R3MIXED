@@ -1,0 +1,555 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/factory/art/copper_shoulder.tscn" id="copper_shoulder"]
+
+[ext_resource type="PackedScene" path="res://scenes/factory/art/works_window.tscn" id="works_window"]
+
+[ext_resource type="Material" path="res://scenes/factory/art/bottle_enamel.tres" id="Green"]
+
+[ext_resource type="Material" path="res://scenes/factory/art/brass_trim.tres" id="Brass"]
+
+[ext_resource type="Material" path="res://scenes/factory/art/milk_glass.tres" id="Glass"]
+
+[ext_resource type="Material" path="res://scenes/factory/art/mint_edge.tres" id="Mint"]
+
+[ext_resource type="Material" path="res://scenes/factory/art/ledger_paper.tres" id="Ivory"]
+
+[sub_resource type="CylinderMesh" id="DrumGreen"]
+material = ExtResource("Green")
+top_radius = 0.5
+bottom_radius = 0.5
+height = 1.0
+radial_segments = 32
+rings = 0
+
+[sub_resource type="CylinderMesh" id="DrumBrass"]
+material = ExtResource("Brass")
+top_radius = 0.5
+bottom_radius = 0.5
+height = 1.0
+radial_segments = 32
+rings = 0
+
+[sub_resource type="CylinderMesh" id="DrumGlass"]
+material = ExtResource("Glass")
+top_radius = 0.5
+bottom_radius = 0.5
+height = 1.0
+radial_segments = 32
+rings = 0
+
+[sub_resource type="BoxMesh" id="BoxGreen"]
+material = ExtResource("Green")
+size = Vector3(1, 1, 1)
+
+[sub_resource type="MultiMesh" id="GreenBatch"]
+transform_format = 1
+instance_count = 27
+mesh = SubResource("BoxGreen")
+buffer = PackedFloat32Array(0.27, -0, 0, -27.85, 0, 27.8, 0, 14, 0, 0, 0.22, -14.7, 0.27, -0, 0, -27.85, 0, 27.8, 0, 14, 0, 0, 0.22, 14.7, 0.27, -0, 0, -19.85, 0, 27.8, 0, 14, 0, 0, 0.22, -14.7, 0.27, -0, 0, -19.85, 0, 27.8, 0, 14, 0, 0, 0.22, 14.7, 0.27, -0, 0, -11.85, 0, 27.8, 0, 14, 0, 0, 0.22, -14.7, 0.27, -0, 0, -11.85, 0, 27.8, 0, 14, 0, 0, 0.22, 14.7, 0.27, -0, 0, -3.85, 0, 27.8, 0, 14, 0, 0, 0.22, -14.7, 0.27, -0, 0, -3.85, 0, 27.8, 0, 14, 0, 0, 0.22, 14.7, 0.27, -0, 0, 4.15, 0, 27.8, 0, 14, 0, 0, 0.22, -14.7, 0.27, -0, 0, 4.15, 0, 27.8, 0, 14, 0, 0, 0.22, 14.7, 0.27, -0, 0, 12.15, 0, 27.8, 0, 14, 0, 0, 0.22, -14.7, 0.27, -0, 0, 12.15, 0, 27.8, 0, 14, 0, 0, 0.22, 14.7, 0.27, -0, 0, 20.15, 0, 27.8, 0, 14, 0, 0, 0.22, -14.7, 0.27, -0, 0, 20.15, 0, 27.8, 0, 14, 0, 0, 0.22, 14.7, 55.5, -0, 0, 0, 0, 0.14, 0, 3.4, 0, 0, 0.21, -14.72, 55.5, -0, 0, 0, 0, 0.14, 0, 16.8, 0, 0, 0.21, -14.72, 55.5, -0, 0, 0, 0, 0.14, 0, 3.4, 0, 0, 0.21, 14.72, 55.5, -0, 0, 0, 0, 0.14, 0, 16.8, 0, 0, 0.21, 14.72, 0.055, -0, 0, -16, 0, 2.55, 0, 26.5, 0, 0, 0.055, -7.5, 0.055, -0, 0, -16, 0, 2.55, 0, 26.5, 0, 0, 0.055, 9, 0.055, -0, 0, 0, 0, 2.55, 0, 26.5, 0, 0, 0.055, -7.5, 0.055, -0, 0, 0, 0, 2.55, 0, 26.5, 0, 0, 0.055, 9, 0.055, -0, 0, 16, 0, 2.55, 0, 26.5, 0, 0, 0.055, -7.5, 0.055, -0, 0, 16, 0, 2.55, 0, 26.5, 0, 0, 0.055, 9, 0.22, -0, 0, -27.77, 0, 3.9, 0, 19.6, 0, 0, 0.2, -12.2, 0.22, -0, 0, -27.77, 0, 3.9, 0, 19.6, 0, 0, 0.2, -5.85, 0.24, -0, 0, -27.75, 0, 1.13, 0, 22.15, 0, 0, 6.55, -9.025)
+
+[sub_resource type="BoxMesh" id="BoxMint"]
+material = ExtResource("Mint")
+size = Vector3(1, 1, 1)
+
+[sub_resource type="MultiMesh" id="MintBatch"]
+transform_format = 1
+instance_count = 133
+mesh = SubResource("BoxMint")
+buffer = PackedFloat32Array(0.35, -0, 0, -27.85, 0, 0.14, 0, 3.4, 0, 0, 0.28, -14.7, 0.35, -0, 0, -27.85, 0, 0.14, 0, 7.7, 0, 0, 0.28, -14.7, 0.35, -0, 0, -27.85, 0, 0.14, 0, 16.8, 0, 0, 0.28, -14.7, 0.35, -0, 0, -27.85, 0, 0.14, 0, 25.9, 0, 0, 0.28, -14.7, 0.35, -0, 0, -27.85, 0, 0.14, 0, 3.4, 0, 0, 0.28, 14.7, 0.35, -0, 0, -27.85, 0, 0.14, 0, 7.7, 0, 0, 0.28, 14.7, 0.35, -0, 0, -27.85, 0, 0.14, 0, 16.8, 0, 0, 0.28, 14.7, 0.35, -0, 0, -27.85, 0, 0.14, 0, 25.9, 0, 0, 0.28, 14.7, 0.35, -0, 0, -19.85, 0, 0.14, 0, 3.4, 0, 0, 0.28, -14.7, 0.35, -0, 0, -19.85, 0, 0.14, 0, 7.7, 0, 0, 0.28, -14.7, 0.35, -0, 0, -19.85, 0, 0.14, 0, 16.8, 0, 0, 0.28, -14.7, 0.35, -0, 0, -19.85, 0, 0.14, 0, 25.9, 0, 0, 0.28, -14.7, 0.35, -0, 0, -19.85, 0, 0.14, 0, 3.4, 0, 0, 0.28, 14.7, 0.35, -0, 0, -19.85, 0, 0.14, 0, 7.7, 0, 0, 0.28, 14.7, 0.35, -0, 0, -19.85, 0, 0.14, 0, 16.8, 0, 0, 0.28, 14.7, 0.35, -0, 0, -19.85, 0, 0.14, 0, 25.9, 0, 0, 0.28, 14.7, 0.35, -0, 0, -11.85, 0, 0.14, 0, 3.4, 0, 0, 0.28, -14.7, 0.35, -0, 0, -11.85, 0, 0.14, 0, 7.7, 0, 0, 0.28, -14.7, 0.35, -0, 0, -11.85, 0, 0.14, 0, 16.8, 0, 0, 0.28, -14.7, 0.35, -0, 0, -11.85, 0, 0.14, 0, 25.9, 0, 0, 0.28, -14.7, 0.35, -0, 0, -11.85, 0, 0.14, 0, 3.4, 0, 0, 0.28, 14.7, 0.35, -0, 0, -11.85, 0, 0.14, 0, 7.7, 0, 0, 0.28, 14.7, 0.35, -0, 0, -11.85, 0, 0.14, 0, 16.8, 0, 0, 0.28, 14.7, 0.35, -0, 0, -11.85, 0, 0.14, 0, 25.9, 0, 0, 0.28, 14.7, 0.35, -0, 0, -3.85, 0, 0.14, 0, 3.4, 0, 0, 0.28, -14.7, 0.35, -0, 0, -3.85, 0, 0.14, 0, 7.7, 0, 0, 0.28, -14.7, 0.35, -0, 0, -3.85, 0, 0.14, 0, 16.8, 0, 0, 0.28, -14.7, 0.35, -0, 0, -3.85, 0, 0.14, 0, 25.9, 0, 0, 0.28, -14.7, 0.35, -0, 0, -3.85, 0, 0.14, 0, 3.4, 0, 0, 0.28, 14.7, 0.35, -0, 0, -3.85, 0, 0.14, 0, 7.7, 0, 0, 0.28, 14.7, 0.35, -0, 0, -3.85, 0, 0.14, 0, 16.8, 0, 0, 0.28, 14.7, 0.35, -0, 0, -3.85, 0, 0.14, 0, 25.9, 0, 0, 0.28, 14.7, 0.35, -0, 0, 4.15, 0, 0.14, 0, 3.4, 0, 0, 0.28, -14.7, 0.35, -0, 0, 4.15, 0, 0.14, 0, 7.7, 0, 0, 0.28, -14.7, 0.35, -0, 0, 4.15, 0, 0.14, 0, 16.8, 0, 0, 0.28, -14.7, 0.35, -0, 0, 4.15, 0, 0.14, 0, 25.9, 0, 0, 0.28, -14.7, 0.35, -0, 0, 4.15, 0, 0.14, 0, 3.4, 0, 0, 0.28, 14.7, 0.35, -0, 0, 4.15, 0, 0.14, 0, 7.7, 0, 0, 0.28, 14.7, 0.35, -0, 0, 4.15, 0, 0.14, 0, 16.8, 0, 0, 0.28, 14.7, 0.35, -0, 0, 4.15, 0, 0.14, 0, 25.9, 0, 0, 0.28, 14.7, 0.35, -0, 0, 12.15, 0, 0.14, 0, 3.4, 0, 0, 0.28, -14.7, 0.35, -0, 0, 12.15, 0, 0.14, 0, 7.7, 0, 0, 0.28, -14.7, 0.35, -0, 0, 12.15, 0, 0.14, 0, 16.8, 0, 0, 0.28, -14.7, 0.35, -0, 0, 12.15, 0, 0.14, 0, 25.9, 0, 0, 0.28, -14.7, 0.35, -0, 0, 12.15, 0, 0.14, 0, 3.4, 0, 0, 0.28, 14.7, 0.35, -0, 0, 12.15, 0, 0.14, 0, 7.7, 0, 0, 0.28, 14.7, 0.35, -0, 0, 12.15, 0, 0.14, 0, 16.8, 0, 0, 0.28, 14.7, 0.35, -0, 0, 12.15, 0, 0.14, 0, 25.9, 0, 0, 0.28, 14.7, 0.35, -0, 0, 20.15, 0, 0.14, 0, 3.4, 0, 0, 0.28, -14.7, 0.35, -0, 0, 20.15, 0, 0.14, 0, 7.7, 0, 0, 0.28, -14.7, 0.35, -0, 0, 20.15, 0, 0.14, 0, 16.8, 0, 0, 0.28, -14.7, 0.35, -0, 0, 20.15, 0, 0.14, 0, 25.9, 0, 0, 0.28, -14.7, 0.35, -0, 0, 20.15, 0, 0.14, 0, 3.4, 0, 0, 0.28, 14.7, 0.35, -0, 0, 20.15, 0, 0.14, 0, 7.7, 0, 0, 0.28, 14.7, 0.35, -0, 0, 20.15, 0, 0.14, 0, 16.8, 0, 0, 0.28, 14.7, 0.35, -0, 0, 20.15, 0, 0.14, 0, 25.9, 0, 0, 0.28, 14.7, 0.084, -0, 0, -28.015, 0, 0.22, 0, 5.775, 0, 0, 0.115, 0.39, 0.084, -0, 0, -28.015, 0, 0.22, 0, 5.775, 0, 0, 0.115, 1.02, 0.084, -0, 0, -28.015, 0, 0.22, 0, 5.775, 0, 0, 0.115, 1.65, 0.084, -0, 0, -28.015, 0, 0.22, 0, 5.775, 0, 0, 0.115, 2.28, 0.084, -0, 0, -28.015, 0, 0.22, 0, 5.775, 0, 0, 0.115, 2.91, 0.084, -0, 0, -28.015, 0, 0.22, 0, 5.775, 0, 0, 0.115, 3.54, 0.084, -0, 0, -28.015, 0, 0.22, 0, 5.775, 0, 0, 0.115, 4.17, 0.084, -0, 0, -28.015, 0, 0.22, 0, 5.775, 0, 0, 0.115, 4.8, 0.084, -0, 0, -14.115, 0, 0.22, 0, 7.175, 0, 0, 0.115, 0.19, 0.084, -0, 0, -14.115, 0, 0.22, 0, 7.175, 0, 0, 0.115, 0.82, 0.084, -0, 0, -14.115, 0, 0.22, 0, 7.175, 0, 0, 0.115, 1.45, 0.084, -0, 0, -14.115, 0, 0.22, 0, 7.175, 0, 0, 0.115, 2.08, 0.084, -0, 0, -14.115, 0, 0.22, 0, 7.175, 0, 0, 0.115, 2.71, 0.084, -0, 0, -14.115, 0, 0.22, 0, 7.175, 0, 0, 0.115, 3.34, 0.084, -0, 0, -14.115, 0, 0.22, 0, 7.175, 0, 0, 0.115, 3.97, 0.084, -0, 0, -14.115, 0, 0.22, 0, 7.175, 0, 0, 0.115, 4.6, 0.084, -0, 0, -6.165, 0, 0.22, 0, 8.525, 0, 0, 0.115, 0.79, 0.084, -0, 0, -6.165, 0, 0.22, 0, 8.525, 0, 0, 0.115, 1.42, 0.084, -0, 0, -6.165, 0, 0.22, 0, 8.525, 0, 0, 0.115, 2.05, 0.084, -0, 0, -6.165, 0, 0.22, 0, 8.525, 0, 0, 0.115, 2.68, 0.084, -0, 0, -6.165, 0, 0.22, 0, 8.525, 0, 0, 0.115, 3.31, 0.084, -0, 0, -6.165, 0, 0.22, 0, 8.525, 0, 0, 0.115, 3.94, 0.084, -0, 0, -6.165, 0, 0.22, 0, 8.525, 0, 0, 0.115, 4.57, 0.084, -0, 0, -6.165, 0, 0.22, 0, 8.525, 0, 0, 0.115, 5.2, 0.084, -0, 0, 2.885, 0, 0.22, 0, 9.925, 0, 0, 0.115, 1.49, 0.084, -0, 0, 2.885, 0, 0.22, 0, 9.925, 0, 0, 0.115, 2.12, 0.084, -0, 0, 2.885, 0, 0.22, 0, 9.925, 0, 0, 0.115, 2.75, 0.084, -0, 0, 2.885, 0, 0.22, 0, 9.925, 0, 0, 0.115, 3.38, 0.084, -0, 0, 2.885, 0, 0.22, 0, 9.925, 0, 0, 0.115, 4.01, 0.084, -0, 0, 2.885, 0, 0.22, 0, 9.925, 0, 0, 0.115, 4.64, 0.084, -0, 0, 2.885, 0, 0.22, 0, 9.925, 0, 0, 0.115, 5.27, 0.084, -0, 0, 6.085, 0, 0.22, 0, 11.325, 0, 0, 0.115, -5.01, 0.084, -0, 0, 6.085, 0, 0.22, 0, 11.325, 0, 0, 0.115, -4.38, 0.084, -0, 0, 6.085, 0, 0.22, 0, 11.325, 0, 0, 0.115, -3.75, 0.084, -0, 0, 6.085, 0, 0.22, 0, 11.325, 0, 0, 0.115, -3.12, 0.084, -0, 0, 6.085, 0, 0.22, 0, 11.325, 0, 0, 0.115, -2.49, 0.084, -0, 0, 6.085, 0, 0.22, 0, 11.325, 0, 0, 0.115, -1.86, 0.084, -0, 0, 6.085, 0, 0.22, 0, 11.325, 0, 0, 0.115, -1.23, 0.084, -0, 0, 10.915, 0, 0.22, 0, 12.725, 0, 0, 0.115, -11.71, 0.084, -0, 0, 10.915, 0, 0.22, 0, 12.725, 0, 0, 0.115, -11.08, 0.084, -0, 0, 10.915, 0, 0.22, 0, 12.725, 0, 0, 0.115, -10.45, 0.084, -0, 0, 10.915, 0, 0.22, 0, 12.725, 0, 0, 0.115, -9.82, 0.084, -0, 0, 10.915, 0, 0.22, 0, 12.725, 0, 0, 0.115, -9.19, 0.084, -0, 0, 10.915, 0, 0.22, 0, 12.725, 0, 0, 0.115, -8.56, 0.084, -0, 0, 10.915, 0, 0.22, 0, 12.725, 0, 0, 0.115, -7.93, 0.084, -0, 0, 3.265, 0, 0.22, 0, 14.125, 0, 0, 0.115, -11.61, 0.084, -0, 0, 3.265, 0, 0.22, 0, 14.125, 0, 0, 0.115, -10.98, 0.084, -0, 0, 3.265, 0, 0.22, 0, 14.125, 0, 0, 0.115, -10.35, 0.084, -0, 0, 3.265, 0, 0.22, 0, 14.125, 0, 0, 0.115, -9.72, 0.084, -0, 0, 3.265, 0, 0.22, 0, 14.125, 0, 0, 0.115, -9.09, 0.084, -0, 0, 3.265, 0, 0.22, 0, 14.125, 0, 0, 0.115, -8.46, 0.084, -0, 0, 3.265, 0, 0.22, 0, 14.125, 0, 0, 0.115, -7.83, 0.084, -0, 0, 3.265, 0, 0.22, 0, 14.125, 0, 0, 0.115, -7.2, 0.084, -0, 0, -4.835, 0, 0.22, 0, 15.425, 0, 0, 0.115, -11.26, 0.084, -0, 0, -4.835, 0, 0.22, 0, 15.425, 0, 0, 0.115, -10.63, 0.084, -0, 0, -4.835, 0, 0.22, 0, 15.425, 0, 0, 0.115, -10, 0.084, -0, 0, -4.835, 0, 0.22, 0, 15.425, 0, 0, 0.115, -9.37, 0.084, -0, 0, -4.835, 0, 0.22, 0, 15.425, 0, 0, 0.115, -8.74, 0.084, -0, 0, -4.835, 0, 0.22, 0, 15.425, 0, 0, 0.115, -8.11, 0.084, -0, 0, -4.835, 0, 0.22, 0, 15.425, 0, 0, 0.115, -7.48, 0.084, -0, 0, -12.985, 0, 0.22, 0, 15.525, 0, 0, 0.115, -11.21, 0.084, -0, 0, -12.985, 0, 0.22, 0, 15.525, 0, 0, 0.115, -10.58, 0.084, -0, 0, -12.985, 0, 0.22, 0, 15.525, 0, 0, 0.115, -9.95, 0.084, -0, 0, -12.985, 0, 0.22, 0, 15.525, 0, 0, 0.115, -9.32, 0.084, -0, 0, -12.985, 0, 0.22, 0, 15.525, 0, 0, 0.115, -8.69, 0.084, -0, 0, -12.985, 0, 0.22, 0, 15.525, 0, 0, 0.115, -8.06, 0.084, -0, 0, -12.985, 0, 0.22, 0, 15.525, 0, 0, 0.115, -7.43, 0.084, -0, 0, -12.985, 0, 0.22, 0, 15.525, 0, 0, 0.115, -6.8, 0.084, -0, 0, -22.135, 0, 0.22, 0, 17.775, 0, 0, 0.115, -11.76, 0.084, -0, 0, -22.135, 0, 0.22, 0, 17.775, 0, 0, 0.115, -11.13, 0.084, -0, 0, -22.135, 0, 0.22, 0, 17.775, 0, 0, 0.115, -10.5, 0.084, -0, 0, -22.135, 0, 0.22, 0, 17.775, 0, 0, 0.115, -9.87, 0.084, -0, 0, -22.135, 0, 0.22, 0, 17.775, 0, 0, 0.115, -9.24, 0.084, -0, 0, -22.135, 0, 0.22, 0, 17.775, 0, 0, 0.115, -8.61, 0.084, -0, 0, -22.135, 0, 0.22, 0, 17.775, 0, 0, 0.115, -7.98, 0.084, -0, 0, -22.135, 0, 0.22, 0, 17.775, 0, 0, 0.115, -7.35, 0.084, -0, 0, -22.135, 0, 0.22, 0, 17.775, 0, 0, 0.115, -6.72)
+
+[sub_resource type="BoxMesh" id="BoxBrass"]
+material = ExtResource("Brass")
+size = Vector3(1, 1, 1)
+
+[sub_resource type="MultiMesh" id="BrassBatch"]
+transform_format = 1
+instance_count = 48
+mesh = SubResource("BoxBrass")
+buffer = PackedFloat32Array(55.5, -0, 0, 0, 0, 0.14, 0, 3.68, 0, 0, 0.21, -14.72, 55.5, -0, 0, 0, 0, 0.14, 0, 3.68, 0, 0, 0.21, 14.72, 0.23, -0, 0, -27.88, 0, 0.016, 0, 6.012, 0, 0, 5.45, 2.9, 0.23, -0, 0, -13.98, 0, 0.016, 0, 7.412, 0, 0, 5.25, 2.6, 0.23, -0, 0, -6.03, 0, 0.016, 0, 8.762, 0, 0, 5.15, 3.15, 0.23, -0, 0, 3.02, 0, 0.016, 0, 10.162, 0, 0, 4.75, 3.65, 0.23, -0, 0, 6.22, 0, 0.016, 0, 11.562, 0, 0, 4.55, -2.95, 0.23, -0, 0, 10.78, 0, 0.016, 0, 12.962, 0, 0, 4.75, -9.55, 0.23, -0, 0, 3.13, 0, 0.016, 0, 14.362, 0, 0, 5.35, -9.15, 0.23, -0, 0, -4.97, 0, 0.016, 0, 15.662, 0, 0, 4.8, -9.075, 0.23, -0, 0, -13.12, 0, 0.016, 0, 15.762, 0, 0, 5, -8.925, 0.23, -0, 0, -22.27, 0, 0.016, 0, 18.012, 0, 0, 5.85, -9.05, 0.11, -0, 0, -24, 0, 0.24, 0, 7.14, 0, 0, 0.24, -14.5, 0.11, -0, 0, -18, 0, 0.24, 0, 7.14, 0, 0, 0.24, -14.5, 0.11, -0, 0, -12, 0, 0.24, 0, 7.14, 0, 0, 0.24, -14.5, 0.11, -0, 0, -6, 0, 0.24, 0, 7.14, 0, 0, 0.24, -14.5, 0.11, -0, 0, 0, 0, 0.24, 0, 7.14, 0, 0, 0.24, -14.5, 0.11, -0, 0, 6, 0, 0.24, 0, 7.14, 0, 0, 0.24, -14.5, 0.11, -0, 0, 12, 0, 0.24, 0, 7.14, 0, 0, 0.24, -14.5, 0.11, -0, 0, 18, 0, 0.24, 0, 7.14, 0, 0, 0.24, -14.5, 0.11, -0, 0, 24, 0, 0.24, 0, 7.14, 0, 0, 0.24, -14.5, 0.11, -0, 0, -24, 0, 0.24, 0, 7.49, 0, 0, 0.24, -14.3, 0.11, -0, 0, -18, 0, 0.24, 0, 7.49, 0, 0, 0.24, -14.3, 0.11, -0, 0, -12, 0, 0.24, 0, 7.49, 0, 0, 0.24, -14.3, 0.11, -0, 0, -6, 0, 0.24, 0, 7.49, 0, 0, 0.24, -14.3, 0.11, -0, 0, 0, 0, 0.24, 0, 7.49, 0, 0, 0.24, -14.3, 0.11, -0, 0, 6, 0, 0.24, 0, 7.49, 0, 0, 0.24, -14.3, 0.11, -0, 0, 12, 0, 0.24, 0, 7.49, 0, 0, 0.24, -14.3, 0.11, -0, 0, 18, 0, 0.24, 0, 7.49, 0, 0, 0.24, -14.3, 0.11, -0, 0, 24, 0, 0.24, 0, 7.49, 0, 0, 0.24, -14.3, 0.11, -0, 0, -24, 0, 0.24, 0, 7.14, 0, 0, 0.24, 14.5, 0.11, -0, 0, -18, 0, 0.24, 0, 7.14, 0, 0, 0.24, 14.5, 0.11, -0, 0, -12, 0, 0.24, 0, 7.14, 0, 0, 0.24, 14.5, 0.11, -0, 0, -6, 0, 0.24, 0, 7.14, 0, 0, 0.24, 14.5, 0.11, -0, 0, 0, 0, 0.24, 0, 7.14, 0, 0, 0.24, 14.5, 0.11, -0, 0, 6, 0, 0.24, 0, 7.14, 0, 0, 0.24, 14.5, 0.11, -0, 0, 12, 0, 0.24, 0, 7.14, 0, 0, 0.24, 14.5, 0.11, -0, 0, 18, 0, 0.24, 0, 7.14, 0, 0, 0.24, 14.5, 0.11, -0, 0, 24, 0, 0.24, 0, 7.14, 0, 0, 0.24, 14.5, 0.11, -0, 0, -24, 0, 0.24, 0, 7.49, 0, 0, 0.24, 14.3, 0.11, -0, 0, -18, 0, 0.24, 0, 7.49, 0, 0, 0.24, 14.3, 0.11, -0, 0, -12, 0, 0.24, 0, 7.49, 0, 0, 0.24, 14.3, 0.11, -0, 0, -6, 0, 0.24, 0, 7.49, 0, 0, 0.24, 14.3, 0.11, -0, 0, 0, 0, 0.24, 0, 7.49, 0, 0, 0.24, 14.3, 0.11, -0, 0, 6, 0, 0.24, 0, 7.49, 0, 0, 0.24, 14.3, 0.11, -0, 0, 12, 0, 0.24, 0, 7.49, 0, 0, 0.24, 14.3, 0.11, -0, 0, 18, 0, 0.24, 0, 7.49, 0, 0, 0.24, 14.3, 0.11, -0, 0, 24, 0, 0.24, 0, 7.49, 0, 0, 0.24, 14.3)
+
+[sub_resource type="CylinderMesh" id="DrumIvory"]
+material = ExtResource("Ivory")
+top_radius = 0.5
+bottom_radius = 0.5
+height = 1.0
+radial_segments = 32
+rings = 0
+
+[node name="KettleWorksDetails" type="Node3D"]
+
+[node name="InspectionCrown1" instance=ExtResource("copper_shoulder") parent="."]
+position = Vector3(-9.5, 13.6, -2.65)
+scale = Vector3(2.74, 0.45, 2.74)
+
+[node name="InspectionCrown2" instance=ExtResource("copper_shoulder") parent="."]
+position = Vector3(-4.3, 16, 9.2)
+scale = Vector3(2.88, 0.45, 2.88)
+
+[node name="InspectionCrown3" instance=ExtResource("copper_shoulder") parent="."]
+position = Vector3(-0.3, 18.8, -2.7)
+scale = Vector3(2.9, 0.45, 2.9)
+
+[node name="InspectionCrown4" instance=ExtResource("copper_shoulder") parent="."]
+position = Vector3(13.4, 17.5, 6.2)
+scale = Vector3(3.18, 0.45, 3.18)
+
+[node name="InspectionCrown5" instance=ExtResource("copper_shoulder") parent="."]
+position = Vector3(16.1, 21.1, -5.7)
+scale = Vector3(2.88, 0.45, 2.88)
+
+[node name="NorthLowerLight1" instance=ExtResource("works_window") parent="."]
+position = Vector3(-24, 10.15, -14.7)
+scale = Vector3(1.1, 1.64, 1)
+
+[node name="SouthLowerLight1" instance=ExtResource("works_window") parent="."]
+position = Vector3(-24, 10.15, 14.7)
+rotation = Vector3(0, 3.1416, 0)
+scale = Vector3(1.1, 1.64, 1)
+
+[node name="NorthLowerLight9" instance=ExtResource("works_window") parent="."]
+position = Vector3(-16, 10.15, -14.7)
+scale = Vector3(1.1, 1.64, 1)
+
+[node name="SouthLowerLight9" instance=ExtResource("works_window") parent="."]
+position = Vector3(-16, 10.15, 14.7)
+rotation = Vector3(0, 3.1416, 0)
+scale = Vector3(1.1, 1.64, 1)
+
+[node name="NorthLowerLight17" instance=ExtResource("works_window") parent="."]
+position = Vector3(-8, 10.15, -14.7)
+scale = Vector3(1.1, 1.64, 1)
+
+[node name="SouthLowerLight17" instance=ExtResource("works_window") parent="."]
+position = Vector3(-8, 10.15, 14.7)
+rotation = Vector3(0, 3.1416, 0)
+scale = Vector3(1.1, 1.64, 1)
+
+[node name="NorthLowerLight25" instance=ExtResource("works_window") parent="."]
+position = Vector3(0, 10.15, -14.7)
+scale = Vector3(1.1, 1.64, 1)
+
+[node name="SouthLowerLight25" instance=ExtResource("works_window") parent="."]
+position = Vector3(0, 10.15, 14.7)
+rotation = Vector3(0, 3.1416, 0)
+scale = Vector3(1.1, 1.64, 1)
+
+[node name="NorthLowerLight33" instance=ExtResource("works_window") parent="."]
+position = Vector3(8, 10.15, -14.7)
+scale = Vector3(1.1, 1.64, 1)
+
+[node name="SouthLowerLight33" instance=ExtResource("works_window") parent="."]
+position = Vector3(8, 10.15, 14.7)
+rotation = Vector3(0, 3.1416, 0)
+scale = Vector3(1.1, 1.64, 1)
+
+[node name="NorthLowerLight41" instance=ExtResource("works_window") parent="."]
+position = Vector3(16, 10.15, -14.7)
+scale = Vector3(1.1, 1.64, 1)
+
+[node name="SouthLowerLight41" instance=ExtResource("works_window") parent="."]
+position = Vector3(16, 10.15, 14.7)
+rotation = Vector3(0, 3.1416, 0)
+scale = Vector3(1.1, 1.64, 1)
+
+[node name="NorthLowerLight49" instance=ExtResource("works_window") parent="."]
+position = Vector3(24, 10.15, -14.7)
+scale = Vector3(1.1, 1.64, 1)
+
+[node name="SouthLowerLight49" instance=ExtResource("works_window") parent="."]
+position = Vector3(24, 10.15, 14.7)
+rotation = Vector3(0, 3.1416, 0)
+scale = Vector3(1.1, 1.64, 1)
+
+[node name="EastGableLight1" instance=ExtResource("works_window") parent="."]
+position = Vector3(27.72, 21.6, -10.8)
+rotation = Vector3(0, -1.5708, 0)
+scale = Vector3(0.95, 2.35, 1)
+
+[node name="EastGableLight2" instance=ExtResource("works_window") parent="."]
+position = Vector3(27.72, 21.6, -4.5)
+rotation = Vector3(0, -1.5708, 0)
+scale = Vector3(0.95, 2.35, 1)
+
+[node name="EastGableLight3" instance=ExtResource("works_window") parent="."]
+position = Vector3(27.72, 21.6, 4.5)
+rotation = Vector3(0, -1.5708, 0)
+scale = Vector3(0.95, 2.35, 1)
+
+[node name="EastGableLight4" instance=ExtResource("works_window") parent="."]
+position = Vector3(27.72, 21.6, 10.8)
+rotation = Vector3(0, -1.5708, 0)
+scale = Vector3(0.95, 2.35, 1)
+
+[node name="NorthSupply0" type="MeshInstance3D" parent="."]
+position = Vector3(0, 7.14, -14.5)
+rotation = Vector3(0, 0, 1.5708)
+scale = Vector3(0.17, 54.4, 0.17)
+mesh = SubResource("DrumGreen")
+
+[node name="NorthSupply1" type="MeshInstance3D" parent="."]
+position = Vector3(0, 7.49, -14.3)
+rotation = Vector3(0, 0, 1.5708)
+scale = Vector3(0.17, 54.4, 0.17)
+mesh = SubResource("DrumBrass")
+
+[node name="SouthSupply0" type="MeshInstance3D" parent="."]
+position = Vector3(0, 7.14, 14.5)
+rotation = Vector3(0, 0, 1.5708)
+scale = Vector3(0.17, 54.4, 0.17)
+mesh = SubResource("DrumGreen")
+
+[node name="SouthSupply1" type="MeshInstance3D" parent="."]
+position = Vector3(0, 7.49, 14.3)
+rotation = Vector3(0, 0, 1.5708)
+scale = Vector3(0.17, 54.4, 0.17)
+mesh = SubResource("DrumBrass")
+
+[node name="LampHousing1_1" type="MeshInstance3D" parent="."]
+position = Vector3(-16, 25.12, -7.5)
+scale = Vector3(0.91, 0.22, 0.91)
+mesh = SubResource("DrumGreen")
+
+[node name="LampDiffuser1_1" type="MeshInstance3D" parent="."]
+position = Vector3(-16, 24.99, -7.5)
+scale = Vector3(0.8, 0.065, 0.8)
+mesh = SubResource("DrumGlass")
+
+[node name="LampHousing1_17" type="MeshInstance3D" parent="."]
+position = Vector3(-16, 25.12, 9)
+scale = Vector3(0.91, 0.22, 0.91)
+mesh = SubResource("DrumGreen")
+
+[node name="LampDiffuser1_17" type="MeshInstance3D" parent="."]
+position = Vector3(-16, 24.99, 9)
+scale = Vector3(0.8, 0.065, 0.8)
+mesh = SubResource("DrumGlass")
+
+[node name="LampHousing17_1" type="MeshInstance3D" parent="."]
+position = Vector3(0, 25.12, -7.5)
+scale = Vector3(0.91, 0.22, 0.91)
+mesh = SubResource("DrumGreen")
+
+[node name="LampDiffuser17_1" type="MeshInstance3D" parent="."]
+position = Vector3(0, 24.99, -7.5)
+scale = Vector3(0.8, 0.065, 0.8)
+mesh = SubResource("DrumGlass")
+
+[node name="LampHousing17_17" type="MeshInstance3D" parent="."]
+position = Vector3(0, 25.12, 9)
+scale = Vector3(0.91, 0.22, 0.91)
+mesh = SubResource("DrumGreen")
+
+[node name="LampDiffuser17_17" type="MeshInstance3D" parent="."]
+position = Vector3(0, 24.99, 9)
+scale = Vector3(0.8, 0.065, 0.8)
+mesh = SubResource("DrumGlass")
+
+[node name="LampHousing33_1" type="MeshInstance3D" parent="."]
+position = Vector3(16, 25.12, -7.5)
+scale = Vector3(0.91, 0.22, 0.91)
+mesh = SubResource("DrumGreen")
+
+[node name="LampDiffuser33_1" type="MeshInstance3D" parent="."]
+position = Vector3(16, 24.99, -7.5)
+scale = Vector3(0.8, 0.065, 0.8)
+mesh = SubResource("DrumGlass")
+
+[node name="LampHousing33_17" type="MeshInstance3D" parent="."]
+position = Vector3(16, 25.12, 9)
+scale = Vector3(0.91, 0.22, 0.91)
+mesh = SubResource("DrumGreen")
+
+[node name="LampDiffuser33_17" type="MeshInstance3D" parent="."]
+position = Vector3(16, 24.99, 9)
+scale = Vector3(0.8, 0.065, 0.8)
+mesh = SubResource("DrumGlass")
+
+[node name="GreenFittings" type="MultiMeshInstance3D" parent="."]
+multimesh = SubResource("GreenBatch")
+
+[node name="MintFittings" type="MultiMeshInstance3D" parent="."]
+multimesh = SubResource("MintBatch")
+
+[node name="BrassFittings" type="MultiMeshInstance3D" parent="."]
+multimesh = SubResource("BrassBatch")
+
+[node name="SillSupport0" type="MeshInstance3D" parent="."]
+position = Vector3(-25.125, 15.365, -11.42)
+rotation = Vector3(0, 0, 0.6876)
+scale = Vector3(6.6645, 0.19, 0.18)
+mesh = SubResource("BoxGreen")
+
+[node name="SillTie0" type="MeshInstance3D" parent="."]
+position = Vector3(-25.125, 17.48, -11.42)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(5.15, 0.2, 0.18)
+mesh = SubResource("BoxGreen")
+
+[node name="SillSupport1" type="MeshInstance3D" parent="."]
+position = Vector3(-25.125, 15.365, -6.68)
+rotation = Vector3(0, 0, 0.6876)
+scale = Vector3(6.6645, 0.19, 0.18)
+mesh = SubResource("BoxGreen")
+
+[node name="SillTie1" type="MeshInstance3D" parent="."]
+position = Vector3(-25.125, 17.48, -6.68)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(5.15, 0.2, 0.18)
+mesh = SubResource("BoxGreen")
+
+[node name="Hanger0" type="MeshInstance3D" parent="."]
+position = Vector3(-25.36, 19.55, -4.5)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(4.72, 0.16, 0.17)
+mesh = SubResource("BoxGreen")
+
+[node name="Knee0" type="MeshInstance3D" parent="."]
+position = Vector3(-25.435, 18.8, -4.5)
+rotation = Vector3(0, 0, 0.2933)
+scale = Vector3(4.7738, 0.115, 0.12)
+mesh = SubResource("BoxGreen")
+
+[node name="Hanger1" type="MeshInstance3D" parent="."]
+position = Vector3(-24.96, 21.3, -3.35)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(5.52, 0.16, 0.17)
+mesh = SubResource("BoxGreen")
+
+[node name="Knee1" type="MeshInstance3D" parent="."]
+position = Vector3(-25.035, 20.55, -3.35)
+rotation = Vector3(0, 0, 0.2515)
+scale = Vector3(5.5445, 0.115, 0.12)
+mesh = SubResource("BoxGreen")
+
+[node name="Hanger2" type="MeshInstance3D" parent="."]
+position = Vector3(-24.76, 22.95, -2.1)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(5.92, 0.16, 0.17)
+mesh = SubResource("BoxGreen")
+
+[node name="Knee2" type="MeshInstance3D" parent="."]
+position = Vector3(-24.835, 22.2, -2.1)
+rotation = Vector3(0, 0, 0.2348)
+scale = Vector3(5.9327, 0.115, 0.12)
+mesh = SubResource("BoxGreen")
+
+[node name="SightGauge1" type="Node3D" parent="."]
+position = Vector3(-11.2424, 7.752, -0.6666)
+rotation = Vector3(0, -0.7208, 0)
+
+[node name="Standpipe" type="MeshInstance3D" parent="SightGauge1"]
+position = Vector3(0, 0, 0.04)
+scale = Vector3(0.17, 6.392, 0.17)
+mesh = SubResource("DrumGreen")
+
+[node name="Union0" type="MeshInstance3D" parent="SightGauge1"]
+position = Vector3(0, -3.264, 0.04)
+scale = Vector3(0.25, 0.13, 0.25)
+mesh = SubResource("DrumBrass")
+
+[node name="Union1" type="MeshInstance3D" parent="SightGauge1"]
+position = Vector3(0, -1.904, 0.04)
+scale = Vector3(0.25, 0.13, 0.25)
+mesh = SubResource("DrumBrass")
+
+[node name="Union2" type="MeshInstance3D" parent="SightGauge1"]
+position = Vector3(0, 0, 0.04)
+scale = Vector3(0.25, 0.13, 0.25)
+mesh = SubResource("DrumBrass")
+
+[node name="Union3" type="MeshInstance3D" parent="SightGauge1"]
+position = Vector3(0, 1.904, 0.04)
+scale = Vector3(0.25, 0.13, 0.25)
+mesh = SubResource("DrumBrass")
+
+[node name="Union4" type="MeshInstance3D" parent="SightGauge1"]
+position = Vector3(0, 3.264, 0.04)
+scale = Vector3(0.25, 0.13, 0.25)
+mesh = SubResource("DrumBrass")
+
+[node name="ValveChest" type="MeshInstance3D" parent="SightGauge1"]
+position = Vector3(0, 3.196, 0.07)
+scale = Vector3(0.62, 0.55, 0.44)
+mesh = SubResource("BoxGreen")
+
+[node name="ServiceCap" type="MeshInstance3D" parent="SightGauge1"]
+position = Vector3(0, 3.496, 0.07)
+scale = Vector3(0.4, 0.14, 0.4)
+mesh = SubResource("DrumIvory")
+
+[node name="SightGauge2" type="Node3D" parent="."]
+position = Vector3(-6.1348, 9.12, 7.1114)
+rotation = Vector3(0, -2.4208, 0)
+
+[node name="Standpipe" type="MeshInstance3D" parent="SightGauge2"]
+position = Vector3(0, 0, 0.04)
+scale = Vector3(0.17, 7.52, 0.17)
+mesh = SubResource("DrumGreen")
+
+[node name="Union0" type="MeshInstance3D" parent="SightGauge2"]
+position = Vector3(0, -3.84, 0.04)
+scale = Vector3(0.25, 0.13, 0.25)
+mesh = SubResource("DrumBrass")
+
+[node name="Union1" type="MeshInstance3D" parent="SightGauge2"]
+position = Vector3(0, -2.24, 0.04)
+scale = Vector3(0.25, 0.13, 0.25)
+mesh = SubResource("DrumBrass")
+
+[node name="Union2" type="MeshInstance3D" parent="SightGauge2"]
+position = Vector3(0, 0, 0.04)
+scale = Vector3(0.25, 0.13, 0.25)
+mesh = SubResource("DrumBrass")
+
+[node name="Union3" type="MeshInstance3D" parent="SightGauge2"]
+position = Vector3(0, 2.24, 0.04)
+scale = Vector3(0.25, 0.13, 0.25)
+mesh = SubResource("DrumBrass")
+
+[node name="Union4" type="MeshInstance3D" parent="SightGauge2"]
+position = Vector3(0, 3.84, 0.04)
+scale = Vector3(0.25, 0.13, 0.25)
+mesh = SubResource("DrumBrass")
+
+[node name="ValveChest" type="MeshInstance3D" parent="SightGauge2"]
+position = Vector3(0, 3.76, 0.07)
+scale = Vector3(0.62, 0.55, 0.44)
+mesh = SubResource("BoxGreen")
+
+[node name="ServiceCap" type="MeshInstance3D" parent="SightGauge2"]
+position = Vector3(0, 4.06, 0.07)
+scale = Vector3(0.4, 0.14, 0.4)
+mesh = SubResource("DrumIvory")
+
+[node name="SightGauge3" type="Node3D" parent="."]
+position = Vector3(-2.148, 10.716, -0.5964)
+rotation = Vector3(0, -0.7208, 0)
+
+[node name="Standpipe" type="MeshInstance3D" parent="SightGauge3"]
+position = Vector3(0, 0, 0.04)
+scale = Vector3(0.17, 8.836, 0.17)
+mesh = SubResource("DrumGreen")
+
+[node name="Union0" type="MeshInstance3D" parent="SightGauge3"]
+position = Vector3(0, -4.512, 0.04)
+scale = Vector3(0.25, 0.13, 0.25)
+mesh = SubResource("DrumBrass")
+
+[node name="Union1" type="MeshInstance3D" parent="SightGauge3"]
+position = Vector3(0, -2.632, 0.04)
+scale = Vector3(0.25, 0.13, 0.25)
+mesh = SubResource("DrumBrass")
+
+[node name="Union2" type="MeshInstance3D" parent="SightGauge3"]
+position = Vector3(0, 0, 0.04)
+scale = Vector3(0.25, 0.13, 0.25)
+mesh = SubResource("DrumBrass")
+
+[node name="Union3" type="MeshInstance3D" parent="SightGauge3"]
+position = Vector3(0, 2.632, 0.04)
+scale = Vector3(0.25, 0.13, 0.25)
+mesh = SubResource("DrumBrass")
+
+[node name="Union4" type="MeshInstance3D" parent="SightGauge3"]
+position = Vector3(0, 4.512, 0.04)
+scale = Vector3(0.25, 0.13, 0.25)
+mesh = SubResource("DrumBrass")
+
+[node name="ValveChest" type="MeshInstance3D" parent="SightGauge3"]
+position = Vector3(0, 4.418, 0.07)
+scale = Vector3(0.62, 0.55, 0.44)
+mesh = SubResource("BoxGreen")
+
+[node name="ServiceCap" type="MeshInstance3D" parent="SightGauge3"]
+position = Vector3(0, 4.718, 0.07)
+scale = Vector3(0.4, 0.14, 0.4)
+mesh = SubResource("DrumIvory")
+
+[node name="SightGauge4" type="Node3D" parent="."]
+position = Vector3(11.3672, 9.975, 3.886)
+rotation = Vector3(0, -2.4208, 0)
+
+[node name="Standpipe" type="MeshInstance3D" parent="SightGauge4"]
+position = Vector3(0, 0, 0.04)
+scale = Vector3(0.17, 8.225, 0.17)
+mesh = SubResource("DrumGreen")
+
+[node name="Union0" type="MeshInstance3D" parent="SightGauge4"]
+position = Vector3(0, -4.2, 0.04)
+scale = Vector3(0.25, 0.13, 0.25)
+mesh = SubResource("DrumBrass")
+
+[node name="Union1" type="MeshInstance3D" parent="SightGauge4"]
+position = Vector3(0, -2.45, 0.04)
+scale = Vector3(0.25, 0.13, 0.25)
+mesh = SubResource("DrumBrass")
+
+[node name="Union2" type="MeshInstance3D" parent="SightGauge4"]
+position = Vector3(0, 0, 0.04)
+scale = Vector3(0.25, 0.13, 0.25)
+mesh = SubResource("DrumBrass")
+
+[node name="Union3" type="MeshInstance3D" parent="SightGauge4"]
+position = Vector3(0, 2.45, 0.04)
+scale = Vector3(0.25, 0.13, 0.25)
+mesh = SubResource("DrumBrass")
+
+[node name="Union4" type="MeshInstance3D" parent="SightGauge4"]
+position = Vector3(0, 4.2, 0.04)
+scale = Vector3(0.25, 0.13, 0.25)
+mesh = SubResource("DrumBrass")
+
+[node name="ValveChest" type="MeshInstance3D" parent="SightGauge4"]
+position = Vector3(0, 4.1125, 0.07)
+scale = Vector3(0.62, 0.55, 0.44)
+mesh = SubResource("BoxGreen")
+
+[node name="ServiceCap" type="MeshInstance3D" parent="SightGauge4"]
+position = Vector3(0, 4.4125, 0.07)
+scale = Vector3(0.4, 0.14, 0.4)
+mesh = SubResource("DrumIvory")
+
+[node name="SightGauge5" type="Node3D" parent="."]
+position = Vector3(14.2652, 12.027, -3.6114)
+rotation = Vector3(0, -0.7208, 0)
+
+[node name="Standpipe" type="MeshInstance3D" parent="SightGauge5"]
+position = Vector3(0, 0, 0.04)
+scale = Vector3(0.17, 9.917, 0.17)
+mesh = SubResource("DrumGreen")
+
+[node name="Union0" type="MeshInstance3D" parent="SightGauge5"]
+position = Vector3(0, -5.064, 0.04)
+scale = Vector3(0.25, 0.13, 0.25)
+mesh = SubResource("DrumBrass")
+
+[node name="Union1" type="MeshInstance3D" parent="SightGauge5"]
+position = Vector3(0, -2.954, 0.04)
+scale = Vector3(0.25, 0.13, 0.25)
+mesh = SubResource("DrumBrass")
+
+[node name="Union2" type="MeshInstance3D" parent="SightGauge5"]
+position = Vector3(0, 0, 0.04)
+scale = Vector3(0.25, 0.13, 0.25)
+mesh = SubResource("DrumBrass")
+
+[node name="Union3" type="MeshInstance3D" parent="SightGauge5"]
+position = Vector3(0, 2.954, 0.04)
+scale = Vector3(0.25, 0.13, 0.25)
+mesh = SubResource("DrumBrass")
+
+[node name="Union4" type="MeshInstance3D" parent="SightGauge5"]
+position = Vector3(0, 5.064, 0.04)
+scale = Vector3(0.25, 0.13, 0.25)
+mesh = SubResource("DrumBrass")
+
+[node name="ValveChest" type="MeshInstance3D" parent="SightGauge5"]
+position = Vector3(0, 4.9585, 0.07)
+scale = Vector3(0.62, 0.55, 0.44)
+mesh = SubResource("BoxGreen")
+
+[node name="ServiceCap" type="MeshInstance3D" parent="SightGauge5"]
+position = Vector3(0, 5.2585, 0.07)
+scale = Vector3(0.4, 0.14, 0.4)
+mesh = SubResource("DrumIvory")

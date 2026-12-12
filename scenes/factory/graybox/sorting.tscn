@@ -1,0 +1,193 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://scenes/factory/graybox/deck.tres" id="deck"]
+[ext_resource type="Material" path="res://scenes/factory/graybox/machine.tres" id="machine"]
+[ext_resource type="Material" path="res://scenes/factory/art/works_ceiling.tres" id="roof"]
+[ext_resource type="Material" path="res://scenes/factory/graybox/safety.tres" id="safety"]
+[ext_resource type="Material" path="res://scenes/factory/graybox/service.tres" id="service"]
+[ext_resource type="Material" path="res://scenes/factory/art/works_tile.tres" id="shell"]
+
+[ext_resource type="PackedScene" path="res://scenes/factory/art/sorting_art.tscn" id="RoomArt"]
+[ext_resource type="Material" path="res://scenes/factory/art/copper_jacket.tres" id="Copper"]
+
+[ext_resource type="Material" path="res://scenes/factory/art/works_floor.tres" id="FloorFinish"]
+
+[ext_resource type="PackedScene" path="res://scenes/factory/art/window_daylight.tscn" id="WindowDaylight"]
+
+[node name="Sorting" type="Node3D"]
+
+[node name="Structure" type="Node3D" parent="."]
+
+[node name="TrenchFloor" type="CSGBox3D" parent="Structure" groups=["factory_encounter_floor"]]
+position = Vector3(13, -0.225, 12)
+size = Vector3(26, 0.45, 24)
+material = ExtResource("FloorFinish")
+use_collision = true
+
+[node name="Ceiling" type="CSGBox3D" parent="Structure"]
+position = Vector3(13, 15.225, 12)
+size = Vector3(26, 0.45, 24)
+material = ExtResource("roof")
+use_collision = true
+
+[node name="SouthEnd" type="CSGBox3D" parent="Structure"]
+position = Vector3(13, 7.5, 24)
+size = Vector3(26, 15, 0.3)
+material = ExtResource("shell")
+use_collision = true
+
+[node name="NorthEnd" type="CSGBox3D" parent="Structure"]
+position = Vector3(13, 7.5, 0)
+size = Vector3(26, 15, 0.3)
+material = ExtResource("shell")
+use_collision = true
+
+[node name="AboveReceivingEnd" type="CSGBox3D" parent="Structure"]
+position = Vector3(0, 13.5, 12)
+size = Vector3(0.3, 3, 24)
+material = ExtResource("shell")
+use_collision = true
+
+[node name="EastExtensionEnd" type="CSGBox3D" parent="Structure"]
+position = Vector3(26, 7.5, 19.5)
+size = Vector3(0.3, 15, 9)
+material = ExtResource("shell")
+use_collision = true
+
+[node name="Route" type="Node3D" parent="."]
+
+[node name="ReceivingBelt" type="CSGBox3D" parent="Route"]
+position = Vector3(3.5, 1.74, 13)
+size = Vector3(7, 0.52, 6)
+material = ExtResource("deck")
+use_collision = true
+
+[node name="Machines" type="Node3D" parent="."]
+
+[node name="ReceivingBeltFoot" type="CSGBox3D" parent="Machines"]
+position = Vector3(3.5, 0.74, 13)
+size = Vector3(5.6, 1.48, 4.6)
+material = ExtResource("machine")
+use_collision = true
+
+[node name="SortingScale" type="CSGBox3D" parent="Route"]
+position = Vector3(11.85, 2.74, 13)
+size = Vector3(6.9, 0.52, 6)
+material = ExtResource("deck")
+use_collision = true
+
+[node name="SortingScaleFoot" type="CSGBox3D" parent="Machines"]
+position = Vector3(11.85, 1.24, 13)
+size = Vector3(5.5, 2.48, 4.6)
+material = ExtResource("machine")
+use_collision = true
+
+[node name="HopperStep" type="CSGBox3D" parent="Route"]
+position = Vector3(7.6, 3.84, 7.65)
+size = Vector3(6.6, 0.52, 3.1)
+material = ExtResource("deck")
+use_collision = true
+
+[node name="HopperStepFoot" type="CSGBox3D" parent="Machines"]
+position = Vector3(7.6, 1.79, 7.65)
+size = Vector3(5.2, 3.58, 1.7)
+material = ExtResource("machine")
+use_collision = true
+
+[node name="BrokenFeedBelt" type="CSGBox3D" parent="Route"]
+position = Vector3(9.5, 5.24, 3.15)
+size = Vector3(12, 0.52, 4.7)
+material = ExtResource("deck")
+use_collision = true
+
+[node name="BrokenFeedBeltFoot" type="CSGBox3D" parent="Machines"]
+position = Vector3(9.5, 2.49, 3.15)
+size = Vector3(10.6, 4.98, 3.3)
+material = ExtResource("machine")
+use_collision = true
+
+[node name="Recovery" type="Node3D" parent="."]
+
+[node name="TrenchReturn" type="CSGBox3D" parent="Recovery"]
+position = Vector3(5, 0.8471, 19.2029)
+rotation = Vector3(0, 1.5708, 0.2985)
+size = Vector3(6.8007, 0.32, 3.1)
+material = ExtResource("service")
+use_collision = true
+
+[node name="Sorter1" type="CSGCylinder3D" parent="Machines"]
+position = Vector3(19, 3.55, 20.2)
+radius = 1.55
+height = 7.1
+sides = 20
+material = ExtResource("Copper")
+use_collision = true
+
+[node name="Sorter2" type="CSGCylinder3D" parent="Machines"]
+position = Vector3(22, 4.65, 12.8)
+radius = 1.55
+height = 9.3
+sides = 20
+material = ExtResource("Copper")
+use_collision = true
+
+[node name="Sorter3" type="CSGCylinder3D" parent="Machines"]
+position = Vector3(11.5, 3.1, 19)
+radius = 1.55
+height = 6.2
+sides = 20
+material = ExtResource("Copper")
+use_collision = true
+
+[node name="Wayfinding" type="Node3D" parent="."]
+
+[node name="HopperTurnL" type="CSGBox3D" parent="Wayfinding"]
+position = Vector3(10.034, 3.02, 11.3363)
+rotation = Vector3(0, -0.3844, 0)
+size = Vector3(1.52, 0.018, 0.27)
+material = ExtResource("safety")
+
+[node name="HopperTurnR" type="CSGBox3D" parent="Wayfinding"]
+position = Vector3(9.4288, 3.02, 11.7296)
+rotation = Vector3(0, -1.6044, 0)
+size = Vector3(1.52, 0.018, 0.27)
+material = ExtResource("safety")
+
+[node name="BrokenFeedL" type="CSGBox3D" parent="Wayfinding"]
+position = Vector3(13.9836, 5.52, 3.3609)
+rotation = Vector3(0, -2.5316, 0)
+size = Vector3(1.52, 0.018, 0.27)
+material = ExtResource("safety")
+
+[node name="BrokenFeedR" type="CSGBox3D" parent="Wayfinding"]
+position = Vector3(13.9836, 5.52, 2.6391)
+rotation = Vector3(0, -3.7516, 0)
+size = Vector3(1.52, 0.018, 0.27)
+material = ExtResource("safety")
+
+[node name="FeedLabel" type="Label3D" parent="Wayfinding"]
+position = Vector3(25.78, 11.4, 3.1)
+rotation = Vector3(0, -1.5708, 0)
+text = "KETTLE HALL   /   DASH"
+font_size = 62
+outline_size = 8
+pixel_size = 0.014
+modulate = Color(1, 0.90, 0.66, 1)
+
+[node name="Worklights" type="Node3D" parent="."]
+
+[node name="Feed" type="OmniLight3D" parent="Worklights"]
+position = Vector3(11, 13, 9)
+omni_range = 27
+light_energy = 1
+light_color = Color(1, 0.95, 0.84, 1)
+
+[node name="RoomArt" parent="." instance=ExtResource("RoomArt")]
+
+[node name="WindowKey1" parent="Worklights" instance=ExtResource("WindowDaylight")]
+position = Vector3(5.2, 12.2, 0.61)
+rotation = Vector3(-0.58, -2.89, 0)
+
+[node name="WindowKey2" parent="Worklights" instance=ExtResource("WindowDaylight")]
+position = Vector3(20.8, 12.2, 0.61)
+rotation = Vector3(-0.58, -2.89, 0)

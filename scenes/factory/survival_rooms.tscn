@@ -1,0 +1,182 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/factory/survival_room.gd" id="Room"]
+[ext_resource type="Script" path="res://scenes/prefabs/sewer_finale/sluice_gate.gd" id="Gate"]
+[ext_resource type="PackedScene" path="res://scenes/factory/art/loading_shutter.tscn" id="Shutter"]
+
+[sub_resource type="BoxShape3D" id="ReceivingVolume"]
+size = Vector3(28, 12, 24)
+
+[sub_resource type="BoxShape3D" id="ReceivingPanel"]
+size = Vector3(0.32, 6.12, 7)
+
+[sub_resource type="BoxShape3D" id="SortingVolume"]
+size = Vector3(26, 15, 24)
+
+[sub_resource type="BoxShape3D" id="SortingPanel"]
+size = Vector3(0.32, 4.85, 7.2)
+
+[sub_resource type="BoxShape3D" id="KettleHallVolume"]
+size = Vector3(56, 28, 30)
+
+[sub_resource type="BoxShape3D" id="KettleHallPanel"]
+size = Vector3(0.32, 5.75, 6.15)
+
+[sub_resource type="BoxShape3D" id="PackingVolume"]
+size = Vector3(26, 14, 32)
+
+[sub_resource type="BoxShape3D" id="PackingPanel"]
+size = Vector3(0.32, 1.8, 6.4)
+
+[sub_resource type="BoxShape3D" id="TransferHallVolume"]
+size = Vector3(32, 12, 36)
+
+[sub_resource type="BoxShape3D" id="TransferHallPanel"]
+size = Vector3(0.32, 4.8, 6.1)
+
+[node name="SurvivalRooms" type="Node3D"]
+
+[node name="Receiving" type="Area3D" parent="."]
+position = Vector3(-68, 6, 12)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("Room")
+objective_id = &"survive_receiving"
+
+[node name="BeyondGate" type="Marker3D" parent="Receiving"]
+position = Vector3(17, -3.11, 0.4)
+rotation = Vector3(0, -1.5707963, 0)
+
+[node name="Bounds" type="CollisionShape3D" parent="Receiving"]
+shape = SubResource("ReceivingVolume")
+
+[node name="Gate" type="AnimatableBody3D" parent="Receiving"]
+position = Vector3(14, -1.46, 0.5)
+collision_mask = 0
+script = ExtResource("Gate")
+lift_height = 6.3
+
+[node name="Panel" type="CollisionShape3D" parent="Receiving/Gate"]
+shape = SubResource("ReceivingPanel")
+
+[node name="Shutter" parent="Receiving/Gate" instance=ExtResource("Shutter")]
+position = Vector3(0.05, 0, 0)
+rotation = Vector3(0, -1.5707963, 0)
+scale = Vector3(1.1023622, 1.1439252, 0.64)
+
+[node name="Sorting" type="Area3D" parent="."]
+position = Vector3(-41, 7.5, 12)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("Room")
+objective_id = &"survive_sorting"
+
+[node name="BeyondGate" type="Marker3D" parent="Sorting"]
+position = Vector3(18, -0.61, -8.8)
+rotation = Vector3(0, -1.5707963, 0)
+
+[node name="Bounds" type="CollisionShape3D" parent="Sorting"]
+shape = SubResource("SortingVolume")
+
+[node name="Gate" type="AnimatableBody3D" parent="Sorting"]
+position = Vector3(13, 0.725, -9.1)
+collision_mask = 0
+script = ExtResource("Gate")
+lift_height = 5.03
+
+[node name="Panel" type="CollisionShape3D" parent="Sorting/Gate"]
+shape = SubResource("SortingPanel")
+
+[node name="Shutter" parent="Sorting/Gate" instance=ExtResource("Shutter")]
+position = Vector3(0.05, 0, 0)
+rotation = Vector3(0, -1.5707963, 0)
+scale = Vector3(1.1338583, 0.90654206, 0.64)
+
+[node name="KettleHall" type="Area3D" parent="."]
+position = Vector3(0, 14, 0)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("Room")
+objective_id = &"survive_kettle_hall"
+
+[node name="BeyondGate" type="Marker3D" parent="KettleHall"]
+position = Vector3(-32, 4.89, -9)
+rotation = Vector3(0, 1.5707963, 0)
+
+[node name="Bounds" type="CollisionShape3D" parent="KettleHall"]
+shape = SubResource("KettleHallVolume")
+
+[node name="Gate" type="AnimatableBody3D" parent="KettleHall"]
+position = Vector3(-28, 6.625, -9.025)
+collision_mask = 0
+script = ExtResource("Gate")
+lift_height = 5.93
+
+[node name="Panel" type="CollisionShape3D" parent="KettleHall/Gate"]
+shape = SubResource("KettleHallPanel")
+
+[node name="Shutter" parent="KettleHall/Gate" instance=ExtResource("Shutter")]
+position = Vector3(-0.05, 0, 0)
+rotation = Vector3(0, 1.5707963, 0)
+scale = Vector3(0.96850394, 1.0747664, 0.64)
+
+[node name="Packing" type="Area3D" parent="."]
+position = Vector3(-41, 21, -16)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("Room")
+objective_id = &"survive_packing"
+
+[node name="BeyondGate" type="Marker3D" parent="Packing"]
+position = Vector3(-18.4, -0.11, -4.25)
+rotation = Vector3(0, 1.5707963, 0)
+
+[node name="Bounds" type="CollisionShape3D" parent="Packing"]
+shape = SubResource("PackingVolume")
+
+[node name="Gate" type="AnimatableBody3D" parent="Packing"]
+position = Vector3(-13, -0.36, -4)
+collision_mask = 0
+script = ExtResource("Gate")
+lift_height = 1.98
+
+[node name="Panel" type="CollisionShape3D" parent="Packing/Gate"]
+shape = SubResource("PackingPanel")
+
+[node name="Shutter" parent="Packing/Gate" instance=ExtResource("Shutter")]
+position = Vector3(-0.05, 0, 0)
+rotation = Vector3(0, 1.5707963, 0)
+scale = Vector3(1.007874, 0.3364486, 0.64)
+
+[node name="TransferHall" type="Area3D" parent="."]
+position = Vector3(-70, 26, -18)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("Room")
+objective_id = &"survive_transfer_hall"
+
+[node name="BeyondGate" type="Marker3D" parent="TransferHall"]
+position = Vector3(-17.5, -5.11, 0.5)
+rotation = Vector3(0, 1.5707963, 0)
+
+[node name="Bounds" type="CollisionShape3D" parent="TransferHall"]
+shape = SubResource("TransferHallVolume")
+
+[node name="Gate" type="AnimatableBody3D" parent="TransferHall"]
+position = Vector3(-16, -3.6, 1.15)
+collision_mask = 0
+script = ExtResource("Gate")
+lift_height = 4.98
+
+[node name="Panel" type="CollisionShape3D" parent="TransferHall/Gate"]
+shape = SubResource("TransferHallPanel")
+
+[node name="Shutter" parent="TransferHall/Gate" instance=ExtResource("Shutter")]
+position = Vector3(-0.05, 0, 0)
+rotation = Vector3(0, 1.5707963, 0)
+scale = Vector3(0.96062992, 0.89719626, 0.64)

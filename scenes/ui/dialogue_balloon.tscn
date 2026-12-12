@@ -1,4 +1,4 @@
-[gd_scene load_steps=19 format=3]
+[gd_scene load_steps=21 format=3]
 
 [ext_resource type="Script" path="res://scripts/ui/dialogue_balloon.gd" id="1_script"]
 [ext_resource type="Script" path="res://addons/dialogue_manager/nodes/dialogue_label/dialogue_label.gd" id="2_label"]
@@ -12,6 +12,13 @@
 [ext_resource type="Texture2D" path="res://assets/textures/npcs/john_aratronics.png" id="john"]
 
 [ext_resource type="Texture2D" path="res://assets/textures/npcs/the_hand.png" id="hand"]
+
+[ext_resource type="Texture2D" path="res://assets/textures/npcs/gargle.png" id="gargle"]
+
+[sub_resource type="AtlasTexture" id="GarglePortrait"]
+atlas = ExtResource("gargle")
+region = Rect2(139, 32, 170, 148)
+margin = Rect2(115, 270, 650, 315)
 
 [sub_resource type="AtlasTexture" id="HandPortrait"]
 atlas = ExtResource("hand")
@@ -51,6 +58,7 @@ speaker_portraits = {
 "The ZalaNPC": ExtResource("7_zala"),
 "John Aratron": SubResource("JohnPortrait"),
 "Goose": ExtResource("7_goose"),
+"Gargle": SubResource("GarglePortrait"),
 "The Hand": SubResource("HandPortrait")
 }
 

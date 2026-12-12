@@ -1,0 +1,962 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/factory/art/works_window.tscn" id="works_window"]
+
+[ext_resource type="Material" path="res://scenes/factory/art/brass_trim.tres" id="Brass"]
+
+[ext_resource type="Material" path="res://scenes/factory/art/bottle_enamel.tres" id="Green"]
+
+[ext_resource type="Material" path="res://scenes/factory/art/ledger_paper.tres" id="Ivory"]
+
+[ext_resource type="Material" path="res://scenes/factory/art/oxblood.tres" id="Rust"]
+
+[ext_resource type="PackedScene" path="res://scenes/factory/art/lattice_girder.tscn" id="lattice_girder"]
+
+[ext_resource type="Material" path="res://scenes/factory/art/mint_edge.tres" id="Mint"]
+
+[sub_resource type="BoxMesh" id="BoxBrass"]
+material = ExtResource("Brass")
+size = Vector3(1, 1, 1)
+
+[sub_resource type="BoxMesh" id="BoxGreen"]
+material = ExtResource("Green")
+size = Vector3(1, 1, 1)
+
+[sub_resource type="BoxMesh" id="BoxIvory"]
+material = ExtResource("Ivory")
+size = Vector3(1, 1, 1)
+
+[sub_resource type="CylinderMesh" id="DrumBrass"]
+material = ExtResource("Brass")
+top_radius = 0.5
+bottom_radius = 0.5
+height = 1.0
+radial_segments = 32
+rings = 0
+
+[sub_resource type="BoxMesh" id="BoxRust"]
+material = ExtResource("Rust")
+size = Vector3(1, 1, 1)
+
+[sub_resource type="CylinderMesh" id="DrumRust"]
+material = ExtResource("Rust")
+top_radius = 0.5
+bottom_radius = 0.5
+height = 1.0
+radial_segments = 32
+rings = 0
+
+[sub_resource type="MultiMesh" id="GreenBatch"]
+transform_format = 1
+instance_count = 6
+mesh = SubResource("BoxGreen")
+buffer = PackedFloat32Array(0.23, -0, 0, 2.4, 0, 14, 0, 21, 0, 0, 0.18, 0.23, 0.23, -0, 0, 2.4, 0, 14, 0, 21, 0, 0, 0.18, 31.77, 0.23, -0, 0, 10.6, 0, 14, 0, 21, 0, 0, 0.18, 0.23, 0.23, -0, 0, 10.6, 0, 14, 0, 21, 0, 0, 0.18, 31.77, 0.23, -0, 0, 18.8, 0, 14, 0, 21, 0, 0, 0.18, 0.23, 0.23, -0, 0, 18.8, 0, 14, 0, 21, 0, 0, 0.18, 31.77)
+
+[sub_resource type="BoxMesh" id="BoxMint"]
+material = ExtResource("Mint")
+size = Vector3(1, 1, 1)
+
+[sub_resource type="MultiMesh" id="MintBatch"]
+transform_format = 1
+instance_count = 12
+mesh = SubResource("BoxMint")
+buffer = PackedFloat32Array(0.31, -0, 0, 2.4, 0, 0.16, 0, 16.18, 0, 0, 0.23, 0.23, 0.31, -0, 0, 2.4, 0, 0.16, 0, 25.4, 0, 0, 0.23, 0.23, 0.31, -0, 0, 2.4, 0, 0.16, 0, 16.18, 0, 0, 0.23, 31.77, 0.31, -0, 0, 2.4, 0, 0.16, 0, 25.4, 0, 0, 0.23, 31.77, 0.31, -0, 0, 10.6, 0, 0.16, 0, 16.18, 0, 0, 0.23, 0.23, 0.31, -0, 0, 10.6, 0, 0.16, 0, 25.4, 0, 0, 0.23, 0.23, 0.31, -0, 0, 10.6, 0, 0.16, 0, 16.18, 0, 0, 0.23, 31.77, 0.31, -0, 0, 10.6, 0, 0.16, 0, 25.4, 0, 0, 0.23, 31.77, 0.31, -0, 0, 18.8, 0, 0.16, 0, 16.18, 0, 0, 0.23, 0.23, 0.31, -0, 0, 18.8, 0, 0.16, 0, 25.4, 0, 0, 0.23, 0.23, 0.31, -0, 0, 18.8, 0, 0.16, 0, 16.18, 0, 0, 0.23, 31.77, 0.31, -0, 0, 18.8, 0, 0.16, 0, 25.4, 0, 0, 0.23, 31.77)
+
+[node name="PackingArt" type="Node3D"]
+
+[node name="NorthLight1" instance=ExtResource("works_window") parent="."]
+position = Vector3(5.2, 25.2, 0.25)
+scale = Vector3(1, 1, 1)
+
+[node name="SouthLight1" instance=ExtResource("works_window") parent="."]
+position = Vector3(5.2, 25.2, 31.74)
+rotation = Vector3(0, 3.1416, 0)
+scale = Vector3(1, 1, 1)
+
+[node name="NorthLight2" instance=ExtResource("works_window") parent="."]
+position = Vector3(13, 25.2, 0.25)
+scale = Vector3(1, 1, 1)
+
+[node name="SouthLight2" instance=ExtResource("works_window") parent="."]
+position = Vector3(13, 25.2, 31.74)
+rotation = Vector3(0, 3.1416, 0)
+scale = Vector3(1, 1, 1)
+
+[node name="NorthLight3" instance=ExtResource("works_window") parent="."]
+position = Vector3(20.8, 25.2, 0.25)
+scale = Vector3(1, 1, 1)
+
+[node name="SouthLight3" instance=ExtResource("works_window") parent="."]
+position = Vector3(20.8, 25.2, 31.74)
+rotation = Vector3(0, 3.1416, 0)
+scale = Vector3(1, 1, 1)
+
+[node name="CartonPress1" type="Node3D" parent="."]
+position = Vector3(19.2, 14, 5.7)
+
+[node name="CasingLip1" type="MeshInstance3D" parent="CartonPress1"]
+position = Vector3(0, 0.21, 0)
+scale = Vector3(3.34, 0.19, 2.94)
+mesh = SubResource("BoxBrass")
+
+[node name="CasingLip2" type="MeshInstance3D" parent="CartonPress1"]
+position = Vector3(0, 4.032, 0)
+scale = Vector3(3.34, 0.19, 2.94)
+mesh = SubResource("BoxBrass")
+
+[node name="CasingLip3" type="MeshInstance3D" parent="CartonPress1"]
+position = Vector3(0, 9.41, 0)
+scale = Vector3(3.34, 0.19, 2.94)
+mesh = SubResource("BoxBrass")
+
+[node name="Opening" type="MeshInstance3D" parent="CartonPress1"]
+position = Vector3(0, 7.008, 1.46)
+scale = Vector3(2.48, 2.688, 0.09)
+mesh = SubResource("BoxGreen")
+
+[node name="TravellingBeam" type="MeshInstance3D" parent="CartonPress1"]
+position = Vector3(0, 7.008, 1.525)
+scale = Vector3(2.2, 0.23, 0.09)
+mesh = SubResource("BoxIvory")
+
+[node name="RamRod1" type="MeshInstance3D" parent="CartonPress1"]
+position = Vector3(-0.87, 7.632, 1.54)
+scale = Vector3(0.12, 1.056, 0.12)
+mesh = SubResource("DrumBrass")
+
+[node name="RamRod2" type="MeshInstance3D" parent="CartonPress1"]
+position = Vector3(0.87, 7.632, 1.54)
+scale = Vector3(0.12, 1.056, 0.12)
+mesh = SubResource("DrumBrass")
+
+[node name="ServicePanel" type="MeshInstance3D" parent="CartonPress1"]
+position = Vector3(0, 2.688, 1.46)
+scale = Vector3(1.73, 0.88, 0.09)
+mesh = SubResource("BoxIvory")
+
+[node name="ServiceVent1" type="MeshInstance3D" parent="CartonPress1"]
+position = Vector3(0, 2.898, 1.53)
+scale = Vector3(1.32, 0.065, 0.045)
+mesh = SubResource("BoxRust")
+
+[node name="ServiceVent2" type="MeshInstance3D" parent="CartonPress1"]
+position = Vector3(0, 2.688, 1.53)
+scale = Vector3(1.32, 0.065, 0.045)
+mesh = SubResource("BoxRust")
+
+[node name="ServiceVent3" type="MeshInstance3D" parent="CartonPress1"]
+position = Vector3(0, 2.478, 1.53)
+scale = Vector3(1.32, 0.065, 0.045)
+mesh = SubResource("BoxRust")
+
+[node name="CartonPress2" type="Node3D" parent="."]
+position = Vector3(6, 14, 25.9)
+rotation = Vector3(0, 3.1416, 0)
+
+[node name="CasingLip1" type="MeshInstance3D" parent="CartonPress2"]
+position = Vector3(0, 0.21, 0)
+scale = Vector3(3.34, 0.19, 2.94)
+mesh = SubResource("BoxBrass")
+
+[node name="CasingLip2" type="MeshInstance3D" parent="CartonPress2"]
+position = Vector3(0, 4.032, 0)
+scale = Vector3(3.34, 0.19, 2.94)
+mesh = SubResource("BoxBrass")
+
+[node name="CasingLip3" type="MeshInstance3D" parent="CartonPress2"]
+position = Vector3(0, 9.41, 0)
+scale = Vector3(3.34, 0.19, 2.94)
+mesh = SubResource("BoxBrass")
+
+[node name="Opening" type="MeshInstance3D" parent="CartonPress2"]
+position = Vector3(0, 7.008, 1.46)
+scale = Vector3(2.48, 2.688, 0.09)
+mesh = SubResource("BoxGreen")
+
+[node name="TravellingBeam" type="MeshInstance3D" parent="CartonPress2"]
+position = Vector3(0, 7.008, 1.525)
+scale = Vector3(2.2, 0.23, 0.09)
+mesh = SubResource("BoxIvory")
+
+[node name="RamRod1" type="MeshInstance3D" parent="CartonPress2"]
+position = Vector3(-0.87, 7.632, 1.54)
+scale = Vector3(0.12, 1.056, 0.12)
+mesh = SubResource("DrumBrass")
+
+[node name="RamRod2" type="MeshInstance3D" parent="CartonPress2"]
+position = Vector3(0.87, 7.632, 1.54)
+scale = Vector3(0.12, 1.056, 0.12)
+mesh = SubResource("DrumBrass")
+
+[node name="ServicePanel" type="MeshInstance3D" parent="CartonPress2"]
+position = Vector3(0, 2.688, 1.46)
+scale = Vector3(1.73, 0.88, 0.09)
+mesh = SubResource("BoxIvory")
+
+[node name="ServiceVent1" type="MeshInstance3D" parent="CartonPress2"]
+position = Vector3(0, 2.898, 1.53)
+scale = Vector3(1.32, 0.065, 0.045)
+mesh = SubResource("BoxRust")
+
+[node name="ServiceVent2" type="MeshInstance3D" parent="CartonPress2"]
+position = Vector3(0, 2.688, 1.53)
+scale = Vector3(1.32, 0.065, 0.045)
+mesh = SubResource("BoxRust")
+
+[node name="ServiceVent3" type="MeshInstance3D" parent="CartonPress2"]
+position = Vector3(0, 2.478, 1.53)
+scale = Vector3(1.32, 0.065, 0.045)
+mesh = SubResource("BoxRust")
+
+[node name="CartonPress3" type="Node3D" parent="."]
+position = Vector3(21.2, 14, 16)
+rotation = Vector3(0, 3.1416, 0)
+
+[node name="CasingLip1" type="MeshInstance3D" parent="CartonPress3"]
+position = Vector3(0, 0.21, 0)
+scale = Vector3(3.34, 0.19, 2.94)
+mesh = SubResource("BoxBrass")
+
+[node name="CasingLip2" type="MeshInstance3D" parent="CartonPress3"]
+position = Vector3(0, 4.83, 0)
+scale = Vector3(3.34, 0.19, 2.94)
+mesh = SubResource("BoxBrass")
+
+[node name="CasingLip3" type="MeshInstance3D" parent="CartonPress3"]
+position = Vector3(0, 11.31, 0)
+scale = Vector3(3.34, 0.19, 2.94)
+mesh = SubResource("BoxBrass")
+
+[node name="Opening" type="MeshInstance3D" parent="CartonPress3"]
+position = Vector3(0, 8.395, 1.46)
+scale = Vector3(2.48, 3.22, 0.09)
+mesh = SubResource("BoxGreen")
+
+[node name="TravellingBeam" type="MeshInstance3D" parent="CartonPress3"]
+position = Vector3(0, 8.395, 1.525)
+scale = Vector3(2.2, 0.23, 0.09)
+mesh = SubResource("BoxIvory")
+
+[node name="RamRod1" type="MeshInstance3D" parent="CartonPress3"]
+position = Vector3(-0.87, 9.1425, 1.54)
+scale = Vector3(0.12, 1.265, 0.12)
+mesh = SubResource("DrumBrass")
+
+[node name="RamRod2" type="MeshInstance3D" parent="CartonPress3"]
+position = Vector3(0.87, 9.1425, 1.54)
+scale = Vector3(0.12, 1.265, 0.12)
+mesh = SubResource("DrumBrass")
+
+[node name="ServicePanel" type="MeshInstance3D" parent="CartonPress3"]
+position = Vector3(0, 3.22, 1.46)
+scale = Vector3(1.73, 0.88, 0.09)
+mesh = SubResource("BoxIvory")
+
+[node name="ServiceVent1" type="MeshInstance3D" parent="CartonPress3"]
+position = Vector3(0, 3.43, 1.53)
+scale = Vector3(1.32, 0.065, 0.045)
+mesh = SubResource("BoxRust")
+
+[node name="ServiceVent2" type="MeshInstance3D" parent="CartonPress3"]
+position = Vector3(0, 3.22, 1.53)
+scale = Vector3(1.32, 0.065, 0.045)
+mesh = SubResource("BoxRust")
+
+[node name="ServiceVent3" type="MeshInstance3D" parent="CartonPress3"]
+position = Vector3(0, 3.01, 1.53)
+scale = Vector3(1.32, 0.065, 0.045)
+mesh = SubResource("BoxRust")
+
+[node name="CartonPress4" type="Node3D" parent="."]
+position = Vector3(4.1, 14, 5)
+
+[node name="CasingLip1" type="MeshInstance3D" parent="CartonPress4"]
+position = Vector3(0, 0.21, 0)
+scale = Vector3(3.34, 0.19, 2.94)
+mesh = SubResource("BoxBrass")
+
+[node name="CasingLip2" type="MeshInstance3D" parent="CartonPress4"]
+position = Vector3(0, 4.41, 0)
+scale = Vector3(3.34, 0.19, 2.94)
+mesh = SubResource("BoxBrass")
+
+[node name="CasingLip3" type="MeshInstance3D" parent="CartonPress4"]
+position = Vector3(0, 10.31, 0)
+scale = Vector3(3.34, 0.19, 2.94)
+mesh = SubResource("BoxBrass")
+
+[node name="Opening" type="MeshInstance3D" parent="CartonPress4"]
+position = Vector3(0, 7.665, 1.46)
+scale = Vector3(2.48, 2.94, 0.09)
+mesh = SubResource("BoxGreen")
+
+[node name="TravellingBeam" type="MeshInstance3D" parent="CartonPress4"]
+position = Vector3(0, 7.665, 1.525)
+scale = Vector3(2.2, 0.23, 0.09)
+mesh = SubResource("BoxIvory")
+
+[node name="RamRod1" type="MeshInstance3D" parent="CartonPress4"]
+position = Vector3(-0.87, 8.3475, 1.54)
+scale = Vector3(0.12, 1.155, 0.12)
+mesh = SubResource("DrumBrass")
+
+[node name="RamRod2" type="MeshInstance3D" parent="CartonPress4"]
+position = Vector3(0.87, 8.3475, 1.54)
+scale = Vector3(0.12, 1.155, 0.12)
+mesh = SubResource("DrumBrass")
+
+[node name="ServicePanel" type="MeshInstance3D" parent="CartonPress4"]
+position = Vector3(0, 2.94, 1.46)
+scale = Vector3(1.73, 0.88, 0.09)
+mesh = SubResource("BoxIvory")
+
+[node name="ServiceVent1" type="MeshInstance3D" parent="CartonPress4"]
+position = Vector3(0, 3.15, 1.53)
+scale = Vector3(1.32, 0.065, 0.045)
+mesh = SubResource("BoxRust")
+
+[node name="ServiceVent2" type="MeshInstance3D" parent="CartonPress4"]
+position = Vector3(0, 2.94, 1.53)
+scale = Vector3(1.32, 0.065, 0.045)
+mesh = SubResource("BoxRust")
+
+[node name="ServiceVent3" type="MeshInstance3D" parent="CartonPress4"]
+position = Vector3(0, 2.73, 1.53)
+scale = Vector3(1.32, 0.065, 0.045)
+mesh = SubResource("BoxRust")
+
+[node name="PackingPlate" type="Node3D" parent="."]
+position = Vector3(13.4, 22.7, 0.24)
+
+[node name="Rim" type="MeshInstance3D" parent="PackingPlate"]
+position = Vector3(0, 0, 0)
+scale = Vector3(10, 1.2, 0.065)
+mesh = SubResource("BoxBrass")
+
+[node name="Face" type="MeshInstance3D" parent="PackingPlate"]
+position = Vector3(0, 0, 0.045)
+scale = Vector3(9.9, 1.1, 0.045)
+mesh = SubResource("BoxGreen")
+
+[node name="Lettering" type="Label3D" parent="PackingPlate"]
+position = Vector3(0, 0, 0.077)
+text = "CARTON WORKS   /   04"
+font_size = 64
+pixel_size = 0.012
+outline_size = 0
+modulate = Color(1, 0.92, 0.72, 1)
+
+[node name="IdleRollers1" type="Node3D" parent="."]
+position = Vector3(21.25, 17.775, 23.025)
+
+[node name="EdgeRail1" type="MeshInstance3D" parent="IdleRollers1"]
+position = Vector3(0, 0, -3.034)
+scale = Vector3(9.38, 0.25, 0.035)
+mesh = SubResource("BoxGreen")
+
+[node name="Axle1_1" type="MeshInstance3D" parent="IdleRollers1"]
+position = Vector3(-4.21, 0, -3.062)
+rotation = Vector3(1.5708, 0, 0)
+scale = Vector3(0.129, 0.043, 0.129)
+mesh = SubResource("DrumBrass")
+
+[node name="Axle1_2" type="MeshInstance3D" parent="IdleRollers1"]
+position = Vector3(-3.45, 0, -3.062)
+rotation = Vector3(1.5708, 0, 0)
+scale = Vector3(0.129, 0.043, 0.129)
+mesh = SubResource("DrumBrass")
+
+[node name="Axle1_3" type="MeshInstance3D" parent="IdleRollers1"]
+position = Vector3(-2.69, 0, -3.062)
+rotation = Vector3(1.5708, 0, 0)
+scale = Vector3(0.129, 0.043, 0.129)
+mesh = SubResource("DrumBrass")
+
+[node name="Axle1_4" type="MeshInstance3D" parent="IdleRollers1"]
+position = Vector3(-1.93, 0, -3.062)
+rotation = Vector3(1.5708, 0, 0)
+scale = Vector3(0.129, 0.043, 0.129)
+mesh = SubResource("DrumBrass")
+
+[node name="Axle1_5" type="MeshInstance3D" parent="IdleRollers1"]
+position = Vector3(-1.17, 0, -3.062)
+rotation = Vector3(1.5708, 0, 0)
+scale = Vector3(0.129, 0.043, 0.129)
+mesh = SubResource("DrumBrass")
+
+[node name="Axle1_6" type="MeshInstance3D" parent="IdleRollers1"]
+position = Vector3(-0.41, 0, -3.062)
+rotation = Vector3(1.5708, 0, 0)
+scale = Vector3(0.129, 0.043, 0.129)
+mesh = SubResource("DrumBrass")
+
+[node name="Axle1_7" type="MeshInstance3D" parent="IdleRollers1"]
+position = Vector3(0.35, 0, -3.062)
+rotation = Vector3(1.5708, 0, 0)
+scale = Vector3(0.129, 0.043, 0.129)
+mesh = SubResource("DrumBrass")
+
+[node name="Axle1_8" type="MeshInstance3D" parent="IdleRollers1"]
+position = Vector3(1.11, 0, -3.062)
+rotation = Vector3(1.5708, 0, 0)
+scale = Vector3(0.129, 0.043, 0.129)
+mesh = SubResource("DrumBrass")
+
+[node name="Axle1_9" type="MeshInstance3D" parent="IdleRollers1"]
+position = Vector3(1.87, 0, -3.062)
+rotation = Vector3(1.5708, 0, 0)
+scale = Vector3(0.129, 0.043, 0.129)
+mesh = SubResource("DrumBrass")
+
+[node name="Axle1_10" type="MeshInstance3D" parent="IdleRollers1"]
+position = Vector3(2.63, 0, -3.062)
+rotation = Vector3(1.5708, 0, 0)
+scale = Vector3(0.129, 0.043, 0.129)
+mesh = SubResource("DrumBrass")
+
+[node name="Axle1_11" type="MeshInstance3D" parent="IdleRollers1"]
+position = Vector3(3.39, 0, -3.062)
+rotation = Vector3(1.5708, 0, 0)
+scale = Vector3(0.129, 0.043, 0.129)
+mesh = SubResource("DrumBrass")
+
+[node name="Axle1_12" type="MeshInstance3D" parent="IdleRollers1"]
+position = Vector3(4.15, 0, -3.062)
+rotation = Vector3(1.5708, 0, 0)
+scale = Vector3(0.129, 0.043, 0.129)
+mesh = SubResource("DrumBrass")
+
+[node name="EdgeRail2" type="MeshInstance3D" parent="IdleRollers1"]
+position = Vector3(0, 0, 3.034)
+scale = Vector3(9.38, 0.25, 0.035)
+mesh = SubResource("BoxGreen")
+
+[node name="Axle2_1" type="MeshInstance3D" parent="IdleRollers1"]
+position = Vector3(-4.21, 0, 3.062)
+rotation = Vector3(1.5708, 0, 0)
+scale = Vector3(0.129, 0.043, 0.129)
+mesh = SubResource("DrumBrass")
+
+[node name="Axle2_2" type="MeshInstance3D" parent="IdleRollers1"]
+position = Vector3(-3.45, 0, 3.062)
+rotation = Vector3(1.5708, 0, 0)
+scale = Vector3(0.129, 0.043, 0.129)
+mesh = SubResource("DrumBrass")
+
+[node name="Axle2_3" type="MeshInstance3D" parent="IdleRollers1"]
+position = Vector3(-2.69, 0, 3.062)
+rotation = Vector3(1.5708, 0, 0)
+scale = Vector3(0.129, 0.043, 0.129)
+mesh = SubResource("DrumBrass")
+
+[node name="Axle2_4" type="MeshInstance3D" parent="IdleRollers1"]
+position = Vector3(-1.93, 0, 3.062)
+rotation = Vector3(1.5708, 0, 0)
+scale = Vector3(0.129, 0.043, 0.129)
+mesh = SubResource("DrumBrass")
+
+[node name="Axle2_5" type="MeshInstance3D" parent="IdleRollers1"]
+position = Vector3(-1.17, 0, 3.062)
+rotation = Vector3(1.5708, 0, 0)
+scale = Vector3(0.129, 0.043, 0.129)
+mesh = SubResource("DrumBrass")
+
+[node name="Axle2_6" type="MeshInstance3D" parent="IdleRollers1"]
+position = Vector3(-0.41, 0, 3.062)
+rotation = Vector3(1.5708, 0, 0)
+scale = Vector3(0.129, 0.043, 0.129)
+mesh = SubResource("DrumBrass")
+
+[node name="Axle2_7" type="MeshInstance3D" parent="IdleRollers1"]
+position = Vector3(0.35, 0, 3.062)
+rotation = Vector3(1.5708, 0, 0)
+scale = Vector3(0.129, 0.043, 0.129)
+mesh = SubResource("DrumBrass")
+
+[node name="Axle2_8" type="MeshInstance3D" parent="IdleRollers1"]
+position = Vector3(1.11, 0, 3.062)
+rotation = Vector3(1.5708, 0, 0)
+scale = Vector3(0.129, 0.043, 0.129)
+mesh = SubResource("DrumBrass")
+
+[node name="Axle2_9" type="MeshInstance3D" parent="IdleRollers1"]
+position = Vector3(1.87, 0, 3.062)
+rotation = Vector3(1.5708, 0, 0)
+scale = Vector3(0.129, 0.043, 0.129)
+mesh = SubResource("DrumBrass")
+
+[node name="Axle2_10" type="MeshInstance3D" parent="IdleRollers1"]
+position = Vector3(2.63, 0, 3.062)
+rotation = Vector3(1.5708, 0, 0)
+scale = Vector3(0.129, 0.043, 0.129)
+mesh = SubResource("DrumBrass")
+
+[node name="Axle2_11" type="MeshInstance3D" parent="IdleRollers1"]
+position = Vector3(3.39, 0, 3.062)
+rotation = Vector3(1.5708, 0, 0)
+scale = Vector3(0.129, 0.043, 0.129)
+mesh = SubResource("DrumBrass")
+
+[node name="Axle2_12" type="MeshInstance3D" parent="IdleRollers1"]
+position = Vector3(4.15, 0, 3.062)
+rotation = Vector3(1.5708, 0, 0)
+scale = Vector3(0.129, 0.043, 0.129)
+mesh = SubResource("DrumBrass")
+
+[node name="IdleRollers2" type="Node3D" parent="."]
+position = Vector3(12.2, 20.375, 15.85)
+
+[node name="EdgeRail1" type="MeshInstance3D" parent="IdleRollers2"]
+position = Vector3(0, 0, -1.859)
+scale = Vector3(6.28, 0.25, 0.035)
+mesh = SubResource("BoxGreen")
+
+[node name="Axle1_1" type="MeshInstance3D" parent="IdleRollers2"]
+position = Vector3(-2.66, 0, -1.887)
+rotation = Vector3(1.5708, 0, 0)
+scale = Vector3(0.129, 0.043, 0.129)
+mesh = SubResource("DrumBrass")
+
+[node name="Axle1_2" type="MeshInstance3D" parent="IdleRollers2"]
+position = Vector3(-1.9, 0, -1.887)
+rotation = Vector3(1.5708, 0, 0)
+scale = Vector3(0.129, 0.043, 0.129)
+mesh = SubResource("DrumBrass")
+
+[node name="Axle1_3" type="MeshInstance3D" parent="IdleRollers2"]
+position = Vector3(-1.14, 0, -1.887)
+rotation = Vector3(1.5708, 0, 0)
+scale = Vector3(0.129, 0.043, 0.129)
+mesh = SubResource("DrumBrass")
+
+[node name="Axle1_4" type="MeshInstance3D" parent="IdleRollers2"]
+position = Vector3(-0.38, 0, -1.887)
+rotation = Vector3(1.5708, 0, 0)
+scale = Vector3(0.129, 0.043, 0.129)
+mesh = SubResource("DrumBrass")
+
+[node name="Axle1_5" type="MeshInstance3D" parent="IdleRollers2"]
+position = Vector3(0.38, 0, -1.887)
+rotation = Vector3(1.5708, 0, 0)
+scale = Vector3(0.129, 0.043, 0.129)
+mesh = SubResource("DrumBrass")
+
+[node name="Axle1_6" type="MeshInstance3D" parent="IdleRollers2"]
+position = Vector3(1.14, 0, -1.887)
+rotation = Vector3(1.5708, 0, 0)
+scale = Vector3(0.129, 0.043, 0.129)
+mesh = SubResource("DrumBrass")
+
+[node name="Axle1_7" type="MeshInstance3D" parent="IdleRollers2"]
+position = Vector3(1.9, 0, -1.887)
+rotation = Vector3(1.5708, 0, 0)
+scale = Vector3(0.129, 0.043, 0.129)
+mesh = SubResource("DrumBrass")
+
+[node name="Axle1_8" type="MeshInstance3D" parent="IdleRollers2"]
+position = Vector3(2.66, 0, -1.887)
+rotation = Vector3(1.5708, 0, 0)
+scale = Vector3(0.129, 0.043, 0.129)
+mesh = SubResource("DrumBrass")
+
+[node name="EdgeRail2" type="MeshInstance3D" parent="IdleRollers2"]
+position = Vector3(0, 0, 1.859)
+scale = Vector3(6.28, 0.25, 0.035)
+mesh = SubResource("BoxGreen")
+
+[node name="Axle2_1" type="MeshInstance3D" parent="IdleRollers2"]
+position = Vector3(-2.66, 0, 1.887)
+rotation = Vector3(1.5708, 0, 0)
+scale = Vector3(0.129, 0.043, 0.129)
+mesh = SubResource("DrumBrass")
+
+[node name="Axle2_2" type="MeshInstance3D" parent="IdleRollers2"]
+position = Vector3(-1.9, 0, 1.887)
+rotation = Vector3(1.5708, 0, 0)
+scale = Vector3(0.129, 0.043, 0.129)
+mesh = SubResource("DrumBrass")
+
+[node name="Axle2_3" type="MeshInstance3D" parent="IdleRollers2"]
+position = Vector3(-1.14, 0, 1.887)
+rotation = Vector3(1.5708, 0, 0)
+scale = Vector3(0.129, 0.043, 0.129)
+mesh = SubResource("DrumBrass")
+
+[node name="Axle2_4" type="MeshInstance3D" parent="IdleRollers2"]
+position = Vector3(-0.38, 0, 1.887)
+rotation = Vector3(1.5708, 0, 0)
+scale = Vector3(0.129, 0.043, 0.129)
+mesh = SubResource("DrumBrass")
+
+[node name="Axle2_5" type="MeshInstance3D" parent="IdleRollers2"]
+position = Vector3(0.38, 0, 1.887)
+rotation = Vector3(1.5708, 0, 0)
+scale = Vector3(0.129, 0.043, 0.129)
+mesh = SubResource("DrumBrass")
+
+[node name="Axle2_6" type="MeshInstance3D" parent="IdleRollers2"]
+position = Vector3(1.14, 0, 1.887)
+rotation = Vector3(1.5708, 0, 0)
+scale = Vector3(0.129, 0.043, 0.129)
+mesh = SubResource("DrumBrass")
+
+[node name="Axle2_7" type="MeshInstance3D" parent="IdleRollers2"]
+position = Vector3(1.9, 0, 1.887)
+rotation = Vector3(1.5708, 0, 0)
+scale = Vector3(0.129, 0.043, 0.129)
+mesh = SubResource("DrumBrass")
+
+[node name="Axle2_8" type="MeshInstance3D" parent="IdleRollers2"]
+position = Vector3(2.66, 0, 1.887)
+rotation = Vector3(1.5708, 0, 0)
+scale = Vector3(0.129, 0.043, 0.129)
+mesh = SubResource("DrumBrass")
+
+[node name="GearCover1_1" type="Node3D" parent="."]
+position = Vector3(17.541, 19.952, 5.7)
+rotation = Vector3(0, -1.5708, 0)
+
+[node name="PressedPlate" type="MeshInstance3D" parent="GearCover1_1"]
+position = Vector3(0, 0, 0.014)
+scale = Vector3(2.47, 3.58, 0.09)
+mesh = SubResource("BoxGreen")
+
+[node name="InspectionCover" type="MeshInstance3D" parent="GearCover1_1"]
+position = Vector3(0, 0.65, 0.111)
+rotation = Vector3(1.5708, 0, 0)
+scale = Vector3(1.53, 0.15, 1.53)
+mesh = SubResource("DrumBrass")
+
+[node name="CoverCentre" type="MeshInstance3D" parent="GearCover1_1"]
+position = Vector3(0, 0.65, 0.204)
+rotation = Vector3(1.5708, 0, 0)
+scale = Vector3(1.26, 0.073, 1.26)
+mesh = SubResource("DrumRust")
+
+[node name="Louvre1" type="MeshInstance3D" parent="GearCover1_1"]
+position = Vector3(0, -0.42, 0.08)
+scale = Vector3(1.72, 0.073, 0.066)
+mesh = SubResource("BoxBrass")
+
+[node name="Louvre2" type="MeshInstance3D" parent="GearCover1_1"]
+position = Vector3(0, -0.67, 0.08)
+scale = Vector3(1.72, 0.073, 0.066)
+mesh = SubResource("BoxBrass")
+
+[node name="Louvre3" type="MeshInstance3D" parent="GearCover1_1"]
+position = Vector3(0, -0.92, 0.08)
+scale = Vector3(1.72, 0.073, 0.066)
+mesh = SubResource("BoxBrass")
+
+[node name="Louvre4" type="MeshInstance3D" parent="GearCover1_1"]
+position = Vector3(0, -1.17, 0.08)
+scale = Vector3(1.72, 0.073, 0.066)
+mesh = SubResource("BoxBrass")
+
+[node name="GearCover1_2" type="Node3D" parent="."]
+position = Vector3(20.859, 19.952, 5.7)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="PressedPlate" type="MeshInstance3D" parent="GearCover1_2"]
+position = Vector3(0, 0, 0.014)
+scale = Vector3(2.47, 3.58, 0.09)
+mesh = SubResource("BoxGreen")
+
+[node name="InspectionCover" type="MeshInstance3D" parent="GearCover1_2"]
+position = Vector3(0, 0.65, 0.111)
+rotation = Vector3(1.5708, 0, 0)
+scale = Vector3(1.53, 0.15, 1.53)
+mesh = SubResource("DrumBrass")
+
+[node name="CoverCentre" type="MeshInstance3D" parent="GearCover1_2"]
+position = Vector3(0, 0.65, 0.204)
+rotation = Vector3(1.5708, 0, 0)
+scale = Vector3(1.26, 0.073, 1.26)
+mesh = SubResource("DrumRust")
+
+[node name="Louvre1" type="MeshInstance3D" parent="GearCover1_2"]
+position = Vector3(0, -0.42, 0.08)
+scale = Vector3(1.72, 0.073, 0.066)
+mesh = SubResource("BoxBrass")
+
+[node name="Louvre2" type="MeshInstance3D" parent="GearCover1_2"]
+position = Vector3(0, -0.67, 0.08)
+scale = Vector3(1.72, 0.073, 0.066)
+mesh = SubResource("BoxBrass")
+
+[node name="Louvre3" type="MeshInstance3D" parent="GearCover1_2"]
+position = Vector3(0, -0.92, 0.08)
+scale = Vector3(1.72, 0.073, 0.066)
+mesh = SubResource("BoxBrass")
+
+[node name="Louvre4" type="MeshInstance3D" parent="GearCover1_2"]
+position = Vector3(0, -1.17, 0.08)
+scale = Vector3(1.72, 0.073, 0.066)
+mesh = SubResource("BoxBrass")
+
+[node name="GearCover2_1" type="Node3D" parent="."]
+position = Vector3(4.341, 19.952, 25.9)
+rotation = Vector3(0, -1.5708, 0)
+
+[node name="PressedPlate" type="MeshInstance3D" parent="GearCover2_1"]
+position = Vector3(0, 0, 0.014)
+scale = Vector3(2.47, 3.58, 0.09)
+mesh = SubResource("BoxGreen")
+
+[node name="InspectionCover" type="MeshInstance3D" parent="GearCover2_1"]
+position = Vector3(0, 0.65, 0.111)
+rotation = Vector3(1.5708, 0, 0)
+scale = Vector3(1.53, 0.15, 1.53)
+mesh = SubResource("DrumBrass")
+
+[node name="CoverCentre" type="MeshInstance3D" parent="GearCover2_1"]
+position = Vector3(0, 0.65, 0.204)
+rotation = Vector3(1.5708, 0, 0)
+scale = Vector3(1.26, 0.073, 1.26)
+mesh = SubResource("DrumRust")
+
+[node name="Louvre1" type="MeshInstance3D" parent="GearCover2_1"]
+position = Vector3(0, -0.42, 0.08)
+scale = Vector3(1.72, 0.073, 0.066)
+mesh = SubResource("BoxBrass")
+
+[node name="Louvre2" type="MeshInstance3D" parent="GearCover2_1"]
+position = Vector3(0, -0.67, 0.08)
+scale = Vector3(1.72, 0.073, 0.066)
+mesh = SubResource("BoxBrass")
+
+[node name="Louvre3" type="MeshInstance3D" parent="GearCover2_1"]
+position = Vector3(0, -0.92, 0.08)
+scale = Vector3(1.72, 0.073, 0.066)
+mesh = SubResource("BoxBrass")
+
+[node name="Louvre4" type="MeshInstance3D" parent="GearCover2_1"]
+position = Vector3(0, -1.17, 0.08)
+scale = Vector3(1.72, 0.073, 0.066)
+mesh = SubResource("BoxBrass")
+
+[node name="GearCover2_2" type="Node3D" parent="."]
+position = Vector3(7.659, 19.952, 25.9)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="PressedPlate" type="MeshInstance3D" parent="GearCover2_2"]
+position = Vector3(0, 0, 0.014)
+scale = Vector3(2.47, 3.58, 0.09)
+mesh = SubResource("BoxGreen")
+
+[node name="InspectionCover" type="MeshInstance3D" parent="GearCover2_2"]
+position = Vector3(0, 0.65, 0.111)
+rotation = Vector3(1.5708, 0, 0)
+scale = Vector3(1.53, 0.15, 1.53)
+mesh = SubResource("DrumBrass")
+
+[node name="CoverCentre" type="MeshInstance3D" parent="GearCover2_2"]
+position = Vector3(0, 0.65, 0.204)
+rotation = Vector3(1.5708, 0, 0)
+scale = Vector3(1.26, 0.073, 1.26)
+mesh = SubResource("DrumRust")
+
+[node name="Louvre1" type="MeshInstance3D" parent="GearCover2_2"]
+position = Vector3(0, -0.42, 0.08)
+scale = Vector3(1.72, 0.073, 0.066)
+mesh = SubResource("BoxBrass")
+
+[node name="Louvre2" type="MeshInstance3D" parent="GearCover2_2"]
+position = Vector3(0, -0.67, 0.08)
+scale = Vector3(1.72, 0.073, 0.066)
+mesh = SubResource("BoxBrass")
+
+[node name="Louvre3" type="MeshInstance3D" parent="GearCover2_2"]
+position = Vector3(0, -0.92, 0.08)
+scale = Vector3(1.72, 0.073, 0.066)
+mesh = SubResource("BoxBrass")
+
+[node name="Louvre4" type="MeshInstance3D" parent="GearCover2_2"]
+position = Vector3(0, -1.17, 0.08)
+scale = Vector3(1.72, 0.073, 0.066)
+mesh = SubResource("BoxBrass")
+
+[node name="GearCover3_1" type="Node3D" parent="."]
+position = Vector3(19.541, 21.13, 16)
+rotation = Vector3(0, -1.5708, 0)
+
+[node name="PressedPlate" type="MeshInstance3D" parent="GearCover3_1"]
+position = Vector3(0, 0, 0.014)
+scale = Vector3(2.47, 3.58, 0.09)
+mesh = SubResource("BoxGreen")
+
+[node name="InspectionCover" type="MeshInstance3D" parent="GearCover3_1"]
+position = Vector3(0, 0.65, 0.111)
+rotation = Vector3(1.5708, 0, 0)
+scale = Vector3(1.53, 0.15, 1.53)
+mesh = SubResource("DrumBrass")
+
+[node name="CoverCentre" type="MeshInstance3D" parent="GearCover3_1"]
+position = Vector3(0, 0.65, 0.204)
+rotation = Vector3(1.5708, 0, 0)
+scale = Vector3(1.26, 0.073, 1.26)
+mesh = SubResource("DrumRust")
+
+[node name="Louvre1" type="MeshInstance3D" parent="GearCover3_1"]
+position = Vector3(0, -0.42, 0.08)
+scale = Vector3(1.72, 0.073, 0.066)
+mesh = SubResource("BoxBrass")
+
+[node name="Louvre2" type="MeshInstance3D" parent="GearCover3_1"]
+position = Vector3(0, -0.67, 0.08)
+scale = Vector3(1.72, 0.073, 0.066)
+mesh = SubResource("BoxBrass")
+
+[node name="Louvre3" type="MeshInstance3D" parent="GearCover3_1"]
+position = Vector3(0, -0.92, 0.08)
+scale = Vector3(1.72, 0.073, 0.066)
+mesh = SubResource("BoxBrass")
+
+[node name="Louvre4" type="MeshInstance3D" parent="GearCover3_1"]
+position = Vector3(0, -1.17, 0.08)
+scale = Vector3(1.72, 0.073, 0.066)
+mesh = SubResource("BoxBrass")
+
+[node name="GearCover3_2" type="Node3D" parent="."]
+position = Vector3(22.859, 21.13, 16)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="PressedPlate" type="MeshInstance3D" parent="GearCover3_2"]
+position = Vector3(0, 0, 0.014)
+scale = Vector3(2.47, 3.58, 0.09)
+mesh = SubResource("BoxGreen")
+
+[node name="InspectionCover" type="MeshInstance3D" parent="GearCover3_2"]
+position = Vector3(0, 0.65, 0.111)
+rotation = Vector3(1.5708, 0, 0)
+scale = Vector3(1.53, 0.15, 1.53)
+mesh = SubResource("DrumBrass")
+
+[node name="CoverCentre" type="MeshInstance3D" parent="GearCover3_2"]
+position = Vector3(0, 0.65, 0.204)
+rotation = Vector3(1.5708, 0, 0)
+scale = Vector3(1.26, 0.073, 1.26)
+mesh = SubResource("DrumRust")
+
+[node name="Louvre1" type="MeshInstance3D" parent="GearCover3_2"]
+position = Vector3(0, -0.42, 0.08)
+scale = Vector3(1.72, 0.073, 0.066)
+mesh = SubResource("BoxBrass")
+
+[node name="Louvre2" type="MeshInstance3D" parent="GearCover3_2"]
+position = Vector3(0, -0.67, 0.08)
+scale = Vector3(1.72, 0.073, 0.066)
+mesh = SubResource("BoxBrass")
+
+[node name="Louvre3" type="MeshInstance3D" parent="GearCover3_2"]
+position = Vector3(0, -0.92, 0.08)
+scale = Vector3(1.72, 0.073, 0.066)
+mesh = SubResource("BoxBrass")
+
+[node name="Louvre4" type="MeshInstance3D" parent="GearCover3_2"]
+position = Vector3(0, -1.17, 0.08)
+scale = Vector3(1.72, 0.073, 0.066)
+mesh = SubResource("BoxBrass")
+
+[node name="GearCover4_1" type="Node3D" parent="."]
+position = Vector3(2.441, 20.51, 5)
+rotation = Vector3(0, -1.5708, 0)
+
+[node name="PressedPlate" type="MeshInstance3D" parent="GearCover4_1"]
+position = Vector3(0, 0, 0.014)
+scale = Vector3(2.47, 3.58, 0.09)
+mesh = SubResource("BoxGreen")
+
+[node name="InspectionCover" type="MeshInstance3D" parent="GearCover4_1"]
+position = Vector3(0, 0.65, 0.111)
+rotation = Vector3(1.5708, 0, 0)
+scale = Vector3(1.53, 0.15, 1.53)
+mesh = SubResource("DrumBrass")
+
+[node name="CoverCentre" type="MeshInstance3D" parent="GearCover4_1"]
+position = Vector3(0, 0.65, 0.204)
+rotation = Vector3(1.5708, 0, 0)
+scale = Vector3(1.26, 0.073, 1.26)
+mesh = SubResource("DrumRust")
+
+[node name="Louvre1" type="MeshInstance3D" parent="GearCover4_1"]
+position = Vector3(0, -0.42, 0.08)
+scale = Vector3(1.72, 0.073, 0.066)
+mesh = SubResource("BoxBrass")
+
+[node name="Louvre2" type="MeshInstance3D" parent="GearCover4_1"]
+position = Vector3(0, -0.67, 0.08)
+scale = Vector3(1.72, 0.073, 0.066)
+mesh = SubResource("BoxBrass")
+
+[node name="Louvre3" type="MeshInstance3D" parent="GearCover4_1"]
+position = Vector3(0, -0.92, 0.08)
+scale = Vector3(1.72, 0.073, 0.066)
+mesh = SubResource("BoxBrass")
+
+[node name="Louvre4" type="MeshInstance3D" parent="GearCover4_1"]
+position = Vector3(0, -1.17, 0.08)
+scale = Vector3(1.72, 0.073, 0.066)
+mesh = SubResource("BoxBrass")
+
+[node name="GearCover4_2" type="Node3D" parent="."]
+position = Vector3(5.759, 20.51, 5)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="PressedPlate" type="MeshInstance3D" parent="GearCover4_2"]
+position = Vector3(0, 0, 0.014)
+scale = Vector3(2.47, 3.58, 0.09)
+mesh = SubResource("BoxGreen")
+
+[node name="InspectionCover" type="MeshInstance3D" parent="GearCover4_2"]
+position = Vector3(0, 0.65, 0.111)
+rotation = Vector3(1.5708, 0, 0)
+scale = Vector3(1.53, 0.15, 1.53)
+mesh = SubResource("DrumBrass")
+
+[node name="CoverCentre" type="MeshInstance3D" parent="GearCover4_2"]
+position = Vector3(0, 0.65, 0.204)
+rotation = Vector3(1.5708, 0, 0)
+scale = Vector3(1.26, 0.073, 1.26)
+mesh = SubResource("DrumRust")
+
+[node name="Louvre1" type="MeshInstance3D" parent="GearCover4_2"]
+position = Vector3(0, -0.42, 0.08)
+scale = Vector3(1.72, 0.073, 0.066)
+mesh = SubResource("BoxBrass")
+
+[node name="Louvre2" type="MeshInstance3D" parent="GearCover4_2"]
+position = Vector3(0, -0.67, 0.08)
+scale = Vector3(1.72, 0.073, 0.066)
+mesh = SubResource("BoxBrass")
+
+[node name="Louvre3" type="MeshInstance3D" parent="GearCover4_2"]
+position = Vector3(0, -0.92, 0.08)
+scale = Vector3(1.72, 0.073, 0.066)
+mesh = SubResource("BoxBrass")
+
+[node name="Louvre4" type="MeshInstance3D" parent="GearCover4_2"]
+position = Vector3(0, -1.17, 0.08)
+scale = Vector3(1.72, 0.073, 0.066)
+mesh = SubResource("BoxBrass")
+
+[node name="LatticeGirder1" instance=ExtResource("lattice_girder") parent="."]
+position = Vector3(2.4, 27.28, 16)
+rotation = Vector3(0, 1.5708, 0)
+scale = Vector3(1.3208, 1, 1)
+
+[node name="LatticeGirder2" instance=ExtResource("lattice_girder") parent="."]
+position = Vector3(10.6, 27.28, 16)
+rotation = Vector3(0, 1.5708, 0)
+scale = Vector3(1.3208, 1, 1)
+
+[node name="LatticeGirder3" instance=ExtResource("lattice_girder") parent="."]
+position = Vector3(18.8, 27.28, 16)
+rotation = Vector3(0, 1.5708, 0)
+scale = Vector3(1.3208, 1, 1)
+
+[node name="GreenFittings" type="MultiMeshInstance3D" parent="."]
+multimesh = SubResource("GreenBatch")
+
+[node name="MintFittings" type="MultiMeshInstance3D" parent="."]
+multimesh = SubResource("MintBatch")

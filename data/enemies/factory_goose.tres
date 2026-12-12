@@ -1,0 +1,32 @@
+[gd_resource type="Resource" format=3 uid="uid://y5j8aiu5da43"]
+
+[ext_resource type="Script" uid="uid://by0ccj0yidt22" path="res://scripts/weapons/part.gd" id="1_t6ip2"]
+[ext_resource type="Resource" uid="uid://c1rmbmhvinfys" path="res://data/parts/heads/head_fish.tres" id="2_pfv4b"]
+[ext_resource type="Resource" uid="uid://bt1d7bpm8cpuc" path="res://data/parts/heads/head_gun.tres" id="3_7qydi"]
+[ext_resource type="Resource" uid="uid://djfh2p4em5fk4" path="res://data/parts/heads/head_eye.tres" id="4_lgk0q"]
+[ext_resource type="Resource" uid="uid://qdjn7huqvlc0" path="res://data/parts/tails/tail_torch.tres" id="6_cxy47"]
+[ext_resource type="Resource" uid="uid://db0i3ah03a622" path="res://data/parts/tails/tail_arrow.tres" id="7_mfalh"]
+[ext_resource type="Script" uid="uid://de54ne1akl0c0" path="res://scripts/enemy/ranged_attack_data.gd" id="Attack"]
+[ext_resource type="Script" uid="uid://ddil5y7qcdfd7" path="res://scripts/enemy/factory_goose_data.gd" id="Data"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/Enemies/factory_egg.tscn" id="Egg"]
+
+[sub_resource type="Resource" id="Profile"]
+script = ExtResource("Attack")
+projectile_scene = ExtResource("Egg")
+projectile_speed = 16.0
+attack_range = 44.0
+
+[resource]
+script = ExtResource("Data")
+attack = SubResource("Profile")
+id = &"factory_goose"
+name = "Goose"
+max_health = 64
+head_pool = Array[ExtResource("1_t6ip2")]([ExtResource("2_pfv4b"), ExtResource("3_7qydi"), ExtResource("4_lgk0q")])
+tail_pool = Array[ExtResource("1_t6ip2")]([ExtResource("6_cxy47"), ExtResource("7_mfalh")])
+odds_head = Array[int]([70, 0, 25, 5, 0])
+odds_tail = Array[int]([0, 80, 20, 0, 0])
+detection_range = 42.0
+preferred_group_size = 16
+attack_damage = 4
+attack_interval = 1.75

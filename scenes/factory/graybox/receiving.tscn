@@ -1,0 +1,171 @@
+[gd_scene format=3 uid="uid://cbdugxdk2q7m"]
+
+[ext_resource type="Material" path="res://scenes/factory/art/works_floor.tres" id="FloorFinish"]
+[ext_resource type="Material" path="res://scenes/factory/art/works_ceiling.tres" id="roof"]
+[ext_resource type="PackedScene" path="res://scenes/factory/art/receiving_art.tscn" id="RoomArt"]
+[ext_resource type="Material" path="res://scenes/factory/graybox/safety.tres" id="safety"]
+[ext_resource type="Material" path="res://scenes/factory/graybox/service.tres" id="service"]
+[ext_resource type="Material" path="res://scenes/factory/art/works_tile.tres" id="shell"]
+[ext_resource type="Material" uid="uid://c1kdy6fwem0a6" path="res://assets/materials/layer1_1/mat_wood_planks.tres" id="Wood"]
+
+[ext_resource type="PackedScene" path="res://scenes/factory/art/window_daylight.tscn" id="WindowDaylight"]
+
+[node name="Receiving" type="Node3D" unique_id=94178710]
+
+[node name="Structure" type="Node3D" parent="." unique_id=1341480573]
+
+[node name="LoadingFloor" type="CSGBox3D" parent="Structure" unique_id=8171733 groups=["factory_encounter_floor"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, -0.225, 12)
+use_collision = true
+size = Vector3(28, 0.45, 24)
+material = ExtResource("FloorFinish")
+
+[node name="Ceiling" type="CSGBox3D" parent="Structure" unique_id=1590931655]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 12.225, 12)
+use_collision = true
+size = Vector3(28, 0.45, 24)
+material = ExtResource("roof")
+
+[node name="BackEnd" type="CSGBox3D" parent="Structure" unique_id=1979219860]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6, 12)
+use_collision = true
+size = Vector3(0.3, 12, 24)
+material = ExtResource("shell")
+
+[node name="SouthEnd" type="CSGBox3D" parent="Structure" unique_id=581980102]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 6, 24)
+use_collision = true
+size = Vector3(28, 12, 0.3)
+material = ExtResource("shell")
+
+[node name="NorthEnd" type="CSGBox3D" parent="Structure" unique_id=545995592]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 6, 0)
+use_collision = true
+size = Vector3(28, 12, 0.3)
+material = ExtResource("shell")
+
+[node name="LoadingShutterPier1" type="CSGBox3D" parent="Structure" unique_id=1401250513]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 6, 4.5)
+use_collision = true
+size = Vector3(0.3, 12, 9)
+material = ExtResource("shell")
+
+[node name="LoadingShutterSill1" type="CSGBox3D" parent="Structure" unique_id=2015851350]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 0.74, 12.5)
+use_collision = true
+size = Vector3(0.3, 1.48, 7)
+material = ExtResource("shell")
+
+[node name="LoadingShutterLintel1" type="CSGBox3D" parent="Structure" unique_id=1352984992]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 9.8, 12.5)
+use_collision = true
+size = Vector3(0.3, 4.4, 7)
+material = ExtResource("shell")
+
+[node name="LoadingShutterEnd" type="CSGBox3D" parent="Structure" unique_id=1523139078]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 6, 20)
+use_collision = true
+size = Vector3(0.3, 12, 8)
+material = ExtResource("shell")
+
+[node name="Route" type="Node3D" parent="." unique_id=1809922234]
+
+[node name="UnloadedPallet" type="CSGBox3D" parent="Route" unique_id=1916727660]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.25, 0.325, 12.6)
+use_collision = true
+size = Vector3(5.5, 0.65, 6.2)
+material = ExtResource("Wood")
+
+[node name="FeedCrate" type="CSGBox3D" parent="Route" unique_id=940798419]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.85, 0.575, 12.5)
+use_collision = true
+size = Vector3(4.5, 1.15, 6.6)
+material = ExtResource("Wood")
+
+[node name="ShutterTakeoff" type="CSGBox3D" parent="Route" unique_id=1463502866]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.75, 0.775, 12.5)
+use_collision = true
+size = Vector3(5.3, 1.55, 6.6)
+material = ExtResource("Wood")
+
+[node name="Recovery" type="Node3D" parent="." unique_id=2103013051]
+
+[node name="PalletApproach" type="CSGBox3D" parent="Recovery" unique_id=1291873887]
+transform = Transform3D(0.9773165, -0.211784, 0, 0.211784, 0.9773165, 0, 0, 0, 1, 7.0339, 0.1686, 12.4)
+use_collision = true
+size = Vector3(3.0696, 0.32, 3.8)
+material = ExtResource("service")
+
+[node name="ReturnToTakeoff" type="CSGBox3D" parent="Recovery" unique_id=1589238479]
+transform = Transform3D(-3.504932e-06, 9.054172e-07, 1, 0.25011593, 0.9682159, 0, -0.9682159, 0.25011593, -3.6199901e-06, 23.3, 0.6201, 18.76)
+use_collision = true
+size = Vector3(6.197, 0.32, 3.1)
+material = ExtResource("service")
+
+[node name="Machines" type="Node3D" parent="." unique_id=977750610]
+
+[node name="PalletStack1" type="CSGBox3D" parent="Machines" unique_id=1321688431]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 1.1, 3.8)
+use_collision = true
+size = Vector3(3.4, 2.2, 3.6)
+material = ExtResource("Wood")
+
+[node name="PalletStack2" type="CSGBox3D" parent="Machines" unique_id=1426919282]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 2.15, 4.3)
+use_collision = true
+size = Vector3(3.4, 4.3, 3.6)
+material = ExtResource("Wood")
+
+[node name="PalletStack3" type="CSGBox3D" parent="Machines" unique_id=1843129967]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.5, 3.4, 3.8)
+use_collision = true
+size = Vector3(3.4, 6.8, 3.6)
+material = ExtResource("Wood")
+
+[node name="Wayfinding" type="Node3D" parent="." unique_id=1757950718]
+
+[node name="SortingShutter" type="Label3D" parent="Wayfinding" unique_id=1441545549]
+transform = Transform3D(-3.6199901e-06, 0, -1, 0, 1, 0, 1, 0, -3.6199901e-06, 27.78, 8.6, 12.6)
+pixel_size = 0.014
+modulate = Color(1, 0.9, 0.66, 1)
+text = "SORTING  /  02"
+font_size = 62
+outline_size = 8
+
+[node name="DockL" type="CSGBox3D" parent="Wayfinding" unique_id=438351340]
+transform = Transform3D(-0.8196522, 0, -0.57286143, 0, 1, 0, 0.57286143, 0, -0.8196522, 6.4836, 0.02, 12.5609)
+size = Vector3(1.52, 0.018, 0.27)
+material = ExtResource("safety")
+
+[node name="DockR" type="CSGBox3D" parent="Wayfinding" unique_id=1555441285]
+transform = Transform3D(-0.8196438, 0, 0.5728735, 0, 1, 0, -0.5728735, 0, -0.8196438, 6.4836, 0.02, 11.8391)
+size = Vector3(1.52, 0.018, 0.27)
+material = ExtResource("safety")
+
+[node name="ShutterL" type="CSGBox3D" parent="Wayfinding" unique_id=1017524026]
+transform = Transform3D(-0.8196522, 0, -0.57286143, 0, 1, 0, 0.57286143, 0, -0.8196522, 23.6836, 1.57, 12.5609)
+size = Vector3(1.52, 0.018, 0.27)
+material = ExtResource("safety")
+
+[node name="ShutterR" type="CSGBox3D" parent="Wayfinding" unique_id=1643127341]
+transform = Transform3D(-0.8196438, 0, 0.5728735, 0, 1, 0, -0.5728735, 0, -0.8196438, 23.6836, 1.57, 11.8391)
+size = Vector3(1.52, 0.018, 0.27)
+material = ExtResource("safety")
+
+[node name="Worklights" type="Node3D" parent="." unique_id=243777499]
+
+[node name="Dock" type="OmniLight3D" parent="Worklights" unique_id=824890554]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 10, 11)
+light_color = Color(1, 0.95, 0.84, 1)
+light_energy = 1.1
+omni_range = 24.0
+
+[node name="RoomArt" parent="." unique_id=1574005487 instance=ExtResource("RoomArt")]
+
+[node name="WindowKey1" parent="Worklights" instance=ExtResource("WindowDaylight")]
+position = Vector3(5.8, 9.45, 0.61)
+rotation = Vector3(-0.58, -2.89, 0)
+
+[node name="WindowKey2" parent="Worklights" instance=ExtResource("WindowDaylight")]
+position = Vector3(22.2, 9.45, 0.61)
+rotation = Vector3(-0.58, -2.89, 0)

@@ -1,0 +1,59 @@
+[gd_scene format=3]
+
+[sub_resource type="SphereShape3D" id="FeetShape"]
+radius = 0.155
+
+[sub_resource type="SphereShape3D" id="BreastShape"]
+radius = 0.305
+
+[sub_resource type="SphereShape3D" id="HeadShape"]
+radius = 0.195
+
+[node name="Ragdoll" type="PhysicalBoneSimulator3D"]
+
+[node name="Feet" type="PhysicalBone3D" parent="."]
+transform = Transform3D(0.023255814, 0, 0, 0, 0, -0.023255814, 0, 0.023255814, 0, 0, 0, 0.003674419)
+collision_layer = 16
+collision_mask = 3
+mass = 0.35
+linear_damp = 0.8
+angular_damp = 3.0
+bone_name = "Body"
+body_offset = Transform3D(0.023255814, 0, 0, 0, 0.023255814, 0, 0, 0, 0.023255814, 0, 0.003674419, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Feet"]
+shape = SubResource("FeetShape")
+
+[node name="Breast" type="PhysicalBone3D" parent="."]
+transform = Transform3D(0.023255814, 0, 0, 0, 0, -0.023255814, 0, 0.023255814, 0, 0, 0, 0.007837209)
+collision_layer = 16
+collision_mask = 3
+mass = 0.9
+linear_damp = 0.8
+angular_damp = 3.0
+bone_name = "Head"
+body_offset = Transform3D(0.023255814, 0, 0, 0, 0.023255814, 0, 0, 0, 0.023255814, 0, 0.002851977, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Breast"]
+shape = SubResource("BreastShape")
+
+[node name="Head" type="PhysicalBone3D" parent="."]
+transform = Transform3D(0.023255814, 0, 0, 0, 0, -0.023255814, 0, 0.023255814, 0, 0, 0, 0.013186047)
+collision_layer = 16
+collision_mask = 3
+mass = 0.25
+linear_damp = 0.8
+angular_damp = 3.0
+bone_name = "Head2"
+body_offset = Transform3D(0.023255814, 0, 0, 0, 0.023255814, 0, 0, 0, 0.023255814, 0, 0.003034953, 0)
+joint_type = 2
+joint_constraints/swing_span = 35.0
+joint_constraints/twist_span = 20.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Head"]
+shape = SubResource("HeadShape")
+
+[node name="HipJoint" type="PinJoint3D" parent="."]
+position = Vector3(0, 0, 0.004985246)
+node_a = NodePath("../Feet")
+node_b = NodePath("../Breast")

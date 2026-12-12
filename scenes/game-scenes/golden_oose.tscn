@@ -1,0 +1,1515 @@
+[gd_scene format=3 uid="uid://dxp44f1g3l52u"]
+
+[ext_resource type="Script" uid="uid://hhd6nd7ujm00" path="res://scripts/environment/enemy_jump_link.gd" id="10_qo5ml"]
+[ext_resource type="PackedScene" path="res://scenes/factory/graybox/boss_room.tscn" id="BossRoom"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/Enemies/factory_chicken.tscn" id="ChickenEnemy"]
+[ext_resource type="NavigationMesh" uid="uid://2kcfl3vprjfw" path="res://scenes/factory/graybox/chicken_navigation.tres" id="ChickenNavigation"]
+[ext_resource type="PackedScene" path="res://scenes/factory/chicken_crossings.tscn" id="Crossings"]
+[ext_resource type="PackedScene" path="res://scenes/factory/dispatch.tscn" id="Dispatch"]
+[ext_resource type="PackedScene" path="res://scenes/factory/graybox/dispatch_bay.tscn" id="DispatchBay"]
+[ext_resource type="Script" uid="uid://ch8v46b5y0jrd" path="res://scenes/factory/factory.gd" id="Factory"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/Enemies/factory_goose.tscn" id="GooseEnemy"]
+[ext_resource type="PackedScene" path="res://scenes/factory/graybox/kettle_hall.tscn" id="KettleHall"]
+[ext_resource type="PackedScene" path="res://scenes/factory/graybox/packing.tscn" id="Packing"]
+[ext_resource type="PackedScene" uid="uid://c2a033uyre4kh" path="res://scenes/prefabs/player.tscn" id="Player"]
+[ext_resource type="PackedScene" uid="uid://cbdugxdk2q7m" path="res://scenes/factory/graybox/receiving.tscn" id="Receiving"]
+[ext_resource type="PackedScene" path="res://scenes/factory/graybox/sorting.tscn" id="Sorting"]
+[ext_resource type="PackedScene" path="res://scenes/factory/survival_rooms.tscn" id="SurvivalRooms"]
+[ext_resource type="Script" path="res://scripts/audio/level_music.gd" id="LevelMusic"]
+[ext_resource type="AudioStream" path="res://assets/Audio/music/music_golden_oose.ogg" id="Jazz"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ReflectedDaylight"]
+sky_top_color = Color(0.6, 0.76, 0.88, 1)
+sky_horizon_color = Color(0.86, 0.9, 0.87, 1)
+ground_bottom_color = Color(0.39, 0.44, 0.45, 1)
+ground_horizon_color = Color(0.78, 0.82, 0.78, 1)
+
+[sub_resource type="Sky" id="WorklightSky"]
+sky_material = SubResource("ReflectedDaylight")
+
+[sub_resource type="Environment" id="FactoryLight"]
+background_mode = 1
+background_color = Color(0.64, 0.76, 0.78, 1)
+sky = SubResource("WorklightSky")
+ambient_light_source = 2
+ambient_light_color = Color(0.88, 0.95, 1, 1)
+ambient_light_sky_contribution = 0.0
+ambient_light_energy = 0.78
+reflected_light_source = 2
+ssao_enabled = true
+ssao_radius = 1.25
+ssao_intensity = 1.45
+
+[node name="GoldenOose" type="Node3D" unique_id=2123928422]
+script = ExtResource("Factory")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1909859909]
+environment = SubResource("FactoryLight")
+
+[node name="Daylight" type="DirectionalLight3D" parent="." unique_id=1950142488]
+transform = Transform3D(0.841901, 0.4325798, -0.32261038, 0, 0.597834, 0.80161995, 0.539632, -0.6748846, 0.50331706, 0, 0, 0)
+light_color = Color(1, 0.95, 0.84, 1)
+light_energy = 0.26
+
+[node name="LevelMusic" type="Node" parent="."]
+script = ExtResource("LevelMusic")
+stream = ExtResource("Jazz")
+duck_under_sounds = true
+
+[node name="SurvivalRooms" parent="." instance=ExtResource("SurvivalRooms")]
+
+[node name="Rooms" type="NavigationRegion3D" parent="." unique_id=502226489]
+navigation_mesh = ExtResource("ChickenNavigation")
+
+[node name="Receiving" parent="Rooms" unique_id=1957988477 instance=ExtResource("Receiving")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -82, 0, 0)
+
+[node name="Sorting" parent="Rooms" unique_id=334367089 instance=ExtResource("Sorting")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -54, 0, 0)
+
+[node name="KettleHall" parent="Rooms" unique_id=903169416 instance=ExtResource("KettleHall")]
+
+[node name="Packing" parent="Rooms" unique_id=1047472271 instance=ExtResource("Packing")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -54, 0, -32)
+
+[node name="BossRoom" parent="Rooms" unique_id=777294550 instance=ExtResource("BossRoom")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -82, 0, -32)
+
+[node name="DispatchBay" parent="Rooms" unique_id=2026401208 instance=ExtResource("DispatchBay")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -86, 0, -32)
+
+[node name="ChickenCrossings" parent="." unique_id=927784026 node_paths=PackedStringArray("region") instance=ExtResource("Crossings")]
+region = NodePath("../Rooms")
+
+[node name="Drop1" type="NavigationLink3D" parent="ChickenCrossings" unique_id=1953035104 groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(-35.7, 24, -26.275002)
+end_position = Vector3(-41.329166, 22.5, -23.025002)
+script = ExtResource("10_qo5ml")
+metadata/generated_drop = true
+
+[node name="Drop2" type="NavigationLink3D" parent="ChickenCrossings" unique_id=1612415301 groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(-34.775, 24, -25.600002)
+end_position = Vector3(-37.275, 22.5, -21.269875)
+script = ExtResource("10_qo5ml")
+metadata/generated_drop = true
+
+[node name="Drop3" type="NavigationLink3D" parent="ChickenCrossings" unique_id=1614711283 groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(-43.608334, 22.5, -19.350002)
+end_position = Vector3(-43.608334, 21, -17.350002)
+script = ExtResource("10_qo5ml")
+metadata/generated_drop = true
+
+[node name="Drop4" type="NavigationLink3D" parent="ChickenCrossings" unique_id=1752575896 groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(-41.025, 22.5, -19.350002)
+end_position = Vector3(-41.025, 21, -17.350002)
+script = ExtResource("10_qo5ml")
+metadata/generated_drop = true
+
+[node name="Drop5" type="NavigationLink3D" parent="ChickenCrossings" unique_id=85226813 groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(-38.44167, 22.5, -19.350002)
+end_position = Vector3(-39.69167, 21, -17.184938)
+script = ExtResource("10_qo5ml")
+metadata/generated_drop = true
+
+[node name="Drop6" type="NavigationLink3D" parent="ChickenCrossings" unique_id=858711028 groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(-45.525, 22.5, -19.350002)
+end_position = Vector3(-44.275, 21, -17.184938)
+script = ExtResource("10_qo5ml")
+metadata/generated_drop = true
+
+[node name="Drop7" type="NavigationLink3D" parent="ChickenCrossings" unique_id=1577624001 groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(-39.350002, 21, -16.150002)
+end_position = Vector3(-31.12276, 18.5, -11.400002)
+travel_cost = 0.55
+script = ExtResource("10_qo5ml")
+metadata/generated_drop = true
+
+[node name="Drop8" type="NavigationLink3D" parent="ChickenCrossings" unique_id=931382741 groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(-43.2125, 21, -15.100001)
+end_position = Vector3(-41.7125, 19.75, -12.501925)
+script = ExtResource("10_qo5ml")
+metadata/generated_drop = true
+
+[node name="Drop9" type="NavigationLink3D" parent="ChickenCrossings" unique_id=1893535949 groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(-40.3375, 21, -15.100001)
+end_position = Vector3(-40.3375, 19.75, -12.600001)
+script = ExtResource("10_qo5ml")
+metadata/generated_drop = true
+
+[node name="Drop10" type="NavigationLink3D" parent="ChickenCrossings" unique_id=656166978 groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(11.599998, 11.6125, -6.3500013)
+end_position = Vector3(6.8499985, 10.5, 1.8772392)
+script = ExtResource("10_qo5ml")
+metadata/generated_drop = true
+
+[node name="Drop11" type="NavigationLink3D" parent="ChickenCrossings" unique_id=378099838 groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(9.921523, 13.25, -12.594186)
+end_position = Vector3(3.9327145, 11.5, -10.067495)
+script = ExtResource("10_qo5ml")
+metadata/generated_drop = true
+
+[node name="Drop12" type="NavigationLink3D" parent="ChickenCrossings" unique_id=918176682 groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(10.149999, 13.25, -11.337502)
+end_position = Vector3(12.149999, 12.875373, -11.337502)
+script = ExtResource("10_qo5ml")
+metadata/generated_drop = true
+
+[node name="Drop13" type="NavigationLink3D" parent="ChickenCrossings" unique_id=1149248602 groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(10.149999, 13.25, -8.712502)
+end_position = Vector3(12.149999, 12.320239, -8.7125025)
+script = ExtResource("10_qo5ml")
+metadata/generated_drop = true
+
+[node name="Drop14" type="NavigationLink3D" parent="ChickenCrossings" unique_id=1935429287 groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(12.1496105, 12.882334, -10.518734)
+end_position = Vector3(3.6569786, 11.5, -10.164881)
+script = ExtResource("10_qo5ml")
+metadata/generated_drop = true
+
+[node name="Drop15" type="NavigationLink3D" parent="ChickenCrossings" unique_id=1855063843 groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(12.249609, 12.13545, -8.118734)
+end_position = Vector3(6.760621, 12, -4.637211)
+script = ExtResource("10_qo5ml")
+metadata/generated_drop = true
+
+[node name="Drop16" type="NavigationLink3D" parent="ChickenCrossings" unique_id=1974289637 groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(12.07461, 13.086528, -12.318736)
+end_position = Vector3(3.6300297, 11.5, -6.9625187)
+script = ExtResource("10_qo5ml")
+metadata/generated_drop = true
+
+[node name="Drop17" type="NavigationLink3D" parent="ChickenCrossings" unique_id=566077365 groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(10.990857, 13.25, -13.211566)
+end_position = Vector3(11.839732, 12.662406, -9.816068)
+script = ExtResource("10_qo5ml")
+metadata/generated_drop = true
+
+[node name="Drop18" type="NavigationLink3D" parent="ChickenCrossings" unique_id=212205872 groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(6.0499983, 13.25, -10.587502)
+end_position = Vector3(4.5499983, 11.5, -10.587502)
+script = ExtResource("10_qo5ml")
+metadata/generated_drop = true
+
+[node name="Drop19" type="NavigationLink3D" parent="ChickenCrossings" unique_id=1434762155 groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(6.0499983, 13.25, -8.462502)
+end_position = Vector3(4.5499983, 11.5, -8.462502)
+script = ExtResource("10_qo5ml")
+metadata/generated_drop = true
+
+[node name="Drop20" type="NavigationLink3D" parent="ChickenCrossings" unique_id=797983869 groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(6.8499985, 13.25, -7.8500013)
+end_position = Vector3(6.8499985, 12, -4.8500013)
+script = ExtResource("10_qo5ml")
+metadata/generated_drop = true
+
+[node name="Drop21" type="NavigationLink3D" parent="ChickenCrossings" unique_id=1453430914 groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(9.349998, 13.25, -7.8500013)
+end_position = Vector3(9.349998, 12, -4.8500013)
+script = ExtResource("10_qo5ml")
+metadata/generated_drop = true
+
+[node name="Drop22" type="NavigationLink3D" parent="ChickenCrossings" unique_id=470673922 groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(-39.850002, 19.75, -11.337502)
+end_position = Vector3(-36.850002, 18.5, -11.337502)
+script = ExtResource("10_qo5ml")
+metadata/generated_drop = true
+
+[node name="Drop23" type="NavigationLink3D" parent="ChickenCrossings" unique_id=443396617 groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(-39.850002, 19.75, -8.712502)
+end_position = Vector3(-36.850002, 18.5, -8.712502)
+script = ExtResource("10_qo5ml")
+metadata/generated_drop = true
+
+[node name="Drop24" type="NavigationLink3D" parent="ChickenCrossings" unique_id=1389898088 groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(-40.275, 19.75, -7.8500013)
+end_position = Vector3(-37.275, 17.452494, -2.6538491)
+travel_cost = 0.55
+script = ExtResource("10_qo5ml")
+metadata/generated_drop = true
+
+[node name="Drop25" type="NavigationLink3D" parent="ChickenCrossings" unique_id=1412539882 groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(-36.3375, 18.5, -6.8500013)
+end_position = Vector3(-36.337505, 17.71313, -4.3500013)
+script = ExtResource("10_qo5ml")
+metadata/generated_drop = true
+
+[node name="Drop26" type="NavigationLink3D" parent="ChickenCrossings" unique_id=489797201 groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(-34.7125, 18.5, -6.8500013)
+end_position = Vector3(-34.7125, 18.243025, -4.3500013)
+script = ExtResource("10_qo5ml")
+metadata/generated_drop = true
+
+[node name="Drop27" type="NavigationLink3D" parent="ChickenCrossings" unique_id=1975430009 groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(-36.7, 18.5, -7.7125015)
+end_position = Vector3(-42.32917, 15.756338, -4.4625015)
+travel_cost = 0.55
+script = ExtResource("10_qo5ml")
+metadata/generated_drop = true
+
+[node name="Drop28" type="NavigationLink3D" parent="ChickenCrossings" unique_id=1979467962 groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(-23.100002, 18.5, -10.150002)
+end_position = Vector3(-19.600002, 16.25, -10.150002)
+travel_cost = 0.55
+script = ExtResource("10_qo5ml")
+metadata/generated_drop = true
+
+[node name="Drop29" type="NavigationLink3D" parent="ChickenCrossings" unique_id=444189283 groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(-23.100002, 18.5, -7.6500015)
+end_position = Vector3(-19.600002, 16.25, -7.6500015)
+travel_cost = 0.55
+script = ExtResource("10_qo5ml")
+metadata/generated_drop = true
+
+[node name="Drop30" type="NavigationLink3D" parent="ChickenCrossings" unique_id=955786534 groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(-6.9000015, 11.5, -6.3500013)
+end_position = Vector3(-2.6500015, 9.25, 1.0112143)
+travel_cost = 0.55
+script = ExtResource("10_qo5ml")
+metadata/generated_drop = true
+
+[node name="Drop31" type="NavigationLink3D" parent="ChickenCrossings" unique_id=2135877056 groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(-4.4000015, 11.5, -6.3500013)
+end_position = Vector3(-4.4000015, 9.25, 1.1499987)
+travel_cost = 0.55
+script = ExtResource("10_qo5ml")
+metadata/generated_drop = true
+
+[node name="Drop32" type="NavigationLink3D" parent="ChickenCrossings" unique_id=116608804 groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(2.3999984, 14.75, -10.212502)
+end_position = Vector3(5.8999987, 13.25, -10.212502)
+script = ExtResource("10_qo5ml")
+metadata/generated_drop = true
+
+[node name="Drop33" type="NavigationLink3D" parent="ChickenCrossings" unique_id=926237722 groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(2.3999984, 14.75, -7.8375015)
+end_position = Vector3(5.8999987, 13.25, -7.8375015)
+script = ExtResource("10_qo5ml")
+metadata/generated_drop = true
+
+[node name="Drop34" type="NavigationLink3D" parent="ChickenCrossings" unique_id=189687617 groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(-2.2000015, 14.75, -7.8375015)
+end_position = Vector3(-8.262179, 14, -4.3375015)
+script = ExtResource("10_qo5ml")
+metadata/generated_drop = true
+
+[node name="Drop35" type="NavigationLink3D" parent="ChickenCrossings" unique_id=1028514600 groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(1.5999985, 11.5, -6.3500013)
+end_position = Vector3(6.3499985, 10.5, 1.8772402)
+script = ExtResource("10_qo5ml")
+metadata/generated_drop = true
+
+[node name="Drop36" type="NavigationLink3D" parent="ChickenCrossings" unique_id=1167100702 groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(4.0999985, 11.5, -6.3500013)
+end_position = Vector3(4.0999985, 10.5, 1.6499987)
+script = ExtResource("10_qo5ml")
+metadata/generated_drop = true
+
+[node name="Drop37" type="NavigationLink3D" parent="ChickenCrossings" unique_id=1471567033 groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(6.5999985, 11.5, -6.3500013)
+end_position = Vector3(6.5999985, 10.5, 1.6499987)
+script = ExtResource("10_qo5ml")
+metadata/generated_drop = true
+
+[node name="Drop38" type="NavigationLink3D" parent="ChickenCrossings" unique_id=1470747492 groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(9.099998, 11.5, -6.3500013)
+end_position = Vector3(9.099998, 10.5, 1.6499987)
+script = ExtResource("10_qo5ml")
+metadata/generated_drop = true
+
+[node name="Drop39" type="NavigationLink3D" parent="ChickenCrossings" unique_id=1360202881 groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(-13.850001, 16.25, -10.025002)
+end_position = Vector3(-10.350001, 16, -10.025002)
+script = ExtResource("10_qo5ml")
+metadata/generated_drop = true
+
+[node name="Drop40" type="NavigationLink3D" parent="ChickenCrossings" unique_id=124072243 groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(-13.850001, 16.25, -7.7750015)
+end_position = Vector3(-10.350001, 16, -7.7750015)
+script = ExtResource("10_qo5ml")
+metadata/generated_drop = true
+
+[node name="Drop41" type="NavigationLink3D" parent="ChickenCrossings" unique_id=1108856886 groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(-14.4416685, 16.25, -7.1000013)
+end_position = Vector3(-11.6916685, 14, -2.3368616)
+travel_cost = 0.55
+script = ExtResource("10_qo5ml")
+metadata/generated_drop = true
+
+[node name="Drop42" type="NavigationLink3D" parent="ChickenCrossings" unique_id=883669841 groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(-5.6000013, 16, -10.087502)
+end_position = Vector3(-2.6000013, 14.75, -10.087502)
+script = ExtResource("10_qo5ml")
+metadata/generated_drop = true
+
+[node name="Drop43" type="NavigationLink3D" parent="ChickenCrossings" unique_id=389655083 groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(-5.6000013, 16, -7.9625015)
+end_position = Vector3(-2.6000013, 14.75, -7.9625015)
+script = ExtResource("10_qo5ml")
+metadata/generated_drop = true
+
+[node name="Drop44" type="NavigationLink3D" parent="ChickenCrossings" unique_id=1091073574 groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(-9.275002, 16, -7.3500013)
+end_position = Vector3(-9.275002, 14, -4.3500013)
+script = ExtResource("10_qo5ml")
+metadata/generated_drop = true
+
+[node name="Drop45" type="NavigationLink3D" parent="ChickenCrossings" unique_id=849922746 groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(-6.5250015, 16, -7.3500013)
+end_position = Vector3(-8.275002, 14, -4.3189125)
+script = ExtResource("10_qo5ml")
+metadata/generated_drop = true
+
+[node name="Drop46" type="NavigationLink3D" parent="ChickenCrossings" unique_id=1388775943 groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(14.171523, 21.5, -5.455817)
+end_position = Vector3(1.7680502, 19.25, -3.905383)
+travel_cost = 0.55
+script = ExtResource("10_qo5ml")
+metadata/generated_drop = true
+
+[node name="Drop47" type="NavigationLink3D" parent="ChickenCrossings" unique_id=541285098 groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(-47.9, 24, -6.7000017)
+end_position = Vector3(-43.15, 21, -14.927243)
+travel_cost = 0.55
+script = ExtResource("10_qo5ml")
+metadata/generated_drop = true
+
+[node name="Drop48" type="NavigationLink3D" parent="ChickenCrossings" unique_id=1082332127 groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(-44.025, 15.208332, -2.8500016)
+end_position = Vector3(-44.025005, 14.5, -1.3500013)
+script = ExtResource("10_qo5ml")
+metadata/generated_drop = true
+
+[node name="Drop49" type="NavigationLink3D" parent="ChickenCrossings" unique_id=689144816 groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(-41.275, 16.124998, -2.8500016)
+end_position = Vector3(-41.275005, 14.5, -1.3500013)
+script = ExtResource("10_qo5ml")
+metadata/generated_drop = true
+
+[node name="Drop50" type="NavigationLink3D" parent="ChickenCrossings" unique_id=1013040657 groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(-38.525, 17.039673, -2.8500016)
+end_position = Vector3(-38.525005, 14.5, -1.3500013)
+travel_cost = 0.55
+script = ExtResource("10_qo5ml")
+metadata/generated_drop = true
+
+[node name="Drop51" type="NavigationLink3D" parent="ChickenCrossings" unique_id=1252934352 groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(-44.25, 15.133332, -4.2000017)
+end_position = Vector3(-43.250004, 14.5, -5.9320526)
+script = ExtResource("10_qo5ml")
+metadata/generated_drop = true
+
+[node name="Drop52" type="NavigationLink3D" parent="ChickenCrossings" unique_id=250053635 groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(-41.95, 15.886955, -4.2000017)
+end_position = Vector3(-41.95, 14.5, -5.7000017)
+script = ExtResource("10_qo5ml")
+metadata/generated_drop = true
+
+[node name="Drop53" type="NavigationLink3D" parent="ChickenCrossings" unique_id=674285790 groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(-39.65, 16.636955, -4.2000017)
+end_position = Vector3(-39.65, 14.5, -5.7000017)
+travel_cost = 0.55
+script = ExtResource("10_qo5ml")
+metadata/generated_drop = true
+
+[node name="Drop54" type="NavigationLink3D" parent="ChickenCrossings" unique_id=229730055 groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(-37.350002, 17.386955, -4.2000017)
+end_position = Vector3(-37.350006, 14.5, -5.7000017)
+travel_cost = 0.55
+script = ExtResource("10_qo5ml")
+metadata/generated_drop = true
+
+[node name="Drop55" type="NavigationLink3D" parent="ChickenCrossings" unique_id=1796750456 groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(-0.08864114, 19.25, -0.7204788)
+end_position = Vector3(-3.2548933, 16.5, 7.1677933)
+travel_cost = 0.55
+script = ExtResource("10_qo5ml")
+metadata/generated_drop = true
+
+[node name="Drop56" type="NavigationLink3D" parent="ChickenCrossings" unique_id=1960547212 groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(-1.4003865, 19.25, -1.0244242)
+end_position = Vector3(-2.0761588, 16.5, 9.453807)
+travel_cost = 0.55
+script = ExtResource("10_qo5ml")
+metadata/generated_drop = true
+
+[node name="Drop57" type="NavigationLink3D" parent="ChickenCrossings" unique_id=729695793 groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(-22.900002, 20.25, -4.4500017)
+end_position = Vector3(-22.900002, 18.5, -6.4500017)
+script = ExtResource("10_qo5ml")
+metadata/generated_drop = true
+
+[node name="Drop58" type="NavigationLink3D" parent="ChickenCrossings" unique_id=558392547 groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(-11.329524, 14, -2.3386412)
+end_position = Vector3(-20.609844, 11.5, -6.0636435)
+travel_cost = 0.55
+script = ExtResource("10_qo5ml")
+metadata/generated_drop = true
+
+[node name="Drop59" type="NavigationLink3D" parent="ChickenCrossings" unique_id=1643561136 groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(-7.7215266, 14, -2.8441858)
+end_position = Vector3(-3.3362641, 11.5, -6.163745)
+travel_cost = 0.55
+script = ExtResource("10_qo5ml")
+metadata/generated_drop = true
+
+[node name="Drop60" type="NavigationLink3D" parent="ChickenCrossings" unique_id=1687844373 groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(-8.306114, 14, -4.0486107)
+end_position = Vector3(-6.7443767, 11.5, -6.0007825)
+travel_cost = 0.55
+script = ExtResource("10_qo5ml")
+metadata/generated_drop = true
+
+[node name="Drop61" type="NavigationLink3D" parent="ChickenCrossings" unique_id=716538006 groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(-11.0255785, 14, -3.6503863)
+end_position = Vector3(-14.769805, 11.5, -6.1465373)
+travel_cost = 0.55
+script = ExtResource("10_qo5ml")
+metadata/generated_drop = true
+
+[node name="Drop62" type="NavigationLink3D" parent="ChickenCrossings" unique_id=574589409 groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(-9.725307, 14, -4.327754)
+end_position = Vector3(-9.946171, 11.5, -6.3155212)
+travel_cost = 0.55
+script = ExtResource("10_qo5ml")
+metadata/generated_drop = true
+
+[node name="Drop63" type="NavigationLink3D" parent="ChickenCrossings" unique_id=1006578764 groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(7.5999985, 12, -4.4500017)
+end_position = Vector3(7.5999985, 11.5, -5.9500017)
+script = ExtResource("10_qo5ml")
+metadata/generated_drop = true
+
+[node name="Drop64" type="NavigationLink3D" parent="ChickenCrossings" unique_id=1291759162 groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(9.599998, 12, -4.4500017)
+end_position = Vector3(9.599998, 11.5, -5.9500017)
+script = ExtResource("10_qo5ml")
+metadata/generated_drop = true
+
+[node name="Drop65" type="NavigationLink3D" parent="ChickenCrossings" unique_id=1668339385 groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(7.0499983, 12, -3.9000015)
+end_position = Vector3(3.5858965, 11.5, -5.9000015)
+script = ExtResource("10_qo5ml")
+metadata/generated_drop = true
+
+[node name="Drop66" type="NavigationLink3D" parent="ChickenCrossings" unique_id=2111206858 groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(7.0499983, 12, -1.9000015)
+end_position = Vector3(0.12179518, 9.25, 2.0999985)
+travel_cost = 0.55
+script = ExtResource("10_qo5ml")
+metadata/generated_drop = true
+
+[node name="Drop67" type="NavigationLink3D" parent="ChickenCrossings" unique_id=197772868 groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(7.5999985, 12, -1.3500016)
+end_position = Vector3(7.5999985, 10.5, 1.6499984)
+script = ExtResource("10_qo5ml")
+metadata/generated_drop = true
+
+[node name="Drop68" type="NavigationLink3D" parent="ChickenCrossings" unique_id=1866172065 groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(9.599998, 12, -1.3500016)
+end_position = Vector3(7.8499985, 10.5, 1.6810873)
+script = ExtResource("10_qo5ml")
+metadata/generated_drop = true
+
+[node name="Drop69" type="NavigationLink3D" parent="ChickenCrossings" unique_id=973408707 groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(16.474998, 1.770834, 2.8999984)
+end_position = Vector3(17.474998, 0.5, 4.632049)
+script = ExtResource("10_qo5ml")
+metadata/generated_drop = true
+
+[node name="Drop70" type="NavigationLink3D" parent="ChickenCrossings" unique_id=2102175543 groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(18.224998, 1.0902786, 2.8999984)
+end_position = Vector3(17.224998, 0.5, 4.6320496)
+script = ExtResource("10_qo5ml")
+metadata/generated_drop = true
+
+[node name="Drop71" type="NavigationLink3D" parent="ChickenCrossings" unique_id=413019808 groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(12.835007, 3.2423534, 1.3414154)
+end_position = Vector3(12.88498, 0.49999997, -0.15775192)
+travel_cost = 0.55
+script = ExtResource("10_qo5ml")
+metadata/generated_drop = true
+
+[node name="Drop72" type="NavigationLink3D" parent="ChickenCrossings" unique_id=934693386 groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(15.335007, 2.2423534, 1.4247487)
+end_position = Vector3(15.384979, 0.5, -0.074418664)
+script = ExtResource("10_qo5ml")
+metadata/generated_drop = true
+
+[node name="Drop73" type="NavigationLink3D" parent="ChickenCrossings" unique_id=1490266973 groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(17.835007, 1.2423534, 1.508082)
+end_position = Vector3(17.88498, 0.5, 0.008914709)
+script = ExtResource("10_qo5ml")
+metadata/generated_drop = true
+
+[node name="Drop74" type="NavigationLink3D" parent="ChickenCrossings" unique_id=245345808 groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(-13.200002, 7.75, 1.4749985)
+end_position = Vector3(-16.7, 6.5, 1.4749985)
+script = ExtResource("10_qo5ml")
+metadata/generated_drop = true
+
+[node name="Drop75" type="NavigationLink3D" parent="ChickenCrossings" unique_id=203296046 groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(-13.200002, 7.75, 3.7249985)
+end_position = Vector3(-16.7, 6.5, 3.7249985)
+script = ExtResource("10_qo5ml")
+metadata/generated_drop = true
+
+[node name="Drop76" type="NavigationLink3D" parent="ChickenCrossings" unique_id=1146425611 groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(-17.100002, 6.5, 1.7874985)
+end_position = Vector3(-15.600002, 3.75, 1.7874985)
+travel_cost = 0.55
+script = ExtResource("10_qo5ml")
+metadata/generated_drop = true
+
+[node name="Drop77" type="NavigationLink3D" parent="ChickenCrossings" unique_id=689530217 groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(-17.100002, 6.5, 4.1624985)
+end_position = Vector3(-15.600002, 3.75, 4.1624985)
+travel_cost = 0.55
+script = ExtResource("10_qo5ml")
+metadata/generated_drop = true
+
+[node name="Drop78" type="NavigationLink3D" parent="ChickenCrossings" unique_id=2028425728 groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(-25.411247, 6.5, 5.118889)
+end_position = Vector3(-25.361263, 6.153808, 7.118264)
+script = ExtResource("10_qo5ml")
+metadata/generated_drop = true
+
+[node name="Drop79" type="NavigationLink3D" parent="ChickenCrossings" unique_id=94059625 groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(-22.911247, 6.5, 5.056389)
+end_position = Vector3(-22.861265, 5.357023, 7.055764)
+script = ExtResource("10_qo5ml")
+metadata/generated_drop = true
+
+[node name="Drop80" type="NavigationLink3D" parent="ChickenCrossings" unique_id=1231348514 groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(-20.411247, 6.5, 4.993889)
+end_position = Vector3(-20.361263, 4.5602365, 6.993264)
+script = ExtResource("10_qo5ml")
+metadata/generated_drop = true
+
+[node name="Drop81" type="NavigationLink3D" parent="ChickenCrossings" unique_id=830978145 groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(-17.911247, 6.5, 4.931389)
+end_position = Vector3(-17.873758, 3.8215415, 6.4309206)
+travel_cost = 0.55
+script = ExtResource("10_qo5ml")
+metadata/generated_drop = true
+
+[node name="Drop82" type="NavigationLink3D" parent="ChickenCrossings" unique_id=227443889 groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(-53.2, 15.75, 2.2718735)
+end_position = Vector3(-55.2, 12.75, 2.2718735)
+travel_cost = 0.55
+script = ExtResource("10_qo5ml")
+metadata/generated_drop = true
+
+[node name="Drop83" type="NavigationLink3D" parent="ChickenCrossings" unique_id=372017229 groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(-53.2, 15.75, 5.1156235)
+end_position = Vector3(-55.2, 12.75, 5.1156235)
+travel_cost = 0.55
+script = ExtResource("10_qo5ml")
+metadata/generated_drop = true
+
+[node name="Drop84" type="NavigationLink3D" parent="ChickenCrossings" unique_id=1593875279 groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(-53.2, 15.75, 7.9593735)
+end_position = Vector3(-55.2, 12.75, 7.9593735)
+travel_cost = 0.55
+script = ExtResource("10_qo5ml")
+metadata/generated_drop = true
+
+[node name="Drop85" type="NavigationLink3D" parent="ChickenCrossings" unique_id=1514355478 groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(-53.2, 15.75, 10.803123)
+end_position = Vector3(-55.2, 12.75, 10.803123)
+travel_cost = 0.55
+script = ExtResource("10_qo5ml")
+metadata/generated_drop = true
+
+[node name="Drop86" type="NavigationLink3D" parent="ChickenCrossings" unique_id=217809991 groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(-53.2, 15.75, 13.646873)
+end_position = Vector3(-55.2, 12.75, 13.646873)
+travel_cost = 0.55
+script = ExtResource("10_qo5ml")
+metadata/generated_drop = true
+
+[node name="Drop87" type="NavigationLink3D" parent="ChickenCrossings" unique_id=881261064 groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(-53.2, 15.75, 16.490623)
+end_position = Vector3(-55.2, 12.75, 16.490623)
+travel_cost = 0.55
+script = ExtResource("10_qo5ml")
+metadata/generated_drop = true
+
+[node name="Drop88" type="NavigationLink3D" parent="ChickenCrossings" unique_id=457598854 groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(-53.2, 15.75, 19.334373)
+end_position = Vector3(-55.2, 12.75, 19.334373)
+travel_cost = 0.55
+script = ExtResource("10_qo5ml")
+metadata/generated_drop = true
+
+[node name="Drop89" type="NavigationLink3D" parent="ChickenCrossings" unique_id=137976911 groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(-53.2, 15.75, 22.178123)
+end_position = Vector3(-55.2, 12.75, 22.178123)
+travel_cost = 0.55
+script = ExtResource("10_qo5ml")
+metadata/generated_drop = true
+
+[node name="Drop90" type="NavigationLink3D" parent="ChickenCrossings" unique_id=256818170 groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(-5.2000017, 9.25, 1.9749985)
+end_position = Vector3(-8.700002, 7.75, 1.9749985)
+script = ExtResource("10_qo5ml")
+metadata/generated_drop = true
+
+[node name="Drop91" type="NavigationLink3D" parent="ChickenCrossings" unique_id=838829227 groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(-5.2000017, 9.25, 4.2249985)
+end_position = Vector3(-8.700002, 7.75, 4.2249985)
+script = ExtResource("10_qo5ml")
+metadata/generated_drop = true
+
+[node name="Drop92" type="NavigationLink3D" parent="ChickenCrossings" unique_id=211974730 groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(-48.74375, 6, 4.6499987)
+end_position = Vector3(-48.74375, 4.5, 6.6499987)
+script = ExtResource("10_qo5ml")
+metadata/generated_drop = true
+
+[node name="Drop93" type="NavigationLink3D" parent="ChickenCrossings" unique_id=1482958232 groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(-45.93125, 6, 4.6499987)
+end_position = Vector3(-45.93125, 4.5, 6.6499987)
+script = ExtResource("10_qo5ml")
+metadata/generated_drop = true
+
+[node name="Drop94" type="NavigationLink3D" parent="ChickenCrossings" unique_id=221957917 groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(-43.11875, 6, 4.6499987)
+end_position = Vector3(-43.11875, 3.5, 10.649999)
+travel_cost = 0.55
+script = ExtResource("10_qo5ml")
+metadata/generated_drop = true
+
+[node name="Drop95" type="NavigationLink3D" parent="ChickenCrossings" unique_id=1893402106 groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(-40.30625, 6, 4.6499987)
+end_position = Vector3(-40.30625, 3.5, 10.649999)
+travel_cost = 0.55
+script = ExtResource("10_qo5ml")
+metadata/generated_drop = true
+
+[node name="Drop96" type="NavigationLink3D" parent="ChickenCrossings" unique_id=516207657 groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(3.7999985, 10.5, 2.6624985)
+end_position = Vector3(0.29999852, 9.25, 2.6624985)
+script = ExtResource("10_qo5ml")
+metadata/generated_drop = true
+
+[node name="Drop97" type="NavigationLink3D" parent="ChickenCrossings" unique_id=1527378015 groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(3.7999985, 10.5, 4.7874985)
+end_position = Vector3(0.29999852, 9.25, 4.7874985)
+script = ExtResource("10_qo5ml")
+metadata/generated_drop = true
+
+[node name="Drop98" type="NavigationLink3D" parent="ChickenCrossings" unique_id=197430760 groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(-74.025, 2.5, 2.7999985)
+end_position = Vector3(-74.025, 0.5, 1.2999983)
+script = ExtResource("10_qo5ml")
+metadata/generated_drop = true
+
+[node name="Drop99" type="NavigationLink3D" parent="ChickenCrossings" unique_id=360797152 groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(-73.1, 2.5, 3.8499985)
+end_position = Vector3(-71.6, 0.5, 3.8499985)
+script = ExtResource("10_qo5ml")
+metadata/generated_drop = true
+
+[node name="Drop100" type="NavigationLink3D" parent="ChickenCrossings" unique_id=400437647 groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(-74.950005, 2.5, 3.8499985)
+end_position = Vector3(-76.450005, 0.5, 3.8499985)
+script = ExtResource("10_qo5ml")
+metadata/generated_drop = true
+
+[node name="Drop101" type="NavigationLink3D" parent="ChickenCrossings" unique_id=1651345818 groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(-74.025, 2.5, 4.8999987)
+end_position = Vector3(-74.025, 1, 10.899999)
+script = ExtResource("10_qo5ml")
+metadata/generated_drop = true
+
+[node name="Drop102" type="NavigationLink3D" parent="ChickenCrossings" unique_id=892433960 groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(-62.45, 7.25, 3.8499985)
+end_position = Vector3(-65.95, 4.75, 3.8499985)
+travel_cost = 0.55
+script = ExtResource("10_qo5ml")
+metadata/generated_drop = true
+
+[node name="Drop103" type="NavigationLink3D" parent="ChickenCrossings" unique_id=2051073603 groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(-67.950005, 4.75, 4.3499985)
+end_position = Vector3(-72.950005, 2.5, 4.3499985)
+travel_cost = 0.55
+script = ExtResource("10_qo5ml")
+metadata/generated_drop = true
+
+[node name="Drop104" type="NavigationLink3D" parent="ChickenCrossings" unique_id=1310649460 groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(-67.025, 4.75, 5.3999987)
+end_position = Vector3(-61.275, 2, 15.359291)
+travel_cost = 0.55
+script = ExtResource("10_qo5ml")
+metadata/generated_drop = true
+
+[node name="Drop105" type="NavigationLink3D" parent="ChickenCrossings" unique_id=620705019 groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(-48.95, 4.5, 7.7249985)
+end_position = Vector3(-57.177242, 2, 12.474998)
+travel_cost = 0.55
+script = ExtResource("10_qo5ml")
+metadata/generated_drop = true
+
+[node name="Drop106" type="NavigationLink3D" parent="ChickenCrossings" unique_id=1693841165 groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(-47.9, 4.5, 8.399999)
+end_position = Vector3(-47.9, 2.5, 10.399999)
+script = ExtResource("10_qo5ml")
+metadata/generated_drop = true
+
+[node name="Drop107" type="NavigationLink3D" parent="ChickenCrossings" unique_id=534347697 groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(-44.9, 4.5, 8.399999)
+end_position = Vector3(-44.9, 3.5, 10.399999)
+script = ExtResource("10_qo5ml")
+metadata/generated_drop = true
+
+[node name="Drop108" type="NavigationLink3D" parent="ChickenCrossings" unique_id=1783413356 groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(-4.901377, 16.5, 7.2826843)
+end_position = Vector3(-7.5112276, 14, -1.8517933)
+travel_cost = 0.55
+script = ExtResource("10_qo5ml")
+metadata/generated_drop = true
+
+[node name="Drop109" type="NavigationLink3D" parent="ChickenCrossings" unique_id=1164247306 groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(-58.100002, 1.3125006, 18.099998)
+end_position = Vector3(-56.600002, 0.5, 18.099998)
+script = ExtResource("10_qo5ml")
+metadata/generated_drop = true
+
+[node name="Drop110" type="NavigationLink3D" parent="ChickenCrossings" unique_id=1346568103 groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(-59.45, 1.3125005, 18.099998)
+end_position = Vector3(-60.95, 0.5, 18.099997)
+script = ExtResource("10_qo5ml")
+metadata/generated_drop = true
+
+[node name="Drop111" type="NavigationLink3D" parent="ChickenCrossings" unique_id=495902188 groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(-65.025, 1.5, 10.049998)
+end_position = Vector3(-65.025, 0.5, 8.549998)
+script = ExtResource("10_qo5ml")
+metadata/generated_drop = true
+
+[node name="Drop112" type="NavigationLink3D" parent="ChickenCrossings" unique_id=641249730 groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(-63.275, 1.5, 10.049998)
+end_position = Vector3(-63.275, 0.5, 8.549998)
+script = ExtResource("10_qo5ml")
+metadata/generated_drop = true
+
+[node name="Drop113" type="NavigationLink3D" parent="ChickenCrossings" unique_id=609963960 groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(-62.850002, 1.5, 11.037498)
+end_position = Vector3(-55.350002, 0.5, 11.037498)
+script = ExtResource("10_qo5ml")
+metadata/generated_drop = true
+
+[node name="Drop114" type="NavigationLink3D" parent="ChickenCrossings" unique_id=1145380557 groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(-62.850002, 1.5, 13.912498)
+end_position = Vector3(-55.350002, 0.5, 13.912498)
+script = ExtResource("10_qo5ml")
+metadata/generated_drop = true
+
+[node name="Drop115" type="NavigationLink3D" parent="ChickenCrossings" unique_id=1994713064 groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(-65.450005, 1.5, 11.037498)
+end_position = Vector3(-68.450005, 1, 11.037498)
+script = ExtResource("10_qo5ml")
+metadata/generated_drop = true
+
+[node name="Drop116" type="NavigationLink3D" parent="ChickenCrossings" unique_id=1840585756 groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(-65.450005, 1.5, 13.912498)
+end_position = Vector3(-68.450005, 1, 13.912498)
+script = ExtResource("10_qo5ml")
+metadata/generated_drop = true
+
+[node name="Drop117" type="NavigationLink3D" parent="ChickenCrossings" unique_id=1912720382 groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(-65.025, 1.5, 14.899999)
+end_position = Vector3(-65.025, 0.49999997, 16.399998)
+script = ExtResource("10_qo5ml")
+metadata/generated_drop = true
+
+[node name="Drop118" type="NavigationLink3D" parent="ChickenCrossings" unique_id=292413466 groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(-63.275, 1.5, 14.899999)
+end_position = Vector3(-63.275, 0.49999997, 16.399998)
+script = ExtResource("10_qo5ml")
+metadata/generated_drop = true
+
+[node name="Drop119" type="NavigationLink3D" parent="ChickenCrossings" unique_id=1898664393 groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(-59.45, 1.7500004, 16.474998)
+end_position = Vector3(-60.95, 0.49999997, 16.474997)
+script = ExtResource("10_qo5ml")
+metadata/generated_drop = true
+
+[node name="Drop120" type="NavigationLink3D" parent="ChickenCrossings" unique_id=2026943664 groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(-58.100002, 1.7500004, 16.474998)
+end_position = Vector3(-56.600002, 0.5, 16.474997)
+script = ExtResource("10_qo5ml")
+metadata/generated_drop = true
+
+[node name="Drop121" type="NavigationLink3D" parent="ChickenCrossings" unique_id=717930709 groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(-60.576023, 2, 15.031121)
+end_position = Vector3(-60.90482, 0.49999997, 17.003908)
+script = ExtResource("10_qo5ml")
+metadata/generated_drop = true
+
+[node name="Drop122" type="NavigationLink3D" parent="ChickenCrossings" unique_id=1046136546 groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(-60.95, 2, 11.037498)
+end_position = Vector3(-68.45, 1, 11.037498)
+script = ExtResource("10_qo5ml")
+metadata/generated_drop = true
+
+[node name="Drop123" type="NavigationLink3D" parent="ChickenCrossings" unique_id=1860974462 groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(-60.95, 2, 13.912498)
+end_position = Vector3(-68.45, 1, 13.912498)
+script = ExtResource("10_qo5ml")
+metadata/generated_drop = true
+
+[node name="Drop124" type="NavigationLink3D" parent="ChickenCrossings" unique_id=219268982 groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(-57.350002, 2, 11.037498)
+end_position = Vector3(-55.850002, 0.5, 11.037498)
+script = ExtResource("10_qo5ml")
+metadata/generated_drop = true
+
+[node name="Drop125" type="NavigationLink3D" parent="ChickenCrossings" unique_id=409097566 groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(-57.350002, 2, 13.912498)
+end_position = Vector3(-55.850002, 0.5, 13.912498)
+script = ExtResource("10_qo5ml")
+metadata/generated_drop = true
+
+[node name="Drop126" type="NavigationLink3D" parent="ChickenCrossings" unique_id=1213968629 groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(-60.275, 2, 10.049998)
+end_position = Vector3(-60.275, 0.5, 8.549998)
+script = ExtResource("10_qo5ml")
+metadata/generated_drop = true
+
+[node name="Drop127" type="NavigationLink3D" parent="ChickenCrossings" unique_id=880447095 groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(-58.025, 2, 10.049998)
+end_position = Vector3(-58.025, 0.5, 8.549998)
+script = ExtResource("10_qo5ml")
+metadata/generated_drop = true
+
+[node name="Drop128" type="NavigationLink3D" parent="ChickenCrossings" unique_id=1642008961 groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(-48.350002, 1.1875005, 19.974998)
+end_position = Vector3(-46.850002, 0.49999997, 19.974998)
+script = ExtResource("10_qo5ml")
+metadata/generated_drop = true
+
+[node name="Drop129" type="NavigationLink3D" parent="ChickenCrossings" unique_id=2144601456 groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(-48.350002, 2.0625002, 17.224998)
+end_position = Vector3(-46.850002, 0.49999997, 17.224998)
+script = ExtResource("10_qo5ml")
+metadata/generated_drop = true
+
+[node name="Drop130" type="NavigationLink3D" parent="ChickenCrossings" unique_id=1567517433 groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(-49.887966, 1.180999, 19.995432)
+end_position = Vector3(-51.386417, 0.5, 19.927319)
+script = ExtResource("10_qo5ml")
+metadata/generated_drop = true
+
+[node name="Drop131" type="NavigationLink3D" parent="ChickenCrossings" unique_id=536683576 groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(-49.762966, 2.0559988, 17.245432)
+end_position = Vector3(-51.261417, 0.5, 17.17732)
+script = ExtResource("10_qo5ml")
+metadata/generated_drop = true
+
+[node name="Drop132" type="NavigationLink3D" parent="ChickenCrossings" unique_id=1227562606 groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(-52.71136, 2.5, 15.029521)
+end_position = Vector3(-52.994205, 0.5, 17.00942)
+script = ExtResource("10_qo5ml")
+metadata/generated_drop = true
+
+[node name="Drop133" type="NavigationLink3D" parent="ChickenCrossings" unique_id=1791102975 groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(-50.96136, 2.5, 15.279521)
+end_position = Vector3(-51.173492, 0.5, 16.764444)
+script = ExtResource("10_qo5ml")
+metadata/generated_drop = true
+
+[node name="Drop134" type="NavigationLink3D" parent="ChickenCrossings" unique_id=1943392518 groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(-53.2, 2.5, 11.599998)
+end_position = Vector3(-57.2, 2, 11.599998)
+script = ExtResource("10_qo5ml")
+metadata/generated_drop = true
+
+[node name="Drop135" type="NavigationLink3D" parent="ChickenCrossings" unique_id=1222674387 groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(-53.2, 2.5, 14.099998)
+end_position = Vector3(-57.2, 2, 14.099998)
+script = ExtResource("10_qo5ml")
+metadata/generated_drop = true
+
+[node name="Drop136" type="NavigationLink3D" parent="ChickenCrossings" unique_id=611794454 groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(-47.850002, 2.5, 11.662498)
+end_position = Vector3(-46.350002, 0.5, 11.662498)
+script = ExtResource("10_qo5ml")
+metadata/generated_drop = true
+
+[node name="Drop137" type="NavigationLink3D" parent="ChickenCrossings" unique_id=1339962427 groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(-47.850002, 2.5, 14.287498)
+end_position = Vector3(-46.350002, 0.49999997, 14.287498)
+travel_cost = 0.55
+script = ExtResource("10_qo5ml")
+metadata/generated_drop = true
+
+[node name="Drop138" type="NavigationLink3D" parent="ChickenCrossings" unique_id=266001948 groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(-52.608334, 2.5, 10.799998)
+end_position = Vector3(-52.608334, 0.5, 9.299998)
+script = ExtResource("10_qo5ml")
+metadata/generated_drop = true
+
+[node name="Drop139" type="NavigationLink3D" parent="ChickenCrossings" unique_id=789065375 groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(-50.525, 2.5, 10.799998)
+end_position = Vector3(-50.525, 0.5, 9.299998)
+script = ExtResource("10_qo5ml")
+metadata/generated_drop = true
+
+[node name="Drop140" type="NavigationLink3D" parent="ChickenCrossings" unique_id=1566769650 groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(-48.44167, 2.5, 10.799998)
+end_position = Vector3(-48.44167, 0.5, 9.299998)
+script = ExtResource("10_qo5ml")
+metadata/generated_drop = true
+
+[node name="Drop141" type="NavigationLink3D" parent="ChickenCrossings" unique_id=1781986336 groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(-39.600002, 3.5, 11.662498)
+end_position = Vector3(-34.600002, 0.49999997, 11.662498)
+travel_cost = 0.55
+script = ExtResource("10_qo5ml")
+metadata/generated_drop = true
+
+[node name="Drop142" type="NavigationLink3D" parent="ChickenCrossings" unique_id=2031962607 groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(-39.600002, 3.5, 14.287498)
+end_position = Vector3(-35.269875, 0.49999997, 16.787498)
+travel_cost = 0.55
+script = ExtResource("10_qo5ml")
+metadata/generated_drop = true
+
+[node name="Drop143" type="NavigationLink3D" parent="ChickenCrossings" unique_id=19063058 groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(-44.7, 3.5, 11.662498)
+end_position = Vector3(-47.7, 2.5, 11.662498)
+script = ExtResource("10_qo5ml")
+metadata/generated_drop = true
+
+[node name="Drop144" type="NavigationLink3D" parent="ChickenCrossings" unique_id=50582814 groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(-44.7, 3.5, 14.287498)
+end_position = Vector3(-47.7, 2.5, 14.287498)
+script = ExtResource("10_qo5ml")
+metadata/generated_drop = true
+
+[node name="Drop145" type="NavigationLink3D" parent="ChickenCrossings" unique_id=742954854 groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(-43.65, 3.5, 15.149999)
+end_position = Vector3(-47.65, 0.65897477, 22.078201)
+travel_cost = 0.55
+script = ExtResource("10_qo5ml")
+metadata/generated_drop = true
+
+[node name="Drop146" type="NavigationLink3D" parent="ChickenCrossings" unique_id=1996060552 groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(-40.65, 3.5, 15.149999)
+end_position = Vector3(-40.65, 0.50000006, 16.649998)
+travel_cost = 0.55
+script = ExtResource("10_qo5ml")
+metadata/generated_drop = true
+
+[node name="Drop147" type="NavigationLink3D" parent="ChickenCrossings" unique_id=2023208548 groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(-32.025, 9.75, 13.399999)
+end_position = Vector3(-35.525, 7.5, 19.462177)
+travel_cost = 0.55
+script = ExtResource("10_qo5ml")
+metadata/generated_drop = true
+
+[node name="Drop148" type="NavigationLink3D" parent="ChickenCrossings" unique_id=1099770235 groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(-42.4, 6.5, 18.3)
+end_position = Vector3(-47.9, 4.5, 8.77372)
+script = ExtResource("10_qo5ml")
+metadata/generated_drop = true
+
+[node name="Drop149" type="NavigationLink3D" parent="ChickenCrossings" unique_id=254589614 groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(-42.956802, 6.5, 18.543196)
+end_position = Vector3(-45.6744, 4.5, 8.400974)
+script = ExtResource("10_qo5ml")
+metadata/generated_drop = true
+
+[node name="Drop150" type="NavigationLink3D" parent="ChickenCrossings" unique_id=1632741647 groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(-46.70191, 22.139557, -18.667303)
+end_position = Vector3(-43.38152, 21, -17.560505)
+script = ExtResource("10_qo5ml")
+metadata/generated_drop = true
+
+[node name="Drop151" type="NavigationLink3D" parent="ChickenCrossings" unique_id=332682484 groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(-33.348095, 18.5, -6.167304)
+end_position = Vector3(-38.565857, 16.98442, -4.4280515)
+script = ExtResource("10_qo5ml")
+metadata/generated_drop = true
+
+[node name="Drop152" type="NavigationLink3D" parent="ChickenCrossings" unique_id=1321919252 groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(-22.95, 20.25, -4.5250015)
+end_position = Vector3(-26.847115, 18.5, -6.7750015)
+script = ExtResource("10_qo5ml")
+metadata/generated_drop = true
+
+[node name="Drop153" type="NavigationLink3D" parent="ChickenCrossings" unique_id=1021058454 groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(-57.417305, 2, 15.048091)
+end_position = Vector3(-56.626736, 0.5, 17.4198)
+script = ExtResource("10_qo5ml")
+metadata/generated_drop = true
+
+[node name="Drop154" type="NavigationLink3D" parent="ChickenCrossings" unique_id=775415603 groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(3.3999984, 18.5, 10.474998)
+end_position = Vector3(10.761214, 18, 6.2249985)
+script = ExtResource("10_qo5ml")
+metadata/generated_drop = true
+
+[node name="Drop155" type="NavigationLink3D" parent="ChickenCrossings" unique_id=179333891 groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(3.2999985, 18.5, 10.474998)
+end_position = Vector3(-3.2000015, 16.5, 10.474998)
+script = ExtResource("10_qo5ml")
+metadata/generated_drop = true
+
+[node name="Drop156" type="NavigationLink3D" parent="ChickenCrossings" unique_id=711509009 groups=["ledge_drop"]]
+bidirectional = false
+navigation_layers = 2
+start_position = Vector3(-47.851246, 2.5, 15.322506)
+end_position = Vector3(-46.73321, 0.49999997, 17.558575)
+travel_cost = 0.55
+script = ExtResource("10_qo5ml")
+metadata/generated_drop = true
+
+[node name="Enemies" type="Node3D" parent="." unique_id=1802467294]
+
+[node name="ReceivingChicken01" parent="Enemies" unique_id=311240417 instance=ExtResource("ChickenEnemy")]
+transform = Transform3D(0.7071055, 0, -0.7071081, 0, 1, 0, 0.7071081, 0, 0.7071055, -71, 0.65, 13)
+
+[node name="ReceivingChicken02" parent="Enemies" unique_id=991305432 instance=ExtResource("ChickenEnemy")]
+transform = Transform3D(-0.04948351, 0, 0.99877495, 0, 1, 0, -0.99877495, 0, -0.04948351, -59.9, 1.55, 11.5)
+
+[node name="ReceivingChicken03" parent="Enemies" unique_id=52658907 instance=ExtResource("ChickenEnemy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -66.5, 0, 3.6)
+
+[node name="ReceivingChicken04" parent="Enemies" unique_id=2085045377 instance=ExtResource("ChickenEnemy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -58, 1.7018492, 19)
+
+[node name="ReceivingGoose01" parent="Enemies" unique_id=2008040288 instance=ExtResource("GooseEnemy")]
+transform = Transform3D(-0.694269, 0, 0.7197156, 0, 1, 0, -0.7197156, 0, -0.694269, -61.5, 6.8, 3.8)
+volley_offset = 0.05
+
+[node name="SortingGoose01" parent="Enemies" unique_id=1766490130 instance=ExtResource("GooseEnemy")]
+transform = Transform3D(0.80471563, 0, 0.5936604, 0, 1, 0, -0.5936604, 0, 0.80471563, -35, 7.1, 20.2)
+volley_offset = 0.18
+
+[node name="SortingGoose02" parent="Enemies" unique_id=99610918 instance=ExtResource("GooseEnemy")]
+transform = Transform3D(0.37138134, 0, 0.92848045, 0, 1, 0, -0.92848045, 0, 0.37138134, -32, 9.3, 12.8)
+volley_offset = 0.65
+
+[node name="SortingGoose03" parent="Enemies" unique_id=2039860181 instance=ExtResource("GooseEnemy")]
+transform = Transform3D(0.99083394, 0, 0.13508575, 0, 1, 0, -0.13508575, 0, 0.99083394, -42.5, 6.2, 19)
+volley_offset = 0.38
+
+[node name="SortingChicken01" parent="Enemies" unique_id=1122566364 instance=ExtResource("ChickenEnemy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -44, 3, 13)
+
+[node name="SortingChicken02" parent="Enemies" unique_id=717530913 instance=ExtResource("ChickenEnemy")]
+transform = Transform3D(-0.9284818, 0, -0.3713779, 0, 1, 0, 0.3713779, 0, -0.9284818, -46, 5.5, 3)
+
+[node name="SortingChicken03" parent="Enemies" unique_id=805966911 instance=ExtResource("ChickenEnemy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -50, 2, 14.8)
+
+[node name="SortingChicken04" parent="Enemies" unique_id=1059381477 instance=ExtResource("ChickenEnemy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -43.8, 4.1, 7.8)
+
+[node name="KettleHallGoose01" parent="Enemies" unique_id=1748203722 instance=ExtResource("GooseEnemy")]
+transform = Transform3D(-0.268662, 0, -0.9632345, 0, 1, 0, 0.9632345, 0, -0.268662, -9.5, 13.6, -2.65)
+volley_offset = 0.05
+
+[node name="KettleHallGoose02" parent="Enemies" unique_id=333430718 instance=ExtResource("GooseEnemy")]
+transform = Transform3D(0.9059408, 0, -0.4234045, 0, 1, 0, 0.4234045, 0, 0.9059408, -4.3, 16, 9.2)
+volley_offset = 0.52
+
+[node name="KettleHallGoose03" parent="Enemies" unique_id=939609167 instance=ExtResource("GooseEnemy")]
+transform = Transform3D(-0.9938798, 0, -0.11046674, 0, 1, 0, 0.11046674, 0, -0.9938798, -0.3, 18.8, -2.7)
+volley_offset = 0.25
+
+[node name="KettleHallGoose04" parent="Enemies" unique_id=2027752355 instance=ExtResource("GooseEnemy")]
+transform = Transform3D(0.41995552, 0, 0.9075447, 0, 1, 0, -0.9075447, 0, 0.41995552, 13.4, 17.5, 6.2)
+volley_offset = 0.76
+
+[node name="KettleHallGoose05" parent="Enemies" unique_id=193686135 instance=ExtResource("GooseEnemy")]
+transform = Transform3D(-0.3337734, 0, 0.94265336, 0, 1, 0, -0.94265336, 0, -0.3337734, 16.1, 21.1, -5.7)
+volley_offset = 0.13
+
+[node name="KettleHallGoose06" parent="Enemies" unique_id=1955983841 instance=ExtResource("GooseEnemy")]
+transform = Transform3D(0.90127194, 0, 0.4332539, 0, 1, 0, -0.4332539, 0, 0.90127194, 5, 22.25, 10.4)
+volley_offset = 0.65
+
+[node name="KettleHallGoose07" parent="Enemies" unique_id=1542582406 instance=ExtResource("GooseEnemy")]
+transform = Transform3D(-0.6978588, 0, -0.71623534, 0, 1, 0, 0.71623534, 0, -0.6978588, -13.6, 22.95, -13.25)
+volley_offset = 0.4
+
+[node name="KettleHallGoose08" parent="Enemies" unique_id=1203516807 instance=ExtResource("GooseEnemy")]
+transform = Transform3D(-0.095856294, 0, -0.9953952, 0, 1, 0, 0.9953952, 0, -0.095856294, -21.8, 23.25, -2.1)
+volley_offset = 0.91
+
+[node name="KettleHallChicken01" parent="Enemies" unique_id=1728350826 instance=ExtResource("ChickenEnemy")]
+transform = Transform3D(0.218226, 0, -0.97589827, 0, 1, 0, 0.97589827, 0, 0.218226, -11.85, 7.4, 2.65)
+
+[node name="KettleHallChicken02" parent="Enemies" unique_id=1292618115 instance=ExtResource("ChickenEnemy")]
+transform = Transform3D(0.48668966, 0, -0.8735749, 0, 1, 0, 0.8735749, 0, 0.48668966, -3.5, 8.75, 1.95)
+
+[node name="KettleHallChicken03" parent="Enemies" unique_id=1330067057 instance=ExtResource("ChickenEnemy")]
+transform = Transform3D(-0.3752845, 0, 0.9269097, 0, 1, 0, -0.9269097, 0, -0.3752845, 8.15, 11.55, -3.3)
+
+[node name="KettleHallChicken04" parent="Enemies" unique_id=836709304 instance=ExtResource("ChickenEnemy")]
+transform = Transform3D(-0.98590565, 0, 0.16730218, 0, 1, 0, -0.16730218, 0, -0.98590565, 1.57, 14.35, -9.25)
+
+[node name="KettleHallChicken05" parent="Enemies" unique_id=1691719820 instance=ExtResource("ChickenEnemy")]
+transform = Transform3D(-0.68747306, 0, -0.7262099, 0, 1, 0, 0.7262099, 0, -0.68747306, -9, 15.65, -8.52)
+
+[node name="KettleHallChicken06" parent="Enemies" unique_id=1109777552 instance=ExtResource("ChickenEnemy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24.7, 6, 4.4)
+
+[node name="KettleHallChicken07" parent="Enemies" unique_id=2013327103 instance=ExtResource("ChickenEnemy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.8, 10.15, 5.1)
+
+[node name="KettleHallChicken08" parent="Enemies" unique_id=572296950 instance=ExtResource("ChickenEnemy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 3.4, 7.1)
+
+[node name="KettleHallChicken09" parent="Enemies" unique_id=46052418 instance=ExtResource("ChickenEnemy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.2, 12.95, -11.1)
+
+[node name="PackingGoose01" parent="Enemies" unique_id=546616067 instance=ExtResource("GooseEnemy")]
+transform = Transform3D(-0.87940156, 0, 0.47608078, 0, 1, 0, -0.47608078, 0, -0.87940156, -34.8, 23.6, -26.3)
+volley_offset = 0.3
+
+[node name="PackingGoose02" parent="Enemies" unique_id=1585958396 instance=ExtResource("GooseEnemy")]
+transform = Transform3D(0.75463414, 0, -0.6561458, 0, 1, 0, 0.6561458, 0, 0.75463414, -48, 23.6, -6.1)
+volley_offset = 0.77
+
+[node name="PackingGoose03" parent="Enemies" unique_id=1849214847 instance=ExtResource("GooseEnemy")]
+transform = Transform3D(-0.31001016, 0, 0.95073324, 0, 1, 0, -0.95073324, 0, -0.31001016, -32.8, 25.5, -16)
+volley_offset = 0.5
+
+[node name="PackingGoose04" parent="Enemies" unique_id=972713545 instance=ExtResource("GooseEnemy")]
+transform = Transform3D(-0.87088674, 0, -0.49148375, 0, 1, 0, 0.49148375, 0, -0.87088674, -49.9, 24.5, -27)
+volley_offset = 0.01
+
+[node name="PackingChicken01" parent="Enemies" unique_id=1689953469 instance=ExtResource("ChickenEnemy")]
+transform = Transform3D(0.43900985, 0, 0.89848226, 0, 1, 0, -0.89848226, 0, 0.43900985, -33.2, 18, -8.7)
+
+[node name="PackingChicken02" parent="Enemies" unique_id=1506919579 instance=ExtResource("ChickenEnemy")]
+transform = Transform3D(0.9980537, 0, 0.06235951, 0, 1, 0, -0.06235951, 0, 0.9980537, -41.8, 19.4, -9.8)
+
+[node name="PackingChicken03" parent="Enemies" unique_id=952082260 instance=ExtResource("ChickenEnemy")]
+transform = Transform3D(-0.9856873, 0, 0.16858381, 0, 1, 0, -0.16858381, 0, -0.9856873, -40.7, 22, -20.6)
+
+[node name="PackingChicken04" parent="Enemies" unique_id=1095097570 instance=ExtResource("ChickenEnemy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.4, 18, -7.4)
+
+[node name="PackingChicken05" parent="Enemies" unique_id=1707675849 instance=ExtResource("ChickenEnemy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -39.5, 20.6, -15.4)
+
+[node name="Dispatch" parent="." unique_id=126124478 instance=ExtResource("Dispatch")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -89, 20, -17.5)
+
+[node name="Player" parent="." unique_id=1214735540 instance=ExtResource("Player")]
+transform = Transform3D(3.1391647e-07, 0, -1, 0, 1, 0, 1, 0, 3.1391647e-07, -79, 0.89, 12.4)

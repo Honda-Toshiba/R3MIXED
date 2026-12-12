@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="WalkingEnemyData" format=3 uid="uid://juw67fafe13a"]
+
+[ext_resource type="Script" uid="uid://by0ccj0yidt22" path="res://scripts/weapons/part.gd" id="1_t6ip2"]
+[ext_resource type="Resource" uid="uid://c1rmbmhvinfys" path="res://data/parts/heads/head_fish.tres" id="2_pfv4b"]
+[ext_resource type="Resource" uid="uid://bt1d7bpm8cpuc" path="res://data/parts/heads/head_gun.tres" id="3_7qydi"]
+[ext_resource type="Resource" uid="uid://djfh2p4em5fk4" path="res://data/parts/heads/head_eye.tres" id="4_lgk0q"]
+[ext_resource type="Resource" uid="uid://qdjn7huqvlc0" path="res://data/parts/tails/tail_torch.tres" id="6_cxy47"]
+[ext_resource type="Resource" uid="uid://db0i3ah03a622" path="res://data/parts/tails/tail_arrow.tres" id="7_mfalh"]
+[ext_resource type="Script" uid="uid://beup5om718op6" path="res://scripts/enemy/melee_attack_data.gd" id="Attack"]
+[ext_resource type="Script" uid="uid://bdxgatvfvjhge" path="res://scripts/enemy/walking_enemy_data.gd" id="Data"]
+
+[sub_resource type="Resource" id="Profile"]
+script = ExtResource("Attack")
+attack_range = 0.78
+
+[resource]
+script = ExtResource("Data")
+attack = SubResource("Profile")
+walk_speed = 6.2
+stop_distance = 0.95
+distance_tolerance = 0.28
+id = &"factory_chicken"
+name = "Chicken"
+max_health = 24
+head_pool = Array[ExtResource("1_t6ip2")]([ExtResource("2_pfv4b"), ExtResource("3_7qydi"), ExtResource("4_lgk0q")])
+tail_pool = Array[ExtResource("1_t6ip2")]([ExtResource("6_cxy47"), ExtResource("7_mfalh")])
+odds_head = Array[int]([70, 0, 25, 5, 0])
+odds_tail = Array[int]([0, 80, 20, 0, 0])
+detection_range = 15.0
+preferred_group_size = 4
+waiting_distance = 3.0
+attack_damage = 3
+attack_interval = 1.2
+ragdoll_strength = 5.0

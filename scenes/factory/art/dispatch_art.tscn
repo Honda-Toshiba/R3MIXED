@@ -1,0 +1,63 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/factory/art/works_window.tscn" id="works_window"]
+
+[ext_resource type="Material" path="res://scenes/factory/art/brass_trim.tres" id="Brass"]
+
+[ext_resource type="Material" path="res://scenes/factory/art/bottle_enamel.tres" id="Green"]
+
+[ext_resource type="Texture2D" path="res://assets/textures/layer1_1/goldenoose.png" id="Logo"]
+
+[sub_resource type="BoxMesh" id="BoxBrass"]
+material = ExtResource("Brass")
+size = Vector3(1, 1, 1)
+
+[sub_resource type="BoxMesh" id="BoxGreen"]
+material = ExtResource("Green")
+size = Vector3(1, 1, 1)
+
+[sub_resource type="StandardMaterial3D" id="Print"]
+transparency = 1
+albedo_texture = ExtResource("Logo")
+roughness = 0.88
+
+[sub_resource type="QuadMesh" id="PrinterMark"]
+material = SubResource("Print")
+size = Vector2(3.4, 1.9125)
+
+[node name="DispatchArt" type="Node3D"]
+
+[node name="ClerkWindow" instance=ExtResource("works_window") parent="."]
+position = Vector3(-3.1, 22.15, 19.37)
+rotation = Vector3(0, 3.1416, 0)
+scale = Vector3(0.76, 0.75, 1)
+
+[node name="LedgerPlate" type="Node3D" parent="."]
+position = Vector3(-3.05, 23.95, 10.72)
+
+[node name="Rim" type="MeshInstance3D" parent="LedgerPlate"]
+position = Vector3(0, 0, 0)
+scale = Vector3(4.7, 0.65, 0.065)
+mesh = SubResource("BoxBrass")
+
+[node name="Face" type="MeshInstance3D" parent="LedgerPlate"]
+position = Vector3(0, 0, 0.045)
+scale = Vector3(4.6, 0.55, 0.045)
+mesh = SubResource("BoxGreen")
+
+[node name="Lettering" type="Label3D" parent="LedgerPlate"]
+position = Vector3(0, 0, 0.077)
+text = "OUTWARD REGISTER"
+font_size = 64
+pixel_size = 0.0065
+outline_size = 0
+modulate = Color(1, 0.92, 0.72, 1)
+
+[node name="Board" type="MeshInstance3D" parent="."]
+position = Vector3(-3.05, 22.28, 10.72)
+scale = Vector3(3.62, 2.06, 0.1)
+mesh = SubResource("BoxGreen")
+
+[node name="FactoryMark" type="MeshInstance3D" parent="."]
+position = Vector3(-3.05, 22.28, 10.783)
+mesh = SubResource("PrinterMark")

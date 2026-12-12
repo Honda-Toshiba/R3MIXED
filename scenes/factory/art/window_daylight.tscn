@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://scenes/factory/art/window_light.svg" id="Panes"]
+
+[node name="WindowDaylight" type="SpotLight3D"]
+light_color = Color(1, 0.895, 0.74, 1)
+light_energy = 3.2
+light_projector = ExtResource("Panes")
+shadow_enabled = true
+shadow_bias = 0.04
+shadow_normal_bias = 0.7
+light_specular = 0.48
+distance_fade_enabled = true
+distance_fade_begin = 46.0
+distance_fade_shadow = 49.0
+distance_fade_length = 11.0
+spot_range = 32.0
+spot_attenuation = 0.35
+spot_angle = 39.0
+spot_angle_attenuation = 0.45

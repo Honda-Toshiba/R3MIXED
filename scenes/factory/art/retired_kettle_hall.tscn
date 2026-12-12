@@ -1,0 +1,1415 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="Enamel"]
+albedo_color = Color(0.08, 0.29, 0.28, 1)
+metallic = 0.3
+roughness = 0.65
+
+[sub_resource type="BoxMesh" id="EnamelBox"]
+material = SubResource("Enamel")
+size = Vector3(1, 1, 1)
+
+[sub_resource type="StandardMaterial3D" id="Brass"]
+albedo_color = Color(0.81, 0.55, 0.24, 1)
+metallic = 0.5
+roughness = 0.65
+
+[sub_resource type="BoxMesh" id="BrassBox"]
+material = SubResource("Brass")
+size = Vector3(1, 1, 1)
+
+[sub_resource type="StandardMaterial3D" id="Glass"]
+albedo_color = Color(0.66, 0.89, 0.82, 1)
+metallic = 0.1
+roughness = 0.65
+emission_enabled = true
+emission = Color(0.66, 0.89, 0.82, 1)
+emission_energy_multiplier = 0.65
+
+[sub_resource type="BoxMesh" id="GlassBox"]
+material = SubResource("Glass")
+size = Vector3(1, 1, 1)
+
+[sub_resource type="StandardMaterial3D" id="Dial"]
+albedo_color = Color(0.98, 0.89, 0.66, 1)
+metallic = 0.1
+roughness = 0.65
+
+[sub_resource type="BoxMesh" id="DialBox"]
+material = SubResource("Dial")
+size = Vector3(1, 1, 1)
+
+[sub_resource type="CylinderMesh" id="Band"]
+material = SubResource("Brass")
+top_radius = 1.0
+bottom_radius = 1.0
+height = 1.0
+radial_segments = 40
+rings = 1
+
+[sub_resource type="CylinderMesh" id="DialDisk"]
+material = SubResource("Dial")
+top_radius = 0.4
+bottom_radius = 0.4
+height = 0.10
+radial_segments = 24
+rings = 1
+
+[sub_resource type="TorusMesh" id="Valve"]
+material = SubResource("Brass")
+inner_radius = 0.29
+outer_radius = 0.39
+rings = 16
+ring_segments = 6
+
+[node name="RetiredKettleHall" type="Node3D"]
+
+[node name="Vat01" type="Node3D" parent="."]
+position = Vector3(-9.5, 0, -2.65)
+
+[node name="RolledSeam1" type="MeshInstance3D" parent="Vat01"]
+position = Vector3(0, 1.5924, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(2.625, 0.13, 2.625)
+mesh = SubResource("Band")
+
+[node name="RolledSeam2" type="MeshInstance3D" parent="Vat01"]
+position = Vector3(0, 7.1658, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(2.625, 0.13, 2.625)
+mesh = SubResource("Band")
+
+[node name="RolledSeam3" type="MeshInstance3D" parent="Vat01"]
+position = Vector3(0, 11.6776, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(2.625, 0.13, 2.625)
+mesh = SubResource("Band")
+
+[node name="RolledSeam4" type="MeshInstance3D" parent="Vat01"]
+position = Vector3(0, 13.1904, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(2.625, 0.13, 2.625)
+mesh = SubResource("Band")
+
+[node name="GaugeBacking" type="MeshInstance3D" parent="Vat01"]
+position = Vector3(-0.78, 8.8909, 2.54)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(0.28, 2.15, 0.26)
+mesh = SubResource("EnamelBox")
+
+[node name="EmptySightGlass" type="MeshInstance3D" parent="Vat01"]
+position = Vector3(-0.78, 8.8909, 2.69)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(0.095, 1.7, 0.07)
+mesh = SubResource("GlassBox")
+
+[node name="PressureDial" type="MeshInstance3D" parent="Vat01"]
+position = Vector3(0.77, 8.4928, 2.64)
+rotation = Vector3(1.5708, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("DialDisk")
+
+[node name="ZeroNeedle" type="MeshInstance3D" parent="Vat01"]
+position = Vector3(0.67, 8.4228, 2.705)
+rotation = Vector3(0, 0, 0.5)
+scale = Vector3(0.27, 0.04, 0.021)
+mesh = SubResource("EnamelBox")
+
+[node name="IsolationValve" type="MeshInstance3D" parent="Vat01"]
+position = Vector3(0.77, 7.5128, 2.64)
+rotation = Vector3(1.5708, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("Valve")
+
+[node name="ValveSpoke" type="MeshInstance3D" parent="Vat01"]
+position = Vector3(0.77, 7.5128, 2.64)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(0.61, 0.06, 0.06)
+mesh = SubResource("BrassBox")
+
+[node name="AssetNumber" type="Label3D" parent="Vat01"]
+position = Vector3(-2.6, 10.3506, 0)
+rotation = Vector3(0, -1.5708, 0)
+text = "01"
+font_size = 64
+pixel_size = 0.021
+outline_size = 0
+modulate = Color(1, 0.94, 0.71, 1)
+
+[node name="Vat02" type="Node3D" parent="."]
+position = Vector3(-4.3, 0, 9.2)
+
+[node name="RolledSeam1" type="MeshInstance3D" parent="Vat02"]
+position = Vector3(0, 1.8804, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(2.765, 0.13, 2.765)
+mesh = SubResource("Band")
+
+[node name="RolledSeam2" type="MeshInstance3D" parent="Vat02"]
+position = Vector3(0, 8.4618, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(2.765, 0.13, 2.765)
+mesh = SubResource("Band")
+
+[node name="RolledSeam3" type="MeshInstance3D" parent="Vat02"]
+position = Vector3(0, 13.7896, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(2.765, 0.13, 2.765)
+mesh = SubResource("Band")
+
+[node name="RolledSeam4" type="MeshInstance3D" parent="Vat02"]
+position = Vector3(0, 15.576, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(2.765, 0.13, 2.765)
+mesh = SubResource("Band")
+
+[node name="GaugeBacking" type="MeshInstance3D" parent="Vat02"]
+position = Vector3(-0.78, 10.4989, -2.68)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(0.28, 2.15, 0.26)
+mesh = SubResource("EnamelBox")
+
+[node name="EmptySightGlass" type="MeshInstance3D" parent="Vat02"]
+position = Vector3(-0.78, 10.4989, -2.83)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(0.095, 1.7, 0.07)
+mesh = SubResource("GlassBox")
+
+[node name="PressureDial" type="MeshInstance3D" parent="Vat02"]
+position = Vector3(0.77, 10.0288, -2.78)
+rotation = Vector3(1.5708, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("DialDisk")
+
+[node name="ZeroNeedle" type="MeshInstance3D" parent="Vat02"]
+position = Vector3(0.67, 9.9588, -2.845)
+rotation = Vector3(0, 0, 0.5)
+scale = Vector3(0.27, 0.04, 0.021)
+mesh = SubResource("EnamelBox")
+
+[node name="IsolationValve" type="MeshInstance3D" parent="Vat02"]
+position = Vector3(0.77, 9.0488, -2.78)
+rotation = Vector3(1.5708, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("Valve")
+
+[node name="ValveSpoke" type="MeshInstance3D" parent="Vat02"]
+position = Vector3(0.77, 9.0488, -2.78)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(0.61, 0.06, 0.06)
+mesh = SubResource("BrassBox")
+
+[node name="AssetNumber" type="Label3D" parent="Vat02"]
+position = Vector3(-2.74, 12.2226, 0)
+rotation = Vector3(0, -1.5708, 0)
+text = "02"
+font_size = 64
+pixel_size = 0.021
+outline_size = 0
+modulate = Color(1, 0.94, 0.71, 1)
+
+[node name="Vat03" type="Node3D" parent="."]
+position = Vector3(-0.3, 0, -2.7)
+
+[node name="RolledSeam1" type="MeshInstance3D" parent="Vat03"]
+position = Vector3(0, 2.2164, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(2.785, 0.13, 2.785)
+mesh = SubResource("Band")
+
+[node name="RolledSeam2" type="MeshInstance3D" parent="Vat03"]
+position = Vector3(0, 9.9738, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(2.785, 0.13, 2.785)
+mesh = SubResource("Band")
+
+[node name="RolledSeam3" type="MeshInstance3D" parent="Vat03"]
+position = Vector3(0, 16.2536, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(2.785, 0.13, 2.785)
+mesh = SubResource("Band")
+
+[node name="RolledSeam4" type="MeshInstance3D" parent="Vat03"]
+position = Vector3(0, 18.3592, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(2.785, 0.13, 2.785)
+mesh = SubResource("Band")
+
+[node name="GaugeBacking" type="MeshInstance3D" parent="Vat03"]
+position = Vector3(-0.78, 12.3749, 2.7)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(0.28, 2.15, 0.26)
+mesh = SubResource("EnamelBox")
+
+[node name="EmptySightGlass" type="MeshInstance3D" parent="Vat03"]
+position = Vector3(-0.78, 12.3749, 2.85)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(0.095, 1.7, 0.07)
+mesh = SubResource("GlassBox")
+
+[node name="PressureDial" type="MeshInstance3D" parent="Vat03"]
+position = Vector3(0.77, 11.8208, 2.8)
+rotation = Vector3(1.5708, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("DialDisk")
+
+[node name="ZeroNeedle" type="MeshInstance3D" parent="Vat03"]
+position = Vector3(0.67, 11.7508, 2.865)
+rotation = Vector3(0, 0, 0.5)
+scale = Vector3(0.27, 0.04, 0.021)
+mesh = SubResource("EnamelBox")
+
+[node name="IsolationValve" type="MeshInstance3D" parent="Vat03"]
+position = Vector3(0.77, 10.8408, 2.8)
+rotation = Vector3(1.5708, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("Valve")
+
+[node name="ValveSpoke" type="MeshInstance3D" parent="Vat03"]
+position = Vector3(0.77, 10.8408, 2.8)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(0.61, 0.06, 0.06)
+mesh = SubResource("BrassBox")
+
+[node name="AssetNumber" type="Label3D" parent="Vat03"]
+position = Vector3(-2.76, 14.4066, 0)
+rotation = Vector3(0, -1.5708, 0)
+text = "03"
+font_size = 64
+pixel_size = 0.021
+outline_size = 0
+modulate = Color(1, 0.94, 0.71, 1)
+
+[node name="Vat04" type="Node3D" parent="."]
+position = Vector3(13.4, 0, 6.2)
+
+[node name="RolledSeam1" type="MeshInstance3D" parent="Vat04"]
+position = Vector3(0, 2.0604, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(3.065, 0.13, 3.065)
+mesh = SubResource("Band")
+
+[node name="RolledSeam2" type="MeshInstance3D" parent="Vat04"]
+position = Vector3(0, 9.2718, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(3.065, 0.13, 3.065)
+mesh = SubResource("Band")
+
+[node name="RolledSeam3" type="MeshInstance3D" parent="Vat04"]
+position = Vector3(0, 15.1096, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(3.065, 0.13, 3.065)
+mesh = SubResource("Band")
+
+[node name="RolledSeam4" type="MeshInstance3D" parent="Vat04"]
+position = Vector3(0, 17.067, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(3.065, 0.13, 3.065)
+mesh = SubResource("Band")
+
+[node name="GaugeBacking" type="MeshInstance3D" parent="Vat04"]
+position = Vector3(-0.78, 11.5039, -2.98)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(0.28, 2.15, 0.26)
+mesh = SubResource("EnamelBox")
+
+[node name="EmptySightGlass" type="MeshInstance3D" parent="Vat04"]
+position = Vector3(-0.78, 11.5039, -3.13)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(0.095, 1.7, 0.07)
+mesh = SubResource("GlassBox")
+
+[node name="PressureDial" type="MeshInstance3D" parent="Vat04"]
+position = Vector3(0.77, 10.9888, -3.08)
+rotation = Vector3(1.5708, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("DialDisk")
+
+[node name="ZeroNeedle" type="MeshInstance3D" parent="Vat04"]
+position = Vector3(0.67, 10.9188, -3.145)
+rotation = Vector3(0, 0, 0.5)
+scale = Vector3(0.27, 0.04, 0.021)
+mesh = SubResource("EnamelBox")
+
+[node name="IsolationValve" type="MeshInstance3D" parent="Vat04"]
+position = Vector3(0.77, 10.0088, -3.08)
+rotation = Vector3(1.5708, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("Valve")
+
+[node name="ValveSpoke" type="MeshInstance3D" parent="Vat04"]
+position = Vector3(0.77, 10.0088, -3.08)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(0.61, 0.06, 0.06)
+mesh = SubResource("BrassBox")
+
+[node name="AssetNumber" type="Label3D" parent="Vat04"]
+position = Vector3(-3.04, 13.3926, 0)
+rotation = Vector3(0, -1.5708, 0)
+text = "04"
+font_size = 64
+pixel_size = 0.021
+outline_size = 0
+modulate = Color(1, 0.94, 0.71, 1)
+
+[node name="Vat05" type="Node3D" parent="."]
+position = Vector3(16.1, 0, -5.7)
+
+[node name="RolledSeam1" type="MeshInstance3D" parent="Vat05"]
+position = Vector3(0, 2.4924, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(2.765, 0.13, 2.765)
+mesh = SubResource("Band")
+
+[node name="RolledSeam2" type="MeshInstance3D" parent="Vat05"]
+position = Vector3(0, 11.2158, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(2.765, 0.13, 2.765)
+mesh = SubResource("Band")
+
+[node name="RolledSeam3" type="MeshInstance3D" parent="Vat05"]
+position = Vector3(0, 18.2776, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(2.765, 0.13, 2.765)
+mesh = SubResource("Band")
+
+[node name="RolledSeam4" type="MeshInstance3D" parent="Vat05"]
+position = Vector3(0, 20.6454, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(2.765, 0.13, 2.765)
+mesh = SubResource("Band")
+
+[node name="GaugeBacking" type="MeshInstance3D" parent="Vat05"]
+position = Vector3(-0.78, 13.9159, 2.68)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(0.28, 2.15, 0.26)
+mesh = SubResource("EnamelBox")
+
+[node name="EmptySightGlass" type="MeshInstance3D" parent="Vat05"]
+position = Vector3(-0.78, 13.9159, 2.83)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(0.095, 1.7, 0.07)
+mesh = SubResource("GlassBox")
+
+[node name="PressureDial" type="MeshInstance3D" parent="Vat05"]
+position = Vector3(0.77, 13.2928, 2.78)
+rotation = Vector3(1.5708, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("DialDisk")
+
+[node name="ZeroNeedle" type="MeshInstance3D" parent="Vat05"]
+position = Vector3(0.67, 13.2228, 2.845)
+rotation = Vector3(0, 0, 0.5)
+scale = Vector3(0.27, 0.04, 0.021)
+mesh = SubResource("EnamelBox")
+
+[node name="IsolationValve" type="MeshInstance3D" parent="Vat05"]
+position = Vector3(0.77, 12.3128, 2.78)
+rotation = Vector3(1.5708, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("Valve")
+
+[node name="ValveSpoke" type="MeshInstance3D" parent="Vat05"]
+position = Vector3(0.77, 12.3128, 2.78)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(0.61, 0.06, 0.06)
+mesh = SubResource("BrassBox")
+
+[node name="AssetNumber" type="Label3D" parent="Vat05"]
+position = Vector3(-2.74, 16.2006, 0)
+rotation = Vector3(0, -1.5708, 0)
+text = "05"
+font_size = 64
+pixel_size = 0.021
+outline_size = 0
+modulate = Color(1, 0.94, 0.71, 1)
+
+[node name="NorthBay1" type="Node3D" parent="."]
+position = Vector3(-24, 21.6, -14.73)
+
+[node name="SteelFrame" type="MeshInstance3D" parent="NorthBay1"]
+position = Vector3(0, 0, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(7.85, 5.2, 0.16)
+mesh = SubResource("EnamelBox")
+
+[node name="Pane0" type="MeshInstance3D" parent="NorthBay1"]
+position = Vector3(-1.86, 0, 0.11)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(3.5, 4.66, 0.08)
+mesh = SubResource("GlassBox")
+
+[node name="Pane2" type="MeshInstance3D" parent="NorthBay1"]
+position = Vector3(1.86, 0, 0.11)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(3.5, 4.66, 0.08)
+mesh = SubResource("GlassBox")
+
+[node name="Transom" type="MeshInstance3D" parent="NorthBay1"]
+position = Vector3(0, 0.3, 0.18)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(7.66, 0.13, 0.1)
+mesh = SubResource("EnamelBox")
+
+[node name="NorthBay2" type="Node3D" parent="."]
+position = Vector3(-16, 21.6, -14.73)
+
+[node name="SteelFrame" type="MeshInstance3D" parent="NorthBay2"]
+position = Vector3(0, 0, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(7.85, 5.2, 0.16)
+mesh = SubResource("EnamelBox")
+
+[node name="Pane0" type="MeshInstance3D" parent="NorthBay2"]
+position = Vector3(-1.86, 0, 0.11)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(3.5, 4.66, 0.08)
+mesh = SubResource("GlassBox")
+
+[node name="Pane2" type="MeshInstance3D" parent="NorthBay2"]
+position = Vector3(1.86, 0, 0.11)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(3.5, 4.66, 0.08)
+mesh = SubResource("GlassBox")
+
+[node name="Transom" type="MeshInstance3D" parent="NorthBay2"]
+position = Vector3(0, 0.3, 0.18)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(7.66, 0.13, 0.1)
+mesh = SubResource("EnamelBox")
+
+[node name="NorthBay3" type="Node3D" parent="."]
+position = Vector3(-8, 21.6, -14.73)
+
+[node name="SteelFrame" type="MeshInstance3D" parent="NorthBay3"]
+position = Vector3(0, 0, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(7.85, 5.2, 0.16)
+mesh = SubResource("EnamelBox")
+
+[node name="Pane0" type="MeshInstance3D" parent="NorthBay3"]
+position = Vector3(-1.86, 0, 0.11)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(3.5, 4.66, 0.08)
+mesh = SubResource("GlassBox")
+
+[node name="Pane2" type="MeshInstance3D" parent="NorthBay3"]
+position = Vector3(1.86, 0, 0.11)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(3.5, 4.66, 0.08)
+mesh = SubResource("GlassBox")
+
+[node name="Transom" type="MeshInstance3D" parent="NorthBay3"]
+position = Vector3(0, 0.3, 0.18)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(7.66, 0.13, 0.1)
+mesh = SubResource("EnamelBox")
+
+[node name="NorthBay4" type="Node3D" parent="."]
+position = Vector3(0, 21.6, -14.73)
+
+[node name="SteelFrame" type="MeshInstance3D" parent="NorthBay4"]
+position = Vector3(0, 0, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(7.85, 5.2, 0.16)
+mesh = SubResource("EnamelBox")
+
+[node name="Pane0" type="MeshInstance3D" parent="NorthBay4"]
+position = Vector3(-1.86, 0, 0.11)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(3.5, 4.66, 0.08)
+mesh = SubResource("GlassBox")
+
+[node name="Pane2" type="MeshInstance3D" parent="NorthBay4"]
+position = Vector3(1.86, 0, 0.11)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(3.5, 4.66, 0.08)
+mesh = SubResource("GlassBox")
+
+[node name="Transom" type="MeshInstance3D" parent="NorthBay4"]
+position = Vector3(0, 0.3, 0.18)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(7.66, 0.13, 0.1)
+mesh = SubResource("EnamelBox")
+
+[node name="NorthBay5" type="Node3D" parent="."]
+position = Vector3(8, 21.6, -14.73)
+
+[node name="SteelFrame" type="MeshInstance3D" parent="NorthBay5"]
+position = Vector3(0, 0, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(7.85, 5.2, 0.16)
+mesh = SubResource("EnamelBox")
+
+[node name="Pane0" type="MeshInstance3D" parent="NorthBay5"]
+position = Vector3(-1.86, 0, 0.11)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(3.5, 4.66, 0.08)
+mesh = SubResource("GlassBox")
+
+[node name="Pane2" type="MeshInstance3D" parent="NorthBay5"]
+position = Vector3(1.86, 0, 0.11)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(3.5, 4.66, 0.08)
+mesh = SubResource("GlassBox")
+
+[node name="Transom" type="MeshInstance3D" parent="NorthBay5"]
+position = Vector3(0, 0.3, 0.18)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(7.66, 0.13, 0.1)
+mesh = SubResource("EnamelBox")
+
+[node name="NorthBay6" type="Node3D" parent="."]
+position = Vector3(16, 21.6, -14.73)
+
+[node name="SteelFrame" type="MeshInstance3D" parent="NorthBay6"]
+position = Vector3(0, 0, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(7.85, 5.2, 0.16)
+mesh = SubResource("EnamelBox")
+
+[node name="Pane0" type="MeshInstance3D" parent="NorthBay6"]
+position = Vector3(-1.86, 0, 0.11)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(3.5, 4.66, 0.08)
+mesh = SubResource("GlassBox")
+
+[node name="Pane2" type="MeshInstance3D" parent="NorthBay6"]
+position = Vector3(1.86, 0, 0.11)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(3.5, 4.66, 0.08)
+mesh = SubResource("GlassBox")
+
+[node name="Transom" type="MeshInstance3D" parent="NorthBay6"]
+position = Vector3(0, 0.3, 0.18)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(7.66, 0.13, 0.1)
+mesh = SubResource("EnamelBox")
+
+[node name="NorthBay7" type="Node3D" parent="."]
+position = Vector3(24, 21.6, -14.73)
+
+[node name="SteelFrame" type="MeshInstance3D" parent="NorthBay7"]
+position = Vector3(0, 0, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(7.85, 5.2, 0.16)
+mesh = SubResource("EnamelBox")
+
+[node name="Pane0" type="MeshInstance3D" parent="NorthBay7"]
+position = Vector3(-1.86, 0, 0.11)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(3.5, 4.66, 0.08)
+mesh = SubResource("GlassBox")
+
+[node name="Pane2" type="MeshInstance3D" parent="NorthBay7"]
+position = Vector3(1.86, 0, 0.11)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(3.5, 4.66, 0.08)
+mesh = SubResource("GlassBox")
+
+[node name="Transom" type="MeshInstance3D" parent="NorthBay7"]
+position = Vector3(0, 0.3, 0.18)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(7.66, 0.13, 0.1)
+mesh = SubResource("EnamelBox")
+
+[node name="SouthBay1" type="Node3D" parent="."]
+position = Vector3(-24, 21.6, 14.73)
+
+[node name="SteelFrame" type="MeshInstance3D" parent="SouthBay1"]
+position = Vector3(0, 0, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(7.85, 5.2, 0.16)
+mesh = SubResource("EnamelBox")
+
+[node name="Pane0" type="MeshInstance3D" parent="SouthBay1"]
+position = Vector3(-1.86, 0, -0.11)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(3.5, 4.66, 0.08)
+mesh = SubResource("GlassBox")
+
+[node name="Pane2" type="MeshInstance3D" parent="SouthBay1"]
+position = Vector3(1.86, 0, -0.11)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(3.5, 4.66, 0.08)
+mesh = SubResource("GlassBox")
+
+[node name="Transom" type="MeshInstance3D" parent="SouthBay1"]
+position = Vector3(0, 0.3, -0.18)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(7.66, 0.13, 0.1)
+mesh = SubResource("EnamelBox")
+
+[node name="SouthBay2" type="Node3D" parent="."]
+position = Vector3(-16, 21.6, 14.73)
+
+[node name="SteelFrame" type="MeshInstance3D" parent="SouthBay2"]
+position = Vector3(0, 0, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(7.85, 5.2, 0.16)
+mesh = SubResource("EnamelBox")
+
+[node name="Pane0" type="MeshInstance3D" parent="SouthBay2"]
+position = Vector3(-1.86, 0, -0.11)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(3.5, 4.66, 0.08)
+mesh = SubResource("GlassBox")
+
+[node name="Pane2" type="MeshInstance3D" parent="SouthBay2"]
+position = Vector3(1.86, 0, -0.11)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(3.5, 4.66, 0.08)
+mesh = SubResource("GlassBox")
+
+[node name="Transom" type="MeshInstance3D" parent="SouthBay2"]
+position = Vector3(0, 0.3, -0.18)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(7.66, 0.13, 0.1)
+mesh = SubResource("EnamelBox")
+
+[node name="SouthBay3" type="Node3D" parent="."]
+position = Vector3(-8, 21.6, 14.73)
+
+[node name="SteelFrame" type="MeshInstance3D" parent="SouthBay3"]
+position = Vector3(0, 0, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(7.85, 5.2, 0.16)
+mesh = SubResource("EnamelBox")
+
+[node name="Pane0" type="MeshInstance3D" parent="SouthBay3"]
+position = Vector3(-1.86, 0, -0.11)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(3.5, 4.66, 0.08)
+mesh = SubResource("GlassBox")
+
+[node name="Pane2" type="MeshInstance3D" parent="SouthBay3"]
+position = Vector3(1.86, 0, -0.11)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(3.5, 4.66, 0.08)
+mesh = SubResource("GlassBox")
+
+[node name="Transom" type="MeshInstance3D" parent="SouthBay3"]
+position = Vector3(0, 0.3, -0.18)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(7.66, 0.13, 0.1)
+mesh = SubResource("EnamelBox")
+
+[node name="SouthBay4" type="Node3D" parent="."]
+position = Vector3(0, 21.6, 14.73)
+
+[node name="SteelFrame" type="MeshInstance3D" parent="SouthBay4"]
+position = Vector3(0, 0, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(7.85, 5.2, 0.16)
+mesh = SubResource("EnamelBox")
+
+[node name="Pane0" type="MeshInstance3D" parent="SouthBay4"]
+position = Vector3(-1.86, 0, -0.11)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(3.5, 4.66, 0.08)
+mesh = SubResource("GlassBox")
+
+[node name="Pane2" type="MeshInstance3D" parent="SouthBay4"]
+position = Vector3(1.86, 0, -0.11)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(3.5, 4.66, 0.08)
+mesh = SubResource("GlassBox")
+
+[node name="Transom" type="MeshInstance3D" parent="SouthBay4"]
+position = Vector3(0, 0.3, -0.18)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(7.66, 0.13, 0.1)
+mesh = SubResource("EnamelBox")
+
+[node name="SouthBay5" type="Node3D" parent="."]
+position = Vector3(8, 21.6, 14.73)
+
+[node name="SteelFrame" type="MeshInstance3D" parent="SouthBay5"]
+position = Vector3(0, 0, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(7.85, 5.2, 0.16)
+mesh = SubResource("EnamelBox")
+
+[node name="Pane0" type="MeshInstance3D" parent="SouthBay5"]
+position = Vector3(-1.86, 0, -0.11)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(3.5, 4.66, 0.08)
+mesh = SubResource("GlassBox")
+
+[node name="Pane2" type="MeshInstance3D" parent="SouthBay5"]
+position = Vector3(1.86, 0, -0.11)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(3.5, 4.66, 0.08)
+mesh = SubResource("GlassBox")
+
+[node name="Transom" type="MeshInstance3D" parent="SouthBay5"]
+position = Vector3(0, 0.3, -0.18)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(7.66, 0.13, 0.1)
+mesh = SubResource("EnamelBox")
+
+[node name="SouthBay6" type="Node3D" parent="."]
+position = Vector3(16, 21.6, 14.73)
+
+[node name="SteelFrame" type="MeshInstance3D" parent="SouthBay6"]
+position = Vector3(0, 0, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(7.85, 5.2, 0.16)
+mesh = SubResource("EnamelBox")
+
+[node name="Pane0" type="MeshInstance3D" parent="SouthBay6"]
+position = Vector3(-1.86, 0, -0.11)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(3.5, 4.66, 0.08)
+mesh = SubResource("GlassBox")
+
+[node name="Pane2" type="MeshInstance3D" parent="SouthBay6"]
+position = Vector3(1.86, 0, -0.11)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(3.5, 4.66, 0.08)
+mesh = SubResource("GlassBox")
+
+[node name="Transom" type="MeshInstance3D" parent="SouthBay6"]
+position = Vector3(0, 0.3, -0.18)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(7.66, 0.13, 0.1)
+mesh = SubResource("EnamelBox")
+
+[node name="SouthBay7" type="Node3D" parent="."]
+position = Vector3(24, 21.6, 14.73)
+
+[node name="SteelFrame" type="MeshInstance3D" parent="SouthBay7"]
+position = Vector3(0, 0, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(7.85, 5.2, 0.16)
+mesh = SubResource("EnamelBox")
+
+[node name="Pane0" type="MeshInstance3D" parent="SouthBay7"]
+position = Vector3(-1.86, 0, -0.11)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(3.5, 4.66, 0.08)
+mesh = SubResource("GlassBox")
+
+[node name="Pane2" type="MeshInstance3D" parent="SouthBay7"]
+position = Vector3(1.86, 0, -0.11)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(3.5, 4.66, 0.08)
+mesh = SubResource("GlassBox")
+
+[node name="Transom" type="MeshInstance3D" parent="SouthBay7"]
+position = Vector3(0, 0.3, -0.18)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(7.66, 0.13, 0.1)
+mesh = SubResource("EnamelBox")
+
+[node name="RoofTruss1" type="Node3D" parent="."]
+position = Vector3(-24, 26.2, 0)
+
+[node name="ChordLow" type="MeshInstance3D" parent="RoofTruss1"]
+position = Vector3(0, -0.75, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(0.24, 0.18, 29.5)
+mesh = SubResource("EnamelBox")
+
+[node name="ChordHigh" type="MeshInstance3D" parent="RoofTruss1"]
+position = Vector3(0, 0.75, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(0.24, 0.18, 29.5)
+mesh = SubResource("EnamelBox")
+
+[node name="Brace1" type="MeshInstance3D" parent="RoofTruss1"]
+position = Vector3(0, 0, -12.91)
+rotation = Vector3(-0.386, 0, 0)
+scale = Vector3(0.15, 0.14, 3.98)
+mesh = SubResource("EnamelBox")
+
+[node name="Brace2" type="MeshInstance3D" parent="RoofTruss1"]
+position = Vector3(0, 0, -9.22)
+rotation = Vector3(0.386, 0, 0)
+scale = Vector3(0.15, 0.14, 3.98)
+mesh = SubResource("EnamelBox")
+
+[node name="Brace3" type="MeshInstance3D" parent="RoofTruss1"]
+position = Vector3(0, 0, -5.53)
+rotation = Vector3(-0.386, 0, 0)
+scale = Vector3(0.15, 0.14, 3.98)
+mesh = SubResource("EnamelBox")
+
+[node name="Brace4" type="MeshInstance3D" parent="RoofTruss1"]
+position = Vector3(0, 0, -1.84)
+rotation = Vector3(0.386, 0, 0)
+scale = Vector3(0.15, 0.14, 3.98)
+mesh = SubResource("EnamelBox")
+
+[node name="Brace5" type="MeshInstance3D" parent="RoofTruss1"]
+position = Vector3(0, 0, 1.85)
+rotation = Vector3(-0.386, 0, 0)
+scale = Vector3(0.15, 0.14, 3.98)
+mesh = SubResource("EnamelBox")
+
+[node name="Brace6" type="MeshInstance3D" parent="RoofTruss1"]
+position = Vector3(0, 0, 5.54)
+rotation = Vector3(0.386, 0, 0)
+scale = Vector3(0.15, 0.14, 3.98)
+mesh = SubResource("EnamelBox")
+
+[node name="Brace7" type="MeshInstance3D" parent="RoofTruss1"]
+position = Vector3(0, 0, 9.23)
+rotation = Vector3(-0.386, 0, 0)
+scale = Vector3(0.15, 0.14, 3.98)
+mesh = SubResource("EnamelBox")
+
+[node name="Brace8" type="MeshInstance3D" parent="RoofTruss1"]
+position = Vector3(0, 0, 12.92)
+rotation = Vector3(0.386, 0, 0)
+scale = Vector3(0.15, 0.14, 3.98)
+mesh = SubResource("EnamelBox")
+
+[node name="RoofTruss2" type="Node3D" parent="."]
+position = Vector3(-12, 26.2, 0)
+
+[node name="ChordLow" type="MeshInstance3D" parent="RoofTruss2"]
+position = Vector3(0, -0.75, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(0.24, 0.18, 29.5)
+mesh = SubResource("EnamelBox")
+
+[node name="ChordHigh" type="MeshInstance3D" parent="RoofTruss2"]
+position = Vector3(0, 0.75, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(0.24, 0.18, 29.5)
+mesh = SubResource("EnamelBox")
+
+[node name="Brace1" type="MeshInstance3D" parent="RoofTruss2"]
+position = Vector3(0, 0, -12.91)
+rotation = Vector3(-0.386, 0, 0)
+scale = Vector3(0.15, 0.14, 3.98)
+mesh = SubResource("EnamelBox")
+
+[node name="Brace2" type="MeshInstance3D" parent="RoofTruss2"]
+position = Vector3(0, 0, -9.22)
+rotation = Vector3(0.386, 0, 0)
+scale = Vector3(0.15, 0.14, 3.98)
+mesh = SubResource("EnamelBox")
+
+[node name="Brace3" type="MeshInstance3D" parent="RoofTruss2"]
+position = Vector3(0, 0, -5.53)
+rotation = Vector3(-0.386, 0, 0)
+scale = Vector3(0.15, 0.14, 3.98)
+mesh = SubResource("EnamelBox")
+
+[node name="Brace4" type="MeshInstance3D" parent="RoofTruss2"]
+position = Vector3(0, 0, -1.84)
+rotation = Vector3(0.386, 0, 0)
+scale = Vector3(0.15, 0.14, 3.98)
+mesh = SubResource("EnamelBox")
+
+[node name="Brace5" type="MeshInstance3D" parent="RoofTruss2"]
+position = Vector3(0, 0, 1.85)
+rotation = Vector3(-0.386, 0, 0)
+scale = Vector3(0.15, 0.14, 3.98)
+mesh = SubResource("EnamelBox")
+
+[node name="Brace6" type="MeshInstance3D" parent="RoofTruss2"]
+position = Vector3(0, 0, 5.54)
+rotation = Vector3(0.386, 0, 0)
+scale = Vector3(0.15, 0.14, 3.98)
+mesh = SubResource("EnamelBox")
+
+[node name="Brace7" type="MeshInstance3D" parent="RoofTruss2"]
+position = Vector3(0, 0, 9.23)
+rotation = Vector3(-0.386, 0, 0)
+scale = Vector3(0.15, 0.14, 3.98)
+mesh = SubResource("EnamelBox")
+
+[node name="Brace8" type="MeshInstance3D" parent="RoofTruss2"]
+position = Vector3(0, 0, 12.92)
+rotation = Vector3(0.386, 0, 0)
+scale = Vector3(0.15, 0.14, 3.98)
+mesh = SubResource("EnamelBox")
+
+[node name="RoofTruss3" type="Node3D" parent="."]
+position = Vector3(0, 26.2, 0)
+
+[node name="ChordLow" type="MeshInstance3D" parent="RoofTruss3"]
+position = Vector3(0, -0.75, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(0.24, 0.18, 29.5)
+mesh = SubResource("EnamelBox")
+
+[node name="ChordHigh" type="MeshInstance3D" parent="RoofTruss3"]
+position = Vector3(0, 0.75, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(0.24, 0.18, 29.5)
+mesh = SubResource("EnamelBox")
+
+[node name="Brace1" type="MeshInstance3D" parent="RoofTruss3"]
+position = Vector3(0, 0, -12.91)
+rotation = Vector3(-0.386, 0, 0)
+scale = Vector3(0.15, 0.14, 3.98)
+mesh = SubResource("EnamelBox")
+
+[node name="Brace2" type="MeshInstance3D" parent="RoofTruss3"]
+position = Vector3(0, 0, -9.22)
+rotation = Vector3(0.386, 0, 0)
+scale = Vector3(0.15, 0.14, 3.98)
+mesh = SubResource("EnamelBox")
+
+[node name="Brace3" type="MeshInstance3D" parent="RoofTruss3"]
+position = Vector3(0, 0, -5.53)
+rotation = Vector3(-0.386, 0, 0)
+scale = Vector3(0.15, 0.14, 3.98)
+mesh = SubResource("EnamelBox")
+
+[node name="Brace4" type="MeshInstance3D" parent="RoofTruss3"]
+position = Vector3(0, 0, -1.84)
+rotation = Vector3(0.386, 0, 0)
+scale = Vector3(0.15, 0.14, 3.98)
+mesh = SubResource("EnamelBox")
+
+[node name="Brace5" type="MeshInstance3D" parent="RoofTruss3"]
+position = Vector3(0, 0, 1.85)
+rotation = Vector3(-0.386, 0, 0)
+scale = Vector3(0.15, 0.14, 3.98)
+mesh = SubResource("EnamelBox")
+
+[node name="Brace6" type="MeshInstance3D" parent="RoofTruss3"]
+position = Vector3(0, 0, 5.54)
+rotation = Vector3(0.386, 0, 0)
+scale = Vector3(0.15, 0.14, 3.98)
+mesh = SubResource("EnamelBox")
+
+[node name="Brace7" type="MeshInstance3D" parent="RoofTruss3"]
+position = Vector3(0, 0, 9.23)
+rotation = Vector3(-0.386, 0, 0)
+scale = Vector3(0.15, 0.14, 3.98)
+mesh = SubResource("EnamelBox")
+
+[node name="Brace8" type="MeshInstance3D" parent="RoofTruss3"]
+position = Vector3(0, 0, 12.92)
+rotation = Vector3(0.386, 0, 0)
+scale = Vector3(0.15, 0.14, 3.98)
+mesh = SubResource("EnamelBox")
+
+[node name="RoofTruss4" type="Node3D" parent="."]
+position = Vector3(12, 26.2, 0)
+
+[node name="ChordLow" type="MeshInstance3D" parent="RoofTruss4"]
+position = Vector3(0, -0.75, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(0.24, 0.18, 29.5)
+mesh = SubResource("EnamelBox")
+
+[node name="ChordHigh" type="MeshInstance3D" parent="RoofTruss4"]
+position = Vector3(0, 0.75, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(0.24, 0.18, 29.5)
+mesh = SubResource("EnamelBox")
+
+[node name="Brace1" type="MeshInstance3D" parent="RoofTruss4"]
+position = Vector3(0, 0, -12.91)
+rotation = Vector3(-0.386, 0, 0)
+scale = Vector3(0.15, 0.14, 3.98)
+mesh = SubResource("EnamelBox")
+
+[node name="Brace2" type="MeshInstance3D" parent="RoofTruss4"]
+position = Vector3(0, 0, -9.22)
+rotation = Vector3(0.386, 0, 0)
+scale = Vector3(0.15, 0.14, 3.98)
+mesh = SubResource("EnamelBox")
+
+[node name="Brace3" type="MeshInstance3D" parent="RoofTruss4"]
+position = Vector3(0, 0, -5.53)
+rotation = Vector3(-0.386, 0, 0)
+scale = Vector3(0.15, 0.14, 3.98)
+mesh = SubResource("EnamelBox")
+
+[node name="Brace4" type="MeshInstance3D" parent="RoofTruss4"]
+position = Vector3(0, 0, -1.84)
+rotation = Vector3(0.386, 0, 0)
+scale = Vector3(0.15, 0.14, 3.98)
+mesh = SubResource("EnamelBox")
+
+[node name="Brace5" type="MeshInstance3D" parent="RoofTruss4"]
+position = Vector3(0, 0, 1.85)
+rotation = Vector3(-0.386, 0, 0)
+scale = Vector3(0.15, 0.14, 3.98)
+mesh = SubResource("EnamelBox")
+
+[node name="Brace6" type="MeshInstance3D" parent="RoofTruss4"]
+position = Vector3(0, 0, 5.54)
+rotation = Vector3(0.386, 0, 0)
+scale = Vector3(0.15, 0.14, 3.98)
+mesh = SubResource("EnamelBox")
+
+[node name="Brace7" type="MeshInstance3D" parent="RoofTruss4"]
+position = Vector3(0, 0, 9.23)
+rotation = Vector3(-0.386, 0, 0)
+scale = Vector3(0.15, 0.14, 3.98)
+mesh = SubResource("EnamelBox")
+
+[node name="Brace8" type="MeshInstance3D" parent="RoofTruss4"]
+position = Vector3(0, 0, 12.92)
+rotation = Vector3(0.386, 0, 0)
+scale = Vector3(0.15, 0.14, 3.98)
+mesh = SubResource("EnamelBox")
+
+[node name="RoofTruss5" type="Node3D" parent="."]
+position = Vector3(24, 26.2, 0)
+
+[node name="ChordLow" type="MeshInstance3D" parent="RoofTruss5"]
+position = Vector3(0, -0.75, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(0.24, 0.18, 29.5)
+mesh = SubResource("EnamelBox")
+
+[node name="ChordHigh" type="MeshInstance3D" parent="RoofTruss5"]
+position = Vector3(0, 0.75, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(0.24, 0.18, 29.5)
+mesh = SubResource("EnamelBox")
+
+[node name="Brace1" type="MeshInstance3D" parent="RoofTruss5"]
+position = Vector3(0, 0, -12.91)
+rotation = Vector3(-0.386, 0, 0)
+scale = Vector3(0.15, 0.14, 3.98)
+mesh = SubResource("EnamelBox")
+
+[node name="Brace2" type="MeshInstance3D" parent="RoofTruss5"]
+position = Vector3(0, 0, -9.22)
+rotation = Vector3(0.386, 0, 0)
+scale = Vector3(0.15, 0.14, 3.98)
+mesh = SubResource("EnamelBox")
+
+[node name="Brace3" type="MeshInstance3D" parent="RoofTruss5"]
+position = Vector3(0, 0, -5.53)
+rotation = Vector3(-0.386, 0, 0)
+scale = Vector3(0.15, 0.14, 3.98)
+mesh = SubResource("EnamelBox")
+
+[node name="Brace4" type="MeshInstance3D" parent="RoofTruss5"]
+position = Vector3(0, 0, -1.84)
+rotation = Vector3(0.386, 0, 0)
+scale = Vector3(0.15, 0.14, 3.98)
+mesh = SubResource("EnamelBox")
+
+[node name="Brace5" type="MeshInstance3D" parent="RoofTruss5"]
+position = Vector3(0, 0, 1.85)
+rotation = Vector3(-0.386, 0, 0)
+scale = Vector3(0.15, 0.14, 3.98)
+mesh = SubResource("EnamelBox")
+
+[node name="Brace6" type="MeshInstance3D" parent="RoofTruss5"]
+position = Vector3(0, 0, 5.54)
+rotation = Vector3(0.386, 0, 0)
+scale = Vector3(0.15, 0.14, 3.98)
+mesh = SubResource("EnamelBox")
+
+[node name="Brace7" type="MeshInstance3D" parent="RoofTruss5"]
+position = Vector3(0, 0, 9.23)
+rotation = Vector3(-0.386, 0, 0)
+scale = Vector3(0.15, 0.14, 3.98)
+mesh = SubResource("EnamelBox")
+
+[node name="Brace8" type="MeshInstance3D" parent="RoofTruss5"]
+position = Vector3(0, 0, 12.92)
+rotation = Vector3(0.386, 0, 0)
+scale = Vector3(0.15, 0.14, 3.98)
+mesh = SubResource("EnamelBox")
+
+[node name="WorksSign" type="Node3D" parent="."]
+position = Vector3(27.68, 15.8, 1)
+
+[node name="SignBoard" type="MeshInstance3D" parent="WorksSign"]
+position = Vector3(0, 0, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(0.12, 3.4, 12)
+mesh = SubResource("EnamelBox")
+
+[node name="WorksName" type="Label3D" parent="WorksSign"]
+position = Vector3(-0.085, 0.49, 0)
+rotation = Vector3(0, -1.5708, 0)
+text = "GOLDEN OOSE"
+font_size = 64
+pixel_size = 0.019
+outline_size = 0
+modulate = Color(1, 0.94, 0.71, 1)
+
+[node name="Closure" type="Label3D" parent="WorksSign"]
+position = Vector3(-0.085, -0.68, 0)
+rotation = Vector3(0, -1.5708, 0)
+text = "KETTLE HALL   /   RETIRED"
+font_size = 64
+pixel_size = 0.0105
+outline_size = 0
+modulate = Color(1, 0.94, 0.71, 1)
+
+[node name="IntakeApronNosing" type="Node3D" parent="."]
+position = Vector3(-22.1, 5.86, 2.9)
+
+[node name="ApronWest" type="MeshInstance3D" parent="IntakeApronNosing"]
+position = Vector3(-5.9, 0, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(0.042, 0.115, 5.52)
+mesh = SubResource("BrassBox")
+
+[node name="ApronNear" type="MeshInstance3D" parent="IntakeApronNosing"]
+position = Vector3(0, 0, -2.8)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(11.77, 0.115, 0.042)
+mesh = SubResource("BrassBox")
+
+[node name="ApronEast" type="MeshInstance3D" parent="IntakeApronNosing"]
+position = Vector3(5.9, 0, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(0.042, 0.115, 5.52)
+mesh = SubResource("BrassBox")
+
+[node name="ApronFar" type="MeshInstance3D" parent="IntakeApronNosing"]
+position = Vector3(0, 0, 2.8)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(11.77, 0.115, 0.042)
+mesh = SubResource("BrassBox")
+
+[node name="LowerScaleNosing" type="Node3D" parent="."]
+position = Vector3(-11.05, 7.26, 2.6)
+
+[node name="ApronWest" type="MeshInstance3D" parent="LowerScaleNosing"]
+position = Vector3(-3.05, 0, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(0.042, 0.115, 5.32)
+mesh = SubResource("BrassBox")
+
+[node name="ApronNear" type="MeshInstance3D" parent="LowerScaleNosing"]
+position = Vector3(0, 0, -2.7)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(6.07, 0.115, 0.042)
+mesh = SubResource("BrassBox")
+
+[node name="ApronEast" type="MeshInstance3D" parent="LowerScaleNosing"]
+position = Vector3(3.05, 0, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(0.042, 0.115, 5.32)
+mesh = SubResource("BrassBox")
+
+[node name="ApronFar" type="MeshInstance3D" parent="LowerScaleNosing"]
+position = Vector3(0, 0, 2.7)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(6.07, 0.115, 0.042)
+mesh = SubResource("BrassBox")
+
+[node name="MashBeltNosing" type="Node3D" parent="."]
+position = Vector3(-2.675, 8.61, 3.15)
+
+[node name="ApronWest" type="MeshInstance3D" parent="MashBeltNosing"]
+position = Vector3(-3.475, 0, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(0.042, 0.115, 5.22)
+mesh = SubResource("BrassBox")
+
+[node name="ApronNear" type="MeshInstance3D" parent="MashBeltNosing"]
+position = Vector3(0, 0, -2.65)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(6.92, 0.115, 0.042)
+mesh = SubResource("BrassBox")
+
+[node name="ApronEast" type="MeshInstance3D" parent="MashBeltNosing"]
+position = Vector3(3.475, 0, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(0.042, 0.115, 5.22)
+mesh = SubResource("BrassBox")
+
+[node name="ApronFar" type="MeshInstance3D" parent="MashBeltNosing"]
+position = Vector3(0, 0, 2.65)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(6.92, 0.115, 0.042)
+mesh = SubResource("BrassBox")
+
+[node name="VatCrossingNosing" type="Node3D" parent="."]
+position = Vector3(6.225, 10.01, 3.65)
+
+[node name="ApronWest" type="MeshInstance3D" parent="VatCrossingNosing"]
+position = Vector3(-3.325, 0, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(0.042, 0.115, 4.82)
+mesh = SubResource("BrassBox")
+
+[node name="ApronNear" type="MeshInstance3D" parent="VatCrossingNosing"]
+position = Vector3(0, 0, -2.45)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(6.62, 0.115, 0.042)
+mesh = SubResource("BrassBox")
+
+[node name="ApronEast" type="MeshInstance3D" parent="VatCrossingNosing"]
+position = Vector3(3.325, 0, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(0.042, 0.115, 4.82)
+mesh = SubResource("BrassBox")
+
+[node name="ApronFar" type="MeshInstance3D" parent="VatCrossingNosing"]
+position = Vector3(0, 0, 2.45)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(6.62, 0.115, 0.042)
+mesh = SubResource("BrassBox")
+
+[node name="CrossoverNosing" type="Node3D" parent="."]
+position = Vector3(8.55, 11.41, -2.95)
+
+[node name="ApronWest" type="MeshInstance3D" parent="CrossoverNosing"]
+position = Vector3(-2.45, 0, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(0.042, 0.115, 4.62)
+mesh = SubResource("BrassBox")
+
+[node name="ApronNear" type="MeshInstance3D" parent="CrossoverNosing"]
+position = Vector3(0, 0, -2.35)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(4.87, 0.115, 0.042)
+mesh = SubResource("BrassBox")
+
+[node name="ApronEast" type="MeshInstance3D" parent="CrossoverNosing"]
+position = Vector3(2.45, 0, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(0.042, 0.115, 4.62)
+mesh = SubResource("BrassBox")
+
+[node name="ApronFar" type="MeshInstance3D" parent="CrossoverNosing"]
+position = Vector3(0, 0, 2.35)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(4.87, 0.115, 0.042)
+mesh = SubResource("BrassBox")
+
+[node name="UpperTurnNosing" type="Node3D" parent="."]
+position = Vector3(8.025, 12.81, -9.55)
+
+[node name="ApronWest" type="MeshInstance3D" parent="UpperTurnNosing"]
+position = Vector3(-2.875, 0, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(0.042, 0.115, 4.82)
+mesh = SubResource("BrassBox")
+
+[node name="ApronNear" type="MeshInstance3D" parent="UpperTurnNosing"]
+position = Vector3(0, 0, -2.45)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(5.72, 0.115, 0.042)
+mesh = SubResource("BrassBox")
+
+[node name="ApronEast" type="MeshInstance3D" parent="UpperTurnNosing"]
+position = Vector3(2.875, 0, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(0.042, 0.115, 4.82)
+mesh = SubResource("BrassBox")
+
+[node name="ApronFar" type="MeshInstance3D" parent="UpperTurnNosing"]
+position = Vector3(0, 0, 2.45)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(5.72, 0.115, 0.042)
+mesh = SubResource("BrassBox")
+
+[node name="ReturnBeltNosing" type="Node3D" parent="."]
+position = Vector3(0.125, 14.21, -9.15)
+
+[node name="ApronWest" type="MeshInstance3D" parent="ReturnBeltNosing"]
+position = Vector3(-3.125, 0, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(0.042, 0.115, 5.42)
+mesh = SubResource("BrassBox")
+
+[node name="ApronNear" type="MeshInstance3D" parent="ReturnBeltNosing"]
+position = Vector3(0, 0, -2.75)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(6.22, 0.115, 0.042)
+mesh = SubResource("BrassBox")
+
+[node name="ApronEast" type="MeshInstance3D" parent="ReturnBeltNosing"]
+position = Vector3(3.125, 0, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(0.042, 0.115, 5.42)
+mesh = SubResource("BrassBox")
+
+[node name="ApronFar" type="MeshInstance3D" parent="ReturnBeltNosing"]
+position = Vector3(0, 0, 2.75)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(6.22, 0.115, 0.042)
+mesh = SubResource("BrassBox")
+
+[node name="ControlDeckNosing" type="Node3D" parent="."]
+position = Vector3(-8, 15.51, -9.075)
+
+[node name="ApronWest" type="MeshInstance3D" parent="ControlDeckNosing"]
+position = Vector3(-3.15, 0, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(0.042, 0.115, 4.87)
+mesh = SubResource("BrassBox")
+
+[node name="ApronNear" type="MeshInstance3D" parent="ControlDeckNosing"]
+position = Vector3(0, 0, -2.475)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(6.27, 0.115, 0.042)
+mesh = SubResource("BrassBox")
+
+[node name="ApronEast" type="MeshInstance3D" parent="ControlDeckNosing"]
+position = Vector3(3.15, 0, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(0.042, 0.115, 4.87)
+mesh = SubResource("BrassBox")
+
+[node name="ApronFar" type="MeshInstance3D" parent="ControlDeckNosing"]
+position = Vector3(0, 0, 2.475)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(6.27, 0.115, 0.042)
+mesh = SubResource("BrassBox")
+
+[node name="KickoffDeckNosing" type="Node3D" parent="."]
+position = Vector3(-16.525, 15.61, -8.925)
+
+[node name="ApronWest" type="MeshInstance3D" parent="KickoffDeckNosing"]
+position = Vector3(-3.525, 0, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(0.042, 0.115, 5.07)
+mesh = SubResource("BrassBox")
+
+[node name="ApronNear" type="MeshInstance3D" parent="KickoffDeckNosing"]
+position = Vector3(0, 0, -2.575)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(7.02, 0.115, 0.042)
+mesh = SubResource("BrassBox")
+
+[node name="ApronEast" type="MeshInstance3D" parent="KickoffDeckNosing"]
+position = Vector3(3.525, 0, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(0.042, 0.115, 5.07)
+mesh = SubResource("BrassBox")
+
+[node name="ApronFar" type="MeshInstance3D" parent="KickoffDeckNosing"]
+position = Vector3(0, 0, 2.575)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(7.02, 0.115, 0.042)
+mesh = SubResource("BrassBox")
+
+[node name="PackingSillNosing" type="Node3D" parent="."]
+position = Vector3(-25.075, 17.86, -9.05)
+
+[node name="ApronWest" type="MeshInstance3D" parent="PackingSillNosing"]
+position = Vector3(-2.925, 0, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(0.042, 0.115, 5.92)
+mesh = SubResource("BrassBox")
+
+[node name="ApronNear" type="MeshInstance3D" parent="PackingSillNosing"]
+position = Vector3(0, 0, -3)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(5.82, 0.115, 0.042)
+mesh = SubResource("BrassBox")
+
+[node name="ApronEast" type="MeshInstance3D" parent="PackingSillNosing"]
+position = Vector3(2.925, 0, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(0.042, 0.115, 5.92)
+mesh = SubResource("BrassBox")
+
+[node name="ApronFar" type="MeshInstance3D" parent="PackingSillNosing"]
+position = Vector3(0, 0, 3)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(5.82, 0.115, 0.042)
+mesh = SubResource("BrassBox")

@@ -1,0 +1,56 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://scenes/factory/art/bottle_enamel.tres" id="Green"]
+
+[ext_resource type="Material" path="res://scenes/factory/art/milk_glass.tres" id="Glass"]
+
+[ext_resource type="Material" path="res://scenes/factory/art/brass_trim.tres" id="Brass"]
+
+[sub_resource type="BoxMesh" id="BoxGreen"]
+material = ExtResource("Green")
+size = Vector3(1, 1, 1)
+
+[sub_resource type="BoxMesh" id="BoxGlass"]
+material = ExtResource("Glass")
+size = Vector3(1, 1, 1)
+
+[sub_resource type="BoxMesh" id="BoxBrass"]
+material = ExtResource("Brass")
+size = Vector3(1, 1, 1)
+
+[node name="WorksWindow" type="Node3D"]
+
+[node name="CastFrame" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0, 0)
+scale = Vector3(5.8, 2.85, 0.16)
+mesh = SubResource("BoxGreen")
+
+[node name="Glass" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0, 0.1)
+scale = Vector3(5.52, 2.57, 0.08)
+mesh = SubResource("BoxGlass")
+
+[node name="Mullion1" type="MeshInstance3D" parent="."]
+position = Vector3(-1.38, 0, 0.156)
+scale = Vector3(0.085, 2.63, 0.04)
+mesh = SubResource("BoxGreen")
+
+[node name="Mullion2" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0, 0.156)
+scale = Vector3(0.085, 2.63, 0.04)
+mesh = SubResource("BoxGreen")
+
+[node name="Mullion3" type="MeshInstance3D" parent="."]
+position = Vector3(1.38, 0, 0.156)
+scale = Vector3(0.085, 2.63, 0.04)
+mesh = SubResource("BoxGreen")
+
+[node name="Transom" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.32, 0.156)
+scale = Vector3(5.56, 0.1, 0.04)
+mesh = SubResource("BoxGreen")
+
+[node name="Sill" type="MeshInstance3D" parent="."]
+position = Vector3(0, -1.44, 0.09)
+scale = Vector3(5.96, 0.13, 0.22)
+mesh = SubResource("BoxBrass")

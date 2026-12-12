@@ -1,0 +1,87 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/enemies/walking_enemy/walking_enemy.tscn" id="Walker"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/Enemies/factory_chicken_ragdoll.tscn" id="Ragdoll"]
+[ext_resource type="PackedScene" path="res://assets/models/enemies/factory/chicken.glb" id="Bird"]
+[ext_resource type="Resource" path="res://data/enemies/factory_chicken.tres" id="Stats"]
+[ext_resource type="Script" path="res://scripts/enemy/walking_enemy_animation.gd" id="Motion"]
+
+[ext_resource type="Shape3D" path="res://data/enemies/factory_chicken_body.tres" id="Body"]
+
+[sub_resource type="SphereShape3D" id="BeakReach"]
+radius = 0.25
+
+[sub_resource type="AnimationNodeAnimation" id="Idle"]
+animation = &"CharacterArmature|Idle"
+use_custom_timeline = true
+timeline_length = 2.0
+loop_mode = 1
+
+[sub_resource type="AnimationNodeAnimation" id="Walk"]
+animation = &"CharacterArmature|Walk"
+use_custom_timeline = true
+timeline_length = 0.416667
+loop_mode = 1
+
+[sub_resource type="AnimationNodeAnimation" id="Punch"]
+animation = &"CharacterArmature|Bite_Front"
+
+[sub_resource type="AnimationNodeAnimation" id="Jump"]
+animation = &"CharacterArmature|Jump"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="StartIdle"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="Blend"]
+xfade_time = 0.08
+
+[sub_resource type="AnimationNodeStateMachine" id="Locomotion"]
+states/Idle/node = SubResource("Idle")
+states/Idle/position = Vector2(245, 100)
+states/Walk/node = SubResource("Walk")
+states/Walk/position = Vector2(425, 100)
+states/Punch/node = SubResource("Punch")
+states/Punch/position = Vector2(425, 215)
+states/Jump/node = SubResource("Jump")
+states/Jump/position = Vector2(245, 215)
+transitions = ["Start", "Idle", SubResource("StartIdle"), "Idle", "Walk", SubResource("Blend"), "Idle", "Punch", SubResource("Blend"), "Idle", "Jump", SubResource("Blend"), "Walk", "Idle", SubResource("Blend"), "Walk", "Punch", SubResource("Blend"), "Walk", "Jump", SubResource("Blend"), "Punch", "Idle", SubResource("Blend"), "Punch", "Walk", SubResource("Blend"), "Punch", "Jump", SubResource("Blend"), "Jump", "Idle", SubResource("Blend"), "Jump", "Walk", SubResource("Blend"), "Jump", "Punch", SubResource("Blend")]
+
+[node name="Chicken" node_paths=PackedStringArray("ragdoll") instance=ExtResource("Walker")]
+data = ExtResource("Stats")
+ragdoll = NodePath("Root Scene/Model/RootNode/CharacterArmature/Skeleton3D/Ragdoll")
+
+[node name="CollisionShape3D" parent="." index="0"]
+position = Vector3(0, 0.50, 0)
+shape = ExtResource("Body")
+
+[node name="MeleeReach" parent="Root Scene" index="0"]
+position = Vector3(0, 0.52, -0.10)
+shape = SubResource("BeakReach")
+target_position = Vector3(0, 0, -0.78)
+contact = 0.15
+recovery = 0.34
+hand_angle = 0.0
+
+[node name="Model" parent="Root Scene" instance=ExtResource("Bird")]
+rotation = Vector3(0, 3.141593, 0)
+scale = Vector3(0.43, 0.43, 0.43)
+
+[node name="Ragdoll" parent="Root Scene/Model/RootNode/CharacterArmature/Skeleton3D" instance=ExtResource("Ragdoll")]
+
+[node name="AnimationTree" type="AnimationTree" parent="Root Scene"]
+root_node = NodePath("../Model")
+tree_root = SubResource("Locomotion")
+anim_player = NodePath("../Model/AnimationPlayer")
+script = ExtResource("Motion")
+
+[node name="NavigationAgent3D" parent="." index="2"]
+path_desired_distance = 0.55
+target_desired_distance = 0.35
+path_height_offset = 0.15
+neighbor_distance = 2.6
+approach_distance = 3.0
+
+[node name="HoldReach" parent="." index="3"]
+position = Vector3(0, 0.52, -0.10)
+shape = SubResource("BeakReach")
+target_position = Vector3(0, 0, -0.78)

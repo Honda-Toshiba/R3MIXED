@@ -1,30 +1,28 @@
-[gd_resource type="Resource" script_class="StationaryEnemyData" format=3]
+[gd_resource type="Resource" script_class="StationaryEnemyData" format=3 uid="uid://0j03b11jt2ad"]
 
+[ext_resource type="PackedScene" path="res://scenes/prefabs/Enemies/enemy_orb.tscn" id="1_qh0ax"]
 [ext_resource type="Script" uid="uid://by0ccj0yidt22" path="res://scripts/weapons/part.gd" id="1_t6ip2"]
 [ext_resource type="Resource" uid="uid://c1rmbmhvinfys" path="res://data/parts/heads/head_fish.tres" id="2_pfv4b"]
 [ext_resource type="Resource" uid="uid://bt1d7bpm8cpuc" path="res://data/parts/heads/head_gun.tres" id="3_7qydi"]
 [ext_resource type="Resource" uid="uid://djfh2p4em5fk4" path="res://data/parts/heads/head_eye.tres" id="4_lgk0q"]
-[ext_resource type="Script" path="res://scripts/enemy/stationary_enemy_data.gd" id="5_jodbm"]
+[ext_resource type="Script" uid="uid://dj21st7nq6rms" path="res://scripts/enemy/stationary_enemy_data.gd" id="5_jodbm"]
 [ext_resource type="Resource" uid="uid://qdjn7huqvlc0" path="res://data/parts/tails/tail_torch.tres" id="6_cxy47"]
 [ext_resource type="Resource" uid="uid://db0i3ah03a622" path="res://data/parts/tails/tail_arrow.tres" id="7_mfalh"]
-
-[ext_resource type="Script" path="res://scripts/enemy/ranged_attack_data.gd" id="ranged_profile"]
+[ext_resource type="Script" uid="uid://de54ne1akl0c0" path="res://scripts/enemy/ranged_attack_data.gd" id="ranged_profile"]
 
 [sub_resource type="Resource" id="Ranged"]
 script = ExtResource("ranged_profile")
 attack_range = 12.0
-projectile_speed = 10.0
 
 [resource]
 script = ExtResource("5_jodbm")
+attack = SubResource("Ranged")
 id = &"enemytype_stationary"
 name = "Stationary Enemy"
-max_health = 100
-attack_damage = 4
-attack_interval = 2.4
-attack = SubResource("Ranged")
 head_pool = Array[ExtResource("1_t6ip2")]([ExtResource("2_pfv4b"), ExtResource("3_7qydi"), ExtResource("4_lgk0q")])
 tail_pool = Array[ExtResource("1_t6ip2")]([ExtResource("6_cxy47"), ExtResource("7_mfalh")])
 odds_head = Array[int]([70, 0, 25, 5, 0])
 odds_tail = Array[int]([0, 80, 20, 0, 0])
 preferred_group_size = 4
+attack_damage = 4
+attack_interval = 2.4

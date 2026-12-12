@@ -1,0 +1,6 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[resource]
+resource_name = "Frame"
+albedo_color = Color(0.29, 0.36, 0.38, 1)
+roughness = 0.92

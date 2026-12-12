@@ -1,0 +1,91 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://scenes/factory/art/bottle_enamel.tres" id="Green"]
+
+[ext_resource type="Material" path="res://scenes/factory/art/oxblood.tres" id="Rust"]
+
+[ext_resource type="Material" path="res://scenes/factory/art/brass_trim.tres" id="Brass"]
+
+[sub_resource type="BoxMesh" id="BoxGreen"]
+material = ExtResource("Green")
+size = Vector3(1, 1, 1)
+
+[sub_resource type="BoxMesh" id="BoxRust"]
+material = ExtResource("Rust")
+size = Vector3(1, 1, 1)
+
+[sub_resource type="BoxMesh" id="BoxBrass"]
+material = ExtResource("Brass")
+size = Vector3(1, 1, 1)
+
+[node name="RetiredLoadingDoor" type="Node3D"]
+
+[node name="Frame" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0, 0)
+scale = Vector3(6.35, 5.35, 0.2)
+mesh = SubResource("BoxGreen")
+
+[node name="Door" type="MeshInstance3D" parent="."]
+position = Vector3(0, -0.02, 0.12)
+scale = Vector3(5.94, 4.94, 0.08)
+mesh = SubResource("BoxRust")
+
+[node name="Fold00" type="MeshInstance3D" parent="."]
+position = Vector3(0, -2.21, 0.19)
+scale = Vector3(5.92, 0.043, 0.044)
+mesh = SubResource("BoxBrass")
+
+[node name="Fold01" type="MeshInstance3D" parent="."]
+position = Vector3(0, -1.77, 0.19)
+scale = Vector3(5.92, 0.043, 0.044)
+mesh = SubResource("BoxBrass")
+
+[node name="Fold02" type="MeshInstance3D" parent="."]
+position = Vector3(0, -1.33, 0.19)
+scale = Vector3(5.92, 0.043, 0.044)
+mesh = SubResource("BoxBrass")
+
+[node name="Fold03" type="MeshInstance3D" parent="."]
+position = Vector3(0, -0.89, 0.19)
+scale = Vector3(5.92, 0.043, 0.044)
+mesh = SubResource("BoxBrass")
+
+[node name="Fold04" type="MeshInstance3D" parent="."]
+position = Vector3(0, -0.45, 0.19)
+scale = Vector3(5.92, 0.043, 0.044)
+mesh = SubResource("BoxBrass")
+
+[node name="Fold05" type="MeshInstance3D" parent="."]
+position = Vector3(0, -0.01, 0.19)
+scale = Vector3(5.92, 0.043, 0.044)
+mesh = SubResource("BoxBrass")
+
+[node name="Fold06" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.43, 0.19)
+scale = Vector3(5.92, 0.043, 0.044)
+mesh = SubResource("BoxBrass")
+
+[node name="Fold07" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.87, 0.19)
+scale = Vector3(5.92, 0.043, 0.044)
+mesh = SubResource("BoxBrass")
+
+[node name="Fold08" type="MeshInstance3D" parent="."]
+position = Vector3(0, 1.31, 0.19)
+scale = Vector3(5.92, 0.043, 0.044)
+mesh = SubResource("BoxBrass")
+
+[node name="Fold09" type="MeshInstance3D" parent="."]
+position = Vector3(0, 1.75, 0.19)
+scale = Vector3(5.92, 0.043, 0.044)
+mesh = SubResource("BoxBrass")
+
+[node name="Fold10" type="MeshInstance3D" parent="."]
+position = Vector3(0, 2.19, 0.19)
+scale = Vector3(5.92, 0.043, 0.044)
+mesh = SubResource("BoxBrass")
+
+[node name="Header" type="MeshInstance3D" parent="."]
+position = Vector3(0, 2.42, 0.22)
+scale = Vector3(6.38, 0.34, 0.22)
+mesh = SubResource("BoxGreen")
