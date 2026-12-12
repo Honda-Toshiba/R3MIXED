@@ -29,9 +29,7 @@ func _intro(body: PlayerMovement) -> void:
 	var gameplay := get_viewport().get_camera_3d()
 	# WeaponCamera shares the main World3D and renders layer 2 on its own.
 	# Keep the live rig in its hierarchy so animation method tracks still resolve.
-	var capsule_visual: MeshInstance3D = body.get_node("MeshInstance3D")
-	var was_visible := capsule_visual.visible
-	capsule_visual.hide()
+	var hand_body: Sprite3D = body.get_node("%HandBody")
 	var hidden_layers: Array[CanvasLayer] = []
 	var original_process := body.process_mode
 	body.process_mode = Node.PROCESS_MODE_DISABLED
@@ -50,7 +48,7 @@ func _intro(body: PlayerMovement) -> void:
 	var cam: Camera3D = $CutsceneCamera
 	cam.global_transform = gameplay.global_transform
 	cam.make_current()
-	await _shot($ArmsShot, $ArmsMount.global_position + Vector3.DOWN * 0.42, 0.65)
+	await _shot($ArmsShot, hand_body.global_position + Vector3.DOWN * 0.36, 0.65)
 	await _say("arrival")
 	await _shot($FlushShot, $Discharge.global_position + Vector3.UP * 2.6, 0.75)
 	$FlushAudio.play()
@@ -79,10 +77,9 @@ func _intro(body: PlayerMovement) -> void:
 	$Continue.show()
 	await face_acknowledged
 	$Continue.hide()
-	await _shot($ArmsShot, $ArmsMount.global_position + Vector3.DOWN * 0.42, 0.65)
+	await _shot($ArmsShot, hand_body.global_position + Vector3.DOWN * 0.36, 0.65)
 	await _say("reaction")
 	await _shot($ReturnShot, boss.global_position + Vector3.UP * 2.1, 0.48)
-	capsule_visual.visible = was_visible
 	gameplay.make_current()
 	for layer in hidden_layers:
 		layer.show()
@@ -128,9 +125,6 @@ func _on_destroyed() -> void:
 	$BossHUD.hide()
 	var player: PlayerMovement = get_node("../Player")
 	var gameplay := get_viewport().get_camera_3d()
-	var capsule: MeshInstance3D = player.get_node("MeshInstance3D")
-	var capsule_visible := capsule.visible
-	capsule.hide()
 	var old_mode := player.process_mode
 	var old_disable := player.disable_mode
 	player.disable_mode = CollisionObject3D.DISABLE_MODE_KEEP_ACTIVE
@@ -141,7 +135,6 @@ func _on_destroyed() -> void:
 			layer.hide()
 	player.process_mode = Node.PROCESS_MODE_DISABLED
 	var cam: Camera3D = $CutsceneCamera
-	cam.cull_mask = gameplay.cull_mask
 	cam.global_transform = gameplay.global_transform
 	cam.make_current()
 	var focus: Vector3 = $Elevator.global_position + Vector3.UP * 2.4
@@ -172,7 +165,6 @@ func _on_destroyed() -> void:
 		layer.show()
 	player.process_mode = old_mode
 	player.disable_mode = old_disable
-	capsule.visible = capsule_visible
 	var level_music: LevelMusic = get_node("../LevelMusic")
 	Music.play(level_music.stream, level_music.volume_db, level_music.duck_under_sounds, level_music.fade_in_time)
 	defeated.emit()

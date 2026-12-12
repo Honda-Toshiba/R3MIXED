@@ -11,7 +11,7 @@
 radius = 0.74
 height = 2.27
 
-[node name="John Aratronics" type="StaticBody3D" node_paths=PackedStringArray("look_target")]
+[node name="John Aratron" type="StaticBody3D" node_paths=PackedStringArray("look_target")]
 collision_mask = 0
 script = ExtResource("1_npc")
 start_cue = "bench"
