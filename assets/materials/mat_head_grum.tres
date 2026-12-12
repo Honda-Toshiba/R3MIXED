@@ -1,0 +1,5 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://dmoy2gd8o8e02"]
+
+[resource]
+albedo_color = Color(0.40788046, 0.09733362, 2.4065375e-08, 1)
+anisotropy = -0.45

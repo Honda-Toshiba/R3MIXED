@@ -17,9 +17,13 @@ const CameraShake = preload("res://scripts/player/player_camera_shake.gd")
 @onready var anim_state: AnimationNodeStateMachinePlayback = anim_tree.get("parameters/playback")
 var can_attack: bool = true
 var _was_attacking: bool = false
+var _attack_speed: float = -1.0
 
 func _ready() -> void:
 	enemy_card_timer.timeout.connect(_on_timer_timeout)
+	player.slot_changed.connect(_update_attack_speed)
+	player.inventory.weapons_changed.connect(_update_attack_speed)
+	_update_attack_speed()
 
 
 # Main combat functionality
@@ -28,7 +32,7 @@ func attack(swing_direction: float = 1.0) -> void:
 	if player.get_current_weapon() == null:
 		return
 	if camera is CameraShake:
-		camera.shake_attack(swing_direction)
+		camera.shake_attack(swing_direction, player.get_attack_speed_multiplier())
 	var damaged_enemies: Array[Enemy] = []
 
 	for body in hitbox.get_overlapping_bodies():
@@ -67,9 +71,10 @@ func damage_enemy(enemy: Enemy, value: int) -> void:
 	if enemy.health <= 0 or enemy.is_queued_for_deletion():
 		return
 	var critical := value > 0 and player.roll_crit()
-	var damage := value
+	var scaled_damage := value * player.get_weapon_damage_multiplier()
 	if critical:
-		damage = roundi(value * player.get_crit_damage_multiplier())
+		scaled_damage *= player.get_crit_damage_multiplier()
+	var damage := roundi(scaled_damage)
 	if damage > 0:
 		enemy.alert_to_player(player.get_parent() as CharacterBody3D)
 		_spawn_blood_splatter(enemy)
@@ -111,6 +116,7 @@ func stop_weapon_smear() -> void:
 		weapon_smear.stop_swing()
 
 func _process(_delta: float) -> void:
+	_update_attack_speed()
 	# Also stop emission if an attack animation is interrupted.
 	var attacking := anim_state.get_current_node() in [&"anim_player_arms_attack_1", &"anim_player_arms_attack_2"]
 	if not attacking:
@@ -118,6 +124,14 @@ func _process(_delta: float) -> void:
 		if _was_attacking and camera is CameraShake:
 			camera.stop_attack_motion()
 	_was_attacking = attacking
+
+func _update_attack_speed(_slot: int = -1) -> void:
+	var speed := player.get_attack_speed_multiplier()
+	if is_equal_approx(speed, _attack_speed):
+		return
+	_attack_speed = speed
+	anim_tree.set("parameters/anim_player_arms_attack_1/Speed/scale", speed)
+	anim_tree.set("parameters/anim_player_arms_attack_2/Speed/scale", speed)
 
 # HUD Elements
 
@@ -164,6 +178,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("attack"):
 		if not can_attack:
 			return
+		_update_attack_speed()
 		var second_swing := anim_state.get_current_node() == &"anim_player_arms_attack_1"
 		if second_swing:
 			anim_state.travel(&"anim_player_arms_attack_2")

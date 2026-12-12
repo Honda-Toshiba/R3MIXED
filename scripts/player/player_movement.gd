@@ -11,6 +11,7 @@ signal slide_end()
 
 # ---- Movement ----
 @export var SPEED: float = 8.0
+@export var player: Player
 @export var accelration: float = 60.0
 @export var turn_accelration: float = 100.0
 @export var friction: float = 60.0
@@ -255,13 +256,14 @@ func _start_slide(direction : Vector3):
 			slide_dir = slide_dir.normalized()
 
 	# Set the slide velocity once, when the slide starts.
-	_slide_velocity = slide_dir * maxf(_planar_velocity.length(), slide_speed)
+	_slide_velocity = slide_dir * maxf(_planar_velocity.length(), slide_speed * _get_speed_multiplier())
 	slide_start.emit()
 
 func _update_slide(side_input, delta):
 	var speed: float = _slide_velocity.length()
-	if speed > slide_speed:
-		speed = move_toward(speed, slide_speed, slide_friction * delta)
+	var target_speed := slide_speed * _get_speed_multiplier()
+	if speed > target_speed:
+		speed = move_toward(speed, target_speed, slide_friction * delta)
 		_slide_velocity = _slide_velocity.normalized() * speed
 
 	# A temporary view-relative offset, not acceleration or rotation.
@@ -282,9 +284,9 @@ func _update_walk(move_direction ,grounded ,delta):
 		# Negative dot: desired movement opposes current momentum.
 		if _planar_velocity.dot(move_direction) < 0.0:
 			rate = turn_accelration
-		var top_speed: float = SPEED
+		var top_speed := get_movement_speed()
 		if not grounded:
-			top_speed = maxf(SPEED, _planar_velocity.length())
+			top_speed = maxf(top_speed, _planar_velocity.length())
 			rate *= Air_Control
 		# Approach the target velocity by acceleration times elapsed seconds.
 		_planar_velocity = _planar_velocity.move_toward(
@@ -293,6 +295,12 @@ func _update_walk(move_direction ,grounded ,delta):
 	elif grounded:
 		# Approach the target velocity by acceleration times elapsed seconds.
 		_planar_velocity = _planar_velocity.move_toward(Vector3.ZERO, friction * delta)
+
+func get_movement_speed() -> float:
+	return SPEED * _get_speed_multiplier()
+
+func _get_speed_multiplier() -> float:
+	return player.get_movement_speed_multiplier() if is_instance_valid(player) else 1.0
 
 func _reset_wall_state_on_ground() -> void:
 	wall_jump_count = 0

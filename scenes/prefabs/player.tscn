@@ -2855,6 +2855,24 @@ animation = &"anim_player_arms_attack_2"
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_c1k3r"]
 animation = &"anim_player_arms_idle"
 
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_attack_1"]
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_attack_2"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_attack_1"]
+nodes/Swing/node = SubResource("AnimationNodeAnimation_lagtt")
+nodes/Swing/position = Vector2(0, 0)
+nodes/Speed/node = SubResource("AnimationNodeTimeScale_attack_1")
+nodes/Speed/position = Vector2(200, 0)
+node_connections = [&"output", 0, &"Speed", &"Speed", 0, &"Swing"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_attack_2"]
+nodes/Swing/node = SubResource("AnimationNodeAnimation_gkb8g")
+nodes/Swing/position = Vector2(0, 0)
+nodes/Speed/node = SubResource("AnimationNodeTimeScale_attack_2")
+nodes/Speed/position = Vector2(200, 0)
+node_connections = [&"output", 0, &"Speed", &"Speed", 0, &"Swing"]
+
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_xtlg4"]
 advance_mode = 2
 
@@ -2872,18 +2890,19 @@ advance_mode = 2
 [sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_1jdho"]
 states/End/position = Vector2(1012, 93)
 states/Start/position = Vector2(204, 100)
-states/anim_player_arms_attack_1/node = SubResource("AnimationNodeAnimation_lagtt")
+states/anim_player_arms_attack_1/node = SubResource("AnimationNodeBlendTree_attack_1")
 states/anim_player_arms_attack_1/position = Vector2(663, 55)
-states/anim_player_arms_attack_2/node = SubResource("AnimationNodeAnimation_gkb8g")
+states/anim_player_arms_attack_2/node = SubResource("AnimationNodeBlendTree_attack_2")
 states/anim_player_arms_attack_2/position = Vector2(749, 146)
 states/anim_player_arms_idle/node = SubResource("AnimationNodeAnimation_c1k3r")
 states/anim_player_arms_idle/position = Vector2(381, 100)
 transitions = ["Start", "anim_player_arms_idle", SubResource("AnimationNodeStateMachineTransition_xtlg4"), "anim_player_arms_attack_1", "anim_player_arms_attack_2", SubResource("AnimationNodeStateMachineTransition_20t1h"), "anim_player_arms_attack_1", "anim_player_arms_idle", SubResource("AnimationNodeStateMachineTransition_lagtt"), "anim_player_arms_attack_2", "anim_player_arms_idle", SubResource("AnimationNodeStateMachineTransition_gkb8g")]
 
-[node name="Player" type="CharacterBody3D" unique_id=1686109621 groups=["player"]]
+[node name="Player" type="CharacterBody3D" unique_id=1686109621 node_paths=PackedStringArray("player") groups=["player"]]
 collision_layer = 2
 collision_mask = 17
 script = ExtResource("1_4flbx")
+player = NodePath("player_manager")
 JUMP_VELOCITY = 7.0
 
 [node name="player_manager" type="Node3D" parent="." unique_id=656213622 node_paths=PackedStringArray("inventory", "player_weapon", "player_camera", "player_movement")]

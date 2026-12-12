@@ -23,6 +23,9 @@ var _melee_hit_left := 0.0
 @export_range(0.0, 100.0, 0.1, "suffix:%") var crit_chance: float = 2.5
 @export_range(0.0, 10.0, 0.05, "or_greater") var crit_chance_multiplier: float = 1.0
 @export_range(0.0, 10.0, 0.05, "or_greater") var crit_damage_multiplier: float = 1.0
+@export_range(0.0, 10.0, 0.05, "or_greater") var movement_speed_multiplier: float = 1.0
+@export_range(0.0, 10.0, 0.05, "or_greater") var attack_speed_multiplier: float = 1.0
+@export_range(0.0, 10.0, 0.05, "or_greater") var weapon_damage_multiplier: float = 1.0
 
 @export var inventory: PlayerInventory
 var current_slot: int = 0
@@ -65,6 +68,15 @@ func get_crit_chance() -> float:
 func get_crit_damage_multiplier() -> float:
 	var passive_multiplier := _get_weapon_passive_multiplier(PartStatBonus.Stat.CRIT_DAMAGE)
 	return BASE_CRIT_DAMAGE_MULTIPLIER * maxf(crit_damage_multiplier, 0.0) * passive_multiplier
+
+func get_movement_speed_multiplier() -> float:
+	return maxf(movement_speed_multiplier, 0.0) * _get_weapon_passive_multiplier(PartStatBonus.Stat.MOVEMENT_SPEED)
+
+func get_attack_speed_multiplier() -> float:
+	return maxf(attack_speed_multiplier, 0.0) * _get_weapon_passive_multiplier(PartStatBonus.Stat.ATTACK_SPEED)
+
+func get_weapon_damage_multiplier() -> float:
+	return maxf(weapon_damage_multiplier, 0.0)
 
 func _get_weapon_passive_multiplier(stat: PartStatBonus.Stat) -> float:
 	var weapon := get_current_weapon()
